@@ -26,10 +26,10 @@ fn escape_fts_query_never_throws_on_previously_crashing_inputs() {
     let conn = fresh_fts_conn();
     let insert_sql = "INSERT INTO t(body) VALUES (?1)";
     let match_sql = "SELECT body FROM t WHERE t MATCH ?1";
-    conn.execute(insert_sql, ["rigveda mantra one two three"])
-        .unwrap();
-    conn.execute(insert_sql, ["another verse about fire and soma"])
-        .unwrap();
+    let doc1 = "rigveda mantra one two three";
+    let doc2 = "another verse about fire and soma";
+    conn.execute(insert_sql, [doc1]).unwrap();
+    conn.execute(insert_sql, [doc2]).unwrap();
 
     for raw in crashing_inputs {
         let escaped = escape_fts_query(raw);

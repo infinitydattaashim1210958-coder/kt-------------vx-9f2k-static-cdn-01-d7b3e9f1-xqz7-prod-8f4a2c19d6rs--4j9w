@@ -1,8 +1,8 @@
 use std::path::PathBuf;
 
 use swadhyay_core::database::verification::{
-    EXPECTED_KANDA_COUNT, EXPECTED_MANTRA_COUNT, EXPECTED_SHLOKA_COUNT, EXPECTED_VEDA_COUNT,
-    verify_core_and_ramayana,
+    verify_core_and_ramayana, EXPECTED_KANDA_COUNT, EXPECTED_MANTRA_COUNT, EXPECTED_SHLOKA_COUNT,
+    EXPECTED_VEDA_COUNT,
 };
 
 fn locate_asset(name: &str) -> Option<PathBuf> {
@@ -16,7 +16,9 @@ fn locate_asset(name: &str) -> Option<PathBuf> {
 
 #[test]
 fn verify_production_databases_when_assets_present() {
-    let (Some(core), Some(ram)) = (locate_asset("core.db"), locate_asset("ramayana_core.db")) else {
+    let core = locate_asset("core.db");
+    let ram = locate_asset("ramayana_core.db");
+    let (Some(core), Some(ram)) = (core, ram) else {
         let msg = "SKIPPED in unit-only env: core.db / ramayana_core.db assets not downloaded yet";
         eprintln!("{msg}");
         return;

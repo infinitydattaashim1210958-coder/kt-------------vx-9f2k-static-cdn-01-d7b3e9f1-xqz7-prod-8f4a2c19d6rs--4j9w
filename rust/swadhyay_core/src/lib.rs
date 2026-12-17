@@ -13,10 +13,9 @@ use database::verification;
 use error::EngineError;
 use evidence::{grounding, verifier};
 use models::{
-    BackupValidationRecord, ClaimInput, ClaimVerificationResult, DatabaseReport,
-    EvidencePassage, FootnoteInsertResult, FootnoteRefInput, KandaRecord,
-    LegacyBookmarkRecord, LegacyPositionRecord, MantraRecord, ResolvedIdentity,
-    SearchHitRecord, ShlokaRecord, VedaSummaryRecord,
+    BackupValidationRecord, ClaimInput, ClaimVerificationResult, DatabaseReport, EvidencePassage,
+    FootnoteInsertResult, FootnoteRefInput, KandaRecord, LegacyBookmarkRecord, LegacyPositionRecord,
+    MantraRecord, ResolvedIdentity, SearchHitRecord, ShlokaRecord, VedaSummaryRecord,
 };
 
 uniffi::setup_scaffolding!();

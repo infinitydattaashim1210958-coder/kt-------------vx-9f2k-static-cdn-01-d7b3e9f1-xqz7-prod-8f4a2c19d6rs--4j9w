@@ -1,4 +1,4 @@
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{params, Connection, OptionalExtension};
 
 use crate::error::EngineError;
 use crate::models::{MantraRecord, VedaSummaryRecord};

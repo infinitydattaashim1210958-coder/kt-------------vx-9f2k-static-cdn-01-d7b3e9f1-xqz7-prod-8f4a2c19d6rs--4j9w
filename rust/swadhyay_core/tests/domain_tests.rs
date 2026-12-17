@@ -73,17 +73,12 @@ fn legacy_migration_parsers_and_id_maps() {
     assert_eq!(parse_ramayana_ref("K6.S128.15234"), Some((6, 128, 15234)));
     assert_eq!(parse_ramayana_ref("1.2.3"), None);
 
-    let bms = parse_legacy_bookmarks(
-        r##"[{"id":"bm_1","hash":"#/mantra/rigveda/1.1.1","title":"Rig 1.1.1","note":"note","scrollPercent":42,"createdAt":1700000000000}]"##,
-    )
-    .unwrap();
+    let bms_json = r##"[{"id":"bm_1","hash":"#/mantra/rigveda/1.1.1","title":"Rig 1.1.1","note":"note","scrollPercent":42,"createdAt":1700000000000}]"##;
+    let bms = parse_legacy_bookmarks(bms_json).unwrap();
     assert_eq!(bms.len(), 1);
     assert_eq!(bms[0].scroll_percent, Some(42));
 
-    let latest = pick_latest_reading_position(
-        r##"{"veda":{"hash":"#/mantra/rigveda/1","updatedAt":100},"ramayana":{"hash":"#/ramayana/shloka/K1.S1.1","updatedAt":999}}"##,
-    )
-    .unwrap()
-    .unwrap();
+    let pos_json = r##"{"veda":{"hash":"#/mantra/rigveda/1","updatedAt":100},"ramayana":{"hash":"#/ramayana/shloka/K1.S1.1","updatedAt":999}}"##;
+    let latest = pick_latest_reading_position(pos_json).unwrap().unwrap();
     assert_eq!(latest.scripture_key, "ramayana");
 }
