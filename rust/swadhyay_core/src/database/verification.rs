@@ -1,6 +1,7 @@
 use std::fs::File;
 use std::io::Read;
 use std::path::Path;
+
 use rusqlite::Connection;
 use sha2::{Digest, Sha256};
 
@@ -13,7 +14,15 @@ pub const EXPECTED_MANTRA_COUNT: i32 = 20_380;
 pub const EXPECTED_KANDA_COUNT: i32 = 6;
 pub const EXPECTED_SHLOKA_COUNT: i32 = 17_802;
 
-pub fn verify_core_and_ramayana(core_path: &Path, ramayana_path: &Path) -> Result<DatabaseReport, EngineError> {
+fn count_rows(conn: &Connection, table: &str) -> Result<i32, EngineError> {
+    let sql = format!("SELECT COUNT(*) FROM {table}");
+    Ok(conn.query_row(&sql, [], |r| r.get(0))?)
+}
+
+pub fn verify_core_and_ramayana(
+    core_path: &Path,
+    ramayana_path: &Path,
+) -> Result<DatabaseReport, EngineError> {
     let core_conn = open_readonly(core_path)?;
     let ram_conn = open_readonly(ramayana_path)?;
 
@@ -29,10 +38,10 @@ pub fn verify_core_and_ramayana(core_path: &Path, ramayana_path: &Path) -> Resul
         && has_table(&ram_conn, "shlokas")?
         && has_table(&ram_conn, "shlokas_fts")?;
 
-    let core_veda_count: i32 = core_conn.query_row("SELECT COUNT(*) FROM vedas", [], |r| r.get(0))?;
-    let core_mantra_count: i32 = core_conn.query_row("SELECT COUNT(*) FROM mantras", [], |r| r.get(0))?;
-    let ramayana_kanda_count: i32 = ram_conn.query_row("SELECT COUNT(*) FROM kandas", [], |r| r.get(0))?;
-    let ramayana_shloka_count: i32 = ram_conn.query_row("SELECT COUNT(*) FROM shlokas", [], |r| r.get(0))?;
+    let core_veda_count = count_rows(&core_conn, "vedas")?;
+    let core_mantra_count = count_rows(&core_conn, "mantras")?;
+    let ramayana_kanda_count = count_rows(&ram_conn, "kandas")?;
+    let ramayana_shloka_count = count_rows(&ram_conn, "shlokas")?;
 
     let counts_ok = core_veda_count == EXPECTED_VEDA_COUNT
         && core_mantra_count == EXPECTED_MANTRA_COUNT
@@ -42,11 +51,14 @@ pub fn verify_core_and_ramayana(core_path: &Path, ramayana_path: &Path) -> Resul
     let ok = core_tables_ok && ramayana_tables_ok && counts_ok;
     let details = if ok {
         format!(
-            "verified: vedas={core_veda_count}, mantras={core_mantra_count}, kandas={ramayana_kanda_count}, shlokas={ramayana_shloka_count}"
+            "verified: vedas={core_veda_count}, mantras={core_mantra_count}, \
+             kandas={ramayana_kanda_count}, shlokas={ramayana_shloka_count}"
         )
     } else {
         format!(
-            "mismatch: core_tables_ok={core_tables_ok}, ramayana_tables_ok={ramayana_tables_ok}, vedas={core_veda_count}, mantras={core_mantra_count}, kandas={ramayana_kanda_count}, shlokas={ramayana_shloka_count}"
+            "mismatch: core_tables_ok={core_tables_ok}, ramayana_tables_ok={ramayana_tables_ok}, \
+             vedas={core_veda_count}, mantras={core_mantra_count}, \
+             kandas={ramayana_kanda_count}, shlokas={ramayana_shloka_count}"
         )
     };
 
@@ -88,8 +100,9 @@ pub fn verify_sha256_file(path: &Path, expected_hex: &str) -> Result<bool, Engin
         .unwrap_or(expected_hex.trim())
         .to_ascii_lowercase();
     if normalized_expected.len() != 64 {
+        let len = normalized_expected.len();
         return Err(EngineError::Validation {
-            msg: format!("Invalid SHA-256 hex digest length: {}", normalized_expected.len()),
+            msg: format!("Invalid SHA-256 hex digest length: {len}"),
         });
     }
     let actual = sha256_file_hex(path)?;

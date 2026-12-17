@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use regex::Regex;
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::Value;
 
 use crate::database::connection::open_readonly;
@@ -17,7 +17,8 @@ pub fn parba_no_from_legacy_id(legacy_id: i32) -> Option<i32> {
 }
 
 pub fn parse_ramayana_ref(ref_str: &str) -> Option<(i32, i32, i32)> {
-    let re = Regex::new(r"^K(\d+)\.S(\d+)\.(\d+)$").expect("valid ramayana ref regex");
+    let pattern = r"^K(\d+)\.S(\d+)\.(\d+)$";
+    let re = Regex::new(pattern).expect("valid ramayana ref regex");
     let caps = re.captures(ref_str)?;
     let k = caps[1].parse::<i32>().ok()?;
     let s = caps[2].parse::<i32>().ok()?;
@@ -55,7 +56,9 @@ pub fn parse_legacy_bookmarks(json: &str) -> Result<Vec<LegacyBookmarkRecord>, E
     Ok(out)
 }
 
-pub fn parse_legacy_reading_positions(json: &str) -> Result<Vec<LegacyPositionRecord>, EngineError> {
+pub fn parse_legacy_reading_positions(
+    json: &str,
+) -> Result<Vec<LegacyPositionRecord>, EngineError> {
     let val: Value = serde_json::from_str(json)?;
     let obj = val.as_object().ok_or_else(|| EngineError::Validation {
         msg: "Legacy reading positions JSON must be an object".to_string(),
@@ -84,7 +87,9 @@ pub fn parse_legacy_reading_positions(json: &str) -> Result<Vec<LegacyPositionRe
     Ok(out)
 }
 
-pub fn pick_latest_reading_position(json: &str) -> Result<Option<LegacyPositionRecord>, EngineError> {
+pub fn pick_latest_reading_position(
+    json: &str,
+) -> Result<Option<LegacyPositionRecord>, EngineError> {
     let list = parse_legacy_reading_positions(json)?;
     Ok(list.into_iter().max_by_key(|p| p.updated_at))
 }

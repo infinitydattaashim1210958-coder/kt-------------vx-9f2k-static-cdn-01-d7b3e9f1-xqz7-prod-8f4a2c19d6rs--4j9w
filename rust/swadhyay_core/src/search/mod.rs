@@ -1,4 +1,4 @@
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 
 use crate::database::connection::has_table;
 use crate::error::EngineError;
@@ -38,7 +38,8 @@ pub fn search_vedas(
         if fts.is_empty() {
             return Ok(Vec::new());
         }
-        let sql = "SELECT m.id, m.veda_id, m.level1, m.level2, m.mantra_no, substr(m.sanskrit_text, 1, 80) \
+        let sql = "SELECT m.id, m.veda_id, m.level1, m.level2, m.mantra_no, \
+                   substr(m.sanskrit_text, 1, 80) \
                    FROM mantras m \
                    JOIN search_index si ON si.rowid = m.id \
                    WHERE search_index MATCH ?1 \

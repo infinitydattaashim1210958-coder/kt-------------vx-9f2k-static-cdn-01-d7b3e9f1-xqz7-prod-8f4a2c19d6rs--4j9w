@@ -24,9 +24,11 @@ fn escape_fts_query_never_throws_on_previously_crashing_inputs() {
     ];
 
     let conn = fresh_fts_conn();
-    conn.execute("INSERT INTO t(body) VALUES (?1)", ["rigveda mantra one two three"])
+    let insert_sql = "INSERT INTO t(body) VALUES (?1)";
+    let match_sql = "SELECT body FROM t WHERE t MATCH ?1";
+    conn.execute(insert_sql, ["rigveda mantra one two three"])
         .unwrap();
-    conn.execute("INSERT INTO t(body) VALUES (?1)", ["another verse about fire and soma"])
+    conn.execute(insert_sql, ["another verse about fire and soma"])
         .unwrap();
 
     for raw in crashing_inputs {
@@ -34,7 +36,7 @@ fn escape_fts_query_never_throws_on_previously_crashing_inputs() {
         if escaped.is_empty() {
             continue;
         }
-        let mut stmt = conn.prepare("SELECT body FROM t WHERE t MATCH ?1").unwrap();
+        let mut stmt = conn.prepare(match_sql).unwrap();
         let _rows: Vec<String> = stmt
             .query_map([escaped], |r| r.get(0))
             .unwrap()
@@ -53,14 +55,16 @@ fn escape_fts_query_matches_english_bengali_and_devanagari() {
     ];
 
     let conn = fresh_fts_conn();
+    let insert_sql = "INSERT INTO t(body) VALUES (?1)";
+    let match_sql = "SELECT body FROM t WHERE t MATCH ?1";
     for (_, doc) in cases {
-        conn.execute("INSERT INTO t(body) VALUES (?1)", [doc]).unwrap();
+        conn.execute(insert_sql, [doc]).unwrap();
     }
 
     for (q, expected) in cases {
         let escaped = escape_fts_query(q);
         assert!(!escaped.is_empty());
-        let mut stmt = conn.prepare("SELECT body FROM t WHERE t MATCH ?1").unwrap();
+        let mut stmt = conn.prepare(match_sql).unwrap();
         let found: Vec<String> = stmt
             .query_map([escaped], |r| r.get(0))
             .unwrap()

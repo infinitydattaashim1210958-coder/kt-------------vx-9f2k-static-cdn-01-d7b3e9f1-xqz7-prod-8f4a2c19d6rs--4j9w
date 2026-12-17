@@ -1,14 +1,20 @@
 use std::collections::{HashMap, HashSet};
+
 use regex::Regex;
 use unicode_normalization::UnicodeNormalization;
 
 use crate::models::{ClaimInput, ClaimVerificationResult, DroppedClaim, EvidencePassage, GitaRef};
 
+fn shift_digit(c: char, base: char) -> char {
+    let offset = (c as u32).saturating_sub(base as u32);
+    char::from_u32(('0' as u32) + offset).unwrap_or(c)
+}
+
 pub fn digits_to_ascii(s: &str) -> String {
     s.chars()
         .map(|c| match c {
-            '০'..='৯' => char::from_u32(('0' as u32) + (c as u32 - '০' as u32)).unwrap_or(c),
-            '०'..='९' => char::from_u32(('0' as u32) + (c as u32 - '०' as u32)).unwrap_or(c),
+            '০'..='৯' => shift_digit(c, '০'),
+            '०'..='९' => shift_digit(c, '०'),
             other => other,
         })
         .collect()
@@ -71,25 +77,27 @@ pub fn norm_for_match(s: &str) -> String {
 
 pub fn number_tokens(s: &str) -> Vec<String> {
     let ascii = digits_to_ascii(s);
-    let re = Regex::new(r"\d+(?:[.:]\d+)*").expect("valid number regex");
+    let pat = r"\d+(?:[.:]\d+)*";
+    let re = Regex::new(pat).expect("valid number regex");
     re.find_iter(&ascii).map(|m| m.as_str().to_string()).collect()
 }
 
 pub fn parse_gita_refs(question: &str) -> Vec<GitaRef> {
     let q = digits_to_ascii(question);
-    let re1 = Regex::new(r"(?i)(?:গীতা|গীতার|gita|geeta)\s*(\d{1,2})\s*[.:\-]\s*(\d{1,3})")
-        .expect("valid gita ref regex 1");
-    let re2 = Regex::new(
-        r"(?i)(?:গীতা|গীতার|gita|geeta)[^\d]{0,12}(\d{1,2})\s*(?:অধ্যায়|chapter)[^\d]{0,12}(\d{1,3})\s*(?:শ্লোক|verse)",
-    )
-    .expect("valid gita ref regex 2");
+    let pat1 = r"(?i)(?:গীতা|গীতার|gita|geeta)\s*(\d{1,2})\s*[.:\-]\s*(\d{1,3})";
+    let re1 = Regex::new(pat1).expect("valid gita ref regex 1");
+    let pat2 = r"(?i)(?:গীতা|গীতার|gita|geeta)[^\d]{0,12}(\d{1,2})\s*(?:অধ্যায়|chapter)[^\d]{0,12}(\d{1,3})\s*(?:শ্লোক|verse)";
+    let re2 = Regex::new(pat2).expect("valid gita ref regex 2");
 
     let mut seen = HashSet::new();
     let mut out = Vec::new();
     for cap in re1.captures_iter(&q).chain(re2.captures_iter(&q)) {
         if let (Ok(ch), Ok(v)) = (cap[1].parse::<i32>(), cap[2].parse::<i32>()) {
             if (1..=18).contains(&ch) && seen.insert((ch, v)) {
-                out.push(GitaRef { chapter: ch, verse: v });
+                out.push(GitaRef {
+                    chapter: ch,
+                    verse: v,
+                });
             }
         }
     }
@@ -101,7 +109,8 @@ pub fn fallback_terms(question: &str) -> Vec<String> {
         r"(?i)^(কি|কী|কে|কেন|কোথায়|কখন|কোন|কোনো|এই|এটি|এর|ও|এবং|বা|হয়|হল|হলো|আছে|করে|করা|জন্য|থেকে|সম্পর্কে|বলো|বলুন|বল|what|is|the|of|in|a|an|and|to|about|tell|me|does|say)$",
     )
     .expect("valid stopword regex");
-    let splitter = Regex::new(r#"[\s,;:!?।()"'“”]+"#).expect("valid splitter regex");
+    let split_pat = r#"[\s,;:!?।()"'“”]+"#;
+    let splitter = Regex::new(split_pat).expect("valid splitter regex");
 
     let mut seen = HashSet::new();
     let mut out = Vec::new();

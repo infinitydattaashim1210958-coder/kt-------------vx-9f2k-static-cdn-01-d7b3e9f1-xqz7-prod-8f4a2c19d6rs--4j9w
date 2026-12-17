@@ -1,7 +1,8 @@
 use std::path::PathBuf;
+
 use swadhyay_core::database::verification::{
-    verify_core_and_ramayana, EXPECTED_KANDA_COUNT, EXPECTED_MANTRA_COUNT, EXPECTED_SHLOKA_COUNT,
-    EXPECTED_VEDA_COUNT,
+    EXPECTED_KANDA_COUNT, EXPECTED_MANTRA_COUNT, EXPECTED_SHLOKA_COUNT, EXPECTED_VEDA_COUNT,
+    verify_core_and_ramayana,
 };
 
 fn locate_asset(name: &str) -> Option<PathBuf> {
@@ -16,13 +17,22 @@ fn locate_asset(name: &str) -> Option<PathBuf> {
 #[test]
 fn verify_production_databases_when_assets_present() {
     let (Some(core), Some(ram)) = (locate_asset("core.db"), locate_asset("ramayana_core.db")) else {
-        eprintln!("SKIPPED in unit-only env: core.db / ramayana_core.db assets not downloaded yet");
+        let msg = "SKIPPED in unit-only env: core.db / ramayana_core.db assets not downloaded yet";
+        eprintln!("{msg}");
         return;
     };
 
     let report = verify_core_and_ramayana(&core, &ram).expect("verify production dbs");
-    assert!(report.core_tables_ok, "core tables check failed: {}", report.details);
-    assert!(report.ramayana_tables_ok, "ramayana tables check failed: {}", report.details);
+    assert!(
+        report.core_tables_ok,
+        "core tables check failed: {}",
+        report.details
+    );
+    assert!(
+        report.ramayana_tables_ok,
+        "ramayana tables check failed: {}",
+        report.details
+    );
     assert_eq!(report.core_veda_count, EXPECTED_VEDA_COUNT);
     assert_eq!(report.core_mantra_count, EXPECTED_MANTRA_COUNT);
     assert_eq!(report.ramayana_kanda_count, EXPECTED_KANDA_COUNT);

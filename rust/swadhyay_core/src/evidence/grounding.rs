@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 use serde::{Deserialize, Serialize};
 
 use crate::database::connection::{has_table, open_readonly};
@@ -20,24 +20,96 @@ struct ParbaMeta {
 }
 
 const MAHABHARATA_PARBAS: &[ParbaMeta] = &[
-    ParbaMeta { parba_no: 1, name: "আদিপর্ব", pack_db: "mahabharata_parba_1.db" },
-    ParbaMeta { parba_no: 2, name: "সভাপর্ব", pack_db: "mahabharata_parba_2.db" },
-    ParbaMeta { parba_no: 3, name: "বনপর্ব", pack_db: "mahabharata_parba_3.db" },
-    ParbaMeta { parba_no: 4, name: "বিরাটপর্ব", pack_db: "mahabharata_parba_4.db" },
-    ParbaMeta { parba_no: 5, name: "উদ্যোগপর্ব", pack_db: "mahabharata_parba_5.db" },
-    ParbaMeta { parba_no: 6, name: "ভীষ্মপর্ব", pack_db: "mahabharata_parba_6.db" },
-    ParbaMeta { parba_no: 7, name: "দ্রোণপর্ব", pack_db: "mahabharata_parba_7.db" },
-    ParbaMeta { parba_no: 8, name: "কর্ণপর্ব", pack_db: "mahabharata_parba_8.db" },
-    ParbaMeta { parba_no: 9, name: "শল্যপর্ব", pack_db: "mahabharata_parba_9.db" },
-    ParbaMeta { parba_no: 10, name: "সৌপ্তিকপর্ব", pack_db: "mahabharata_parba_10.db" },
-    ParbaMeta { parba_no: 11, name: "স্ত্রীপর্ব", pack_db: "mahabharata_parba_11.db" },
-    ParbaMeta { parba_no: 12, name: "শান্তিপর্ব", pack_db: "mahabharata_parba_12.db" },
-    ParbaMeta { parba_no: 13, name: "অনুশাসনপর্ব", pack_db: "mahabharata_parba_13.db" },
-    ParbaMeta { parba_no: 14, name: "আশ্বমেধিকপর্ব", pack_db: "mahabharata_parba_14.db" },
-    ParbaMeta { parba_no: 15, name: "আশ্রমবাসিকপর্ব", pack_db: "mahabharata_parba_15.db" },
-    ParbaMeta { parba_no: 16, name: "মৌসলপর্ব", pack_db: "mahabharata_parba_16.db" },
-    ParbaMeta { parba_no: 17, name: "মহাপ্রস্থানিকপর্ব", pack_db: "mahabharata_parba_17.db" },
-    ParbaMeta { parba_no: 18, name: "স্বর্গারোহনপর্ব", pack_db: "mahabharata_parba_18.db" },
+    ParbaMeta {
+        parba_no: 1,
+        name: "আদিপর্ব",
+        pack_db: "mahabharata_parba_1.db",
+    },
+    ParbaMeta {
+        parba_no: 2,
+        name: "সভাপর্ব",
+        pack_db: "mahabharata_parba_2.db",
+    },
+    ParbaMeta {
+        parba_no: 3,
+        name: "বনপর্ব",
+        pack_db: "mahabharata_parba_3.db",
+    },
+    ParbaMeta {
+        parba_no: 4,
+        name: "বিরাটপর্ব",
+        pack_db: "mahabharata_parba_4.db",
+    },
+    ParbaMeta {
+        parba_no: 5,
+        name: "উদ্যোগপর্ব",
+        pack_db: "mahabharata_parba_5.db",
+    },
+    ParbaMeta {
+        parba_no: 6,
+        name: "ভীষ্মপর্ব",
+        pack_db: "mahabharata_parba_6.db",
+    },
+    ParbaMeta {
+        parba_no: 7,
+        name: "দ্রোণপর্ব",
+        pack_db: "mahabharata_parba_7.db",
+    },
+    ParbaMeta {
+        parba_no: 8,
+        name: "কর্ণপর্ব",
+        pack_db: "mahabharata_parba_8.db",
+    },
+    ParbaMeta {
+        parba_no: 9,
+        name: "শল্যপর্ব",
+        pack_db: "mahabharata_parba_9.db",
+    },
+    ParbaMeta {
+        parba_no: 10,
+        name: "সৌপ্তিকপর্ব",
+        pack_db: "mahabharata_parba_10.db",
+    },
+    ParbaMeta {
+        parba_no: 11,
+        name: "স্ত্রীপর্ব",
+        pack_db: "mahabharata_parba_11.db",
+    },
+    ParbaMeta {
+        parba_no: 12,
+        name: "শান্তিপর্ব",
+        pack_db: "mahabharata_parba_12.db",
+    },
+    ParbaMeta {
+        parba_no: 13,
+        name: "অনুশাসনপর্ব",
+        pack_db: "mahabharata_parba_13.db",
+    },
+    ParbaMeta {
+        parba_no: 14,
+        name: "আশ্বমেধিকপর্ব",
+        pack_db: "mahabharata_parba_14.db",
+    },
+    ParbaMeta {
+        parba_no: 15,
+        name: "আশ্রমবাসিকপর্ব",
+        pack_db: "mahabharata_parba_15.db",
+    },
+    ParbaMeta {
+        parba_no: 16,
+        name: "মৌসলপর্ব",
+        pack_db: "mahabharata_parba_16.db",
+    },
+    ParbaMeta {
+        parba_no: 17,
+        name: "মহাপ্রস্থানিকপর্ব",
+        pack_db: "mahabharata_parba_17.db",
+    },
+    ParbaMeta {
+        parba_no: 18,
+        name: "স্বর্গারোহনপর্ব",
+        pack_db: "mahabharata_parba_18.db",
+    },
 ];
 
 #[derive(Deserialize)]
@@ -65,7 +137,14 @@ pub fn search_json(
     request_json: &str,
 ) -> Result<String, EngineError> {
     let req: SearchJsonRequest = serde_json::from_str(request_json)?;
-    let result = retrieve(core_path, ram_path, master_path, packs_dir, &req.terms, &req.gita_refs)?;
+    let result = retrieve(
+        core_path,
+        ram_path,
+        master_path,
+        packs_dir,
+        &req.terms,
+        &req.gita_refs,
+    )?;
     Ok(serde_json::to_string(&result)?)
 }
 
@@ -147,7 +226,10 @@ pub fn retrieve(
                 Err(e) => push_warning(&mut warnings, &format!("বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: {e}")),
             }
         } else {
-            push_warning(&mut warnings, "বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: core.db অনুপস্থিত");
+            push_warning(
+                &mut warnings,
+                "বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: core.db অনুপস্থিত",
+            );
         }
 
         if let Some(ref c) = ram_conn {
@@ -156,7 +238,10 @@ pub fn retrieve(
                 Err(e) => push_warning(&mut warnings, &format!("রামায়ণ অনুসন্ধান ব্যর্থ: {e}")),
             }
         } else {
-            push_warning(&mut warnings, "রামায়ণ অনুসন্ধান ব্যর্থ: ramayana_core.db অনুপস্থিত");
+            push_warning(
+                &mut warnings,
+                "রামায়ণ অনুসন্ধান ব্যর্থ: ramayana_core.db অনুপস্থিত",
+            );
         }
 
         match search_mahabharata_passages(packs_dir, t, &terms, &mut warnings) {
@@ -189,16 +274,21 @@ pub fn retrieve(
     add_unique(top_veda.clone());
     add_unique(top_ram.clone());
 
-    if let (Some(ref mc), Some(ref cc)) = (&master_conn, &core_conn) {
-        match attach_veda_bhashya(mc, cc, &top_veda.iter().take(4).cloned().collect::<Vec<_>>(), &terms) {
+    if let (Some(mc), Some(cc)) = (&master_conn, &core_conn) {
+        let veda_slice = &top_veda[..top_veda.len().min(4)];
+        match attach_veda_bhashya(mc, cc, veda_slice, &terms) {
             Ok(list) => add_unique(list),
             Err(e) => push_warning(&mut warnings, &format!("বেদ-ভাষ্য অনুসন্ধান ব্যর্থ: {e}")),
         }
     }
-    if let Some(ref mc) = &master_conn {
-        match attach_ramayana_bhashya(mc, &top_ram.iter().take(3).cloned().collect::<Vec<_>>(), &terms) {
+    if let Some(mc) = &master_conn {
+        let ram_slice = &top_ram[..top_ram.len().min(3)];
+        match attach_ramayana_bhashya(mc, ram_slice, &terms) {
             Ok(list) => add_unique(list),
-            Err(e) => push_warning(&mut warnings, &format!("রামায়ণ-ভাষ্য অনুসন্ধান ব্যর্থ: {e}")),
+            Err(e) => {
+                let msg = format!("রামায়ণ-ভাষ্য অনুসন্ধান ব্যর্থ: {e}");
+                push_warning(&mut warnings, &msg);
+            }
         }
     }
 
@@ -222,10 +312,14 @@ fn search_vedas_passages(
                 m.sanskrit_text, m.devata, m.rishi, m.chhanda \
                 FROM mantras m JOIN vedas v ON v.id = m.veda_id";
     let has_fts = has_table(conn, "search_index")?;
-    let fts_sql = has_fts.then(|| format!("{base} JOIN search_index ON search_index.rowid = m.id WHERE search_index MATCH ?1 LIMIT ?2"));
+    let fts_query = format!(
+        "{base} JOIN search_index ON search_index.rowid = m.id \
+         WHERE search_index MATCH ?1 LIMIT ?2"
+    );
+    let fts_sql = has_fts.then_some(fts_query.as_str());
     let like_sql = format!("{base} WHERE m.sanskrit_text LIKE ?1 ESCAPE '\\' LIMIT ?2");
 
-    fts_then_like(conn, term, limit, fts_sql.as_deref(), &like_sql, |row| {
+    fts_then_like(conn, term, limit, fts_sql, &like_sql, |row| {
         let id: i32 = row.get(0)?;
         let veda_name: String = row.get(1)?;
         let l1: Option<i32> = row.get(2)?;
@@ -276,12 +370,18 @@ fn search_ramayana_passages(
     limit: i32,
 ) -> Result<Vec<EvidencePassage>, EngineError> {
     let base = "SELECT s.id, k.name, sg.chapter, s.sanskrit \
-                FROM shlokas s JOIN kandas k ON k.id = s.kanda_id JOIN sargas sg ON sg.id = s.sarga_id";
+                FROM shlokas s \
+                JOIN kandas k ON k.id = s.kanda_id \
+                JOIN sargas sg ON sg.id = s.sarga_id";
     let has_fts = has_table(conn, "shlokas_fts")?;
-    let fts_sql = has_fts.then(|| format!("{base} JOIN shlokas_fts ON shlokas_fts.rowid = s.id WHERE shlokas_fts MATCH ?1 LIMIT ?2"));
+    let fts_query = format!(
+        "{base} JOIN shlokas_fts ON shlokas_fts.rowid = s.id \
+         WHERE shlokas_fts MATCH ?1 LIMIT ?2"
+    );
+    let fts_sql = has_fts.then_some(fts_query.as_str());
     let like_sql = format!("{base} WHERE s.sanskrit LIKE ?1 ESCAPE '\\' LIMIT ?2");
 
-    fts_then_like(conn, term, limit, fts_sql.as_deref(), &like_sql, |row| {
+    fts_then_like(conn, term, limit, fts_sql, &like_sql, |row| {
         let id: i32 = row.get(0)?;
         let kanda: String = row.get(1)?;
         let chapter: i32 = row.get(2)?;
@@ -425,7 +525,8 @@ fn gita_exact(
         }
     };
     let mut stmt = conn.prepare(
-        "SELECT chapter, verse, slok, transliteration, speaker FROM shlok WHERE chapter = ?1 AND verse = ?2 LIMIT 1",
+        "SELECT chapter, verse, slok, transliteration, speaker \
+         FROM shlok WHERE chapter = ?1 AND verse = ?2 LIMIT 1",
     )?;
     let rows = stmt
         .query_map(params![chapter, verse], map_gita_row)?
@@ -468,9 +569,13 @@ fn search_library_passages(
     }
     let has_fts = has_table(master_conn, "library_book_paragraphs_fts")?;
     let fts_sql = has_fts.then_some(
-        "SELECT para_id, book_id, chapter_id, content FROM library_book_paragraphs_fts WHERE library_book_paragraphs_fts MATCH ?1 LIMIT ?2",
+        "SELECT para_id, book_id, chapter_id, content \
+         FROM library_book_paragraphs_fts \
+         WHERE library_book_paragraphs_fts MATCH ?1 LIMIT ?2",
     );
-    let like_sql = "SELECT id, book_id, chapter_id, content FROM library_book_paragraphs WHERE content LIKE ?1 ESCAPE '\\' LIMIT ?2";
+    let like_sql = "SELECT id, book_id, chapter_id, content \
+                    FROM library_book_paragraphs \
+                    WHERE content LIKE ?1 ESCAPE '\\' LIMIT ?2";
 
     fts_then_like(master_conn, term, limit, fts_sql, like_sql, |row| {
         let para_id: i32 = row.get(0)?;
@@ -505,7 +610,8 @@ fn attach_veda_bhashya(
         .collect();
 
     let mut stmt = master_conn.prepare(
-        "SELECT scholar_id, field_key, value FROM veda_bhashya_contents WHERE mantra_id = ?1 LIMIT 8",
+        "SELECT scholar_id, field_key, value \
+         FROM veda_bhashya_contents WHERE mantra_id = ?1 LIMIT 8",
     )?;
     let mut out = Vec::new();
     for m in top {
@@ -550,7 +656,8 @@ fn attach_ramayana_bhashya(
         return Ok(Vec::new());
     }
     let mut stmt = master_conn.prepare(
-        "SELECT scholar_id, field_key, value FROM ramayana_kanda_bhashya_contents WHERE shloka_id = ?1 LIMIT 6",
+        "SELECT scholar_id, field_key, value \
+         FROM ramayana_kanda_bhashya_contents WHERE shloka_id = ?1 LIMIT 6",
     )?;
     let mut out = Vec::new();
     for s in top {
@@ -696,7 +803,8 @@ fn table_has_rows(conn: &Connection, table: &str) -> bool {
 
 fn library_title_map(master_conn: &Connection) -> HashMap<String, String> {
     let mut ids = Vec::new();
-    if let Ok(mut stmt) = master_conn.prepare("SELECT DISTINCT book_id FROM library_book_chapters") {
+    let chap_sql = "SELECT DISTINCT book_id FROM library_book_chapters";
+    if let Ok(mut stmt) = master_conn.prepare(chap_sql) {
         if let Ok(rows) = stmt.query_map([], |r| r.get::<_, String>(0)) {
             ids.extend(rows.filter_map(Result::ok));
         }

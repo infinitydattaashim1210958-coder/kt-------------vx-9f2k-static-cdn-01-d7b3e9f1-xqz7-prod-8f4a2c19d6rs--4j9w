@@ -1,5 +1,7 @@
 use std::path::Path;
+
 use rusqlite::{Connection, OpenFlags};
+
 use crate::error::EngineError;
 
 /// Opens an existing SQLite database strictly read-only.

@@ -50,7 +50,11 @@ impl SwadhyayCore {
         verification::verify_core_and_ramayana(&self.core_db_path, &self.ramayana_db_path)
     }
 
-    pub fn verify_sha256_file(&self, file_path: String, expected_hex: String) -> Result<bool, EngineError> {
+    pub fn verify_sha256_file(
+        &self,
+        file_path: String,
+        expected_hex: String,
+    ) -> Result<bool, EngineError> {
         verification::verify_sha256_file(&PathBuf::from(file_path), &expected_hex)
     }
 
@@ -73,12 +77,20 @@ impl SwadhyayCore {
         scripture::vedas::get_mantra_by_id(&conn, id)
     }
 
-    pub fn get_next_mantra(&self, veda_id: i32, current_id: i32) -> Result<Option<MantraRecord>, EngineError> {
+    pub fn get_next_mantra(
+        &self,
+        veda_id: i32,
+        current_id: i32,
+    ) -> Result<Option<MantraRecord>, EngineError> {
         let conn = open_readonly(&self.core_db_path)?;
         scripture::vedas::get_next_mantra(&conn, veda_id, current_id)
     }
 
-    pub fn get_prev_mantra(&self, veda_id: i32, current_id: i32) -> Result<Option<MantraRecord>, EngineError> {
+    pub fn get_prev_mantra(
+        &self,
+        veda_id: i32,
+        current_id: i32,
+    ) -> Result<Option<MantraRecord>, EngineError> {
         let conn = open_readonly(&self.core_db_path)?;
         scripture::vedas::get_prev_mantra(&conn, veda_id, current_id)
     }
@@ -93,7 +105,12 @@ impl SwadhyayCore {
         scripture::vedas::get_level2_list(&conn, veda_id, level1)
     }
 
-    pub fn get_level3_list(&self, veda_id: i32, level1: i32, level2: i32) -> Result<Vec<i32>, EngineError> {
+    pub fn get_level3_list(
+        &self,
+        veda_id: i32,
+        level1: i32,
+        level2: i32,
+    ) -> Result<Vec<i32>, EngineError> {
         let conn = open_readonly(&self.core_db_path)?;
         scripture::vedas::get_level3_list(&conn, veda_id, level1, level2)
     }
@@ -131,17 +148,29 @@ impl SwadhyayCore {
         scripture::ramayana::get_shloka_by_id(&conn, id)
     }
 
-    pub fn get_next_shloka(&self, kanda_id: i32, current_id: i32) -> Result<Option<ShlokaRecord>, EngineError> {
+    pub fn get_next_shloka(
+        &self,
+        kanda_id: i32,
+        current_id: i32,
+    ) -> Result<Option<ShlokaRecord>, EngineError> {
         let conn = open_readonly(&self.ramayana_db_path)?;
         scripture::ramayana::get_next_shloka(&conn, kanda_id, current_id)
     }
 
-    pub fn get_prev_shloka(&self, kanda_id: i32, current_id: i32) -> Result<Option<ShlokaRecord>, EngineError> {
+    pub fn get_prev_shloka(
+        &self,
+        kanda_id: i32,
+        current_id: i32,
+    ) -> Result<Option<ShlokaRecord>, EngineError> {
         let conn = open_readonly(&self.ramayana_db_path)?;
         scripture::ramayana::get_prev_shloka(&conn, kanda_id, current_id)
     }
 
-    pub fn search_scriptures(&self, query: String, limit: i32) -> Result<Vec<SearchHitRecord>, EngineError> {
+    pub fn search_scriptures(
+        &self,
+        query: String,
+        limit: i32,
+    ) -> Result<Vec<SearchHitRecord>, EngineError> {
         let core_conn = open_readonly(&self.core_db_path)?;
         let ram_conn = open_readonly(&self.ramayana_db_path)?;
         search::search_scriptures(&core_conn, &ram_conn, &query, limit)
@@ -238,11 +267,15 @@ pub fn parse_legacy_bookmarks(json: String) -> Result<Vec<LegacyBookmarkRecord>,
 }
 
 #[uniffi::export]
-pub fn parse_legacy_reading_positions(json: String) -> Result<Vec<LegacyPositionRecord>, EngineError> {
+pub fn parse_legacy_reading_positions(
+    json: String,
+) -> Result<Vec<LegacyPositionRecord>, EngineError> {
     domain::migration::parse_legacy_reading_positions(&json)
 }
 
 #[uniffi::export]
-pub fn pick_latest_reading_position(json: String) -> Result<Option<LegacyPositionRecord>, EngineError> {
+pub fn pick_latest_reading_position(
+    json: String,
+) -> Result<Option<LegacyPositionRecord>, EngineError> {
     domain::migration::pick_latest_reading_position(&json)
 }
