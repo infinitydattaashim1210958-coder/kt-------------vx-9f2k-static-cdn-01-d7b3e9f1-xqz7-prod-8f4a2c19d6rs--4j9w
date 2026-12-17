@@ -109,5 +109,7 @@ class BackupSerializerTest {
             readerSettings = null
         )
         val json = BackupSerializer.toJson(payload)
-        val result = BackupSerializer
-... 
+        val result = BackupSerializer.fromJson(json)
+        assertTrue(result is BackupValidationResult.Valid)
+    }
+}

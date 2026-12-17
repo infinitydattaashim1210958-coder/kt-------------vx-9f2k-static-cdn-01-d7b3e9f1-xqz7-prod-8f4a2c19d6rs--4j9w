@@ -97,5 +97,28 @@ class DriveAuthManager(
                     IntentSenderRequest.Builder(pi.intentSender).build()
                 )
             }
-            !result.accessToken.isN
-... 
+            !result.accessToken.isNullOrBlank() -> {
+                DriveAuthResult.Granted(result.accessToken!!)
+            }
+            else -> DriveAuthResult.Denied
+        }
+    }
+
+    private suspend fun authorize(
+        activity: Activity,
+        request: AuthorizationRequest
+    ): AuthorizationResult = suspendCancellableCoroutine { cont ->
+        Identity.getAuthorizationClient(activity)
+            .authorize(request)
+            .addOnSuccessListener { result ->
+                if (cont.isActive) cont.resume(result)
+            }
+            .addOnFailureListener { exc ->
+                if (cont.isActive) cont.resumeWith(Result.failure(exc))
+            }
+    }
+
+    companion object {
+        private const val TAG = "DriveAuthManager"
+    }
+}

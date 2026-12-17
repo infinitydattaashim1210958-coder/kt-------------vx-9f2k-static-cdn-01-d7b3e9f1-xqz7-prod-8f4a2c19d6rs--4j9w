@@ -114,7 +114,7 @@ class ReaderActivity : AppCompatActivity() {
 
         // Build ViewModel
         val db = CoreDatabase.getInstance(applicationContext)
-        val vedaRepo = VedaRepository(db)
+        val vedaRepo = VedaRepository(db, applicationContext)
         val bhashyaRepo = BhashyaRepository(db)
         vm = ViewModelProvider(
             this,

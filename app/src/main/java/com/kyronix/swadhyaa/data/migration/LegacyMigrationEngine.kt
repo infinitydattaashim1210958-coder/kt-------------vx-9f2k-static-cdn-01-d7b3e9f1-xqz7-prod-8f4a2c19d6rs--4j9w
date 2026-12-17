@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import com.kyronix.swadhyaa.data.local.CoreDatabase
 import com.kyronix.swadhyaa.data.local.RamayanaCoreDatabase
+import com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider
 import com.kyronix.swadhyaa.data.prefs.ReaderSettings
 import com.kyronix.swadhyaa.data.prefs.SettingsRepository
 import com.kyronix.swadhyaa.data.prefs.UserPrefs
@@ -253,8 +254,19 @@ object LegacyMigrationEngine {
         val updatedAt: Long
     )
 
-    /** Pure JSON parsing — testable without Context/SharedPreferences. */
+    /** Pure JSON parsing — delegates to Rust when available, testable without Context/SharedPreferences. */
     internal fun parseLegacyReadingPositions(json: String): List<LegacyPosition> {
+        NativeEngineProvider.parseLegacyReadingPositions(json)?.let { rustList ->
+            return rustList.map {
+                LegacyPosition(
+                    scriptureKey = it.scriptureKey,
+                    hash = it.hash,
+                    title = it.title,
+                    scrollPercent = it.scrollPercent,
+                    updatedAt = it.updatedAt
+                )
+            }
+        }
         val obj = JSONObject(json)
         val out = mutableListOf<LegacyPosition>()
         val keys = obj.keys()
@@ -273,8 +285,18 @@ object LegacyMigrationEngine {
     }
 
     /** Legacy keeps one slot per scripture; Kotlin's ContinuePos is single-slot today — pick the most recent. */
-    internal fun pickLatestReadingPosition(json: String): LegacyPosition? =
-        parseLegacyReadingPositions(json).maxByOrNull { it.updatedAt }
+    internal fun pickLatestReadingPosition(json: String): LegacyPosition? {
+        NativeEngineProvider.pickLatestReadingPosition(json)?.let {
+            return LegacyPosition(
+                scriptureKey = it.scriptureKey,
+                hash = it.hash,
+                title = it.title,
+                scrollPercent = it.scrollPercent,
+                updatedAt = it.updatedAt
+            )
+        }
+        return parseLegacyReadingPositions(json).maxByOrNull { it.updatedAt }
+    }
 
     private suspend fun resolveContinuePos(context: Context, pos: LegacyPosition): UserPrefs.ContinuePos {
         val id = resolveHash(context, pos.hash)
@@ -299,8 +321,20 @@ object LegacyMigrationEngine {
         val createdAt: Long
     )
 
-    /** Pure JSON parsing — testable without Context/SharedPreferences. */
+    /** Pure JSON parsing — delegates to Rust when available, testable without Context/SharedPreferences. */
     internal fun parseLegacyBookmarks(json: String): List<LegacyBookmark> {
+        NativeEngineProvider.parseLegacyBookmarks(json)?.let { rustList ->
+            return rustList.map {
+                LegacyBookmark(
+                    id = it.id,
+                    hash = it.hash,
+                    title = it.title,
+                    note = it.note,
+                    scrollPercent = it.scrollPercent,
+                    createdAt = it.createdAt
+                )
+            }
+        }
         val arr = JSONArray(json)
         return (0 until arr.length()).map { i ->
             val o = arr.getJSONObject(i)
@@ -345,6 +379,9 @@ object LegacyMigrationEngine {
      * per-record on top of that).
      */
     private suspend fun resolveHash(context: Context, rawHash: String): KtIdentity {
+        NativeEngineProvider.resolveLegacyHash(context, rawHash)?.let {
+            return KtIdentity(it.kind, it.corpusId, it.itemId)
+        }
         val h = rawHash.removePrefix("#").removePrefix("/")
         val parts = h.split("/")
 

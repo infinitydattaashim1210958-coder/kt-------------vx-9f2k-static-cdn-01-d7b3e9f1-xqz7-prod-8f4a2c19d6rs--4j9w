@@ -7,6 +7,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.kyronix.swadhyaa.data.local.CoreDatabase
 import com.kyronix.swadhyaa.data.local.MasterDatabase
 import com.kyronix.swadhyaa.data.local.RamayanaCoreDatabase
+import com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider
 import com.kyronix.swadhyaa.data.repository.MahabharataManifest
 import com.kyronix.swadhyaa.data.repository.SearchRepository
 import org.json.JSONArray
@@ -40,6 +41,7 @@ class GroundedRetriever(private val context: Context) {
     /** request: {"terms":[...], "gita_refs":[{"chapter":2,"verse":47}]} → {"passages":[...],"warnings":[...]} */
     @Synchronized
     fun searchJson(requestJson: String): String {
+        NativeEngineProvider.groundedSearchJson(context, requestJson)?.let { return it }
         warnings.clear()
         val req = JSONObject(requestJson)
         val terms = cleanTerms(req.optJSONArray("terms"))
@@ -84,6 +86,7 @@ class GroundedRetriever(private val context: Context) {
 
     /** What is installed — lets the AI say "this pack is not on your phone" instead of guessing. */
     fun coverageJson(): String {
+        NativeEngineProvider.groundedCoverageJson(context)?.let { return it }
         val o = JSONObject()
         o.put("veda_bhashya", tableHasRows("veda_bhashya_contents"))
         o.put("ramayana_bhashya", tableHasRows("ramayana_kanda_bhashya_contents"))

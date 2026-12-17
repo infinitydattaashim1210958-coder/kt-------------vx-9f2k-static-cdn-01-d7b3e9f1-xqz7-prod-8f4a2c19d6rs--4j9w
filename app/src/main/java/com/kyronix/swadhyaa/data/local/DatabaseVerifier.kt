@@ -2,6 +2,7 @@ package com.kyronix.swadhyaa.data.local
 
 import android.content.Context
 import android.util.Log
+import com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -22,6 +23,21 @@ object DatabaseVerifier {
     )
 
     suspend fun verify(context: Context): Report = withContext(Dispatchers.IO) {
+        NativeEngineProvider.verifyDatabases(context)?.let { rustReport ->
+            val report = Report(
+                coreMantraCount = rustReport.coreMantraCount,
+                coreVedaCount = rustReport.coreVedaCount,
+                ramayanaShlokaCount = rustReport.ramayanaShlokaCount,
+                ramayanaKandaCount = rustReport.ramayanaKandaCount,
+                ok = rustReport.ok
+            )
+            Log.i(TAG, "Verification (Rust): $report (${rustReport.details})")
+            if (!report.ok) {
+                Log.e(TAG, "DATABASE INTEGRITY FAILED (Rust) — ${rustReport.details}")
+            }
+            return@withContext report
+        }
+
         try {
             val core = CoreDatabase.getInstance(context)
             val ram = RamayanaCoreDatabase.getInstance(context)
@@ -53,7 +69,7 @@ object DatabaseVerifier {
                     kandaCount == 6
 
             val report = Report(totalMantras, vedaCount, shlokaCount, kandaCount, ok)
-            Log.i(TAG, "Verification: $report")
+            Log.i(TAG, "Verification (Kotlin fallback): $report")
             if (!ok) Log.e(TAG, "DATABASE INTEGRITY FAILED — counts do not match expected")
             report
         } catch (e: Exception) {

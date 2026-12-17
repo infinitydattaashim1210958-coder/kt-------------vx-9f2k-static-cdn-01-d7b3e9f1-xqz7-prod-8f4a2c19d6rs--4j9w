@@ -50,7 +50,9 @@ object MahabharataManifest {
     private val LEGACY_ID_TO_PARBA_NO: Map<Int, Int> =
         (301..318).associateWith { it - 300 }
 
-    fun parbaNoFromLegacyId(legacyId: Int): Int? = LEGACY_ID_TO_PARBA_NO[legacyId]
+    fun parbaNoFromLegacyId(legacyId: Int): Int? =
+        com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider.parbaNoFromLegacyId(legacyId)
+            ?: LEGACY_ID_TO_PARBA_NO[legacyId]
 
     fun byParbaNo(parbaNo: Int): ParbaInfo? = PARBAS.getOrNull(parbaNo - 1)?.takeIf { it.parbaNo == parbaNo }
 }

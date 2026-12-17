@@ -95,5 +95,161 @@ class PersonalBackupRepository(
             )
         }
         BackupPayload(
-            crea
-... 
+            createdAt = System.currentTimeMillis(),
+            accountSubjectId = accountSubjectId,
+            appVersionName = BuildConfig.VERSION_NAME,
+            continuePos = continuePos,
+            bookmarks = bookmarks,
+            librarySelections = selections,
+            readerSettings = settings
+        )
+    }
+
+    suspend fun uploadBackup(accountSubjectId: String, accessToken: String): OpResult =
+        withContext(Dispatchers.IO) {
+            val lastAcct = sessionStore.getLastBackupAccountId()
+            if (!lastAcct.isNullOrBlank() && lastAcct != accountSubjectId) {
+                return@withContext OpResult.AccountMismatch(
+                    "Active Google account does not match previous backup account"
+                )
+            }
+            sessionStore.setSyncState(SyncState.SYNCING)
+            val payload = collectLocalPayload(accountSubjectId)
+            val json = BackupSerializer.toJson(payload, includeHash = true)
+            when (val res = driveClient.uploadBackupSafely(accessToken, json)) {
+                is DriveAppDataClient.DriveOpResult.Ok -> {
+                    sessionStore.setLastBackupAccountId(accountSubjectId)
+                    sessionStore.setDriveAuthState(DriveAuthState.GRANTED)
+                    sessionStore.markSynced()
+                    OpResult.Success
+                }
+                is DriveAppDataClient.DriveOpResult.AuthError -> {
+                    sessionStore.setDriveAuthState(DriveAuthState.EXPIRED)
+                    sessionStore.setSyncState(SyncState.NEEDS_ATTENTION)
+                    OpResult.AuthRequired(res.message)
+                }
+                is DriveAppDataClient.DriveOpResult.QuotaExceeded -> {
+                    sessionStore.setSyncState(SyncState.NEEDS_ATTENTION)
+                    OpResult.QuotaError(res.message)
+                }
+                else -> {
+                    sessionStore.setSyncState(SyncState.NEEDS_ATTENTION)
+                    OpResult.Failed((res as? DriveAppDataClient.DriveOpResult.Error)?.message ?: "Upload failed")
+                }
+            }
+        }
+
+    suspend fun restoreBackup(
+        accountSubjectId: String,
+        accessToken: String,
+        decision: RestoreDecision
+    ): OpResult = withContext(Dispatchers.IO) {
+        if (decision is RestoreDecision.KeepLocal) return@withContext OpResult.Success
+        val found = driveClient.findBackupFile(accessToken)
+        if (found is DriveAppDataClient.DriveOpResult.NotFound) {
+            return@withContext OpResult.BackupMissing("No cloud backup found")
+        }
+        if (found is DriveAppDataClient.DriveOpResult.AuthError) {
+            sessionStore.setDriveAuthState(DriveAuthState.EXPIRED)
+            return@withContext OpResult.AuthRequired(found.message)
+        }
+        if (found !is DriveAppDataClient.DriveOpResult.Ok || found.fileId == null) {
+            return@withContext OpResult.Failed((found as? DriveAppDataClient.DriveOpResult.Error)?.message ?: "Lookup failed")
+        }
+
+        val downloaded = driveClient.downloadFile(accessToken, found.fileId)
+        if (downloaded is DriveAppDataClient.DriveOpResult.AuthError) {
+            return@withContext OpResult.AuthRequired(downloaded.message)
+        }
+        if (downloaded !is DriveAppDataClient.DriveOpResult.Ok || downloaded.content == null) {
+            return@withContext OpResult.Failed("Failed to download backup")
+        }
+
+        val validation = BackupSerializer.fromJson(downloaded.content)
+        if (validation !is BackupValidationResult.Valid) {
+            return@withContext OpResult.ValidationFailed(
+                (validation as BackupValidationResult.Invalid).reason
+            )
+        }
+        val payload = validation.payload
+        if (payload.accountSubjectId != accountSubjectId) {
+            return@withContext OpResult.AccountMismatch("Backup belongs to another Google account")
+        }
+
+        applyRestoredPayload(payload, decision)
+        sessionStore.setLastBackupAccountId(accountSubjectId)
+        sessionStore.markSynced()
+        OpResult.Success
+    }
+
+    private suspend fun applyRestoredPayload(payload: BackupPayload, decision: RestoreDecision) {
+        payload.continuePos?.let { cp ->
+            userPrefs.saveContinue(
+                UserPrefs.ContinuePos(
+                    kind = cp.kind,
+                    corpusId = cp.corpusId,
+                    itemId = cp.itemId,
+                    label = cp.label,
+                    scrollPercent = cp.scrollPercent,
+                    legacyHash = cp.legacyHash
+                )
+            )
+        }
+
+        val restoredBookmarks = payload.bookmarks.map {
+            UserPrefs.Bookmark(
+                kind = it.kind,
+                corpusId = it.corpusId,
+                itemId = it.itemId,
+                label = it.label,
+                snippet = it.snippet,
+                savedAt = it.savedAt,
+                note = it.note,
+                scrollPercent = it.scrollPercent,
+                legacyId = it.legacyId,
+                legacyHash = it.legacyHash
+            )
+        }
+        if (decision is RestoreDecision.MergeByTimestamp) {
+            userPrefs.addMigratedBookmarks(restoredBookmarks)
+        } else {
+            restoredBookmarks.forEach { userPrefs.addBookmark(it) }
+        }
+
+        val dao = MasterDatabase.getInstance(context).masterDao()
+        payload.librarySelections.forEach { s ->
+            dao.insertSelection(
+                LibraryBookSelectionEntity(
+                    bookId = s.bookId,
+                    chapterId = s.chapterId,
+                    paraSeq = s.paraSeq,
+                    selStart = s.selStart,
+                    selEnd = s.selEnd,
+                    selectedText = s.selectedText,
+                    kind = s.kind,
+                    createdAt = s.createdAt
+                )
+            )
+        }
+
+        payload.readerSettings?.let { rs ->
+            settingsRepo.applyMigrated(
+                ReaderSettings(
+                    fontSize = rs.fontSize,
+                    fontFamily = rs.fontFamily,
+                    banglaFont = rs.banglaFont,
+                    devanagariFont = rs.devanagariFont,
+                    theme = rs.theme,
+                    accentTheme = rs.accentTheme,
+                    lineHeight = rs.lineHeight,
+                    pageMargin = rs.pageMargin,
+                    justifyText = rs.justifyText,
+                    keepAwake = rs.keepAwake,
+                    language = rs.language,
+                    script = rs.script,
+                    transliteration = rs.transliteration
+                )
+            )
+        }
+    }
+}

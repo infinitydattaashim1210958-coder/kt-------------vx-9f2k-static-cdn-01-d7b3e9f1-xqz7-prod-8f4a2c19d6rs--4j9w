@@ -90,5 +90,65 @@ class DriveAppDataClient(
         }
         val request = Request.Builder()
             .url("$UPLOAD_BASE/files?uploadType=multipart&spaces=appDataFolder")
-            .post(bodyStr.toRequestBody("multipart/relat
-... 
+            .post(bodyStr.toRequestBody("multipart/related; boundary=$boundary".toMediaType()))
+            .build()
+        return execute(accessToken, request) { body ->
+            val id = JSONObject(body).optString("id").takeIf { it.isNotBlank() }
+            DriveOpResult.Ok(id)
+        }
+    }
+
+    private fun renameFile(accessToken: String, fileId: String, newName: String): DriveOpResult {
+        val patchBody = JSONObject().put("name", newName).toString()
+        val request = Request.Builder()
+            .url("$BASE/files/$fileId")
+            .patch(patchBody.toRequestBody("application/json; charset=UTF-8".toMediaType()))
+            .build()
+        return execute(accessToken, request) { DriveOpResult.Ok(fileId) }
+    }
+
+    private fun deleteFile(accessToken: String, fileId: String): DriveOpResult {
+        val request = Request.Builder()
+            .url("$BASE/files/$fileId")
+            .delete()
+            .build()
+        return execute(accessToken, request) { DriveOpResult.Ok(fileId) }
+    }
+
+    private fun execute(
+        accessToken: String,
+        request: Request,
+        onOk: (String) -> DriveOpResult
+    ): DriveOpResult {
+        return try {
+            val signed = request.newBuilder()
+                .header("Authorization", "Bearer $accessToken")
+                .build()
+            http.newCall(signed).execute().use { resp ->
+                val body = resp.body?.string().orEmpty()
+                when {
+                    resp.isSuccessful -> onOk(body)
+                    resp.code == 401 -> DriveOpResult.AuthError("Drive authorization expired (401)")
+                    resp.code == 403 && body.contains("QuotaExceeded", ignoreCase = true) ->
+                        DriveOpResult.QuotaExceeded("Google Drive storage quota exceeded")
+                    resp.code == 403 -> DriveOpResult.AuthError("Drive permission denied (403)")
+                    resp.code == 404 -> DriveOpResult.NotFound
+                    else -> DriveOpResult.Error("Drive HTTP ${resp.code}: ${body.take(200)}")
+                }
+            }
+        } catch (e: Exception) {
+            DriveOpResult.Error(e.message ?: "Drive network error")
+        }
+    }
+
+    companion object {
+        private const val BASE = "https://www.googleapis.com/drive/v3"
+        private const val UPLOAD_BASE = "https://www.googleapis.com/upload/drive/v3"
+
+        private fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build()
+    }
+}

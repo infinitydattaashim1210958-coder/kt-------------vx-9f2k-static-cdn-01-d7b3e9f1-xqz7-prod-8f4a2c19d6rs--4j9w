@@ -1,7 +1,9 @@
 package com.kyronix.swadhyaa.data.repository
 
+import android.content.Context
 import com.kyronix.swadhyaa.data.local.CoreDatabase
 import com.kyronix.swadhyaa.data.local.RamayanaCoreDatabase
+import com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -15,17 +17,31 @@ data class SearchHit(
 
 /**
  * Offline search.
- * Uses FTS tables when present (search_index / shlokas_fts);
- * falls back to LIKE on sanskrit_text / sanskrit.
+ * Delegates to Rust swadhyay_core when available; falls back cleanly to Room
+ * FTS5 / LIKE queries if native library is unavailable.
  */
 class SearchRepository(
     private val core: CoreDatabase,
-    private val ramayana: RamayanaCoreDatabase
+    private val ramayana: RamayanaCoreDatabase,
+    private val context: Context? = null
 ) {
     suspend fun search(query: String, limit: Int = 40): List<SearchHit> =
         withContext(Dispatchers.IO) {
             val q = query.trim()
             if (q.length < 2) return@withContext emptyList()
+            context?.let { ctx ->
+                NativeEngineProvider.searchScriptures(ctx, q, limit)?.let { rustHits ->
+                    return@withContext rustHits.map {
+                        SearchHit(
+                            kind = it.kind,
+                            corpusId = it.corpusId,
+                            itemId = it.itemId,
+                            label = it.label,
+                            snippet = it.snippet
+                        )
+                    }
+                }
+            }
             val hits = mutableListOf<SearchHit>()
             hits += searchVedas(q, limit)
             if (hits.size < limit) {
@@ -176,16 +192,20 @@ class SearchRepository(
          * Returns "" for a query with no real tokens (e.g. all whitespace)
          * — callers must check for that before running MATCH.
          */
-        internal fun escapeFtsQuery(query: String): String =
-            query.trim()
+        internal fun escapeFtsQuery(query: String): String {
+            NativeEngineProvider.escapeFtsQuery(query)?.let { return it }
+            return query.trim()
                 .split(Regex("\\s+"))
                 .filter { it.isNotEmpty() }
                 .joinToString(" ") { token ->
                     "\"${token.replace("\"", "\"\"")}\"*"
                 }
+        }
 
         /** Escapes % and _ for a LIKE fallback query using ESCAPE '\'. */
-        internal fun escapeLike(query: String): String =
-            query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        internal fun escapeLike(query: String): String {
+            NativeEngineProvider.escapeLikeQuery(query)?.let { return it }
+            return query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        }
     }
 }

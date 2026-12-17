@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -28,6 +28,39 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      - name: Install Rust toolchain & Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+          components: rustfmt,clippy
+
+      - name: Cache Rust & Cargo artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            rust/target
+          key: rust-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
+          restore-keys: |
+            rust-android-${{ runner.os }}-
+
+      - name: Ensure Android NDK and cargo-ndk are available
+        run: |
+          if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
+            NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -z "${NDK_DIR}" ]; then
+              yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null
+              NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"
+            fi
+            echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          fi
+          if ! command -v cargo-ndk >/dev/null 2>&1; then
+            cargo install cargo-ndk --version 3.5.4 --locked
+          fi
+
       # Cache the debug keystore so every build is signed with the SAME key
       # (required for seamless in-app APK updates — without this each build
       # gets a fresh key and the installer forces an uninstall/reinstall).
@@ -37,8 +70,8 @@ jobs:
           path: ~/.android/debug.keystore
           key: android-debug-keystore-v1
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Grant execute permission for scripts
+        run: chmod +x gradlew rust/build_android.sh
 
       - name: Download core databases from DB repo Release v1
         env:
@@ -71,7 +104,12 @@ jobs:
           test -f app/src/main/assets/databases/ramayana_core.db
           echo "Assets present"
 
-      - name: Run unit tests (includes real DB count verification)
+      - name: Build Rust core, run cargo test, generate UniFFI Kotlin bindings & JNI .so
+        env:
+          SWADHYAY_ANDROID_ABIS: "arm64-v8a armeabi-v7a x86_64"
+        run: ./rust/build_android.sh
+
+      - name: Run unit tests (includes real DB count verification & Kotlin fallbacks)
         run: ./gradlew :app:testDevDebugUnitTest --stacktrace
 
       - name: Assemble dev debug APK
@@ -79,6 +117,15 @@ jobs:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: ./gradlew :app:assembleDevDebug --stacktrace
+
+      - name: Verify packaged native .so libraries in APK
+        run: |
+          APK="app/build/outputs/apk/dev/debug/app-dev-debug.apk"
+          test -f "$APK"
+          unzip -l "$APK" | grep "lib/.*/libswadhyay_core.so"
+          unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
+          unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
+          unzip -l "$APK" | grep "lib/x86_64/libswadhyay_core.so"
 
       # Keep the artifact upload for manual downloads (3-day retention)
       - name: Upload APK artifact
@@ -122,6 +169,7 @@ jobs:
         run: |
           echo "========================================"
           echo "BUILD SUCCESSFUL"
+          echo "RUST + UNIFFI BUILD & TESTS PASSED"
           echo "DATABASE VERIFICATION PASSED"
           echo "vedas=4"
           echo "mantras=20380"

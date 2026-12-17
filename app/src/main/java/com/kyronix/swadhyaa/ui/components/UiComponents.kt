@@ -109,5 +109,26 @@ object UiComponents {
             addView(TextView(context).apply {
                 text = title
                 setTextColor(AppColors.muted)
-                setTe
-... 
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, UiTokens.TYPE_BODY)
+                gravity = Gravity.CENTER
+            })
+            if (!detail.isNullOrBlank()) {
+                addView(TextView(context).apply {
+                    text = detail
+                    setTextColor(AppColors.mutedDim)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, UiTokens.TYPE_META)
+                    gravity = Gravity.CENTER
+                    setPadding(0, UiTokens.dp(context, UiTokens.SPACE_XS), 0, 0)
+                })
+            }
+        }
+    }
+
+    fun cardBackground(context: Context, elevated: Boolean): GradientDrawable =
+        GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = UiTokens.dp(context, UiTokens.RADIUS_MD).toFloat()
+            setColor(if (elevated) AppColors.elevated else AppColors.surface)
+            setStroke(UiTokens.dp(context, 1), AppColors.border)
+        }
+}

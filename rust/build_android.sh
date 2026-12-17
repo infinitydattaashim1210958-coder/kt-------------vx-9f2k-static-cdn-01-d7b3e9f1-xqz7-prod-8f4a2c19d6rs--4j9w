@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+RUST_MANIFEST="${ROOT_DIR}/rust/Cargo.toml"
+OUT_JNILIBS="${ROOT_DIR}/app/src/main/jniLibs"
+OUT_UNIFFI="${ROOT_DIR}/app/build/generated/uniffi/main/kotlin"
+
+# Comma- or space-separated Android ABIs; dev includes x86_64 for emulators, prod ships ARM only.
+ABIS="${SWADHYAY_ANDROID_ABIS:-arm64-v8a armeabi-v7a x86_64}"
+
+echo "=== 1. Cargo fmt, clippy, and unit tests ==="
+cargo fmt --manifest-path "${RUST_MANIFEST}" --all --check
+cargo clippy --manifest-path "${RUST_MANIFEST}" --all-targets -- -D warnings
+cargo test --manifest-path "${RUST_MANIFEST}" --all-targets
+
+echo "=== 2. Build host release cdylib & generate UniFFI Kotlin bindings ==="
+cargo build --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --release
+
+HOST_LIB=""
+for candidate in \
+  "${ROOT_DIR}/rust/target/release/libswadhyay_core.so" \
+  "${ROOT_DIR}/rust/target/release/libswadhyay_core.dylib"; do
+  if [[ -f "${candidate}" ]]; then
+    HOST_LIB="${candidate}"
+    break
+  fi
+done
+
+if [[ -z "${HOST_LIB}" ]]; then
+  echo "ERROR: Could not locate host libswadhyay_core shared library in rust/target/release" >&2
+  exit 1
+fi
+
+rm -rf "${OUT_UNIFFI}"
+mkdir -p "${OUT_UNIFFI}"
+cargo run --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --bin uniffi-bindgen -- generate \
+  --library "${HOST_LIB}" \
+  --language kotlin \
+  --out-dir "${OUT_UNIFFI}"
+
+echo "=== 3. Cross-compile Android JNI .so targets via cargo-ndk (${ABIS}) ==="
+mkdir -p "${OUT_JNILIBS}"
+NDK_ARGS=()
+for abi in ${ABIS}; do
+  NDK_ARGS+=("-t" "${abi}")
+done
+
+cargo ndk "${NDK_ARGS[@]}" -P 24 -o "${OUT_JNILIBS}" \
+  build --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --release
+
+echo "=== Generated native artifacts ==="
+find "${OUT_JNILIBS}" -name "libswadhyay_core.so" -exec ls -lh {} +
+find "${OUT_UNIFFI}" -name "*.kt" -exec ls -lh {} +

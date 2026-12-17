@@ -1,6 +1,8 @@
 package com.kyronix.swadhyaa.presentation.library
 
+import com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider
 import com.kyronix.swadhyaa.data.repository.LibraryRef
+import uniffi.swadhyay_core.FootnoteRefInput
 
 /**
  * Port of legacy app.js's renderParagraphWithRefs/toSuperscriptDigits
@@ -33,7 +35,10 @@ object FootnoteMarkerInserter {
         '5' to '⁵', '6' to '⁶', '7' to '⁷', '8' to '⁸', '9' to '⁹'
     )
 
-    fun toSuperscriptDigits(numStr: String): String = numStr.map { superscriptDigits[it] ?: it }.joinToString("")
+    fun toSuperscriptDigits(numStr: String): String {
+        NativeEngineProvider.toSuperscriptDigits(numStr)?.let { return it }
+        return numStr.map { superscriptDigits[it] ?: it }.joinToString("")
+    }
 
     data class Footnote(val num: String, val note: String, val placed: Boolean)
 
@@ -44,6 +49,16 @@ object FootnoteMarkerInserter {
 
     /** refs should already be ordered by ref_seq (MasterDao's getLibraryRefs does this). */
     fun insert(content: String, refs: List<LibraryRef>): Result {
+        NativeEngineProvider.insertFootnotes(
+            content,
+            refs.map { FootnoteRefInput(refNumber = it.refNumber, refNote = it.refNote) }
+        )?.let { rustRes ->
+            return Result(
+                text = rustRes.text,
+                markers = rustRes.markers.map { MarkerSpan(it.start, it.end) },
+                footnotes = rustRes.footnotes.map { Footnote(it.num, it.note, it.placed) }
+            )
+        }
         var text = content
         val markers = mutableListOf<MarkerSpan>()
         val footnotes = mutableListOf<Footnote>()

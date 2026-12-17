@@ -92,5 +92,29 @@ class AuthSessionStore(private val context: Context) {
 
     suspend fun markSynced(at: Long = System.currentTimeMillis()) {
         context.dataStore.edit {
-            it[K
-... 
+            it[Keys.lastSyncedAt] = at
+            it[Keys.pendingDirty] = false
+            it[Keys.syncState] = SyncState.SYNCED.name
+        }
+    }
+
+    suspend fun markDirty(at: Long = System.currentTimeMillis()) {
+        context.dataStore.edit {
+            it[Keys.pendingDirty] = true
+            it[Keys.lastLocalChangeAt] = at
+            if (it[Keys.cloudSyncEnabled] == true) {
+                it[Keys.syncState] = SyncState.PENDING.name
+            }
+        }
+    }
+
+    suspend fun getSessionOnce(): GoogleAccountSession? = sessionFlow.first()
+
+    suspend fun getLastSyncedAt(): Long? = context.dataStore.data.first()[Keys.lastSyncedAt]
+
+    suspend fun getLastBackupAccountId(): String? = context.dataStore.data.first()[Keys.lastBackupAccountId]
+
+    suspend fun setLastBackupAccountId(subjectId: String) {
+        context.dataStore.edit { it[Keys.lastBackupAccountId] = subjectId }
+    }
+}

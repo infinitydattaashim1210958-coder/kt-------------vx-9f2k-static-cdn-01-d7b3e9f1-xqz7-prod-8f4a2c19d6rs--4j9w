@@ -6,21 +6,13 @@ name: Release (prod)
 # that do not exist yet. Wire those up as GitHub Actions repo secrets before
 # the first real run — see app/build.gradle.kts signingConfigs["prod"] for
 # what each one is.
-#
-# Do not use this workflow until:
-#   1. RISK_REGISTER.md R3 (legacy-data migration engine) is implemented
-#      and tested — a release built before that ships an update that
-#      silently deletes every existing user's bookmarks/settings.
-#   2. You've confirmed which signing certificate this should use — see the
-#      comment in build.gradle.kts signingConfigs["prod"]. A fresh keystore
-#      here does NOT update-in-place over the legacy Capacitor release
-#      unless that's the certificate the legacy release itself used.
 on:
   workflow_dispatch: {}
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +21,45 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Install Rust toolchain & Android ARM targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+          components: rustfmt,clippy
+
+      - name: Cache Rust & Cargo artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            rust/target
+          key: rust-android-prod-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
+          restore-keys: |
+            rust-android-prod-${{ runner.os }}-
+
+      - name: Ensure Android NDK and cargo-ndk are available
+        run: |
+          if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
+            NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -z "${NDK_DIR}" ]; then
+              yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null
+              NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"
+            fi
+            echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          fi
+          if ! command -v cargo-ndk >/dev/null 2>&1; then
+            cargo install cargo-ndk --version 3.5.4 --locked
+          fi
+
+      - name: Grant execute permission for scripts
+        run: chmod +x gradlew rust/build_android.sh
 
       - name: Download core databases from DB repo Release v1
         env:
@@ -48,6 +79,11 @@ jobs:
           rm -f core.db.gz ramayana_core.db.gz
           test -f core.db && test -f ramayana_core.db
 
+      - name: Build Rust core, generate UniFFI Kotlin bindings & ARM .so libs
+        env:
+          SWADHYAY_ANDROID_ABIS: "arm64-v8a armeabi-v7a"
+        run: ./rust/build_android.sh
+
       - name: Decode production keystore
         env:
           PROD_KEYSTORE_BASE64: ${{ secrets.PROD_KEYSTORE_BASE64 }}
@@ -65,6 +101,13 @@ jobs:
           PROD_KEY_ALIAS: ${{ secrets.PROD_KEY_ALIAS }}
           PROD_KEY_PASSWORD: ${{ secrets.PROD_KEY_PASSWORD }}
         run: ./gradlew :app:assembleProdRelease --stacktrace
+
+      - name: Verify packaged ARM native .so libraries in release APK
+        run: |
+          APK="app/build/outputs/apk/prod/release/app-prod-release.apk"
+          test -f "$APK"
+          unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
+          unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4

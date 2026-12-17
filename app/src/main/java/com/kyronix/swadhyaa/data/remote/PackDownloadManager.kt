@@ -64,6 +64,12 @@ object PackDownloadManager {
                 val url = explicitUrl?.takeIf { it.isNotBlank() }
                     ?: "$BASE_URL/$folder/$fileName"
                 download(url, dest, onProgress)
+                val ok = com.kyronix.swadhyaa.data.nativebridge.NativeEngineProvider
+                    .verifySqliteQuickCheck(context, dest.absolutePath)
+                if (ok == false) {
+                    dest.delete()
+                    throw java.io.IOException("Downloaded SQLite pack failed integrity quick_check: $fileName")
+                }
             }
             val db = SQLiteDatabase.openDatabase(
                 dest.absolutePath, null, SQLiteDatabase.OPEN_READONLY

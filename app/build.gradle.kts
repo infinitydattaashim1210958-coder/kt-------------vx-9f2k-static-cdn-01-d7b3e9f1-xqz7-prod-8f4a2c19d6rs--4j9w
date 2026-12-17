@@ -27,6 +27,24 @@ android {
         buildConfigField("String", "GITHUB_REPO",
             "\"${System.getenv("GITHUB_REPOSITORY") ?: ""}\""
         )
+        val googleWebClientId = (
+            localProps.getProperty("GOOGLE_WEB_CLIENT_ID")
+                ?: System.getenv("GOOGLE_WEB_CLIENT_ID")
+                ?: ""
+            ).replace("\"", "\\\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+    }
+
+    signingConfigs {
+        val ksPath = System.getenv("PROD_KEYSTORE_PATH")
+        if (!ksPath.isNullOrBlank()) {
+            create("prod") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("PROD_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PROD_KEY_ALIAS")
+                keyPassword = System.getenv("PROD_KEY_PASSWORD")
+            }
+        }
     }
 
     flavorDimensions += "env"
@@ -37,6 +55,7 @@ android {
         }
         create("prod") {
             dimension = "env"
+            signingConfigs.findByName("prod")?.let { signingConfig = it }
         }
     }
 
@@ -52,11 +71,28 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    sourceSets {
+        getByName("main") {
+            kotlin.srcDir(layout.buildDirectory.dir("generated/uniffi/main/kotlin"))
+        }
+    }
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE",
+                "META-INF/LICENSE.txt",
+                "META-INF/NOTICE",
+                "META-INF/NOTICE.txt",
+                "META-INF/INDEX.LIST"
+            )
+        }
+    }
     ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
+        arg("room.schemaLocation", "$projectDir/schemas")
     }
     buildFeatures {
-    buildConfig = true
+        buildConfig = true
     }
 }
 
@@ -79,6 +115,18 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.0")
     // WebViewAssetLoader: serves assets/agent/* on an https origin (Puter.js sign-in needs a real origin)
     implementation("androidx.webkit:webkit:1.11.0")
+
+    // UniFFI Kotlin runtime (JNA AAR for Android, JAR on JVM unit-test classpath)
+    implementation("net.java.dev.jna:jna:5.14.0@aar")
+    testImplementation("net.java.dev.jna:jna:5.14.0")
+
+    // Google Sign-In (Credential Manager) + Google Drive appDataFolder authorization
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
+    implementation("com.google.apis:google-api-services-drive:v3-rev20240914-2.0.0")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")
     testImplementation("org.json:json:20240303")

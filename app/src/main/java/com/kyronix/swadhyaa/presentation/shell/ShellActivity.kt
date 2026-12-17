@@ -98,8 +98,8 @@ class ShellActivity : AppCompatActivity() {
         settingsRepo = SettingsRepository(this)
         val core = CoreDatabase.getInstance(this)
         val ram = RamayanaCoreDatabase.getInstance(this)
-        vedaRepo = VedaRepository(core)
-        searchRepo = SearchRepository(core, ram)
+        vedaRepo = VedaRepository(core, applicationContext)
+        searchRepo = SearchRepository(core, ram, applicationContext)
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

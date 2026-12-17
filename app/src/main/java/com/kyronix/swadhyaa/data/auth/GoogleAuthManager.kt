@@ -93,5 +93,31 @@ class GoogleAuthManager(
         return GoogleAccountSession(
             subjectId = subject,
             email = googleId.id.takeIf { it.contains("@") } ?: googleId.id,
-      
-... 
+            displayName = googleId.displayName,
+            photoUrl = googleId.profilePictureUri?.toString(),
+            idToken = googleId.idToken
+        )
+    }
+
+    private fun extractSubject(idToken: String): String? {
+        return try {
+            val parts = idToken.split(".")
+            if (parts.size < 2) return null
+            val payloadBytes = Base64.decode(parts[1], Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
+            val json = JSONObject(String(payloadBytes, Charsets.UTF_8))
+            json.optString("sub").takeIf { it.isNotBlank() }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun createNonce(): String {
+        val raw = UUID.randomUUID().toString()
+        val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        return digest.joinToString("") { "%02x".format(it) }
+    }
+
+    companion object {
+        private const val TAG = "GoogleAuthManager"
+    }
+}

@@ -191,10 +191,23 @@
       }
       if (!parsed) throw new Error('AI-এর উত্তর JSON আকারে আসেনি');
 
-      // 4. verify: citations, verbatim quotes, numbers (code) ...
+      // 4. verify: citations, verbatim quotes, numbers (Rust engine with JS fallback) ...
       say('যাচাই হচ্ছে…');
       var forModelById = {}; forModel.forEach(function (p) { forModelById[p.id] = p; });
-      var v = C.verifyClaims(parsed, forModelById, question);
+      var v = null;
+      if (Bridge && typeof Bridge.verifyClaims === 'function') {
+        try {
+          var nv = JSON.parse(Bridge.verifyClaims(
+            JSON.stringify(Array.isArray(parsed.claims) ? parsed.claims : []),
+            JSON.stringify(forModel),
+            question
+          ));
+          if (nv && !nv.fallback && Array.isArray(nv.verified) && Array.isArray(nv.dropped)) {
+            v = nv;
+          }
+        } catch (e) {}
+      }
+      if (!v) v = C.verifyClaims(parsed, forModelById, question);
       var claims = v.verified, droppedN = v.dropped.length, checked = false;
 
       // ... and an independent model fact-check of every remaining claim
