@@ -3,8 +3,8 @@ use swadhyay_core::search::{escape_fts_query, escape_like};
 
 fn fresh_fts_conn() -> Connection {
     let conn = Connection::open_in_memory().expect("open memory db");
-    conn.execute_batch("CREATE VIRTUAL TABLE t USING fts5(body);")
-        .expect("create fts5 table");
+    let sql = "CREATE VIRTUAL TABLE t USING fts5(body);";
+    conn.execute_batch(sql).expect("create fts5 table");
     conn
 }
 
@@ -77,17 +77,12 @@ fn escape_fts_query_matches_english_bengali_and_devanagari() {
 #[test]
 fn escape_like_matches_literal_percent_with_escape_clause() {
     let conn = Connection::open_in_memory().unwrap();
-    conn.execute_batch(
-        "CREATE TABLE t(body TEXT); INSERT INTO t VALUES ('discount is 50% off today');",
-    )
-    .unwrap();
+    let setup_sql =
+        "CREATE TABLE t(body TEXT); INSERT INTO t VALUES ('discount is 50% off today');";
+    conn.execute_batch(setup_sql).unwrap();
     let pattern = format!("%{}%", escape_like("50%"));
-    let count: i32 = conn
-        .query_row(
-            "SELECT COUNT(*) FROM t WHERE body LIKE ?1 ESCAPE '\\'",
-            [pattern],
-            |r| r.get(0),
-        )
-        .unwrap();
+    let count_sql = "SELECT COUNT(*) FROM t WHERE body LIKE ?1 ESCAPE '\\'";
+    let res = conn.query_row(count_sql, [pattern], |r| r.get(0));
+    let count: i32 = res.unwrap();
     assert_eq!(count, 1);
 }

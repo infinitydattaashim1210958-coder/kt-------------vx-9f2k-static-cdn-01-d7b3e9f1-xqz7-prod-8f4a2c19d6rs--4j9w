@@ -206,7 +206,10 @@ pub fn retrieve(
     for r in gita_refs.iter().take(3) {
         match gita_exact(packs_dir, r.chapter, r.verse, &mut warnings) {
             Ok(list) => add_unique(list),
-            Err(e) => push_warning(&mut warnings, &format!("ভগবদ্গীতা অনুসন্ধান ব্যর্থ: {e}")),
+            Err(e) => {
+                let msg = format!("ভগবদ্গীতা অনুসন্ধান ব্যর্থ: {e}");
+                push_warning(&mut warnings, &msg);
+            }
         }
     }
 
@@ -223,41 +226,52 @@ pub fn retrieve(
         if let Some(ref c) = core_conn {
             match search_vedas_passages(c, t, 6) {
                 Ok(list) => veda_hits.extend(list),
-                Err(e) => push_warning(&mut warnings, &format!("বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: {e}")),
+                Err(e) => {
+                    let msg = format!("বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: {e}");
+                    push_warning(&mut warnings, &msg);
+                }
             }
         } else {
-            push_warning(
-                &mut warnings,
-                "বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: core.db অনুপস্থিত",
-            );
+            let msg = "বেদ-মন্ত্র অনুসন্ধান ব্যর্থ: core.db অনুপস্থিত";
+            push_warning(&mut warnings, msg);
         }
 
         if let Some(ref c) = ram_conn {
             match search_ramayana_passages(c, t, 6) {
                 Ok(list) => ram_hits.extend(list),
-                Err(e) => push_warning(&mut warnings, &format!("রামায়ণ অনুসন্ধান ব্যর্থ: {e}")),
+                Err(e) => {
+                    let msg = format!("রামায়ণ অনুসন্ধান ব্যর্থ: {e}");
+                    push_warning(&mut warnings, &msg);
+                }
             }
         } else {
-            push_warning(
-                &mut warnings,
-                "রামায়ণ অনুসন্ধান ব্যর্থ: ramayana_core.db অনুপস্থিত",
-            );
+            let msg = "রামায়ণ অনুসন্ধান ব্যর্থ: ramayana_core.db অনুপস্থিত";
+            push_warning(&mut warnings, msg);
         }
 
         match search_mahabharata_passages(packs_dir, t, &terms, &mut warnings) {
             Ok(list) => add_unique(list),
-            Err(e) => push_warning(&mut warnings, &format!("মহাভারত অনুসন্ধান ব্যর্থ: {e}")),
+            Err(e) => {
+                let msg = format!("মহাভারত অনুসন্ধান ব্যর্থ: {e}");
+                push_warning(&mut warnings, &msg);
+            }
         }
 
         match search_gita_passages(packs_dir, t, 5, &mut warnings) {
             Ok(list) => add_unique(list),
-            Err(e) => push_warning(&mut warnings, &format!("ভগবদ্গীতা অনুসন্ধান ব্যর্থ: {e}")),
+            Err(e) => {
+                let msg = format!("ভগবদ্গীতা অনুসন্ধান ব্যর্থ: {e}");
+                push_warning(&mut warnings, &msg);
+            }
         }
 
         if let Some(ref mc) = master_conn {
             match search_library_passages(mc, t, 5, &terms) {
                 Ok(list) => add_unique(list),
-                Err(e) => push_warning(&mut warnings, &format!("লাইব্রেরি অনুসন্ধান ব্যর্থ: {e}")),
+                Err(e) => {
+                    let msg = format!("লাইব্রেরি অনুসন্ধান ব্যর্থ: {e}");
+                    push_warning(&mut warnings, &msg);
+                }
             }
         }
     }
@@ -278,7 +292,10 @@ pub fn retrieve(
         let veda_slice = &top_veda[..top_veda.len().min(4)];
         match attach_veda_bhashya(mc, cc, veda_slice, &terms) {
             Ok(list) => add_unique(list),
-            Err(e) => push_warning(&mut warnings, &format!("বেদ-ভাষ্য অনুসন্ধান ব্যর্থ: {e}")),
+            Err(e) => {
+                let msg = format!("বেদ-ভাষ্য অনুসন্ধান ব্যর্থ: {e}");
+                push_warning(&mut warnings, &msg);
+            }
         }
     }
     if let Some(mc) = &master_conn {
@@ -604,7 +621,9 @@ fn attach_veda_bhashya(
     let mut name_stmt = core_conn.prepare("SELECT id, name FROM scholars")?;
     let scholar_names: HashMap<i32, String> = name_stmt
         .query_map([], |r| {
-            Ok((r.get::<_, i32>(0)?, r.get::<_, Option<String>>(1)?.unwrap_or_default()))
+            let id: i32 = r.get(0)?;
+            let name: String = r.get::<_, Option<String>>(1)?.unwrap_or_default();
+            Ok((id, name))
         })?
         .filter_map(Result::ok)
         .collect();

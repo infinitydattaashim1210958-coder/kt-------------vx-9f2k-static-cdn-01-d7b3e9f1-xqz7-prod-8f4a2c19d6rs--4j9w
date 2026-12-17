@@ -48,7 +48,8 @@ fn footnote_marker_inserter_preserves_utf16_spans_and_bengali_digit_guard() {
     assert!(res.footnotes[0].placed);
     let span = &res.markers[0];
     let utf16_units: Vec<u16> = res.text.encode_utf16().collect();
-    let sliced = String::from_utf16(&utf16_units[span.start as usize..span.end as usize]).unwrap();
+    let slice = &utf16_units[span.start as usize..span.end as usize];
+    let sliced = String::from_utf16(slice).unwrap();
     assert_eq!(sliced, "1");
 
     let blocked = insert_footnotes(

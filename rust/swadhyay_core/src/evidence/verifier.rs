@@ -105,10 +105,8 @@ pub fn parse_gita_refs(question: &str) -> Vec<GitaRef> {
 }
 
 pub fn fallback_terms(question: &str) -> Vec<String> {
-    let stop = Regex::new(
-        r"(?i)^(কি|কী|কে|কেন|কোথায়|কখন|কোন|কোনো|এই|এটি|এর|ও|এবং|বা|হয়|হল|হলো|আছে|করে|করা|জন্য|থেকে|সম্পর্কে|বলো|বলুন|বল|what|is|the|of|in|a|an|and|to|about|tell|me|does|say)$",
-    )
-    .expect("valid stopword regex");
+    let stop_pat = r"(?i)^(কি|কী|কে|কেন|কোথায়|কখন|কোন|কোনো|এই|এটি|এর|ও|এবং|বা|হয়|হল|হলো|আছে|করে|করা|জন্য|থেকে|সম্পর্কে|বলো|বলুন|বল|what|is|the|of|in|a|an|and|to|about|tell|me|does|say)$";
+    let stop = Regex::new(stop_pat).expect("valid stopword regex");
     let split_pat = r#"[\s,;:!?।()"'“”]+"#;
     let splitter = Regex::new(split_pat).expect("valid splitter regex");
 
