@@ -34,10 +34,13 @@ fi
 
 rm -rf "${OUT_UNIFFI}"
 mkdir -p "${OUT_UNIFFI}"
-cargo run --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --bin uniffi-bindgen -- generate \
-  --library "${HOST_LIB}" \
-  --language kotlin \
-  --out-dir "${OUT_UNIFFI}"
+(
+  cd "${ROOT_DIR}/rust"
+  cargo run --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --bin uniffi-bindgen -- generate \
+    --library "${HOST_LIB}" \
+    --language kotlin \
+    --out-dir "${OUT_UNIFFI}"
+)
 
 echo "=== 3. Cross-compile Android JNI .so targets via cargo-ndk (${ABIS}) ==="
 mkdir -p "${OUT_JNILIBS}"
@@ -46,8 +49,11 @@ for abi in ${ABIS}; do
   NDK_ARGS+=("-t" "${abi}")
 done
 
-cargo ndk "${NDK_ARGS[@]}" -P 24 -o "${OUT_JNILIBS}" \
-  build --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --release
+(
+  cd "${ROOT_DIR}/rust"
+  cargo ndk "${NDK_ARGS[@]}" -P 24 -o "${OUT_JNILIBS}" \
+    build --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --release
+)
 
 echo "=== Generated native artifacts ==="
 find "${OUT_JNILIBS}" -name "libswadhyay_core.so" -exec ls -lh {} +

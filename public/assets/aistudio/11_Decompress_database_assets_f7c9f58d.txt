@@ -1,0 +1,29 @@
+﻿2026-12-18T06:10:47.1382360Z ##[group]Run echo "=== Decompressing .db.gz assets ==="
+2026-12-18T06:10:47.1382848Z [36;1mecho "=== Decompressing .db.gz assets ==="[0m
+2026-12-18T06:10:47.1383060Z [36;1mcd app/src/main/assets/databases[0m
+2026-12-18T06:10:47.1383265Z [36;1mgunzip -k -f core.db.gz[0m
+2026-12-18T06:10:47.1383467Z [36;1mgunzip -k -f ramayana_core.db.gz[0m
+2026-12-18T06:10:47.1383680Z [36;1mrm -f core.db.gz ramayana_core.db.gz[0m
+2026-12-18T06:10:47.1383871Z [36;1mls -lh[0m
+2026-12-18T06:10:47.1384010Z [36;1mtest -f core.db[0m
+2026-12-18T06:10:47.1384177Z [36;1mtest -f ramayana_core.db[0m
+2026-12-18T06:10:47.1384360Z [36;1mecho "Decompression successful"[0m
+2026-12-18T06:10:47.1418443Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:47.1418607Z env:
+2026-12-18T06:10:47.1418808Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.1419121Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.1419398Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:47.1419642Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:47.1419837Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:47.1420116Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:47.1420429Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:47.1420658Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:47.1420843Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:47.1421008Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:47.1421162Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:47.1421316Z ##[endgroup]
+2026-12-18T06:10:47.1474085Z === Decompressing .db.gz assets ===
+2026-12-18T06:10:47.2684836Z total 40M
+2026-12-18T06:10:47.2685142Z -rw-r--r-- 1 runner runner  32M Dec 18 06:10 core.db
+2026-12-18T06:10:47.2685430Z -rw-r--r-- 1 runner runner 7.7M Dec 18 06:10 ramayana_core.db
+2026-12-18T06:10:47.2689249Z Decompression successful

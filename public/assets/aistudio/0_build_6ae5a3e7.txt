@@ -1,0 +1,1263 @@
+﻿2026-12-18T06:10:15.8256923Z Current runner version: '2.338.2'
+2026-12-18T06:10:15.8279901Z ##[group]Runner Image Provisioner
+2026-12-18T06:10:15.8280528Z Hosted Compute Agent
+2026-12-18T06:10:15.8281039Z Version: 20261207.648
+2026-12-18T06:10:15.8281490Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T06:10:15.8282027Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T06:10:15.8282555Z Worker ID: {d4c04e17-1300-4f9a-b422-765bcebc8a9b}
+2026-12-18T06:10:15.8283215Z Region: centralus
+2026-12-18T06:10:15.8283652Z Cloud: Azure
+2026-12-18T06:10:15.8284037Z ##[endgroup]
+2026-12-18T06:10:15.8285037Z ##[group]Operating System
+2026-12-18T06:10:15.8285576Z Ubuntu
+2026-12-18T06:10:15.8285951Z 26.04.1
+2026-12-18T06:10:15.8286358Z LTS
+2026-12-18T06:10:15.8286733Z ##[endgroup]
+2026-12-18T06:10:15.8287116Z ##[group]Runner Image
+2026-12-18T06:10:15.8287636Z Image: ubuntu-26.04
+2026-12-18T06:10:15.8288035Z Version: 20261214.36.1
+2026-12-18T06:10:15.8288961Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T06:10:15.8289942Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T06:10:15.8290677Z ##[endgroup]
+2026-12-18T06:10:15.8291461Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T06:10:15.8293079Z Contents: write
+2026-12-18T06:10:15.8293500Z Metadata: read
+2026-12-18T06:10:15.8294031Z ##[endgroup]
+2026-12-18T06:10:15.8295671Z Secret source: Actions
+2026-12-18T06:10:15.8296346Z Cache mode: write
+2026-12-18T06:10:15.8296861Z Prepare workflow directory
+2026-12-18T06:10:15.8568053Z Prepare all required actions
+2026-12-18T06:10:15.8622998Z Getting action download info
+2026-12-18T06:10:16.2369689Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-18T06:10:16.3776444Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-18T06:10:16.7945552Z Download action repository 'gradle/actions@v3' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-12-18T06:10:17.6229251Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-18T06:10:17.7810381Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-18T06:10:17.9248731Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-18T06:10:18.1461733Z Complete job name: build
+2026-12-18T06:10:18.2158241Z ##[group]Run actions/checkout@v4
+2026-12-18T06:10:18.2158605Z with:
+2026-12-18T06:10:18.2158986Z   repository: infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:10:18.2160864Z   token: ***
+2026-12-18T06:10:18.2161049Z   ssh-strict: true
+2026-12-18T06:10:18.2161226Z   ssh-user: git
+2026-12-18T06:10:18.2161422Z   persist-credentials: true
+2026-12-18T06:10:18.2161630Z   clean: true
+2026-12-18T06:10:18.2161828Z   sparse-checkout-cone-mode: true
+2026-12-18T06:10:18.2162053Z   fetch-depth: 1
+2026-12-18T06:10:18.2162229Z   fetch-tags: false
+2026-12-18T06:10:18.2162407Z   show-progress: true
+2026-12-18T06:10:18.2162804Z   lfs: false
+2026-12-18T06:10:18.2162977Z   submodules: false
+2026-12-18T06:10:18.2163160Z   set-safe-directory: true
+2026-12-18T06:10:18.2163367Z   allow-unsafe-pr-checkout: false
+2026-12-18T06:10:18.2163673Z ##[endgroup]
+2026-12-18T06:10:18.3023866Z Syncing repository: infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:10:18.3025462Z ##[group]Getting Git version info
+2026-12-18T06:10:18.3026267Z Working directory is '/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-18T06:10:18.3027081Z [command]/usr/bin/git version
+2026-12-18T06:10:18.3027287Z git version 2.56.1
+2026-12-18T06:10:18.3027988Z ##[endgroup]
+2026-12-18T06:10:18.3031040Z Temporarily overriding HOME='/home/runner/work/_temp/2e140882-4bec-4a9b-a1b7-7fc45544db05' before making global git config changes
+2026-12-18T06:10:18.3032181Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T06:10:18.3033308Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:10:18.3063835Z Deleting the contents of '/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-18T06:10:18.3065275Z ##[group]Initializing the repository
+2026-12-18T06:10:18.3069769Z [command]/usr/bin/git init /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:10:18.3180800Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T06:10:18.3187310Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T06:10:18.3188235Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T06:10:18.3189103Z hint: call:
+2026-12-18T06:10:18.3189475Z hint:
+2026-12-18T06:10:18.3189857Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T06:10:18.3190251Z hint:
+2026-12-18T06:10:18.3190600Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T06:10:18.3190970Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T06:10:18.3191410Z hint:
+2026-12-18T06:10:18.3191688Z hint: 	git branch -m <name>
+2026-12-18T06:10:18.3191980Z hint:
+2026-12-18T06:10:18.3192411Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T06:10:18.3194093Z Initialized empty Git repository in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/.git/
+2026-12-18T06:10:18.3204857Z [command]/usr/bin/git remote add origin https://github.com/infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:10:18.3264675Z ##[endgroup]
+2026-12-18T06:10:18.3265184Z ##[group]Disabling automatic garbage collection
+2026-12-18T06:10:18.3268359Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T06:10:18.3305973Z ##[endgroup]
+2026-12-18T06:10:18.3306433Z ##[group]Setting up auth
+2026-12-18T06:10:18.3313830Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T06:10:18.3358565Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T06:10:18.3784470Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T06:10:18.3816201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T06:10:18.4067726Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T06:10:18.4098420Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T06:10:18.4352176Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T06:10:18.4392264Z ##[endgroup]
+2026-12-18T06:10:18.4393130Z ##[group]Fetching the repository
+2026-12-18T06:10:18.4399881Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b605ce83f7733dae9a2ce5631ca9b540acc67eda:refs/remotes/origin/main
+2026-12-18T06:10:19.0704197Z From https://github.com/infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:10:19.0705072Z  * [new ref]         b605ce83f7733dae9a2ce5631ca9b540acc67eda -> origin/main
+2026-12-18T06:10:19.0708825Z ##[endgroup]
+2026-12-18T06:10:19.0709339Z ##[group]Determining the checkout info
+2026-12-18T06:10:19.0711338Z ##[endgroup]
+2026-12-18T06:10:19.0717487Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T06:10:19.0768120Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T06:10:19.0797869Z ##[group]Checking out the ref
+2026-12-18T06:10:19.0800827Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-18T06:10:19.1044067Z Switched to a new branch 'main'
+2026-12-18T06:10:19.1050855Z branch 'main' set up to track 'origin/main'.
+2026-12-18T06:10:19.1055565Z ##[endgroup]
+2026-12-18T06:10:19.1098582Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T06:10:19.1121242Z b605ce83f7733dae9a2ce5631ca9b540acc67eda
+2026-12-18T06:10:19.1346273Z ##[group]Run actions/setup-java@v4
+2026-12-18T06:10:19.1346472Z with:
+2026-12-18T06:10:19.1346612Z   distribution: temurin
+2026-12-18T06:10:19.1346767Z   java-version: 17
+2026-12-18T06:10:19.1346909Z   java-package: jdk
+2026-12-18T06:10:19.1347051Z   check-latest: false
+2026-12-18T06:10:19.1347194Z   server-id: github
+2026-12-18T06:10:19.1347344Z   server-username: GITHUB_ACTOR
+2026-12-18T06:10:19.1347519Z   server-password: GITHUB_TOKEN
+2026-12-18T06:10:19.1347693Z   overwrite-settings: true
+2026-12-18T06:10:19.1347857Z   job-status: success
+2026-12-18T06:10:19.1349426Z   token: ***
+2026-12-18T06:10:19.1349561Z ##[endgroup]
+2026-12-18T06:10:19.2573931Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-18T06:10:19.2579588Z ##[group]Installed distributions
+2026-12-18T06:10:19.2600472Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-18T06:10:19.2600784Z Setting Java 17.0.21+2 as the default
+2026-12-18T06:10:19.2607458Z (node:2217) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:10:19.2608077Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:10:19.2610088Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-18T06:10:19.2675101Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-18T06:10:19.2675608Z 
+2026-12-18T06:10:19.2675728Z Java configuration:
+2026-12-18T06:10:19.2675960Z   Distribution: temurin
+2026-12-18T06:10:19.2676115Z   Version: 17.0.21+2
+2026-12-18T06:10:19.2676432Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.2676692Z 
+2026-12-18T06:10:19.2677161Z ##[endgroup]
+2026-12-18T06:10:19.2691828Z Creating settings.xml with server-id: github
+2026-12-18T06:10:19.2692188Z Writing to /home/runner/.m2/settings.xml
+2026-12-18T06:10:19.3007082Z ##[group]Run gradle/actions/setup-gradle@v3
+2026-12-18T06:10:19.3007445Z with:
+2026-12-18T06:10:19.3007652Z   cache-disabled: false
+2026-12-18T06:10:19.3007890Z   cache-read-only: false
+2026-12-18T06:10:19.3008133Z   cache-write-only: false
+2026-12-18T06:10:19.3008382Z   cache-overwrite-existing: false
+2026-12-18T06:10:19.3008703Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-18T06:10:19.3009031Z   gradle-home-cache-cleanup: false
+2026-12-18T06:10:19.3009300Z   add-job-summary: always
+2026-12-18T06:10:19.3009510Z   add-job-summary-as-pr-comment: never
+2026-12-18T06:10:19.3009696Z   dependency-graph: disabled
+2026-12-18T06:10:19.3009890Z   dependency-graph-continue-on-failure: true
+2026-12-18T06:10:19.3010087Z   build-scan-publish: false
+2026-12-18T06:10:19.3010257Z   validate-wrappers: false
+2026-12-18T06:10:19.3010419Z   generate-job-summary: true
+2026-12-18T06:10:19.3010598Z   gradle-home-cache-strict-match: false
+2026-12-18T06:10:19.3010837Z   workflow-job-context: null
+2026-12-18T06:10:19.3012417Z   github-token: ***
+2026-12-18T06:10:19.3012555Z env:
+2026-12-18T06:10:19.3013114Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.3013439Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.3013686Z ##[endgroup]
+2026-12-18T06:10:19.4348269Z (node:2230) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:10:19.4348824Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:10:19.6117930Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-18T06:10:19.6119701Z ##[group]Restore Gradle state from cache
+2026-12-18T06:10:19.7069271Z ##[warning]Failed to restore gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-b605ce83f7733dae9a2ce5631ca9b540acc67eda: Error: Cache service responded with 400
+2026-12-18T06:10:19.7140114Z Gradle User Home cache not found. Will initialize empty.
+2026-12-18T06:10:19.7140496Z ##[endgroup]
+2026-12-18T06:10:19.7388267Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-18T06:10:19.7388479Z with:
+2026-12-18T06:10:19.7388713Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-18T06:10:19.7388993Z   components: rustfmt,clippy
+2026-12-18T06:10:19.7389163Z   toolchain: stable
+2026-12-18T06:10:19.7389305Z env:
+2026-12-18T06:10:19.7389505Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7389824Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7390097Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:19.7390306Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:19.7390502Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:19.7390784Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:19.7391103Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:19.7391356Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:19.7391549Z ##[endgroup]
+2026-12-18T06:10:19.7440375Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-18T06:10:19.7481690Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-18T06:10:19.7481977Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-18T06:10:19.7482329Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-18T06:10:19.7482935Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-18T06:10:19.7483136Z [36;1m  exit 1[0m
+2026-12-18T06:10:19.7483362Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-18T06:10:19.7483634Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-18T06:10:19.7483990Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-18T06:10:19.7484331Z [36;1m  else[0m
+2026-12-18T06:10:19.7484604Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-18T06:10:19.7484901Z [36;1m  fi[0m
+2026-12-18T06:10:19.7485105Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-18T06:10:19.7485444Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-18T06:10:19.7485737Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-18T06:10:19.7486069Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-18T06:10:19.7486379Z [36;1melse[0m
+2026-12-18T06:10:19.7486518Z [36;1m  delimiter=EOF[0m
+2026-12-18T06:10:19.7486726Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-18T06:10:19.7487060Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-18T06:10:19.7487514Z [36;1mfi[0m
+2026-12-18T06:10:19.7524304Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:19.7524534Z env:
+2026-12-18T06:10:19.7524741Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7525056Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7525326Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:19.7525529Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:19.7525732Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:19.7526014Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:19.7526330Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:19.7526548Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:19.7526723Z   toolchain: stable
+2026-12-18T06:10:19.7526866Z ##[endgroup]
+2026-12-18T06:10:19.7625360Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=18]
+2026-12-18T06:10:19.7628875Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-18T06:10:19.7644879Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-18T06:10:19.7645202Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-18T06:10:19.7676548Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:19.7676775Z env:
+2026-12-18T06:10:19.7676980Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7677302Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7677577Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:19.7677784Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:19.7677983Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:19.7678274Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:19.7678654Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:19.7678876Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:19.7679054Z ##[endgroup]
+2026-12-18T06:10:19.7735177Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=10]
+2026-12-18T06:10:19.7736693Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-18T06:10:19.7752260Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-18T06:10:19.7752511Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-18T06:10:19.7753258Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-18T06:10:19.7753719Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-18T06:10:19.7753908Z [36;1mfi[0m
+2026-12-18T06:10:19.7783811Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:19.7784039Z env:
+2026-12-18T06:10:19.7784241Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7784556Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7784824Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:19.7785035Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:19.7785231Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:19.7785513Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:19.7785832Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:19.7786048Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:19.7786234Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:19.7786403Z ##[endgroup]
+2026-12-18T06:10:19.7838716Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=10]
+2026-12-18T06:10:19.7840269Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-18T06:10:19.7844328Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-18T06:10:19.7853011Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-18T06:10:19.7867560Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-18T06:10:19.7868002Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-18T06:10:19.7868286Z [36;1mflags=()[0m
+2026-12-18T06:10:19.7868477Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-18T06:10:19.7868750Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-18T06:10:19.7869079Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-18T06:10:19.7869497Z [36;1mlog=$(mktemp)[0m
+2026-12-18T06:10:19.7869664Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-18T06:10:19.7869839Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-18T06:10:19.7870210Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-18T06:10:19.7870572Z [36;1m    break[0m
+2026-12-18T06:10:19.7870714Z [36;1m  else[0m
+2026-12-18T06:10:19.7870850Z [36;1m    status=$?[0m
+2026-12-18T06:10:19.7870997Z [36;1m  fi[0m
+2026-12-18T06:10:19.7871196Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-18T06:10:19.7871561Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-18T06:10:19.7871857Z [36;1m    exit "$status"[0m
+2026-12-18T06:10:19.7872011Z [36;1m  fi[0m
+2026-12-18T06:10:19.7872245Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-18T06:10:19.7872516Z [36;1m  sleep 30[0m
+2026-12-18T06:10:19.7872852Z [36;1mdone[0m
+2026-12-18T06:10:19.7903232Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:19.7917202Z env:
+2026-12-18T06:10:19.7917436Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7917758Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:19.7918035Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:19.7918246Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:19.7918446Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:19.7918730Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:19.7919053Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:19.7919274Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:19.7919466Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:19.7919635Z   toolchain: stable
+2026-12-18T06:10:19.7919883Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-18T06:10:19.7920165Z   components: rustfmt,clippy
+2026-12-18T06:10:19.7920340Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-18T06:10:19.7920509Z ##[endgroup]
+2026-12-18T06:10:21.5284842Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-18T06:10:21.8190854Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-18T06:10:21.8324700Z info: component clippy is up to date
+2026-12-18T06:10:21.8325010Z info: component rustfmt is up to date
+2026-12-18T06:10:21.8328033Z info: downloading 3 components
+2026-12-18T06:10:27.2877654Z 
+2026-12-18T06:10:27.2954979Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-18T06:10:27.2955453Z 
+2026-12-18T06:10:27.3172168Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=7531]
+2026-12-18T06:10:27.3180252Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-18T06:10:27.3195639Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-18T06:10:27.3195937Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-18T06:10:27.3229360Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.3229587Z env:
+2026-12-18T06:10:27.3229793Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.3230117Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.3230380Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.3230579Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.3230771Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.3231048Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.3231370Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.3231740Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.3231941Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.3232107Z   toolchain: stable
+2026-12-18T06:10:27.3232263Z ##[endgroup]
+2026-12-18T06:10:27.3325149Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-18T06:10:27.3331885Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-18T06:10:27.3332171Z 
+2026-12-18T06:10:27.3412862Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-18T06:10:27.3413270Z 
+2026-12-18T06:10:27.3430120Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=24]
+2026-12-18T06:10:27.3434052Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-18T06:10:27.3448193Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-18T06:10:27.3448771Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-18T06:10:27.3449248Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-18T06:10:27.3449578Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-18T06:10:27.3482075Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.3482292Z env:
+2026-12-18T06:10:27.3482499Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.3482987Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.3483315Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.3483521Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.3483709Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.3483992Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.3484309Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.3484522Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.3484705Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.3484869Z   toolchain: stable
+2026-12-18T06:10:27.3485012Z ##[endgroup]
+2026-12-18T06:10:27.3983639Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=54]
+2026-12-18T06:10:27.3985973Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-18T06:10:27.4002079Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-18T06:10:27.4002365Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-18T06:10:27.4002944Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-18T06:10:27.4003207Z [36;1mfi[0m
+2026-12-18T06:10:27.4036918Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.4037139Z env:
+2026-12-18T06:10:27.4037357Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4037848Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4038119Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.4038329Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.4038525Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.4038808Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.4039124Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.4039340Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.4039530Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.4039701Z ##[endgroup]
+2026-12-18T06:10:27.4093869Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=10]
+2026-12-18T06:10:27.4095744Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-18T06:10:27.4109111Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-18T06:10:27.4109363Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-18T06:10:27.4109592Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-18T06:10:27.4109787Z [36;1mfi[0m
+2026-12-18T06:10:27.4138834Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.4139045Z env:
+2026-12-18T06:10:27.4139245Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4139555Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4139820Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.4140023Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.4140223Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.4140510Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.4140835Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.4141055Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.4141240Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.4141410Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:27.4141554Z ##[endgroup]
+2026-12-18T06:10:27.4192556Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=9]
+2026-12-18T06:10:27.4195164Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-18T06:10:27.4208742Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-18T06:10:27.4209084Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-18T06:10:27.4209532Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-18T06:10:27.4210005Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-18T06:10:27.4210394Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-18T06:10:27.4210748Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-18T06:10:27.4211078Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-18T06:10:27.4211445Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-18T06:10:27.4211776Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-18T06:10:27.4212005Z [36;1m  fi[0m
+2026-12-18T06:10:27.4212138Z [36;1mfi[0m
+2026-12-18T06:10:27.4240906Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.4241162Z env:
+2026-12-18T06:10:27.4241362Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4241674Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4241953Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.4242292Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.4242492Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.4242940Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.4243259Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.4243482Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.4243674Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.4243846Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:27.4244005Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:27.4244162Z   toolchain: stable
+2026-12-18T06:10:27.4244307Z ##[endgroup]
+2026-12-18T06:10:27.4534122Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=33]
+2026-12-18T06:10:27.4537815Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-18T06:10:27.4552488Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-18T06:10:27.4553175Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-18T06:10:27.4553580Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-18T06:10:27.4553892Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-18T06:10:27.4554104Z [36;1mfi[0m
+2026-12-18T06:10:27.4588240Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.4588465Z env:
+2026-12-18T06:10:27.4588669Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4588979Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4589255Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.4589461Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.4589663Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.4589953Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.4590268Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.4590491Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.4590677Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.4590843Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:27.4590997Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:27.4591157Z   toolchain: stable
+2026-12-18T06:10:27.4591302Z ##[endgroup]
+2026-12-18T06:10:27.4767749Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=22]
+2026-12-18T06:10:27.4771758Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-18T06:10:27.4786095Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-18T06:10:27.4786521Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-18T06:10:27.4819022Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T06:10:27.4819253Z env:
+2026-12-18T06:10:27.4819457Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4819774Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.4820041Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.4820252Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.4820451Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.4820731Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.4821048Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.4821266Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.4821453Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.4821621Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:27.4821772Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:27.4821925Z   toolchain: stable
+2026-12-18T06:10:27.4822085Z ##[endgroup]
+2026-12-18T06:10:27.4974377Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-18T06:10:27.4974746Z binary: rustc
+2026-12-18T06:10:27.4974993Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-18T06:10:27.4975350Z commit-date: 2026-11-25
+2026-12-18T06:10:27.4975816Z host: x86_64-unknown-linux-gnu
+2026-12-18T06:10:27.4976079Z release: 1.100.1
+2026-12-18T06:10:27.4976501Z LLVM version: 23.1.5
+2026-12-18T06:10:27.4996185Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=22]
+2026-12-18T06:10:27.5619920Z ##[group]Run actions/cache@v4
+2026-12-18T06:10:27.5620132Z with:
+2026-12-18T06:10:27.5620399Z   path: ~/.cargo/bin
+~/.cargo/registry/index
+~/.cargo/registry/cache
+~/.cargo/git/db
+rust/target
+
+2026-12-18T06:10:27.5620825Z   key: rust-android-Linux-b428b53af3afd29cab46ccee0d411e79df0d34e0fab2e7afaf051ee91ae49f1a
+2026-12-18T06:10:27.5621148Z   restore-keys: rust-android-Linux-
+
+2026-12-18T06:10:27.5621335Z   enableCrossOsArchive: false
+2026-12-18T06:10:27.5621520Z   fail-on-cache-miss: false
+2026-12-18T06:10:27.5621677Z   lookup-only: false
+2026-12-18T06:10:27.5621820Z   save-always: false
+2026-12-18T06:10:27.5621961Z env:
+2026-12-18T06:10:27.5622158Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.5622475Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.5623015Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.5623222Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.5623460Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.5623742Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.5624054Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.5624269Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.5624452Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.5624618Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:27.5624767Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:27.5624924Z ##[endgroup]
+2026-12-18T06:10:27.6425101Z (node:2389) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:10:27.6518087Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:10:27.7694569Z Cache not found for input keys: rust-android-Linux-b428b53af3afd29cab46ccee0d411e79df0d34e0fab2e7afaf051ee91ae49f1a, rust-android-Linux-
+2026-12-18T06:10:27.7791452Z ##[group]Run if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
+2026-12-18T06:10:27.7791831Z [36;1mif [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then[0m
+2026-12-18T06:10:27.7792160Z [36;1m  NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)[0m
+2026-12-18T06:10:27.7792432Z [36;1m  if [ -z "${NDK_DIR}" ]; then[0m
+2026-12-18T06:10:27.7793034Z [36;1m    yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null[0m
+2026-12-18T06:10:27.7793358Z [36;1m    NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"[0m
+2026-12-18T06:10:27.7793554Z [36;1m  fi[0m
+2026-12-18T06:10:27.7793738Z [36;1m  echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"[0m
+2026-12-18T06:10:27.7793938Z [36;1mfi[0m
+2026-12-18T06:10:27.7794109Z [36;1mif ! command -v cargo-ndk >/dev/null 2>&1; then[0m
+2026-12-18T06:10:27.7794350Z [36;1m  cargo install cargo-ndk --version 3.5.4 --locked[0m
+2026-12-18T06:10:27.7794586Z [36;1mfi[0m
+2026-12-18T06:10:27.7829163Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:27.7829396Z env:
+2026-12-18T06:10:27.7829602Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.7829915Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:27.7830186Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:27.7830395Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:27.7830591Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:27.7831027Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:27.7831341Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:27.7831558Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:27.7831744Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:27.7831913Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:27.7832064Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:27.7832224Z ##[endgroup]
+2026-12-18T06:10:28.4715553Z [1m[92m    Updating[0m crates.io index
+2026-12-18T06:10:28.6726298Z [1m[92m Downloading[0m crates ...
+2026-12-18T06:10:28.7800300Z [1m[92m  Downloaded[0m cargo-ndk v3.5.4
+2026-12-18T06:10:28.8899154Z [1m[92m  Installing[0m cargo-ndk v3.5.4
+2026-12-18T06:10:28.8954394Z [1m[92m    Updating[0m crates.io index
+2026-12-18T06:10:29.4151730Z [1m[92m    Updating[0m crates.io index
+2026-12-18T06:10:29.4854651Z [1m[92m Downloading[0m crates ...
+2026-12-18T06:10:29.5067517Z [1m[92m  Downloaded[0m anyhow v1.0.75
+2026-12-18T06:10:29.5103393Z [1m[92m  Downloaded[0m bitflags v2.4.1
+2026-12-18T06:10:29.5123570Z [1m[92m  Downloaded[0m cargo-platform v0.1.5
+2026-12-18T06:10:29.5157632Z [1m[92m  Downloaded[0m camino v1.1.6
+2026-12-18T06:10:29.5171624Z [1m[92m  Downloaded[0m cargo_metadata v0.18.1
+2026-12-18T06:10:29.5185661Z [1m[92m  Downloaded[0m pathos v0.3.0
+2026-12-18T06:10:29.5206135Z [1m[92m  Downloaded[0m itoa v1.0.9
+2026-12-18T06:10:29.5215873Z [1m[92m  Downloaded[0m version_check v0.9.4
+2026-12-18T06:10:29.5224962Z [1m[92m  Downloaded[0m toml_datetime v0.6.5
+2026-12-18T06:10:29.5231333Z [1m[92m  Downloaded[0m thiserror-impl v1.0.50
+2026-12-18T06:10:29.5242064Z [1m[92m  Downloaded[0m serde_spanned v0.6.4
+2026-12-18T06:10:29.5254941Z [1m[92m  Downloaded[0m semver v1.0.20
+2026-12-18T06:10:29.5273867Z [1m[92m  Downloaded[0m gumdrop_derive v0.8.1
+2026-12-18T06:10:29.5290673Z [1m[92m  Downloaded[0m os_str_bytes v2.4.0
+2026-12-18T06:10:29.5308195Z [1m[92m  Downloaded[0m equivalent v1.0.1
+2026-12-18T06:10:29.5314193Z [1m[92m  Downloaded[0m utf8-decode v1.0.1
+2026-12-18T06:10:29.5321770Z [1m[92m  Downloaded[0m percent-encoding v2.3.1
+2026-12-18T06:10:29.5328432Z [1m[92m  Downloaded[0m is-terminal v0.4.9
+2026-12-18T06:10:29.5335976Z [1m[92m  Downloaded[0m eieio v1.0.0
+2026-12-18T06:10:29.5344342Z [1m[92m  Downloaded[0m pct-str v1.2.0
+2026-12-18T06:10:29.5355862Z [1m[92m  Downloaded[0m quote v1.0.36
+2026-12-18T06:10:29.5379287Z [1m[92m  Downloaded[0m errno v0.3.8
+2026-12-18T06:10:29.5392325Z [1m[92m  Downloaded[0m gumdrop v0.8.1
+2026-12-18T06:10:29.5406366Z [1m[92m  Downloaded[0m dunce v1.0.4
+2026-12-18T06:10:29.5419680Z [1m[92m  Downloaded[0m once_cell v1.19.0
+2026-12-18T06:10:29.5445039Z [1m[92m  Downloaded[0m termcolor v1.4.0
+2026-12-18T06:10:29.5454354Z [1m[92m  Downloaded[0m unicode-ident v1.0.12
+2026-12-18T06:10:29.5486346Z [1m[92m  Downloaded[0m proc-macro2 v1.0.79
+2026-12-18T06:10:29.5526014Z [1m[92m  Downloaded[0m ryu v1.0.15
+2026-12-18T06:10:29.5554694Z [1m[92m  Downloaded[0m smallvec v1.11.2
+2026-12-18T06:10:29.5569918Z [1m[92m  Downloaded[0m thiserror v1.0.50
+2026-12-18T06:10:29.5608725Z [1m[92m  Downloaded[0m iref v1.4.3
+2026-12-18T06:10:29.5627333Z [1m[92m  Downloaded[0m log v0.4.20
+2026-12-18T06:10:29.5643209Z [1m[92m  Downloaded[0m toml v0.8.8
+2026-12-18T06:10:29.5666680Z [1m[92m  Downloaded[0m serde_derive v1.0.197
+2026-12-18T06:10:29.5684884Z [1m[92m  Downloaded[0m indexmap v2.1.0
+2026-12-18T06:10:29.5712432Z [1m[92m  Downloaded[0m memchr v2.6.4
+2026-12-18T06:10:29.5756890Z [1m[92m  Downloaded[0m serde v1.0.197
+2026-12-18T06:10:29.5780136Z [1m[92m  Downloaded[0m toml_edit v0.21.0
+2026-12-18T06:10:29.5984033Z [1m[92m  Downloaded[0m winnow v0.5.26
+2026-12-18T06:10:29.6047030Z [1m[92m  Downloaded[0m hashbrown v0.14.3
+2026-12-18T06:10:29.6084795Z [1m[92m  Downloaded[0m serde_json v1.0.115
+2026-12-18T06:10:29.6142972Z [1m[92m  Downloaded[0m syn v2.0.58
+2026-12-18T06:10:29.6309730Z [1m[92m  Downloaded[0m syn v1.0.109
+2026-12-18T06:10:29.6386297Z [1m[92m  Downloaded[0m rustix v0.38.27
+2026-12-18T06:10:29.6594587Z [1m[92m  Downloaded[0m libc v0.2.150
+2026-12-18T06:10:29.6815283Z [1m[92m  Downloaded[0m linux-raw-sys v0.4.12
+2026-12-18T06:10:29.7396406Z [1m[92m   Compiling[0m proc-macro2 v1.0.79
+2026-12-18T06:10:29.7396907Z [1m[92m   Compiling[0m unicode-ident v1.0.12
+2026-12-18T06:10:29.7397311Z [1m[92m   Compiling[0m serde v1.0.197
+2026-12-18T06:10:29.7397642Z [1m[92m   Compiling[0m thiserror v1.0.50
+2026-12-18T06:10:32.3700669Z [1m[92m   Compiling[0m syn v1.0.109
+2026-12-18T06:10:34.0254263Z [1m[92m   Compiling[0m hashbrown v0.14.3
+2026-12-18T06:10:34.0286530Z [1m[92m   Compiling[0m semver v1.0.20
+2026-12-18T06:10:34.1055967Z [1m[92m   Compiling[0m rustix v0.38.27
+2026-12-18T06:10:34.2316550Z [1m[92m   Compiling[0m utf8-decode v1.0.1
+2026-12-18T06:10:34.2553054Z [1m[92m   Compiling[0m equivalent v1.0.1
+2026-12-18T06:10:34.3537515Z [1m[92m   Compiling[0m libc v0.2.150
+2026-12-18T06:10:34.3557329Z [1m[92m   Compiling[0m serde_json v1.0.115
+2026-12-18T06:10:34.4249659Z [1m[92m   Compiling[0m camino v1.1.6
+2026-12-18T06:10:34.5412542Z [1m[92m   Compiling[0m pct-str v1.2.0
+2026-12-18T06:10:34.6014302Z [1m[92m   Compiling[0m quote v1.0.36
+2026-12-18T06:10:34.7282014Z [1m[92m   Compiling[0m syn v2.0.58
+2026-12-18T06:10:34.7316435Z [1m[92m   Compiling[0m indexmap v2.1.0
+2026-12-18T06:10:35.1936197Z [1m[92m   Compiling[0m winnow v0.5.26
+2026-12-18T06:10:35.2033332Z [1m[92m   Compiling[0m anyhow v1.0.75
+2026-12-18T06:10:35.3194224Z [1m[92m   Compiling[0m linux-raw-sys v0.4.12
+2026-12-18T06:10:35.5774294Z [1m[92m   Compiling[0m smallvec v1.11.2
+2026-12-18T06:10:35.7398463Z [1m[92m   Compiling[0m itoa v1.0.9
+2026-12-18T06:10:35.8183471Z [1m[92m   Compiling[0m ryu v1.0.15
+2026-12-18T06:10:36.0303372Z [1m[92m   Compiling[0m bitflags v2.4.1
+2026-12-18T06:10:36.3144473Z [1m[92m   Compiling[0m serde_derive v1.0.197
+2026-12-18T06:10:36.3444153Z [1m[92m   Compiling[0m thiserror-impl v1.0.50
+2026-12-18T06:10:36.8114164Z [1m[92m   Compiling[0m gumdrop_derive v0.8.1
+2026-12-18T06:10:37.1245033Z [1m[92m   Compiling[0m iref v1.4.3
+2026-12-18T06:10:37.6172197Z [1m[92m   Compiling[0m os_str_bytes v2.4.0
+2026-12-18T06:10:37.6850655Z [1m[92m   Compiling[0m log v0.4.20
+2026-12-18T06:10:37.8545998Z [1m[92m   Compiling[0m percent-encoding v2.3.1
+2026-12-18T06:10:37.8984796Z [1m[92m   Compiling[0m once_cell v1.19.0
+2026-12-18T06:10:37.9504310Z [1m[92m   Compiling[0m eieio v1.0.0
+2026-12-18T06:10:38.0174491Z [1m[92m   Compiling[0m pathos v0.3.0
+2026-12-18T06:10:38.0457121Z [1m[92m   Compiling[0m is-terminal v0.4.9
+2026-12-18T06:10:38.0827625Z [1m[92m   Compiling[0m gumdrop v0.8.1
+2026-12-18T06:10:38.2080548Z [1m[92m   Compiling[0m version_check v0.9.4
+2026-12-18T06:10:38.3262410Z [1m[92m   Compiling[0m termcolor v1.4.0
+2026-12-18T06:10:38.5800141Z [1m[92m   Compiling[0m dunce v1.0.4
+2026-12-18T06:10:39.8743428Z [1m[92m   Compiling[0m serde_spanned v0.6.4
+2026-12-18T06:10:39.8745653Z [1m[92m   Compiling[0m toml_datetime v0.6.5
+2026-12-18T06:10:40.0163632Z [1m[92m   Compiling[0m toml_edit v0.21.0
+2026-12-18T06:10:40.4794286Z [1m[92m   Compiling[0m cargo-platform v0.1.5
+2026-12-18T06:10:40.7228231Z [1m[92m   Compiling[0m cargo_metadata v0.18.1
+2026-12-18T06:10:41.4858676Z [1m[92m   Compiling[0m toml v0.8.8
+2026-12-18T06:10:43.0545141Z [1m[92m   Compiling[0m cargo-ndk v3.5.4
+2026-12-18T06:10:46.0056618Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 17.91s
+2026-12-18T06:10:46.0098515Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk
+2026-12-18T06:10:46.0098983Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk-env
+2026-12-18T06:10:46.0319505Z [1m[92m   Installed[0m package `cargo-ndk v3.5.4` (executables `cargo-ndk`, `cargo-ndk-env`)
+2026-12-18T06:10:46.0699719Z ##[group]Run actions/cache@v4
+2026-12-18T06:10:46.0699892Z with:
+2026-12-18T06:10:46.0700207Z   path: ~/.android/debug.keystore
+2026-12-18T06:10:46.0700390Z   key: android-debug-keystore-v1
+2026-12-18T06:10:46.0700564Z   enableCrossOsArchive: false
+2026-12-18T06:10:46.0700733Z   fail-on-cache-miss: false
+2026-12-18T06:10:46.0700901Z   lookup-only: false
+2026-12-18T06:10:46.0701044Z   save-always: false
+2026-12-18T06:10:46.0701182Z env:
+2026-12-18T06:10:46.0701381Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:46.0701700Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:46.0701969Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:46.0702174Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:46.0702370Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:46.0702868Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:46.0703218Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:46.0703453Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:46.0703638Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:46.0703805Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:46.0703955Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:46.0704111Z ##[endgroup]
+2026-12-18T06:10:46.1465618Z (node:3237) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:10:46.1466093Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:10:46.2916909Z Cache not found for input keys: android-debug-keystore-v1
+2026-12-18T06:10:46.2995128Z ##[group]Run chmod +x gradlew rust/build_android.sh
+2026-12-18T06:10:46.2995392Z [36;1mchmod +x gradlew rust/build_android.sh[0m
+2026-12-18T06:10:46.3029515Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:46.3029680Z env:
+2026-12-18T06:10:46.3029882Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:46.3030194Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:46.3030480Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:46.3030690Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:46.3030887Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:46.3031167Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:46.3031479Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:46.3031696Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:46.3031883Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:46.3032078Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:46.3032226Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:46.3032382Z ##[endgroup]
+2026-12-18T06:10:46.3151655Z ##[group]Run mkdir -p app/src/main/assets/databases
+2026-12-18T06:10:46.3152049Z [36;1mmkdir -p app/src/main/assets/databases[0m
+2026-12-18T06:10:46.3152392Z [36;1mgh release download v1 \[0m
+2026-12-18T06:10:46.3153138Z [36;1m  --repo "infinitydattaashim1210958-coder/-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w" \[0m
+2026-12-18T06:10:46.3153772Z [36;1m  --pattern "core.db.gz" --pattern "ramayana_core.db.gz" \[0m
+2026-12-18T06:10:46.3154149Z [36;1m  --clobber --dir app/src/main/assets/databases[0m
+2026-12-18T06:10:46.3154471Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-18T06:10:46.3186001Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:46.3186171Z env:
+2026-12-18T06:10:46.3186368Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:46.3186674Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:46.3186967Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:46.3187169Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:46.3187359Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:46.3200073Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:46.3200796Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:46.3201124Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:46.3201363Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:46.3201528Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:46.3201679Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:46.3203674Z   GH_TOKEN: ***
+2026-12-18T06:10:46.3203817Z ##[endgroup]
+2026-12-18T06:10:47.1344841Z total 11M
+2026-12-18T06:10:47.1345334Z -rw-r--r-- 1 runner runner 7.9M Dec 18 06:10 core.db.gz
+2026-12-18T06:10:47.1345814Z -rw-r--r-- 1 runner runner 2.6M Dec 18 06:10 ramayana_core.db.gz
+2026-12-18T06:10:47.1382369Z ##[group]Run echo "=== Decompressing .db.gz assets ==="
+2026-12-18T06:10:47.1382850Z [36;1mecho "=== Decompressing .db.gz assets ==="[0m
+2026-12-18T06:10:47.1383061Z [36;1mcd app/src/main/assets/databases[0m
+2026-12-18T06:10:47.1383267Z [36;1mgunzip -k -f core.db.gz[0m
+2026-12-18T06:10:47.1383469Z [36;1mgunzip -k -f ramayana_core.db.gz[0m
+2026-12-18T06:10:47.1383682Z [36;1mrm -f core.db.gz ramayana_core.db.gz[0m
+2026-12-18T06:10:47.1383874Z [36;1mls -lh[0m
+2026-12-18T06:10:47.1384012Z [36;1mtest -f core.db[0m
+2026-12-18T06:10:47.1384179Z [36;1mtest -f ramayana_core.db[0m
+2026-12-18T06:10:47.1384361Z [36;1mecho "Decompression successful"[0m
+2026-12-18T06:10:47.1418446Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:47.1418609Z env:
+2026-12-18T06:10:47.1418810Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.1419130Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.1419437Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:47.1419649Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:47.1419839Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:47.1420119Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:47.1420431Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:47.1420660Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:47.1420845Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:47.1421010Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:47.1421163Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:47.1421318Z ##[endgroup]
+2026-12-18T06:10:47.1474095Z === Decompressing .db.gz assets ===
+2026-12-18T06:10:47.2684883Z total 40M
+2026-12-18T06:10:47.2685145Z -rw-r--r-- 1 runner runner  32M Dec 18 06:10 core.db
+2026-12-18T06:10:47.2685434Z -rw-r--r-- 1 runner runner 7.7M Dec 18 06:10 ramayana_core.db
+2026-12-18T06:10:47.2689254Z Decompression successful
+2026-12-18T06:10:47.2716113Z ##[group]Run echo "=== Asset check ==="
+2026-12-18T06:10:47.2716336Z [36;1mecho "=== Asset check ==="[0m
+2026-12-18T06:10:47.2716528Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-18T06:10:47.2716748Z [36;1mtest -f app/src/main/assets/databases/core.db[0m
+2026-12-18T06:10:47.2716994Z [36;1mtest -f app/src/main/assets/databases/ramayana_core.db[0m
+2026-12-18T06:10:47.2717232Z [36;1mecho "Assets present"[0m
+2026-12-18T06:10:47.2750434Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:47.2750591Z env:
+2026-12-18T06:10:47.2750791Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.2751099Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.2751365Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:47.2751566Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:47.2751754Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:47.2752062Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:47.2752367Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:47.2753006Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:47.2753185Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:47.2753348Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:47.2753492Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:47.2753804Z ##[endgroup]
+2026-12-18T06:10:47.2802856Z === Asset check ===
+2026-12-18T06:10:47.2834276Z total 40M
+2026-12-18T06:10:47.2834548Z -rw-r--r-- 1 runner runner  32M Dec 18 06:10 core.db
+2026-12-18T06:10:47.2834810Z -rw-r--r-- 1 runner runner 7.7M Dec 18 06:10 ramayana_core.db
+2026-12-18T06:10:47.2839346Z Assets present
+2026-12-18T06:10:47.2868994Z ##[group]Run ./rust/build_android.sh
+2026-12-18T06:10:47.2869331Z [36;1m./rust/build_android.sh[0m
+2026-12-18T06:10:47.2907523Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:10:47.2907698Z env:
+2026-12-18T06:10:47.2907908Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.2908228Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T06:10:47.2908497Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T06:10:47.2908711Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T06:10:47.2908907Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T06:10:47.2909193Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T06:10:47.2909517Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T06:10:47.2909731Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T06:10:47.2909914Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T06:10:47.2910113Z   CARGO_INCREMENTAL: 0
+2026-12-18T06:10:47.2910263Z   CARGO_TERM_COLOR: always
+2026-12-18T06:10:47.2910445Z   SWADHYAY_ANDROID_ABIS: arm64-v8a armeabi-v7a x86_64
+2026-12-18T06:10:47.2910643Z ##[endgroup]
+2026-12-18T06:10:47.3025730Z === 1. Cargo fmt, clippy, and unit tests ===
+2026-12-18T06:10:48.2526210Z [1m[92m    Updating[0m crates.io index
+2026-12-18T06:10:48.6211994Z [1m[92m     Locking[0m 124 packages to highest compatible versions
+2026-12-18T06:10:48.6264760Z [1m[92m      Adding[0m fancy-regex v0.14.0 [1m[33m(available: v0.21.0)[0m
+2026-12-18T06:10:48.6266731Z [1m[92m      Adding[0m generic-array v0.14.7 [1m[33m(available: v0.14.9)[0m
+2026-12-18T06:10:48.6310953Z [1m[92m      Adding[0m rusqlite v0.32.1 [1m[33m(available: v0.44.0)[0m
+2026-12-18T06:10:48.6330509Z [1m[92m      Adding[0m sha2 v0.10.9 [1m[33m(available: v0.11.3)[0m
+2026-12-18T06:10:48.6391386Z [1m[92m      Adding[0m uniffi v0.28.3 [1m[33m(available: v0.33.0)[0m
+2026-12-18T06:10:48.6480404Z [1m[92m Downloading[0m crates ...
+2026-12-18T06:10:48.7567019Z [1m[92m  Downloaded[0m anstyle v1.0.15
+2026-12-18T06:10:48.7612548Z [1m[92m  Downloaded[0m utf8parse v0.2.2
+2026-12-18T06:10:48.7697250Z [1m[92m  Downloaded[0m anstyle-parse v1.0.1
+2026-12-18T06:10:48.7746894Z [1m[92m  Downloaded[0m uniffi_testing v0.28.3
+2026-12-18T06:10:48.7753110Z [1m[92m  Downloaded[0m uniffi_meta v0.28.3
+2026-12-18T06:10:48.7761550Z [1m[92m  Downloaded[0m anstream v1.0.1
+2026-12-18T06:10:48.7779369Z [1m[92m  Downloaded[0m ahash v0.8.17
+2026-12-18T06:10:48.7806666Z [1m[92m  Downloaded[0m uniffi_udl v0.28.3
+2026-12-18T06:10:48.7845516Z [1m[92m  Downloaded[0m clap_derive v4.6.9
+2026-12-18T06:10:48.7878163Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-18T06:10:48.7889223Z [1m[92m  Downloaded[0m cfg-if v1.0.5
+2026-12-18T06:10:48.7900250Z [1m[92m  Downloaded[0m weedle2 v5.0.0
+2026-12-18T06:10:48.7915067Z [1m[92m  Downloaded[0m zmij v1.0.23
+2026-12-18T06:10:48.7929617Z [1m[92m  Downloaded[0m bit-set v0.8.0
+2026-12-18T06:10:48.7940300Z [1m[92m  Downloaded[0m colorchoice v1.0.6
+2026-12-18T06:10:48.7947528Z [1m[92m  Downloaded[0m equivalent v1.0.3
+2026-12-18T06:10:48.7955635Z [1m[92m  Downloaded[0m heck v0.5.0
+2026-12-18T06:10:48.7966139Z [1m[92m  Downloaded[0m vcpkg v0.2.15
+2026-12-18T06:10:48.8472092Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-18T06:10:48.8481347Z [1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+2026-12-18T06:10:48.8490050Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-18T06:10:48.8497411Z [1m[92m  Downloaded[0m zerocopy v0.8.66
+2026-12-18T06:10:48.8738880Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-18T06:10:48.8750986Z [1m[92m  Downloaded[0m itoa v1.0.19
+2026-12-18T06:10:48.8761682Z [1m[92m  Downloaded[0m askama_escape v0.10.3
+2026-12-18T06:10:48.8768870Z [1m[92m  Downloaded[0m cargo-platform v0.1.9
+2026-12-18T06:10:48.8778364Z [1m[92m  Downloaded[0m plain v0.2.3
+2026-12-18T06:10:48.8787420Z [1m[92m  Downloaded[0m clap_lex v1.1.2
+2026-12-18T06:10:48.8795270Z [1m[92m  Downloaded[0m anstyle-query v1.1.6
+2026-12-18T06:10:48.8804331Z [1m[92m  Downloaded[0m fallible-streaming-iterator v0.1.9
+2026-12-18T06:10:48.8811283Z [1m[92m  Downloaded[0m scroll_derive v0.12.1
+2026-12-18T06:10:48.8817173Z [1m[92m  Downloaded[0m uniffi v0.28.3
+2026-12-18T06:10:48.8827861Z [1m[92m  Downloaded[0m siphasher v0.3.11
+2026-12-18T06:10:48.8837725Z [1m[92m  Downloaded[0m hex v0.4.3
+2026-12-18T06:10:48.8849970Z [1m[92m  Downloaded[0m uniffi_checksum_derive v0.28.3
+2026-12-18T06:10:48.8855020Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-18T06:10:48.8865634Z [1m[92m  Downloaded[0m fs-err v2.11.0
+2026-12-18T06:10:48.8880549Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-18T06:10:48.8894901Z [1m[92m  Downloaded[0m fallible-iterator v0.3.0
+2026-12-18T06:10:48.8904523Z [1m[92m  Downloaded[0m strsim v0.11.1
+2026-12-18T06:10:48.8914559Z [1m[92m  Downloaded[0m bincode v1.3.3
+2026-12-18T06:10:48.8932058Z [1m[92m  Downloaded[0m cargo_metadata v0.15.4
+2026-12-18T06:10:48.8944764Z [1m[92m  Downloaded[0m foldhash v0.2.0
+2026-12-18T06:10:48.8954387Z [1m[92m  Downloaded[0m pkg-config v0.3.34
+2026-12-18T06:10:48.8966783Z [1m[92m  Downloaded[0m askama_parser v0.2.1
+2026-12-18T06:10:48.8977363Z [1m[92m  Downloaded[0m bit-vec v0.8.0
+2026-12-18T06:10:48.8990042Z [1m[92m  Downloaded[0m autocfg v1.5.2
+2026-12-18T06:10:48.9004716Z [1m[92m  Downloaded[0m hashlink v0.9.1
+2026-12-18T06:10:48.9018458Z [1m[92m  Downloaded[0m askama v0.12.1
+2026-12-18T06:10:48.9028524Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2026-12-18T06:10:48.9048400Z [1m[92m  Downloaded[0m mime v0.3.18
+2026-12-18T06:10:48.9060231Z [1m[92m  Downloaded[0m smawk v0.3.3
+2026-12-18T06:10:48.9073461Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-18T06:10:48.9084931Z [1m[92m  Downloaded[0m quote v1.0.47
+2026-12-18T06:10:48.9106286Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-18T06:10:48.9158056Z [1m[92m  Downloaded[0m askama_derive v0.12.5
+2026-12-18T06:10:48.9171773Z [1m[92m  Downloaded[0m glob v0.3.4
+2026-12-18T06:10:48.9185734Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-18T06:10:48.9195780Z [1m[92m  Downloaded[0m static_assertions v1.1.0
+2026-12-18T06:10:48.9206801Z [1m[92m  Downloaded[0m thiserror v1.0.69
+2026-12-18T06:10:48.9251097Z [1m[92m  Downloaded[0m unicase v2.10.0
+2026-12-18T06:10:48.9262145Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.18
+2026-12-18T06:10:48.9274927Z [1m[92m  Downloaded[0m paste v1.0.15
+2026-12-18T06:10:48.9299813Z [1m[92m  Downloaded[0m mime_guess v2.0.5
+2026-12-18T06:10:48.9313018Z [1m[92m  Downloaded[0m anyhow v1.0.105
+2026-12-18T06:10:48.9344696Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-18T06:10:48.9364397Z [1m[92m  Downloaded[0m smallvec v1.16.6
+2026-12-18T06:10:48.9375352Z [1m[92m  Downloaded[0m camino v1.2.6
+2026-12-18T06:10:48.9388391Z [1m[92m  Downloaded[0m scroll v0.12.0
+2026-12-18T06:10:48.9399588Z [1m[92m  Downloaded[0m uniffi_core v0.28.3
+2026-12-18T06:10:48.9416980Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-12-18T06:10:48.9452139Z [1m[92m  Downloaded[0m thiserror-impl v1.0.69
+2026-12-18T06:10:48.9462432Z [1m[92m  Downloaded[0m basic-toml v0.1.10
+2026-12-18T06:10:48.9549848Z [1m[92m  Downloaded[0m clap v4.6.10
+2026-12-18T06:10:48.9629899Z [1m[92m  Downloaded[0m toml v0.5.11
+2026-12-18T06:10:48.9647524Z [1m[92m  Downloaded[0m unicode-ident v1.0.27
+2026-12-18T06:10:48.9669552Z [1m[92m  Downloaded[0m log v0.4.35
+2026-12-18T06:10:48.9690377Z [1m[92m  Downloaded[0m uniffi_macros v0.28.3
+2026-12-18T06:10:48.9706959Z [1m[92m  Downloaded[0m serde_core v1.0.230
+2026-12-18T06:10:48.9728272Z [1m[92m  Downloaded[0m tinyvec v1.13.3
+2026-12-18T06:10:48.9755506Z [1m[92m  Downloaded[0m proc-macro2 v1.0.107
+2026-12-18T06:10:48.9778911Z [1m[92m  Downloaded[0m semver v1.0.28
+2026-12-18T06:10:48.9797442Z [1m[92m  Downloaded[0m aho-corasick v1.1.5
+2026-12-18T06:10:48.9840475Z [1m[92m  Downloaded[0m serde_derive v1.0.230
+2026-12-18T06:10:48.9864403Z [1m[92m  Downloaded[0m bytes v1.12.2
+2026-12-18T06:10:48.9893489Z [1m[92m  Downloaded[0m textwrap v0.16.4
+2026-12-18T06:10:48.9913867Z [1m[92m  Downloaded[0m fancy-regex v0.14.0
+2026-12-18T06:10:48.9941415Z [1m[92m  Downloaded[0m serde v1.0.230
+2026-12-18T06:10:48.9968795Z [1m[92m  Downloaded[0m minimal-lexical v0.2.1
+2026-12-18T06:10:49.0005191Z [1m[92m  Downloaded[0m memchr v2.8.4
+2026-12-18T06:10:49.0049165Z [1m[92m  Downloaded[0m typenum v1.20.1
+2026-12-18T06:10:49.0077715Z [1m[92m  Downloaded[0m indexmap v2.15.0
+2026-12-18T06:10:49.0112747Z [1m[92m  Downloaded[0m nom v7.1.3
+2026-12-18T06:10:49.0153903Z [1m[92m  Downloaded[0m unicode-normalization v0.1.26
+2026-12-18T06:10:49.0185838Z [1m[92m  Downloaded[0m hashbrown v0.14.5
+2026-12-18T06:10:49.0223940Z [1m[92m  Downloaded[0m uniffi_bindgen v0.28.3
+2026-12-18T06:10:49.0340525Z [1m[92m  Downloaded[0m cc v1.14.0
+2026-12-18T06:10:49.0375295Z [1m[92m  Downloaded[0m hashbrown v0.17.2
+2026-12-18T06:10:49.0419590Z [1m[92m  Downloaded[0m rusqlite v0.32.1
+2026-12-18T06:10:49.0468976Z [1m[92m  Downloaded[0m regex v1.13.2
+2026-12-18T06:10:49.0514253Z [1m[92m  Downloaded[0m serde_json v1.0.157
+2026-12-18T06:10:49.0573728Z [1m[92m  Downloaded[0m clap_builder v4.6.10
+2026-12-18T06:10:49.0624708Z [1m[92m  Downloaded[0m goblin v0.8.2
+2026-12-18T06:10:49.0670830Z [1m[92m  Downloaded[0m unicode-width v0.2.3
+2026-12-18T06:10:49.0709332Z [1m[92m  Downloaded[0m syn v2.0.119
+2026-12-18T06:10:49.0798332Z [1m[92m  Downloaded[0m syn v3.0.10
+2026-12-18T06:10:49.0885483Z [1m[92m  Downloaded[0m regex-syntax v0.8.12
+2026-12-18T06:10:49.0949329Z [1m[92m  Downloaded[0m regex-automata v0.4.19
+2026-12-18T06:10:49.1066585Z [1m[92m  Downloaded[0m libsqlite3-sys v0.30.1
+2026-12-18T06:10:49.2197432Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-12-18T06:10:49.2197924Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-18T06:10:49.2198289Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-18T06:10:49.2199001Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-18T06:10:49.2924333Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-18T06:10:49.4345481Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-18T06:10:49.4346752Z [1m[92m    Checking[0m memchr v2.8.4
+2026-12-18T06:10:49.5864263Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-18T06:10:49.7874426Z [1m[92m   Compiling[0m autocfg v1.5.2
+2026-12-18T06:10:50.0544346Z [1m[92m    Checking[0m once_cell v1.21.4
+2026-12-18T06:10:50.1184627Z [1m[92m   Compiling[0m syn v3.0.10
+2026-12-18T06:10:50.1554981Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-18T06:10:50.9836153Z [1m[92m   Compiling[0m fs-err v2.11.0
+2026-12-18T06:10:51.0840014Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-18T06:10:51.2724924Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-18T06:10:51.3877697Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-18T06:10:51.4494279Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-18T06:10:51.4884323Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-18T06:10:51.5838682Z [1m[92m    Checking[0m equivalent v1.0.3
+2026-12-18T06:10:51.6162023Z [1m[92m    Checking[0m hashbrown v0.17.2
+2026-12-18T06:10:51.6914490Z [1m[92m   Compiling[0m mime_guess v2.0.5
+2026-12-18T06:10:52.0364649Z [1m[92m    Checking[0m indexmap v2.15.0
+2026-12-18T06:10:52.4104306Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-18T06:10:52.5099867Z [1m[92m    Checking[0m itoa v1.0.19
+2026-12-18T06:10:52.5203850Z [1m[92m   Compiling[0m minimal-lexical v0.2.1
+2026-12-18T06:10:52.6554109Z [1m[92m    Checking[0m foldhash v0.2.0
+2026-12-18T06:10:52.7208508Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-18T06:10:52.8154433Z [1m[92m   Compiling[0m serde_derive v1.0.230
+2026-12-18T06:10:52.9413466Z [1m[92m   Compiling[0m nom v7.1.3
+2026-12-18T06:10:53.0154188Z [1m[92m   Compiling[0m uniffi_checksum_derive v0.28.3
+2026-12-18T06:10:53.0272025Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-18T06:10:53.8450966Z [1m[92m    Checking[0m semver v1.0.28
+2026-12-18T06:10:53.9652320Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-18T06:10:54.0725257Z [1m[92m   Compiling[0m find-msvc-tools v0.1.18
+2026-12-18T06:10:54.1194198Z [1m[92m   Compiling[0m paste v1.0.15
+2026-12-18T06:10:54.1253954Z [1m[92m    Checking[0m bytes v1.12.2
+2026-12-18T06:10:54.2159265Z [1m[92m    Checking[0m typenum v1.20.1
+2026-12-18T06:10:54.2455845Z [1m[92m    Checking[0m utf8parse v0.2.2
+2026-12-18T06:10:54.2874092Z [1m[92m    Checking[0m cfg-if v1.0.5
+2026-12-18T06:10:54.3184197Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-18T06:10:54.4214216Z [1m[92m   Compiling[0m mime v0.3.18
+2026-12-18T06:10:54.4273674Z [1m[92m   Compiling[0m cc v1.14.0
+2026-12-18T06:10:54.8750002Z [1m[92m    Checking[0m anstyle-parse v1.0.1
+2026-12-18T06:10:55.3783816Z [1m[92m   Compiling[0m basic-toml v0.1.10
+2026-12-18T06:10:55.4414347Z [1m[92m    Checking[0m cargo-platform v0.1.9
+2026-12-18T06:10:55.5285103Z [1m[92m    Checking[0m cargo_metadata v0.15.4
+2026-12-18T06:10:55.7264508Z [1m[92m   Compiling[0m askama_parser v0.2.1
+2026-12-18T06:10:55.8838725Z [1m[92m   Compiling[0m scroll_derive v0.12.1
+2026-12-18T06:10:56.1578508Z [1m[92m    Checking[0m is_terminal_polyfill v1.70.2
+2026-12-18T06:10:56.1951550Z [1m[92m    Checking[0m smawk v0.3.3
+2026-12-18T06:10:56.2434440Z [1m[92m   Compiling[0m vcpkg v0.2.15
+2026-12-18T06:10:56.2604833Z [1m[92m    Checking[0m anstyle v1.0.15
+2026-12-18T06:10:56.5164337Z [1m[92m    Checking[0m anstyle-query v1.1.6
+2026-12-18T06:10:56.5638017Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-18T06:10:56.6714373Z [1m[92m    Checking[0m siphasher v0.3.11
+2026-12-18T06:10:56.7630943Z [1m[92m    Checking[0m colorchoice v1.0.6
+2026-12-18T06:10:56.8014287Z [1m[92m    Checking[0m log v0.4.35
+2026-12-18T06:10:56.8874977Z [1m[92m    Checking[0m anstream v1.0.1
+2026-12-18T06:10:56.9090253Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-18T06:10:57.0194327Z [1m[92m    Checking[0m uniffi_meta v0.28.3
+2026-12-18T06:10:57.0987526Z [1m[92m    Checking[0m textwrap v0.16.4
+2026-12-18T06:10:57.2214131Z [1m[92m    Checking[0m scroll v0.12.0
+2026-12-18T06:10:57.2354074Z [1m[92m   Compiling[0m askama_derive v0.12.5
+2026-12-18T06:10:57.2524857Z [1m[92m    Checking[0m uniffi_testing v0.28.3
+2026-12-18T06:10:57.3144267Z [1m[92m    Checking[0m weedle2 v5.0.0
+2026-12-18T06:10:57.8374007Z [1m[92m    Checking[0m aho-corasick v1.1.5
+2026-12-18T06:10:58.3834268Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-18T06:10:58.4754278Z [1m[92m    Checking[0m strsim v0.11.1
+2026-12-18T06:10:58.4862387Z [1m[92m    Checking[0m plain v0.2.3
+2026-12-18T06:10:58.5269256Z [1m[92m    Checking[0m askama_escape v0.10.3
+2026-12-18T06:10:58.5722902Z [1m[92m    Checking[0m regex-syntax v0.8.12
+2026-12-18T06:10:58.6963290Z [1m[92m    Checking[0m clap_lex v1.1.2
+2026-12-18T06:10:58.7734297Z [1m[92m    Checking[0m clap_builder v4.6.10
+2026-12-18T06:10:58.8534113Z [1m[92m    Checking[0m hashbrown v0.14.5
+2026-12-18T06:10:59.2156370Z [1m[92m    Checking[0m askama v0.12.1
+2026-12-18T06:10:59.2764276Z [1m[92m    Checking[0m goblin v0.8.2
+2026-12-18T06:10:59.5364266Z [1m[92m   Compiling[0m clap_derive v4.6.9
+2026-12-18T06:10:59.6713874Z [1m[92m    Checking[0m regex-automata v0.4.19
+2026-12-18T06:10:59.8704473Z [1m[92m    Checking[0m uniffi_udl v0.28.3
+2026-12-18T06:11:00.7478879Z [1m[92m    Checking[0m toml v0.5.11
+2026-12-18T06:11:01.1974030Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-18T06:11:01.4187353Z [1m[92m    Checking[0m crypto-common v0.1.7
+2026-12-18T06:11:01.4634326Z [1m[92m    Checking[0m block-buffer v0.10.4
+2026-12-18T06:11:01.5884360Z [1m[92m    Checking[0m glob v0.3.4
+2026-12-18T06:11:01.6214275Z [1m[92m    Checking[0m static_assertions v1.1.0
+2026-12-18T06:11:01.6524037Z [1m[92m    Checking[0m bit-vec v0.8.0
+2026-12-18T06:11:01.7634034Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-18T06:11:01.8184704Z [1m[92m    Checking[0m bit-set v0.8.0
+2026-12-18T06:11:01.8954006Z [1m[92m    Checking[0m uniffi_bindgen v0.28.3
+2026-12-18T06:11:01.9755789Z [1m[92m    Checking[0m uniffi_core v0.28.3
+2026-12-18T06:11:01.9813856Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-18T06:11:02.2684295Z [1m[92m    Checking[0m digest v0.10.7
+2026-12-18T06:11:02.3825954Z [1m[92m    Checking[0m clap v4.6.10
+2026-12-18T06:11:02.4084270Z [1m[92m    Checking[0m hashlink v0.9.1
+2026-12-18T06:11:02.5888412Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-18T06:11:03.4374404Z [1m[92m    Checking[0m cpufeatures v0.2.17
+2026-12-18T06:11:03.4689252Z [1m[92m    Checking[0m tinyvec v1.13.3
+2026-12-18T06:11:03.7124285Z [1m[92m    Checking[0m smallvec v1.16.6
+2026-12-18T06:11:03.8304488Z [1m[92m    Checking[0m bitflags v2.13.2
+2026-12-18T06:11:03.9164317Z [1m[92m    Checking[0m fallible-iterator v0.3.0
+2026-12-18T06:11:04.1161742Z [1m[92m    Checking[0m fallible-streaming-iterator v0.1.9
+2026-12-18T06:11:04.1664426Z [1m[92m    Checking[0m unicode-normalization v0.1.26
+2026-12-18T06:11:04.1974085Z [1m[92m    Checking[0m sha2 v0.10.9
+2026-12-18T06:11:04.4073926Z [1m[92m    Checking[0m fancy-regex v0.14.0
+2026-12-18T06:11:04.4544754Z [1m[92m    Checking[0m regex v1.13.2
+2026-12-18T06:11:04.6349993Z [1m[92m    Checking[0m hex v0.4.3
+2026-12-18T06:11:05.4321131Z [1m[92m    Checking[0m uniffi v0.28.3
+2026-12-18T06:11:30.0104178Z [1m[92m    Checking[0m rusqlite v0.32.1
+2026-12-18T06:11:30.3456691Z [1m[92m    Checking[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-18T06:11:32.9982958Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 45.25s
+2026-12-18T06:11:33.1201336Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-18T06:11:33.1201809Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-18T06:11:33.1202379Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-18T06:11:33.1253656Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-18T06:11:33.2568811Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-18T06:11:33.5366698Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-18T06:11:33.5468784Z [1m[92m   Compiling[0m hashbrown v0.17.2
+2026-12-18T06:11:33.5682065Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-18T06:11:33.6634306Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-18T06:11:33.7502476Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-18T06:11:33.8295029Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-18T06:11:33.8651325Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-18T06:11:33.9094132Z [1m[92m   Compiling[0m fs-err v2.11.0
+2026-12-18T06:11:33.9796266Z [1m[92m   Compiling[0m indexmap v2.15.0
+2026-12-18T06:11:34.0784043Z [1m[92m   Compiling[0m siphasher v0.3.11
+2026-12-18T06:11:34.2014757Z [1m[92m   Compiling[0m minimal-lexical v0.2.1
+2026-12-18T06:11:34.3381805Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-18T06:11:34.3584408Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-18T06:11:34.3734246Z [1m[92m   Compiling[0m utf8parse v0.2.2
+2026-12-18T06:11:34.4144467Z [1m[92m   Compiling[0m anstyle-parse v1.0.1
+2026-12-18T06:11:34.4394022Z [1m[92m   Compiling[0m nom v7.1.3
+2026-12-18T06:11:34.5198433Z [1m[92m   Compiling[0m uniffi_meta v0.28.3
+2026-12-18T06:11:34.9274168Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-18T06:11:35.1760145Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-18T06:11:35.2404605Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-18T06:11:35.3144289Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-18T06:11:35.4044287Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-18T06:11:35.5044193Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-18T06:11:35.6884522Z [1m[92m   Compiling[0m basic-toml v0.1.10
+2026-12-18T06:11:35.8264398Z [1m[92m   Compiling[0m colorchoice v1.0.6
+2026-12-18T06:11:35.8694608Z [1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+2026-12-18T06:11:35.9074379Z [1m[92m   Compiling[0m smawk v0.3.3
+2026-12-18T06:11:35.9674176Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-18T06:11:36.1194362Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-18T06:11:36.2121707Z [1m[92m   Compiling[0m anstyle v1.0.15
+2026-12-18T06:11:36.3472363Z [1m[92m   Compiling[0m anstyle-query v1.1.6
+2026-12-18T06:11:36.3994319Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-18T06:11:36.4293999Z [1m[92m   Compiling[0m anstream v1.0.1
+2026-12-18T06:11:36.5124156Z [1m[92m   Compiling[0m askama_derive v0.12.5
+2026-12-18T06:11:36.6444501Z [1m[92m   Compiling[0m textwrap v0.16.4
+2026-12-18T06:11:37.0514375Z [1m[92m   Compiling[0m uniffi_testing v0.28.3
+2026-12-18T06:11:37.3144268Z [1m[92m   Compiling[0m scroll v0.12.0
+2026-12-18T06:11:37.4831698Z [1m[92m   Compiling[0m weedle2 v5.0.0
+2026-12-18T06:11:37.6994058Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-18T06:11:37.8144324Z [1m[92m   Compiling[0m clap_lex v1.1.2
+2026-12-18T06:11:37.9738497Z [1m[92m   Compiling[0m plain v0.2.3
+2026-12-18T06:11:38.0224240Z [1m[92m   Compiling[0m strsim v0.11.1
+2026-12-18T06:11:38.2995553Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-18T06:11:38.6156036Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-18T06:11:38.7514063Z [1m[92m   Compiling[0m askama_escape v0.10.3
+2026-12-18T06:11:38.8094626Z [1m[92m   Compiling[0m askama v0.12.1
+2026-12-18T06:11:38.9114485Z [1m[92m   Compiling[0m uniffi_udl v0.28.3
+2026-12-18T06:11:39.4994102Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-18T06:11:39.5224304Z [1m[92m   Compiling[0m clap_builder v4.6.10
+2026-12-18T06:11:39.7054460Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-18T06:11:39.9384254Z [1m[92m   Compiling[0m goblin v0.8.2
+2026-12-18T06:11:40.7094197Z [1m[92m   Compiling[0m clap_derive v4.6.9
+2026-12-18T06:11:41.9384578Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-18T06:11:41.9944183Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-18T06:11:42.0618107Z [1m[92m   Compiling[0m toml v0.5.11
+2026-12-18T06:11:43.3414291Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-18T06:11:43.6137953Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-18T06:11:43.6475414Z [1m[92m   Compiling[0m glob v0.3.4
+2026-12-18T06:11:43.7333997Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-18T06:11:43.8844494Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-18T06:11:43.9394487Z [1m[92m   Compiling[0m uniffi_bindgen v0.28.3
+2026-12-18T06:11:43.9634476Z [1m[92m   Compiling[0m uniffi_core v0.28.3
+2026-12-18T06:11:44.0484311Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-18T06:11:44.2680261Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-18T06:11:44.2921545Z [1m[92m   Compiling[0m clap v4.6.10
+2026-12-18T06:11:44.3334278Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-18T06:11:44.3810368Z [1m[92m   Compiling[0m hashlink v0.9.1
+2026-12-18T06:11:44.4894404Z [1m[92m   Compiling[0m fallible-iterator v0.3.0
+2026-12-18T06:11:44.5644143Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-18T06:11:44.5954891Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-18T06:11:44.7157627Z [1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+2026-12-18T06:11:44.7883849Z [1m[92m   Compiling[0m smallvec v1.16.6
+2026-12-18T06:11:44.8604754Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-18T06:11:44.9305315Z [1m[92m   Compiling[0m unicode-normalization v0.1.26
+2026-12-18T06:11:44.9925157Z [1m[92m   Compiling[0m rusqlite v0.32.1
+2026-12-18T06:11:45.2524061Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-18T06:11:45.5694282Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-18T06:11:45.6111217Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-18T06:11:45.9574980Z [1m[92m   Compiling[0m regex v1.13.2
+2026-12-18T06:11:46.2981776Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-18T06:11:47.7052514Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-18T06:11:49.2038022Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-18T06:11:52.1618324Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 19.11s
+2026-12-18T06:11:52.1691271Z [1m[92m     Running[0m unittests src/lib.rs (rust/target/debug/build/swadhyay_core/75a89277d3234b44/out/swadhyay_core-75a89277d3234b44)
+2026-12-18T06:11:52.1704010Z 
+2026-12-18T06:11:52.1704171Z running 0 tests
+2026-12-18T06:11:52.1704317Z 
+2026-12-18T06:11:52.1704591Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-18T06:11:52.1704989Z 
+2026-12-18T06:11:52.1707788Z [1m[92m     Running[0m unittests src/bin/uniffi_bindgen.rs (rust/target/debug/build/swadhyay_core/d573310b6a5be300/out/uniffi_bindgen-d573310b6a5be300)
+2026-12-18T06:11:52.1718273Z 
+2026-12-18T06:11:52.1718414Z running 0 tests
+2026-12-18T06:11:52.1718644Z 
+2026-12-18T06:11:52.1719038Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-18T06:11:52.1719422Z 
+2026-12-18T06:11:52.1721731Z [1m[92m     Running[0m tests/database_tests.rs (rust/target/debug/build/swadhyay_core/1fde023065799ea7/out/database_tests-1fde023065799ea7)
+2026-12-18T06:11:52.1733631Z 
+2026-12-18T06:11:52.1733732Z running 1 test
+2026-12-18T06:11:52.1753948Z test verify_production_databases_when_assets_present ... ok
+2026-12-18T06:11:52.1754307Z 
+2026-12-18T06:11:52.1754673Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-18T06:11:52.1757123Z [1m[92m     Running[0m tests/domain_tests.rs (rust/target/debug/build/swadhyay_core/03bf26f612625acc/out/domain_tests-03bf26f612625acc)
+2026-12-18T06:11:52.1757579Z 
+2026-12-18T06:11:52.1769313Z 
+2026-12-18T06:11:52.1769409Z running 4 tests
+2026-12-18T06:11:52.1783753Z test backup_rejects_unsupported_schema_and_empty_account ... ok
+2026-12-18T06:11:52.1784266Z test backup_sign_and_tamper_detection ... ok
+2026-12-18T06:11:52.1794471Z test footnote_marker_inserter_preserves_utf16_spans_and_bengali_digit_guard ... ok
+2026-12-18T06:11:52.1811033Z test legacy_migration_parsers_and_id_maps ... ok
+2026-12-18T06:11:52.1811300Z 
+2026-12-18T06:11:52.1811568Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-18T06:11:52.1811924Z 
+2026-12-18T06:11:52.1814819Z [1m[92m     Running[0m tests/retrieval_tests.rs (rust/target/debug/build/swadhyay_core/74523ce25d504b89/out/retrieval_tests-74523ce25d504b89)
+2026-12-18T06:11:52.1826872Z 
+2026-12-18T06:11:52.1827020Z running 3 tests
+2026-12-18T06:11:52.1880082Z test verify_claims_rejects_hallucinated_citations_quotes_and_numbers ... ok
+2026-12-18T06:11:52.1891782Z test fallback_terms_and_window_are_unicode_safe ... ok
+2026-12-18T06:11:52.1964192Z test gita_ref_parser_handles_bengali_and_english ... ok
+2026-12-18T06:11:52.1964469Z 
+2026-12-18T06:11:52.1964751Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-18T06:11:52.1965104Z 
+2026-12-18T06:11:52.1969259Z [1m[92m     Running[0m tests/search_tests.rs (rust/target/debug/build/swadhyay_core/7bd2df4f905d37ae/out/search_tests-7bd2df4f905d37ae)
+2026-12-18T06:11:52.1979854Z 
+2026-12-18T06:11:52.1979946Z running 3 tests
+2026-12-18T06:11:52.1988908Z test escape_like_matches_literal_percent_with_escape_clause ... ok
+2026-12-18T06:11:52.2000954Z test escape_fts_query_matches_english_bengali_and_devanagari ... ok
+2026-12-18T06:11:52.2001575Z test escape_fts_query_never_throws_on_previously_crashing_inputs ... ok
+2026-12-18T06:11:52.2002162Z 
+2026-12-18T06:11:52.2002436Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-18T06:11:52.2002940Z 
+2026-12-18T06:11:52.2046223Z === 2. Build host release cdylib & generate UniFFI Kotlin bindings ===
+2026-12-18T06:11:52.2675299Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-12-18T06:11:52.2675611Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-18T06:11:52.2675846Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-18T06:11:52.2676282Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-18T06:11:52.3254194Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-18T06:11:52.3895601Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-18T06:11:52.3938668Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-18T06:11:52.4943182Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-18T06:11:52.6544197Z [1m[92m   Compiling[0m autocfg v1.5.2
+2026-12-18T06:11:52.9078789Z [1m[92m   Compiling[0m fs-err v2.11.0
+2026-12-18T06:11:53.0719735Z [1m[92m   Compiling[0m syn v3.0.10
+2026-12-18T06:11:53.4833807Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-18T06:11:54.3114116Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-18T06:11:54.4594242Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-18T06:11:54.6424318Z [1m[92m   Compiling[0m hashbrown v0.17.2
+2026-12-18T06:11:54.7080320Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-18T06:11:54.8089646Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-18T06:11:54.9104297Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-18T06:11:54.9439803Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-18T06:11:55.0693551Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-18T06:11:55.1475828Z [1m[92m   Compiling[0m indexmap v2.15.0
+2026-12-18T06:11:55.2229475Z [1m[92m   Compiling[0m mime_guess v2.0.5
+2026-12-18T06:11:55.6734175Z [1m[92m   Compiling[0m serde_derive v1.0.230
+2026-12-18T06:11:55.8724280Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-18T06:11:55.8808249Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-18T06:11:55.9500294Z [1m[92m   Compiling[0m minimal-lexical v0.2.1
+2026-12-18T06:11:56.0884144Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-18T06:11:56.1634373Z [1m[92m   Compiling[0m uniffi_checksum_derive v0.28.3
+2026-12-18T06:11:56.2250260Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-18T06:11:56.3540343Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-18T06:11:56.3634858Z [1m[92m   Compiling[0m nom v7.1.3
+2026-12-18T06:11:57.4024381Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-18T06:11:57.5711315Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-18T06:11:57.6804479Z [1m[92m   Compiling[0m paste v1.0.15
+2026-12-18T06:11:57.7897594Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-18T06:11:57.7942435Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-18T06:11:57.8234897Z [1m[92m   Compiling[0m utf8parse v0.2.2
+2026-12-18T06:11:58.0769136Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-18T06:11:58.1644265Z [1m[92m   Compiling[0m mime v0.3.18
+2026-12-18T06:11:58.2154265Z [1m[92m   Compiling[0m find-msvc-tools v0.1.18
+2026-12-18T06:11:58.3042276Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-18T06:11:58.3214153Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-18T06:11:58.3805509Z [1m[92m   Compiling[0m cc v1.14.0
+2026-12-18T06:11:58.5324159Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-18T06:11:59.6133976Z [1m[92m   Compiling[0m basic-toml v0.1.10
+2026-12-18T06:11:59.7094338Z [1m[92m   Compiling[0m anstyle-parse v1.0.1
+2026-12-18T06:11:59.9402204Z [1m[92m   Compiling[0m askama_parser v0.2.1
+2026-12-18T06:12:00.1004231Z [1m[92m   Compiling[0m scroll_derive v0.12.1
+2026-12-18T06:12:00.4503982Z [1m[92m   Compiling[0m anstyle v1.0.15
+2026-12-18T06:12:00.6044521Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-18T06:12:00.6254603Z [1m[92m   Compiling[0m siphasher v0.3.11
+2026-12-18T06:12:00.7514389Z [1m[92m   Compiling[0m anstyle-query v1.1.6
+2026-12-18T06:12:00.8006092Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-18T06:12:00.9244232Z [1m[92m   Compiling[0m colorchoice v1.0.6
+2026-12-18T06:12:00.9283844Z [1m[92m   Compiling[0m smawk v0.3.3
+2026-12-18T06:12:00.9730620Z [1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+2026-12-18T06:12:00.9855533Z [1m[92m   Compiling[0m vcpkg v0.2.15
+2026-12-18T06:12:01.0151769Z [1m[92m   Compiling[0m anstream v1.0.1
+2026-12-18T06:12:01.2714367Z [1m[92m   Compiling[0m textwrap v0.16.4
+2026-12-18T06:12:01.3464386Z [1m[92m   Compiling[0m askama_derive v0.12.5
+2026-12-18T06:12:01.4161944Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-18T06:12:01.5714298Z [1m[92m   Compiling[0m uniffi_meta v0.28.3
+2026-12-18T06:12:02.0963582Z [1m[92m   Compiling[0m scroll v0.12.0
+2026-12-18T06:12:02.2852138Z [1m[92m   Compiling[0m uniffi_testing v0.28.3
+2026-12-18T06:12:02.6778814Z [1m[92m   Compiling[0m weedle2 v5.0.0
+2026-12-18T06:12:02.9804338Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-18T06:12:03.2584389Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-18T06:12:03.9787177Z [1m[92m   Compiling[0m askama_escape v0.10.3
+2026-12-18T06:12:04.4859213Z [1m[92m   Compiling[0m clap_lex v1.1.2
+2026-12-18T06:12:04.6604255Z [1m[92m   Compiling[0m plain v0.2.3
+2026-12-18T06:12:04.7124218Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-18T06:12:04.8184351Z [1m[92m   Compiling[0m strsim v0.11.1
+2026-12-18T06:12:05.1924292Z [1m[92m   Compiling[0m clap_builder v4.6.10
+2026-12-18T06:12:05.6384403Z [1m[92m   Compiling[0m clap_derive v4.6.9
+2026-12-18T06:12:06.1865370Z [1m[92m   Compiling[0m goblin v0.8.2
+2026-12-18T06:12:06.8814674Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-18T06:12:07.6252327Z [1m[92m   Compiling[0m uniffi_udl v0.28.3
+2026-12-18T06:12:09.0844598Z [1m[92m   Compiling[0m askama v0.12.1
+2026-12-18T06:12:09.2014222Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-18T06:12:10.2484011Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-18T06:12:10.3169109Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-18T06:12:10.3717192Z [1m[92m   Compiling[0m toml v0.5.11
+2026-12-18T06:12:12.3176832Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-18T06:12:12.7234242Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-18T06:12:12.8824131Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-18T06:12:13.1784481Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-18T06:12:13.3374050Z [1m[92m   Compiling[0m glob v0.3.4
+2026-12-18T06:12:13.3922371Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-18T06:12:13.7694756Z [1m[92m   Compiling[0m uniffi_bindgen v0.28.3
+2026-12-18T06:12:15.5684457Z [1m[92m   Compiling[0m uniffi_core v0.28.3
+2026-12-18T06:12:15.5999581Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-18T06:12:15.6961945Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-18T06:12:15.8014378Z [1m[92m   Compiling[0m hashlink v0.9.1
+2026-12-18T06:12:15.9885285Z [1m[92m   Compiling[0m clap v4.6.10
+2026-12-18T06:12:16.0144585Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-18T06:12:16.0244059Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-18T06:12:16.2714322Z [1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+2026-12-18T06:12:16.3505085Z [1m[92m   Compiling[0m fallible-iterator v0.3.0
+2026-12-18T06:12:16.6064233Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-18T06:12:16.6354228Z [1m[92m   Compiling[0m smallvec v1.16.6
+2026-12-18T06:12:16.7924382Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-18T06:12:16.8834326Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-18T06:12:17.0744508Z [1m[92m   Compiling[0m unicode-normalization v0.1.26
+2026-12-18T06:12:17.4364317Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-18T06:12:17.5721217Z [1m[92m   Compiling[0m regex v1.13.2
+2026-12-18T06:12:18.0954209Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-18T06:12:19.0284080Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-18T06:12:31.8561372Z [1m[92m   Compiling[0m rusqlite v0.32.1
+2026-12-18T06:12:32.7410700Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-18T06:12:50.8086128Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 58.59s
+2026-12-18T06:12:50.9007104Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+2026-12-18T06:12:50.9039276Z [1m[92m     Running[0m `rust/target/debug/uniffi-bindgen generate --library /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/target/release/libswadhyay_core.so --language kotlin --out-dir /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin`
+2026-12-18T06:12:50.9161619Z error running cargo metadata
+2026-12-18T06:12:50.9174299Z ##[error]Process completed with exit code 1.
+2026-12-18T06:12:50.9288393Z Post job cleanup.
+2026-12-18T06:12:51.0797476Z In post-action step
+2026-12-18T06:12:51.0802390Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-12-18T06:12:51.0803532Z (node:7157) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:12:51.0804261Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:12:51.0807243Z ##[group]Caching Gradle state
+2026-12-18T06:12:51.0895901Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-b605ce83f7733dae9a2ce5631ca9b540acc67eda
+2026-12-18T06:12:51.1032852Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-18T06:12:51.1659683Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-b605ce83f7733dae9a2ce5631ca9b540acc67eda: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0484kawAAAACMWXPeyUVeS6F0W+JsUUi3TVNQMzExMDAwMTA1MDM5AEVkZ2U=
+2026-12-18T06:12:51.1713373Z ##[endgroup]
+2026-12-18T06:12:51.1717983Z Generating Job Summary
+2026-12-18T06:12:51.1733415Z Completed post-action step
+2026-12-18T06:12:51.1834132Z Post job cleanup.
+2026-12-18T06:12:51.2897195Z (node:7178) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:12:51.2897693Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:12:51.3062300Z Post job cleanup.
+2026-12-18T06:12:51.3826352Z [command]/usr/bin/git version
+2026-12-18T06:12:51.3873834Z git version 2.56.1
+2026-12-18T06:12:51.3904209Z Temporarily overriding HOME='/home/runner/work/_temp/13b2bc46-d42d-4f82-a52b-2c3fca63efe1' before making global git config changes
+2026-12-18T06:12:51.3905216Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T06:12:51.3909214Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-18T06:12:51.3956938Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T06:12:51.3996891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T06:12:51.4304210Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T06:12:51.4336981Z http.https://github.com/.extraheader
+2026-12-18T06:12:51.4342362Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T06:12:51.4388789Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T06:12:51.4680517Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T06:12:51.4715533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T06:12:51.5114146Z Cleaning up orphan processes
+2026-12-18T06:12:51.5387444Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, gradle/actions/setup-gradle@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
