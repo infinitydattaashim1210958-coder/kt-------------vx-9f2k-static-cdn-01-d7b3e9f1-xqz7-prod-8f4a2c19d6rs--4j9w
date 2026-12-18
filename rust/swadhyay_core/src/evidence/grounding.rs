@@ -371,10 +371,11 @@ fn search_vedas_passages(
             format!("{sanskrit}\n{meta_line}")
         };
 
+        let raw_label = format!("বেদ: {veda_name} {ref_str}");
         Ok(EvidencePassage {
             id: format!("V{id}"),
             source: "veda".to_string(),
-            label: format!("বেদ: {veda_name} {ref_str}").trim().to_string(),
+            label: raw_label.trim().to_string(),
             text: window_text(&full_text, &[term.to_string()], 1200),
             score: 0,
         })
@@ -634,7 +635,8 @@ fn attach_veda_bhashya(
     )?;
     let mut out = Vec::new();
     for m in top {
-        let Some(mantra_id) = m.id.strip_prefix('V').and_then(|s| s.parse::<i32>().ok()) else {
+        let sid_part = m.id.strip_prefix('V');
+        let Some(mantra_id) = sid_part.and_then(|s| s.parse::<i32>().ok()) else {
             continue;
         };
         let rows = stmt.query_map([mantra_id], |row| {
@@ -680,7 +682,8 @@ fn attach_ramayana_bhashya(
     )?;
     let mut out = Vec::new();
     for s in top {
-        let Some(shloka_id) = s.id.strip_prefix('R').and_then(|v| v.parse::<i32>().ok()) else {
+        let sid_part = s.id.strip_prefix('R');
+        let Some(shloka_id) = sid_part.and_then(|v| v.parse::<i32>().ok()) else {
             continue;
         };
         let rows = stmt.query_map([shloka_id], |row| {
@@ -772,7 +775,13 @@ fn rank_passages(list: Vec<EvidencePassage>, terms: &[String]) -> Vec<EvidencePa
         .into_iter()
         .map(|mut p| {
             let hay = format!("{} {}", p.text, p.label).to_lowercase();
-            p.score = low_terms.iter().filter(|t| hay.contains(t.as_str())).count() as i32;
+            let mut score = 0i32;
+            for t in &low_terms {
+                if hay.contains(t.as_str()) {
+                    score += 1;
+                }
+            }
+            p.score = score;
             p
         })
         .collect();
@@ -800,7 +809,8 @@ pub fn window_text(text: &str, terms: &[String], max_chars: usize) -> String {
             break;
         }
     }
-    let start = match_char_idx.map(|i| i.saturating_sub(250)).unwrap_or(0);
+    let offset = match_char_idx.unwrap_or(0);
+    let start = offset.saturating_sub(250);
     let end = (start + max_chars).min(chars.len());
     let mut out = String::new();
     if start > 0 {

@@ -140,15 +140,9 @@ fn resolve_veda_mantra(core_path: &Path, veda_code: &str, mantra_ref: &str) -> R
             item_id: -1,
         };
     };
-    let veda_id: Option<i32> = conn
-        .query_row(
-            "SELECT id FROM vedas WHERE code = ?1 LIMIT 1",
-            [veda_code],
-            |r| r.get(0),
-        )
-        .optional()
-        .ok()
-        .flatten();
+    let veda_sql = "SELECT id FROM vedas WHERE code = ?1 LIMIT 1";
+    let veda_q = conn.query_row(veda_sql, [veda_code], |r| r.get::<_, i32>(0));
+    let veda_id = veda_q.optional().ok().flatten();
     let Some(vid) = veda_id else {
         return ResolvedIdentity {
             kind: "veda".to_string(),
@@ -156,15 +150,10 @@ fn resolve_veda_mantra(core_path: &Path, veda_code: &str, mantra_ref: &str) -> R
             item_id: -1,
         };
     };
-    let mantra_id: Option<i32> = conn
-        .query_row(
-            "SELECT id FROM mantras WHERE veda_id = ?1 AND mantra_ref_id = ?2 LIMIT 1",
-            params![vid, mantra_ref],
-            |r| r.get(0),
-        )
-        .optional()
-        .ok()
-        .flatten();
+    let mantra_sql = "SELECT id FROM mantras WHERE veda_id = ?1 AND mantra_ref_id = ?2 LIMIT 1";
+    let mantra_p = params![vid, mantra_ref];
+    let mantra_q = conn.query_row(mantra_sql, mantra_p, |r| r.get::<_, i32>(0));
+    let mantra_id = mantra_q.optional().ok().flatten();
 
     ResolvedIdentity {
         kind: "veda".to_string(),
@@ -188,15 +177,11 @@ fn resolve_ramayana_shloka(ram_path: &Path, ref_str: &str) -> ResolvedIdentity {
             item_id: -1,
         };
     };
-    let found_id: Option<i32> = conn
-        .query_row(
-            "SELECT id FROM shlokas WHERE kanda_id = ?1 AND sarga_id = ?2 AND id = ?3 LIMIT 1",
-            params![kanda_id, sarga_id, shloka_id],
-            |r| r.get(0),
-        )
-        .optional()
-        .ok()
-        .flatten();
+    let shloka_sql =
+        "SELECT id FROM shlokas WHERE kanda_id = ?1 AND sarga_id = ?2 AND id = ?3 LIMIT 1";
+    let shloka_p = params![kanda_id, sarga_id, shloka_id];
+    let shloka_q = conn.query_row(shloka_sql, shloka_p, |r| r.get::<_, i32>(0));
+    let found_id = shloka_q.optional().ok().flatten();
 
     ResolvedIdentity {
         kind: "ramayana".to_string(),

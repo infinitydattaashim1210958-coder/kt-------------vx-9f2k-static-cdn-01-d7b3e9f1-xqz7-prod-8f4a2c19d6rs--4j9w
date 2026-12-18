@@ -20,52 +20,14 @@ pub fn digits_to_ascii(s: &str) -> String {
         .collect()
 }
 
+const STRIP_PUNCT: &str = "।॥|\"'“”‘’«»‹›(){}[]<>.,;:!?-–—…·•*_~`";
+
 pub fn norm_for_match(s: &str) -> String {
     let nfc: String = s.nfc().collect();
     let mut out = String::with_capacity(nfc.len());
     for c in nfc.chars() {
-        if c.is_whitespace() || matches!(c, '\u{200b}'..='\u{200d}' | '\u{2060}' | '\u{feff}') {
-            continue;
-        }
-        if matches!(
-            c,
-            '।' | '॥'
-                | '|'
-                | '"'
-                | '\''
-                | '“'
-                | '”'
-                | '‘'
-                | '’'
-                | '«'
-                | '»'
-                | '‹'
-                | '›'
-                | '('
-                | ')'
-                | '{'
-                | '}'
-                | '['
-                | ']'
-                | '<'
-                | '>'
-                | '.'
-                | ','
-                | ';'
-                | ':'
-                | '!'
-                | '?'
-                | '-'
-                | '–'
-                | '—'
-                | '…'
-                | '·'
-                | '•'
-                | '*'
-                | '_'
-                | '~'
-                | '`'
-        ) {
+        let is_zw = ('\u{200b}'..='\u{200d}').contains(&c) || c == '\u{2060}' || c == '\u{feff}';
+        if c.is_whitespace() || is_zw || STRIP_PUNCT.contains(c) {
             continue;
         }
         for lc in c.to_lowercase() {
@@ -79,7 +41,8 @@ pub fn number_tokens(s: &str) -> Vec<String> {
     let ascii = digits_to_ascii(s);
     let pat = r"\d+(?:[.:]\d+)*";
     let re = Regex::new(pat).expect("valid number regex");
-    re.find_iter(&ascii).map(|m| m.as_str().to_string()).collect()
+    let matches = re.find_iter(&ascii);
+    matches.map(|m| m.as_str().to_string()).collect()
 }
 
 pub fn parse_gita_refs(question: &str) -> Vec<GitaRef> {

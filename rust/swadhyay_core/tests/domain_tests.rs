@@ -80,6 +80,7 @@ fn legacy_migration_parsers_and_id_maps() {
     assert_eq!(bms[0].scroll_percent, Some(42));
 
     let pos_json = r##"{"veda":{"hash":"#/mantra/rigveda/1","updatedAt":100},"ramayana":{"hash":"#/ramayana/shloka/K1.S1.1","updatedAt":999}}"##;
-    let latest = pick_latest_reading_position(pos_json).unwrap().unwrap();
+    let latest_opt = pick_latest_reading_position(pos_json).unwrap();
+    let latest = latest_opt.unwrap();
     assert_eq!(latest.scripture_key, "ramayana");
 }

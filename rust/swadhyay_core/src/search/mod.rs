@@ -23,6 +23,10 @@ pub fn escape_like(query: &str) -> String {
         .replace('_', "\\_")
 }
 
+fn opt_num(v: Option<i32>) -> String {
+    v.map_or_else(|| "-".to_string(), |n| n.to_string())
+}
+
 pub fn search_vedas(
     conn: &Connection,
     query: &str,
@@ -52,9 +56,9 @@ pub fn search_vedas(
                 let l2: Option<i32> = row.get(3)?;
                 let no: Option<i32> = row.get(4)?;
                 let snip: String = row.get::<_, Option<String>>(5)?.unwrap_or_default();
-                let l1_s = l1.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string());
-                let l2_s = l2.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string());
-                let no_s = no.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string());
+                let l1_s = opt_num(l1);
+                let l2_s = opt_num(l2);
+                let no_s = opt_num(no);
                 Ok(SearchHitRecord {
                     kind: "veda".to_string(),
                     corpus_id: veda_id,
@@ -82,9 +86,9 @@ pub fn search_vedas(
             let l2: Option<i32> = row.get(3)?;
             let no: Option<i32> = row.get(4)?;
             let snip: String = row.get::<_, Option<String>>(5)?.unwrap_or_default();
-            let l1_s = l1.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string());
-            let l2_s = l2.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string());
-            let no_s = no.map(|v| v.to_string()).unwrap_or_else(|| "-".to_string());
+            let l1_s = opt_num(l1);
+            let l2_s = opt_num(l2);
+            let no_s = opt_num(no);
             Ok(SearchHitRecord {
                 kind: "veda".to_string(),
                 corpus_id: veda_id,

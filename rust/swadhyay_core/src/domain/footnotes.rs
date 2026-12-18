@@ -31,9 +31,8 @@ pub fn insert_footnotes(content: &str, refs: &[FootnoteRefInput]) -> FootnoteIns
         let mut placed = false;
         if let Some(ref_number) = r.ref_number.as_deref().filter(|s| !s.is_empty()) {
             let superscript_form = to_superscript_digits(ref_number);
-            let mut match_range: Option<(usize, usize)> = text
-                .find(&superscript_form)
-                .map(|idx| (idx, idx + superscript_form.len()));
+            let idx_opt = text.find(&superscript_form);
+            let mut match_range = idx_opt.map(|idx| (idx, idx + superscript_form.len()));
 
             if match_range.is_none() {
                 let escaped = regex::escape(ref_number);
