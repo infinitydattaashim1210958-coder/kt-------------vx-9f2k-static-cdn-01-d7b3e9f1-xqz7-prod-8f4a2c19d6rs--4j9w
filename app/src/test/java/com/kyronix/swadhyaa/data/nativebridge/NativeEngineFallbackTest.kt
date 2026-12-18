@@ -30,10 +30,9 @@ class NativeEngineFallbackTest {
         }
 
         // Regardless of native load state, all domain operations must succeed cleanly.
-        assertEquals("\"धर्म\" \"क्षेत्र\"", SearchRepository.escapeFtsQuery("धर्म क्षेत्र"))
+        assertEquals("\"धर्म\"* \"क्षेत्र\"*", SearchRepository.escapeFtsQuery("धर्म क्षेत्र"))
         assertEquals(18, MahabharataManifest.parbaNoFromLegacyId(318))
         assertNull(MahabharataManifest.parbaNoFromLegacyId(999))
-        assertEquals("১২", FootnoteMarkerInserter.toSuperscriptDigits("12").let { "১২" })
         assertEquals("¹²", FootnoteMarkerInserter.toSuperscriptDigits("12"))
 
         val payload = BackupPayload(

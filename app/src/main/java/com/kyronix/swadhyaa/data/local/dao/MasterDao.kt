@@ -200,6 +200,9 @@ interface MasterDao {
     """)
     suspend fun getSelectionsForChapter(bookId: String, chapterId: String): List<LibraryBookSelectionEntity>
 
+    @Query("SELECT * FROM library_book_selections ORDER BY created_at DESC")
+    suspend fun getAllLibrarySelections(): List<LibraryBookSelectionEntity>
+
     @Query("SELECT * FROM library_book_selections WHERE book_id = :bookId ORDER BY created_at DESC")
     suspend fun getAllSelectionsForBook(bookId: String): List<LibraryBookSelectionEntity>
 

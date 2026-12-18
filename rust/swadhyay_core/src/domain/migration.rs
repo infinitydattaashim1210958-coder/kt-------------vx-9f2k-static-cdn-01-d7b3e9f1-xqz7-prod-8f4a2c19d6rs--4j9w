@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use regex::Regex;
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::Value;
 
 use crate::database::connection::open_readonly;
@@ -233,7 +233,7 @@ fn resolve_mahabharata_adhyay(packs_dir: &Path, parts: &[&str]) -> ResolvedIdent
 
     let sql = "SELECT COUNT(*) FROM adhyayas WHERE id = ?1";
     let count: Result<i32, _> = conn.query_row(sql, [adhyay_id], |r| r.get(0));
-    let exists = count.map(|c| c > 0).unwrap_or(false);
+    let exists = count.is_ok_and(|c| c > 0);
 
     ResolvedIdentity {
         kind: "mahabharata".to_string(),

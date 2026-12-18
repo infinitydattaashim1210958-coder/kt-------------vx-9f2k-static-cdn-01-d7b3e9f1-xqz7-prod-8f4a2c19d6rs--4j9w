@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 use serde::{Deserialize, Serialize};
 
 use crate::database::connection::{has_table, open_readonly};
@@ -155,22 +155,20 @@ pub fn coverage_json(master_path: Option<&Path>, packs_dir: &Path) -> Result<Str
 
     let veda_bhashya = master_conn
         .as_ref()
-        .map(|c| table_has_rows(c, "veda_bhashya_contents"))
-        .unwrap_or(false);
+        .is_some_and(|c| table_has_rows(c, "veda_bhashya_contents"));
     let ramayana_bhashya = master_conn
         .as_ref()
-        .map(|c| table_has_rows(c, "ramayana_kanda_bhashya_contents"))
-        .unwrap_or(false);
+        .is_some_and(|c| table_has_rows(c, "ramayana_kanda_bhashya_contents"));
     let mahabharata = MAHABHARATA_PARBAS
         .iter()
         .filter(|p| packs_dir.join(p.pack_db).exists())
         .map(|p| p.name.to_string())
         .collect();
     let gita = packs_dir.join(GITA_PACK).exists();
-    let library = master_conn
-        .as_ref()
-        .map(|c| library_title_map(c).into_values().collect())
-        .unwrap_or_default();
+    let library = match master_conn.as_ref() {
+        Some(c) => library_title_map(c).into_values().collect(),
+        None => Vec::new(),
+    };
 
     let out = CoverageJson {
         veda_bhashya,
@@ -716,16 +714,16 @@ fn fts_then_like<F>(
     limit: i32,
     fts_sql: Option<&str>,
     like_sql: &str,
-    mut map: F,
+    map: F,
 ) -> Result<Vec<EvidencePassage>, EngineError>
 where
-    F: FnMut(&rusqlite::Row<'_>) -> rusqlite::Result<EvidencePassage>,
+    F: Fn(&rusqlite::Row<'_>) -> rusqlite::Result<EvidencePassage>,
 {
     if let Some(sql) = fts_sql {
         let fts = escape_fts_query(term);
         if !fts.is_empty() {
             if let Ok(mut stmt) = conn.prepare(sql) {
-                if let Ok(mapped) = stmt.query_map(params![fts, limit], |r| map(r)) {
+                if let Ok(mapped) = stmt.query_map(params![fts, limit], &map) {
                     let rows: Vec<EvidencePassage> = mapped.filter_map(Result::ok).collect();
                     if !rows.is_empty() {
                         return Ok(rows);
@@ -737,7 +735,7 @@ where
     let like_pat = format!("%{}%", escape_like(term));
     let mut stmt = conn.prepare(like_sql)?;
     let rows = stmt
-        .query_map(params![like_pat, limit], |r| map(r))?
+        .query_map(params![like_pat, limit], &map)?
         .collect::<Result<Vec<_>, _>>()?;
     Ok(rows)
 }

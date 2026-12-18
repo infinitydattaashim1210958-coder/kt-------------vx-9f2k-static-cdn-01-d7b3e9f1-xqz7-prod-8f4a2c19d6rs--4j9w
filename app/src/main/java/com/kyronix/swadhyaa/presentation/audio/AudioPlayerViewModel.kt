@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.kyronix.swadhyaa.data.remote.MantraAudioResolver
 import com.kyronix.swadhyaa.domain.model.MantraAudioRef
 import com.kyronix.swadhyaa.service.MantraPlayerService
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +32,7 @@ class AudioPlayerViewModel(
 
     private var service: MantraPlayerService? = null
     private var bound   = false
+    private var stateJob: Job? = null
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName, binder: IBinder) {
@@ -38,12 +40,15 @@ class AudioPlayerViewModel(
             service = svc
             bound   = true
             Log.d(TAG, "Service connected")
-            viewModelScope.launch {
+            stateJob?.cancel()
+            stateJob = viewModelScope.launch {
                 svc.state.collect { _state.value = it }
             }
             pendingRef?.let { svc.play(it); pendingRef = null }
         }
         override fun onServiceDisconnected(name: ComponentName) {
+            stateJob?.cancel()
+            stateJob = null
             service = null; bound = false
             Log.d(TAG, "Service disconnected")
         }
@@ -60,6 +65,8 @@ class AudioPlayerViewModel(
 
     fun unbindService(context: Context) {
         if (bound) {
+            stateJob?.cancel()
+            stateJob = null
             context.unbindService(connection)
             bound = false
         }

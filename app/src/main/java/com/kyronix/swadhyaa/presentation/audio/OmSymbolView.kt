@@ -74,7 +74,6 @@ class OmSymbolView @JvmOverloads constructor(
     private val symbolPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         typeface  = android.graphics.Typeface.DEFAULT_BOLD
-        setLayerType(LAYER_TYPE_SOFTWARE, this)
     }
     private val sparkPaint  = Paint(Paint.ANTI_ALIAS_FLAG)
 
@@ -108,7 +107,7 @@ class OmSymbolView @JvmOverloads constructor(
         symbolSizePx = r * 0.72f
         symbolPaint.textSize = symbolSizePx
         symbolPaint.setShadowLayer(symbolSizePx * 0.18f, 0f, 0f, cGold)
-        setLayerType(LAYER_TYPE_SOFTWARE, symbolPaint)
+        setLayerType(LAYER_TYPE_SOFTWARE, null)
 
         bgShader = RadialGradient(
             cx, cy * 0.85f, r * 1.3f,

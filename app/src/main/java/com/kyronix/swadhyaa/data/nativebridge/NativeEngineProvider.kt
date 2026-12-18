@@ -75,9 +75,7 @@ object NativeEngineProvider {
                     assetPath = "databases/ramayana_core.db",
                     minBytes = 500_000L
                 )
-                val masterDb = appCtx.getDatabasePath("swadhyay_master")
-                    .takeIf { it.exists() }
-                    ?.absolutePath
+                val masterDb = appCtx.getDatabasePath("swadhyay_master").absolutePath
                 val packsDir = File(appCtx.filesDir, "packs").apply { mkdirs() }.absolutePath
                 SwadhyayCore(
                     coreDbPath = coreDb.absolutePath,

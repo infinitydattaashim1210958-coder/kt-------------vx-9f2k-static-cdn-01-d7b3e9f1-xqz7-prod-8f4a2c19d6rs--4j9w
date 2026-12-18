@@ -94,10 +94,10 @@ object FontEnforcer {
     }
 
     private fun pick(tv: TextView, ctx: Context, bold: Boolean): android.graphics.Typeface {
-        val text = tv.text
+        val text = tv.text ?: ""
         var hasDev = false
         var hasBn = false
-        val n = minOf(text?.length ?: 0, 120)
+        val n = minOf(text.length, 120)
         for (i in 0 until n) {
             val c = text[i]
             if (c in '\u0900'..'\u097F' || c in '\u1CD0'..'\u1CFF' || c in '\uA8E0'..'\uA8FF') hasDev = true

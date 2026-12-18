@@ -14,7 +14,6 @@ import androidx.lifecycle.lifecycleScope
 import com.kyronix.swadhyaa.data.repository.LibraryBookInfo
 import com.kyronix.swadhyaa.data.repository.LibraryBookStatus
 import com.kyronix.swadhyaa.data.repository.LibraryBookWithStatus
-import com.kyronix.swadhyaa.data.repository.LibraryRepository
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.launch
@@ -25,8 +24,8 @@ import kotlinx.coroutines.launch
  * (which is a Veda/Ramayana reading shortcut, unrelated — see the entry
  * point card added there).
  *
- * "html"-type books: tap downloads, then opens externally in the system
- * browser (matches legacy exactly — no in-app reader for these at all).
+ * "html"-type books: tap downloads, then opens in-app via
+ * LibraryHtmlBookReaderActivity.
  * "db"-type books: tap downloads+merges into MasterDatabase, then opens
  * LibraryDbBookReaderActivity for the structured chapter/paragraph reader.
  */
@@ -196,20 +195,11 @@ class LibraryActivity : AppCompatActivity() {
                     .putExtra(LibraryDbBookReaderActivity.EXTRA_BOOK_TITLE, book.title)
             )
         } else {
-            lifecycleScope.launch {
-                val uri = LibraryRepository.getHtmlShareableUri(applicationContext, book)
-                if (uri == null) {
-                    Toast.makeText(this@LibraryActivity, "ফাইল পাওয়া যায়নি — আবার ডাউনলোড করুন।", Toast.LENGTH_LONG).show()
-                    return@launch
-                }
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, uri).apply {
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    })
-                } catch (e: android.content.ActivityNotFoundException) {
-                    Toast.makeText(this@LibraryActivity, "এই ফাইল খোলার মতো কোনো অ্যাপ পাওয়া যায়নি।", Toast.LENGTH_LONG).show()
-                }
-            }
+            startActivity(
+                Intent(this, LibraryHtmlBookReaderActivity::class.java)
+                    .putExtra(LibraryHtmlBookReaderActivity.EXTRA_BOOK_ID, book.id)
+                    .putExtra(LibraryHtmlBookReaderActivity.EXTRA_BOOK_TITLE, book.title)
+            )
         }
     }
 }

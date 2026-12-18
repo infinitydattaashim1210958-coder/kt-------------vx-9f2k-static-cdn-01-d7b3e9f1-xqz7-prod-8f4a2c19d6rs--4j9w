@@ -94,10 +94,10 @@ pub fn sha256_file_hex(path: &Path) -> Result<String, EngineError> {
 }
 
 pub fn verify_sha256_file(path: &Path, expected_hex: &str) -> Result<bool, EngineError> {
-    let normalized_expected = expected_hex
-        .trim()
+    let trimmed = expected_hex.trim();
+    let normalized_expected = trimmed
         .strip_prefix("sha256:")
-        .unwrap_or(expected_hex.trim())
+        .unwrap_or(trimmed)
         .to_ascii_lowercase();
     if normalized_expected.len() != 64 {
         let len = normalized_expected.len();

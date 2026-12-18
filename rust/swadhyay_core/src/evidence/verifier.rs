@@ -6,8 +6,8 @@ use unicode_normalization::UnicodeNormalization;
 use crate::models::{ClaimInput, ClaimVerificationResult, DroppedClaim, EvidencePassage, GitaRef};
 
 fn shift_digit(c: char, base: char) -> char {
-    let offset = (c as u32).saturating_sub(base as u32);
-    char::from_u32(('0' as u32) + offset).unwrap_or(c)
+    let offset = u32::from(c).saturating_sub(u32::from(base));
+    char::from_u32(u32::from('0') + offset).unwrap_or(c)
 }
 
 pub fn digits_to_ascii(s: &str) -> String {

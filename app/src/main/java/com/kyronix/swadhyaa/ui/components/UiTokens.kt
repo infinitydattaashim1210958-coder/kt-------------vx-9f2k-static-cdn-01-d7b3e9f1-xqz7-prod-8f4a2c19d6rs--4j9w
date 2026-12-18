@@ -51,7 +51,7 @@ object UiTokens {
     fun bg() = AppColors.bg
     fun surface() = AppColors.surface
     fun elevated() = AppColors.elevated
-    fun ink() = AppColors.ink
+    fun ink() = AppColors.ivory
     fun ivory() = AppColors.ivory
     fun muted() = AppColors.muted
     fun mutedDim() = AppColors.mutedDim

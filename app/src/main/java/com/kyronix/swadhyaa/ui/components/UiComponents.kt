@@ -3,8 +3,6 @@ package com.kyronix.swadhyaa.ui.components
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
-import android.graphics.Color as AndroidColor
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -54,7 +52,7 @@ object UiComponents {
     fun body(context: Context, text: String, muted: Boolean = false): TextView =
         TextView(context).apply {
             this.text = text
-            setTextColor(if (muted) AppColors.muted else AppColors.ink)
+            setTextColor(if (muted) AppColors.muted else AppColors.ivory)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, UiTokens.TYPE_BODY)
         }
 
