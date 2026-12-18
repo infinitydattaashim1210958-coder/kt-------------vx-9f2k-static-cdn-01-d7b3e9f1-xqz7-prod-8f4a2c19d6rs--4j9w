@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use regex::Regex;
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{params, OptionalExtension};
 use serde_json::Value;
 
 use crate::database::connection::open_readonly;

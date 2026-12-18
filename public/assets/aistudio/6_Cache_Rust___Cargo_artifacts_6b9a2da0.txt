@@ -1,0 +1,31 @@
+﻿2026-12-18T05:38:23.7046181Z ##[group]Run actions/cache@v4
+2026-12-18T05:38:23.7046394Z with:
+2026-12-18T05:38:23.7046689Z   path: ~/.cargo/bin
+~/.cargo/registry/index
+~/.cargo/registry/cache
+~/.cargo/git/db
+rust/target
+
+2026-12-18T05:38:23.7047392Z   key: rust-android-Linux-b428b53af3afd29cab46ccee0d411e79df0d34e0fab2e7afaf051ee91ae49f1a
+2026-12-18T05:38:23.7047801Z   restore-keys: rust-android-Linux-
+
+2026-12-18T05:38:23.7048040Z   enableCrossOsArchive: false
+2026-12-18T05:38:23.7048265Z   fail-on-cache-miss: false
+2026-12-18T05:38:23.7048459Z   lookup-only: false
+2026-12-18T05:38:23.7048632Z   save-always: false
+2026-12-18T05:38:23.7048793Z env:
+2026-12-18T05:38:23.7049029Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T05:38:23.7049408Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T05:38:23.7049724Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T05:38:23.7049983Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T05:38:23.7050216Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T05:38:23.7050582Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T05:38:23.7050958Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T05:38:23.7051216Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T05:38:23.7051440Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T05:38:23.7051646Z   CARGO_INCREMENTAL: 0
+2026-12-18T05:38:23.7051831Z   CARGO_TERM_COLOR: always
+2026-12-18T05:38:23.7052019Z ##[endgroup]
+2026-12-18T05:38:23.7898026Z (node:2304) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T05:38:23.7898760Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T05:38:23.9101218Z Cache not found for input keys: rust-android-Linux-b428b53af3afd29cab46ccee0d411e79df0d34e0fab2e7afaf051ee91ae49f1a, rust-android-Linux-
