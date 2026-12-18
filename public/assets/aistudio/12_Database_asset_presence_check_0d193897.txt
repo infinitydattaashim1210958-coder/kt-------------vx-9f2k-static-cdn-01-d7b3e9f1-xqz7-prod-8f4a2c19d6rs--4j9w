@@ -1,0 +1,25 @@
+﻿2026-12-18T05:10:37.3417185Z ##[group]Run echo "=== Asset check ==="
+2026-12-18T05:10:37.3417559Z [36;1mecho "=== Asset check ==="[0m
+2026-12-18T05:10:37.3417858Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-18T05:10:37.3418212Z [36;1mtest -f app/src/main/assets/databases/core.db[0m
+2026-12-18T05:10:37.3418610Z [36;1mtest -f app/src/main/assets/databases/ramayana_core.db[0m
+2026-12-18T05:10:37.3418976Z [36;1mecho "Assets present"[0m
+2026-12-18T05:10:37.3454680Z shell: /usr/bin/bash -e {0}
+2026-12-18T05:10:37.3454933Z env:
+2026-12-18T05:10:37.3455237Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T05:10:37.3455732Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T05:10:37.3456150Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T05:10:37.3456456Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T05:10:37.3456746Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T05:10:37.3457173Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T05:10:37.3457688Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T05:10:37.3458026Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T05:10:37.3458301Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T05:10:37.3458549Z   CARGO_INCREMENTAL: 0
+2026-12-18T05:10:37.3458766Z   CARGO_TERM_COLOR: always
+2026-12-18T05:10:37.3459168Z ##[endgroup]
+2026-12-18T05:10:37.3512868Z === Asset check ===
+2026-12-18T05:10:37.3547925Z total 40M
+2026-12-18T05:10:37.3548348Z -rw-r--r-- 1 runner runner  32M Dec 18 05:10 core.db
+2026-12-18T05:10:37.3548918Z -rw-r--r-- 1 runner runner 7.7M Dec 18 05:10 ramayana_core.db
+2026-12-18T05:10:37.3552330Z Assets present

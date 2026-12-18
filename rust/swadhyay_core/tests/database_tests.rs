@@ -28,8 +28,17 @@ fn verify_production_databases_when_assets_present() {
     assert!(core_ok, "core tables check failed: {details}");
     assert!(ram_ok, "ramayana tables check failed: {details}");
     assert_eq!(report.core_veda_count, verification::EXPECTED_VEDA_COUNT);
-    assert_eq!(report.core_mantra_count, verification::EXPECTED_MANTRA_COUNT);
-    assert_eq!(report.ramayana_kanda_count, verification::EXPECTED_KANDA_COUNT);
-    assert_eq!(report.ramayana_shloka_count, verification::EXPECTED_SHLOKA_COUNT);
+    assert_eq!(
+        report.core_mantra_count,
+        verification::EXPECTED_MANTRA_COUNT
+    );
+    assert_eq!(
+        report.ramayana_kanda_count,
+        verification::EXPECTED_KANDA_COUNT
+    );
+    assert_eq!(
+        report.ramayana_shloka_count,
+        verification::EXPECTED_SHLOKA_COUNT
+    );
     assert!(report.ok);
 }

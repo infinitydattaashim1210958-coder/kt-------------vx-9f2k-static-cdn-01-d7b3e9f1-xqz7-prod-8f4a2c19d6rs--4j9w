@@ -1,0 +1,12 @@
+﻿2026-12-18T05:10:37.7853808Z Post job cleanup.
+2026-12-18T05:10:37.9748608Z In post-action step
+2026-12-18T05:10:37.9758918Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-12-18T05:10:37.9760091Z (node:3409) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T05:10:37.9760883Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T05:10:37.9766767Z ##[group]Caching Gradle state
+2026-12-18T05:10:37.9919618Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-e5393babf4998049e388890ad5f64b580c5475eb
+2026-12-18T05:10:38.0191574Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-18T05:10:38.0877688Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-e5393babf4998049e388890ad5f64b580c5475eb: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0TsAkawAAAAC9TCKE+0zhSbOfZGoWRmyyUEhYMzFFREdFMDUxMABFZGdl
+2026-12-18T05:10:38.0943947Z ##[endgroup]
+2026-12-18T05:10:38.0953984Z Generating Job Summary
+2026-12-18T05:10:38.0965520Z Completed post-action step

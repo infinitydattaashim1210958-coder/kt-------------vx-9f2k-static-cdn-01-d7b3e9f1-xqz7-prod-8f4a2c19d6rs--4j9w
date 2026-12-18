@@ -1,0 +1,130 @@
+﻿2026-12-18T05:10:13.5222432Z ##[group]Run if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
+2026-12-18T05:10:13.5223710Z [36;1mif [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then[0m
+2026-12-18T05:10:13.5224489Z [36;1m  NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)[0m
+2026-12-18T05:10:13.5225173Z [36;1m  if [ -z "${NDK_DIR}" ]; then[0m
+2026-12-18T05:10:13.5225726Z [36;1m    yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null[0m
+2026-12-18T05:10:13.5226433Z [36;1m    NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"[0m
+2026-12-18T05:10:13.5226891Z [36;1m  fi[0m
+2026-12-18T05:10:13.5227226Z [36;1m  echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"[0m
+2026-12-18T05:10:13.5227721Z [36;1mfi[0m
+2026-12-18T05:10:13.5228059Z [36;1mif ! command -v cargo-ndk >/dev/null 2>&1; then[0m
+2026-12-18T05:10:13.5228544Z [36;1m  cargo install cargo-ndk --version 3.5.4 --locked[0m
+2026-12-18T05:10:13.5228963Z [36;1mfi[0m
+2026-12-18T05:10:13.5267077Z shell: /usr/bin/bash -e {0}
+2026-12-18T05:10:13.5267407Z env:
+2026-12-18T05:10:13.5267913Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T05:10:13.5268528Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T05:10:13.5269173Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-18T05:10:13.5269583Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-18T05:10:13.5269966Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-18T05:10:13.5270827Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-18T05:10:13.5271451Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-18T05:10:13.5271911Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-18T05:10:13.5272297Z   CARGO_HOME: /home/runner/.cargo
+2026-12-18T05:10:13.5272630Z   CARGO_INCREMENTAL: 0
+2026-12-18T05:10:13.5273018Z   CARGO_TERM_COLOR: always
+2026-12-18T05:10:13.5273654Z ##[endgroup]
+2026-12-18T05:10:14.3718773Z [1m[92m    Updating[0m crates.io index
+2026-12-18T05:10:14.4808544Z [1m[92m Downloading[0m crates ...
+2026-12-18T05:10:14.5610364Z [1m[92m  Downloaded[0m cargo-ndk v3.5.4
+2026-12-18T05:10:14.6482579Z [1m[92m  Installing[0m cargo-ndk v3.5.4
+2026-12-18T05:10:14.6519066Z [1m[92m    Updating[0m crates.io index
+2026-12-18T05:10:15.4995765Z [1m[92m    Updating[0m crates.io index
+2026-12-18T05:10:15.5263442Z [1m[92m Downloading[0m crates ...
+2026-12-18T05:10:15.5422315Z [1m[92m  Downloaded[0m anyhow v1.0.75
+2026-12-18T05:10:15.5480199Z [1m[92m  Downloaded[0m cargo-platform v0.1.5
+2026-12-18T05:10:15.5494748Z [1m[92m  Downloaded[0m cargo_metadata v0.18.1
+2026-12-18T05:10:15.5515053Z [1m[92m  Downloaded[0m bitflags v2.4.1
+2026-12-18T05:10:15.5545059Z [1m[92m  Downloaded[0m camino v1.1.6
+2026-12-18T05:10:15.5565594Z [1m[92m  Downloaded[0m semver v1.0.20
+2026-12-18T05:10:15.5594978Z [1m[92m  Downloaded[0m is-terminal v0.4.9
+2026-12-18T05:10:15.5603852Z [1m[92m  Downloaded[0m utf8-decode v1.0.1
+2026-12-18T05:10:15.5615022Z [1m[92m  Downloaded[0m toml_datetime v0.6.5
+2026-12-18T05:10:15.5656944Z [1m[92m  Downloaded[0m equivalent v1.0.1
+2026-12-18T05:10:15.5666504Z [1m[92m  Downloaded[0m gumdrop_derive v0.8.1
+2026-12-18T05:10:15.5676064Z [1m[92m  Downloaded[0m pathos v0.3.0
+2026-12-18T05:10:15.5700570Z [1m[92m  Downloaded[0m serde_spanned v0.6.4
+2026-12-18T05:10:15.5711430Z [1m[92m  Downloaded[0m pct-str v1.2.0
+2026-12-18T05:10:15.5725401Z [1m[92m  Downloaded[0m itoa v1.0.9
+2026-12-18T05:10:15.5739121Z [1m[92m  Downloaded[0m version_check v0.9.4
+2026-12-18T05:10:15.5751152Z [1m[92m  Downloaded[0m os_str_bytes v2.4.0
+2026-12-18T05:10:15.5769089Z [1m[92m  Downloaded[0m dunce v1.0.4
+2026-12-18T05:10:15.5779247Z [1m[92m  Downloaded[0m percent-encoding v2.3.1
+2026-12-18T05:10:15.5786755Z [1m[92m  Downloaded[0m quote v1.0.36
+2026-12-18T05:10:15.5811875Z [1m[92m  Downloaded[0m toml v0.8.8
+2026-12-18T05:10:15.5842949Z [1m[92m  Downloaded[0m eieio v1.0.0
+2026-12-18T05:10:15.5852594Z [1m[92m  Downloaded[0m errno v0.3.8
+2026-12-18T05:10:15.5867056Z [1m[92m  Downloaded[0m gumdrop v0.8.1
+2026-12-18T05:10:15.5883022Z [1m[92m  Downloaded[0m thiserror-impl v1.0.50
+2026-12-18T05:10:15.5894641Z [1m[92m  Downloaded[0m iref v1.4.3
+2026-12-18T05:10:15.5919226Z [1m[92m  Downloaded[0m ryu v1.0.15
+2026-12-18T05:10:15.5949263Z [1m[92m  Downloaded[0m thiserror v1.0.50
+2026-12-18T05:10:15.5997463Z [1m[92m  Downloaded[0m proc-macro2 v1.0.79
+2026-12-18T05:10:15.6021840Z [1m[92m  Downloaded[0m smallvec v1.11.2
+2026-12-18T05:10:15.6040936Z [1m[92m  Downloaded[0m termcolor v1.4.0
+2026-12-18T05:10:15.6052435Z [1m[92m  Downloaded[0m log v0.4.20
+2026-12-18T05:10:15.6072283Z [1m[92m  Downloaded[0m once_cell v1.19.0
+2026-12-18T05:10:15.6096283Z [1m[92m  Downloaded[0m unicode-ident v1.0.12
+2026-12-18T05:10:15.6121229Z [1m[92m  Downloaded[0m serde_derive v1.0.197
+2026-12-18T05:10:15.6143789Z [1m[92m  Downloaded[0m indexmap v2.1.0
+2026-12-18T05:10:15.6178535Z [1m[92m  Downloaded[0m memchr v2.6.4
+2026-12-18T05:10:15.6233583Z [1m[92m  Downloaded[0m serde v1.0.197
+2026-12-18T05:10:15.6261402Z [1m[92m  Downloaded[0m toml_edit v0.21.0
+2026-12-18T05:10:15.6509088Z [1m[92m  Downloaded[0m hashbrown v0.14.3
+2026-12-18T05:10:15.6554719Z [1m[92m  Downloaded[0m serde_json v1.0.115
+2026-12-18T05:10:15.6625071Z [1m[92m  Downloaded[0m syn v1.0.109
+2026-12-18T05:10:15.6797317Z [1m[92m  Downloaded[0m winnow v0.5.26
+2026-12-18T05:10:15.6875946Z [1m[92m  Downloaded[0m syn v2.0.58
+2026-12-18T05:10:15.6967711Z [1m[92m  Downloaded[0m rustix v0.38.27
+2026-12-18T05:10:15.7210449Z [1m[92m  Downloaded[0m libc v0.2.150
+2026-12-18T05:10:15.7484664Z [1m[92m  Downloaded[0m linux-raw-sys v0.4.12
+2026-12-18T05:10:15.8092375Z [1m[92m   Compiling[0m proc-macro2 v1.0.79
+2026-12-18T05:10:15.8093460Z [1m[92m   Compiling[0m unicode-ident v1.0.12
+2026-12-18T05:10:15.8094249Z [1m[92m   Compiling[0m serde v1.0.197
+2026-12-18T05:10:15.8095029Z [1m[92m   Compiling[0m thiserror v1.0.50
+2026-12-18T05:10:18.3128019Z [1m[92m   Compiling[0m syn v1.0.109
+2026-12-18T05:10:19.7631282Z [1m[92m   Compiling[0m hashbrown v0.14.3
+2026-12-18T05:10:19.7646749Z [1m[92m   Compiling[0m libc v0.2.150
+2026-12-18T05:10:19.9666770Z [1m[92m   Compiling[0m serde_json v1.0.115
+2026-12-18T05:10:19.9852055Z [1m[92m   Compiling[0m camino v1.1.6
+2026-12-18T05:10:20.0474445Z [1m[92m   Compiling[0m utf8-decode v1.0.1
+2026-12-18T05:10:20.1302220Z [1m[92m   Compiling[0m semver v1.0.20
+2026-12-18T05:10:20.1711778Z [1m[92m   Compiling[0m equivalent v1.0.1
+2026-12-18T05:10:20.2108203Z [1m[92m   Compiling[0m rustix v0.38.27
+2026-12-18T05:10:20.2693978Z [1m[92m   Compiling[0m pct-str v1.2.0
+2026-12-18T05:10:20.4176644Z [1m[92m   Compiling[0m quote v1.0.36
+2026-12-18T05:10:20.5522135Z [1m[92m   Compiling[0m syn v2.0.58
+2026-12-18T05:10:21.5917931Z [1m[92m   Compiling[0m indexmap v2.1.0
+2026-12-18T05:10:21.6824536Z [1m[92m   Compiling[0m bitflags v2.4.1
+2026-12-18T05:10:22.0335697Z [1m[92m   Compiling[0m ryu v1.0.15
+2026-12-18T05:10:22.2267670Z [1m[92m   Compiling[0m smallvec v1.11.2
+2026-12-18T05:10:22.3374300Z [1m[92m   Compiling[0m winnow v0.5.26
+2026-12-18T05:10:22.4265645Z [1m[92m   Compiling[0m itoa v1.0.9
+2026-12-18T05:10:22.5255422Z [1m[92m   Compiling[0m anyhow v1.0.75
+2026-12-18T05:10:22.5974731Z [1m[92m   Compiling[0m linux-raw-sys v0.4.12
+2026-12-18T05:10:22.7009701Z [1m[92m   Compiling[0m serde_derive v1.0.197
+2026-12-18T05:10:22.7057694Z [1m[92m   Compiling[0m thiserror-impl v1.0.50
+2026-12-18T05:10:24.0474809Z [1m[92m   Compiling[0m gumdrop_derive v0.8.1
+2026-12-18T05:10:24.1604414Z [1m[92m   Compiling[0m iref v1.4.3
+2026-12-18T05:10:24.8634469Z [1m[92m   Compiling[0m os_str_bytes v2.4.0
+2026-12-18T05:10:24.9524764Z [1m[92m   Compiling[0m log v0.4.20
+2026-12-18T05:10:24.9672166Z [1m[92m   Compiling[0m percent-encoding v2.3.1
+2026-12-18T05:10:25.1594429Z [1m[92m   Compiling[0m eieio v1.0.0
+2026-12-18T05:10:25.1935475Z [1m[92m   Compiling[0m once_cell v1.19.0
+2026-12-18T05:10:25.2684476Z [1m[92m   Compiling[0m gumdrop v0.8.1
+2026-12-18T05:10:25.3681360Z [1m[92m   Compiling[0m pathos v0.3.0
+2026-12-18T05:10:25.3742850Z [1m[92m   Compiling[0m is-terminal v0.4.9
+2026-12-18T05:10:25.4254838Z [1m[92m   Compiling[0m dunce v1.0.4
+2026-12-18T05:10:25.4652725Z [1m[92m   Compiling[0m version_check v0.9.4
+2026-12-18T05:10:25.7532352Z [1m[92m   Compiling[0m termcolor v1.4.0
+2026-12-18T05:10:27.7730734Z [1m[92m   Compiling[0m serde_spanned v0.6.4
+2026-12-18T05:10:27.7732105Z [1m[92m   Compiling[0m toml_datetime v0.6.5
+2026-12-18T05:10:27.8650139Z [1m[92m   Compiling[0m cargo-platform v0.1.5
+2026-12-18T05:10:27.9362603Z [1m[92m   Compiling[0m toml_edit v0.21.0
+2026-12-18T05:10:29.0485502Z [1m[92m   Compiling[0m cargo_metadata v0.18.1
+2026-12-18T05:10:30.0104577Z [1m[92m   Compiling[0m toml v0.8.8
+2026-12-18T05:10:31.9025478Z [1m[92m   Compiling[0m cargo-ndk v3.5.4
+2026-12-18T05:10:35.6765376Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 21.72s
+2026-12-18T05:10:35.6807822Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk
+2026-12-18T05:10:35.6808589Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk-env
+2026-12-18T05:10:35.7039784Z [1m[92m   Installed[0m package `cargo-ndk v3.5.4` (executables `cargo-ndk`, `cargo-ndk-env`)

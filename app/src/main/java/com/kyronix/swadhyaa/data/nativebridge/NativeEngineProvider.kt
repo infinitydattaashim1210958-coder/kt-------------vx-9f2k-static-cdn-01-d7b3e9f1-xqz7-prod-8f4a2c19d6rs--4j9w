@@ -38,6 +38,18 @@ object NativeEngineProvider {
     @Volatile
     private var coreInstance: SwadhyayCore? = null
 
+    private fun safeLogW(msg: String, tr: Throwable? = null) {
+        runCatching {
+            if (tr != null) Log.w(TAG, msg, tr) else Log.w(TAG, msg)
+        }
+    }
+
+    private fun safeLogE(msg: String, tr: Throwable? = null) {
+        runCatching {
+            if (tr != null) Log.e(TAG, msg, tr) else Log.e(TAG, msg)
+        }
+    }
+
     fun isLibraryLoaded(): Boolean {
         if (!loadAttempted) {
             synchronized(this) {
@@ -46,7 +58,7 @@ object NativeEngineProvider {
                         System.loadLibrary("swadhyay_core")
                         uniffi.swadhyay_core.engineVersion().isNotBlank()
                     } catch (t: Throwable) {
-                        Log.w(TAG, "swadhyay_core native library unavailable; using Kotlin fallback", t)
+                        safeLogW("swadhyay_core native library unavailable; using Kotlin fallback", t)
                         false
                     } finally {
                         loadAttempted = true
@@ -84,7 +96,7 @@ object NativeEngineProvider {
                     packsDir = packsDir
                 ).also { coreInstance = it }
             }.onFailure { err ->
-                Log.e(TAG, "Failed to initialize SwadhyayCore", err)
+                safeLogE("Failed to initialize SwadhyayCore", err)
             }.getOrNull()
         }
     }
@@ -124,49 +136,49 @@ object NativeEngineProvider {
     fun verifyDatabases(context: Context): DatabaseReport? {
         val core = getCore(context) ?: return null
         return runCatching { core.verifyDatabases() }
-            .onFailure { Log.e(TAG, "Rust verifyDatabases failed", it) }
+            .onFailure { safeLogE("Rust verifyDatabases failed", it) }
             .getOrNull()
     }
 
     fun verifySqliteQuickCheck(context: Context, filePath: String): Boolean? {
         val core = getCore(context) ?: return null
         return runCatching { core.verifySqliteQuickCheck(filePath) }
-            .onFailure { Log.w(TAG, "Rust verifySqliteQuickCheck failed for $filePath", it) }
+            .onFailure { safeLogW("Rust verifySqliteQuickCheck failed for $filePath", it) }
             .getOrNull()
     }
 
     fun searchScriptures(context: Context, query: String, limit: Int): List<SearchHitRecord>? {
         val core = getCore(context) ?: return null
         return runCatching { core.searchScriptures(query, limit) }
-            .onFailure { Log.w(TAG, "Rust searchScriptures failed; falling back to Kotlin", it) }
+            .onFailure { safeLogW("Rust searchScriptures failed; falling back to Kotlin", it) }
             .getOrNull()
     }
 
     fun groundedSearchJson(context: Context, requestJson: String): String? {
         val core = getCore(context) ?: return null
         return runCatching { core.groundedSearchJson(requestJson) }
-            .onFailure { Log.w(TAG, "Rust groundedSearchJson failed; falling back to Kotlin", it) }
+            .onFailure { safeLogW("Rust groundedSearchJson failed; falling back to Kotlin", it) }
             .getOrNull()
     }
 
     fun groundedCoverageJson(context: Context): String? {
         val core = getCore(context) ?: return null
         return runCatching { core.groundedCoverageJson() }
-            .onFailure { Log.w(TAG, "Rust groundedCoverageJson failed; falling back to Kotlin", it) }
+            .onFailure { safeLogW("Rust groundedCoverageJson failed; falling back to Kotlin", it) }
             .getOrNull()
     }
 
     fun resolveLegacyHash(context: Context, rawHash: String): ResolvedIdentity? {
         val core = getCore(context) ?: return null
         return runCatching { core.resolveLegacyHash(rawHash) }
-            .onFailure { Log.w(TAG, "Rust resolveLegacyHash failed; falling back to Kotlin", it) }
+            .onFailure { safeLogW("Rust resolveLegacyHash failed; falling back to Kotlin", it) }
             .getOrNull()
     }
 
     fun verifyClaimsJson(claimsJson: String, passagesJson: String, question: String): String? {
         if (!isLibraryLoaded()) return null
         return runCatching { uniffi.swadhyay_core.verifyClaimsJson(claimsJson, passagesJson, question) }
-            .onFailure { Log.w(TAG, "Rust verifyClaimsJson failed; falling back to JS", it) }
+            .onFailure { safeLogW("Rust verifyClaimsJson failed; falling back to JS", it) }
             .getOrNull()
     }
 

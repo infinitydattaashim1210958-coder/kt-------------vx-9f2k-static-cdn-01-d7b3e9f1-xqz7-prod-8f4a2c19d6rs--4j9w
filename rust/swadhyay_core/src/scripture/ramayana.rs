@@ -1,4 +1,4 @@
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{params, Connection, OptionalExtension};
 
 use crate::error::EngineError;
 use crate::models::{KandaRecord, ShlokaRecord};
@@ -15,9 +15,8 @@ fn map_shloka(row: &rusqlite::Row<'_>) -> rusqlite::Result<ShlokaRecord> {
 }
 
 pub fn get_kandas(conn: &Connection) -> Result<Vec<KandaRecord>, EngineError> {
-    let mut stmt = conn.prepare(
-        "SELECT id, name, english_name, sarga_count FROM kandas ORDER BY id",
-    )?;
+    let mut stmt =
+        conn.prepare("SELECT id, name, english_name, sarga_count FROM kandas ORDER BY id")?;
     let rows = stmt
         .query_map([], |row| {
             Ok(KandaRecord {
@@ -78,9 +77,8 @@ pub fn get_prev_shloka(
 }
 
 pub fn get_sarga_options(conn: &Connection, kanda_id: i32) -> Result<Vec<i32>, EngineError> {
-    let mut stmt = conn.prepare(
-        "SELECT chapter FROM sargas WHERE kanda_id = ?1 ORDER BY chapter, id",
-    )?;
+    let mut stmt =
+        conn.prepare("SELECT chapter FROM sargas WHERE kanda_id = ?1 ORDER BY chapter, id")?;
     let rows = stmt
         .query_map([kanda_id], |r| r.get(0))?
         .collect::<Result<Vec<_>, _>>()?;
