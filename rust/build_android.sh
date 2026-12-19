@@ -14,13 +14,16 @@ cargo fmt --manifest-path "${RUST_MANIFEST}" --all --check
 cargo clippy --manifest-path "${RUST_MANIFEST}" --all-targets -- -D warnings
 cargo test --manifest-path "${RUST_MANIFEST}" --all-targets
 
-echo "=== 2. Build host release cdylib & generate UniFFI Kotlin bindings ==="
-cargo build --manifest-path "${RUST_MANIFEST}" --package swadhyay_core --lib --release
+echo "=== 2. Build unstripped host debug cdylib & generate UniFFI Kotlin bindings ==="
+# Release profile enables LTO + strip="symbols", which can remove UNIFFI_META_*
+# symbols read by uniffi-bindgen --library. Always generate bindings from the
+# unstripped host debug cdylib while keeping --release for Android .so outputs.
+cargo build --manifest-path "${RUST_MANIFEST}" --package swadhyay_core --lib
 
 HOST_LIB=""
 for candidate in \
-  "${ROOT_DIR}/rust/target/release/libswadhyay_core.so" \
-  "${ROOT_DIR}/rust/target/release/libswadhyay_core.dylib"; do
+  "${ROOT_DIR}/rust/target/debug/libswadhyay_core.so" \
+  "${ROOT_DIR}/rust/target/debug/libswadhyay_core.dylib"; do
   if [[ -f "${candidate}" ]]; then
     HOST_LIB="${candidate}"
     break
@@ -28,7 +31,7 @@ for candidate in \
 done
 
 if [[ -z "${HOST_LIB}" ]]; then
-  echo "ERROR: Could not locate host libswadhyay_core shared library in rust/target/release" >&2
+  echo "ERROR: Could not locate host libswadhyay_core shared library in rust/target/debug" >&2
   exit 1
 fi
 
@@ -41,6 +44,17 @@ mkdir -p "${OUT_UNIFFI}"
     --language kotlin \
     --out-dir "${OUT_UNIFFI}"
 )
+
+if ! find "${OUT_UNIFFI}" -name "*.kt" | grep -q .; then
+  echo "ERROR: uniffi-bindgen exited 0 but generated no .kt files in ${OUT_UNIFFI}" >&2
+  find "${OUT_UNIFFI}" -maxdepth 5 >&2 || true
+  if command -v nm >/dev/null 2>&1; then
+    echo "=== UNIFFI_META symbols in ${HOST_LIB} ===" >&2
+    nm -D "${HOST_LIB}" 2>/dev/null | grep UNIFFI_META | head -n 20 >&2 || true
+    nm "${HOST_LIB}" 2>/dev/null | grep UNIFFI_META | head -n 20 >&2 || true
+  fi
+  exit 1
+fi
 
 echo "=== 3. Cross-compile Android JNI .so targets via cargo-ndk (${ABIS}) ==="
 mkdir -p "${OUT_JNILIBS}"
