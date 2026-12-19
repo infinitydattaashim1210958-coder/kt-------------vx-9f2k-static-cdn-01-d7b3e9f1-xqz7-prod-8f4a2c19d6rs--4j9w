@@ -23,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.kyronix.swadhyaa.data.prefs.SettingsRepository
 import com.kyronix.swadhyaa.data.remote.PackDownloadManager
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import kotlinx.coroutines.flow.first
@@ -146,17 +147,16 @@ class RabindraPickerActivity : AppCompatActivity() {
         typeface = this@RabindraPickerActivity.typeface
         gravity = Gravity.CENTER
         setPadding(dp(14), dp(10), dp(14), dp(10))
-        background = GradientDrawable().apply {
-            cornerRadius = dp(8).toFloat(); setStroke(dp(1), AppColors.saffron)
-        }
+        background = LiquidGlass.pill(this@RabindraPickerActivity, AppColors.saffron, filled = false, cornerRadiusDp = 12f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 
     private fun buildLayout() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
-            setPadding(dp(12), dp(12), dp(12), dp(8))
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            setPadding(dp(12), dp(12), dp(12), dp(10))
         }
 
         root.addView(TextView(this).apply {
@@ -196,10 +196,11 @@ class RabindraPickerActivity : AppCompatActivity() {
         scroll = ScrollView(this).apply { addView(holder) }
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
-        // Footer: ‹ আগের | পৃষ্ঠা n/m | পরের › + font size
+        // Footer: floating glass ‹ আগের | পৃষ্ঠা n/m | পরের › + font size
         footer = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, dp(6), 0, 0); visibility = View.GONE
+            setPadding(dp(10), dp(8), dp(10), dp(8)); visibility = View.GONE
+            background = LiquidGlass.dock(this@RabindraPickerActivity, cornerRadiusDp = 24f)
         }
         btnPrev = smallBtn("‹ আগের") { step(-1) }
         btnNext = smallBtn("পরের ›") { step(+1) }
@@ -214,9 +215,11 @@ class RabindraPickerActivity : AppCompatActivity() {
         footer.addView(smallBtn("A+") { changeFont(+1f) })
         footer.addView(View(this), LinearLayout.LayoutParams(dp(6), 1))
         footer.addView(btnNext)
-        root.addView(footer)
+        root.addView(footer, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            topMargin = dp(8)
+        })
 
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
     }
 
     private fun showFrontPanel() {

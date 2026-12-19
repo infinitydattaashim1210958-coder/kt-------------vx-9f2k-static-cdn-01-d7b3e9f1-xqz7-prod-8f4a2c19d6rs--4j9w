@@ -32,6 +32,7 @@ import com.kyronix.swadhyaa.presentation.audio.MantraTextAnimView
 import com.kyronix.swadhyaa.presentation.audio.currentRef
 import com.kyronix.swadhyaa.presentation.audio.isListeningMode
 import com.kyronix.swadhyaa.ui.gesture.attachSwipeNavigation
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.theme.GlowBox
@@ -127,7 +128,7 @@ class ReaderActivity : AppCompatActivity() {
 
         val root = buildUi()
         root.attachSwipeNavigation(onSwipeLeft = { vm.next() }, onSwipeRight = { vm.prev() })
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
 
         audioPlayerView.bind(this, audioVm)
         audioPlayerView.onRequestLoad = {

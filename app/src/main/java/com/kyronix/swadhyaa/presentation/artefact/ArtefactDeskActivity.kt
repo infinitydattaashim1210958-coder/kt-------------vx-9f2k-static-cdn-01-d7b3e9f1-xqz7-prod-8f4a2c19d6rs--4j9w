@@ -35,6 +35,8 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactPhotoNote
 import com.kyronix.swadhyaa.data.artefact.ArtefactVoiceMemo
+import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Dispatchers
@@ -93,30 +95,27 @@ class ArtefactDeskActivity : AppCompatActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
-        val topBar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-        }
-        topBar.addView(chipBtn("←", false) { finish() })
-        topBar.addView(TextView(this).apply {
-            text = "Artefact স্টাডি ডেস্ক"
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(dp(10), 0, 0, 0)
-        })
-        root.addView(topBar)
+        root.addView(
+            LiquidGlass.headerBar(
+                context = this,
+                title = "Artefact স্টাডি ডেস্ক",
+                subtitle = "নোট · টু-ডু · ভয়েস মেমো · ফটো নোট",
+                onBack = { finish() }
+            )
+        )
 
         tabRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12), dp(10), dp(12), dp(6))
+            setPadding(dp(8), dp(6), dp(8), dp(6))
         }
         root.addView(HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
+            background = LiquidGlass.dock(this@ArtefactDeskActivity, cornerRadiusDp = 24f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(12), dp(2), dp(12), dp(8)) }
             addView(tabRow)
         })
 
@@ -127,7 +126,7 @@ class ArtefactDeskActivity : AppCompatActivity() {
         }
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
 
         renderTabs()
         renderCurrentTab()
@@ -163,26 +162,26 @@ class ArtefactDeskActivity : AppCompatActivity() {
 
     private fun chipBtn(label: String, filled: Boolean, onClick: () -> Unit): TextView = TextView(this).apply {
         text = label
-        setTextColor(if (filled) AppColors.black else AppColors.ivory)
+        setTextColor(if (filled) android.graphics.Color.WHITE else AppColors.ivory)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
         typeface = if (filled) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        setPadding(dp(12), dp(8), dp(12), dp(8))
+        setPadding(dp(13), dp(8), dp(13), dp(8))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { marginEnd = dp(6) }
-        GlowBox.applyTo(this, GlowBox.chip(this@ArtefactDeskActivity, AppColors.gold, 10f, filled), haloDp = 2)
+        background = LiquidGlass.pill(this@ArtefactDeskActivity, Candy.Sky, filled, cornerRadiusDp = 18f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 
-    private fun card(block: LinearLayout.() -> Unit): LinearLayout = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(14), dp(12), dp(14), dp(12))
-        layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = dp(10) }
-        GlowBox.applyTo(this, GlowBox.panel(this@ArtefactDeskActivity, AppColors.gold, AppColors.surface))
-        block()
-    }
+    private fun card(block: LinearLayout.() -> Unit): LinearLayout =
+        LiquidGlass.card(
+            context = this,
+            cornerRadiusDp = 20f,
+            tintColor = AppColors.glassFill,
+            rimColor = AppColors.glassRim,
+            block = block
+        )
 
     // ── Notes ──────────────────────────────────────────────────────────────────
 

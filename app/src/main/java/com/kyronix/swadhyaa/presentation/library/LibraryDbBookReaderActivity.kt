@@ -29,6 +29,8 @@ import com.kyronix.swadhyaa.data.local.entity.LibraryBookSelectionEntity
 import com.kyronix.swadhyaa.data.prefs.SettingsRepository
 import com.kyronix.swadhyaa.data.repository.LibraryChapter
 import com.kyronix.swadhyaa.data.repository.LibraryParagraph
+import com.kyronix.swadhyaa.ui.glass.GlassAmbientBackdrop
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.CosmicBackgroundView
 import com.kyronix.swadhyaa.ui.theme.FontManager
@@ -80,8 +82,9 @@ class LibraryDbBookReaderActivity : AppCompatActivity() {
     // ── Layout ────────────────────────────────────────────────────────────────
 
     private fun buildLayout() {
+        LiquidGlass.applySystemChrome(this)
         rootFrame = FrameLayout(this)
-        rootFrame.addView(CosmicBackgroundView(this), FrameLayout.LayoutParams(
+        rootFrame.addView(GlassAmbientBackdrop(this), FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ))
         content = LinearLayout(this).apply {

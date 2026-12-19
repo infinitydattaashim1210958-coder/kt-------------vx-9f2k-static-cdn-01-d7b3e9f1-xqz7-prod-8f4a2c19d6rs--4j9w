@@ -17,6 +17,8 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
+import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.launch
@@ -47,12 +49,12 @@ class ArtefactQuickPreviewActivity : AppCompatActivity() {
         }
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(18), dp(18), dp(18))
+            setPadding(dp(20), dp(20), dp(20), dp(18))
             isClickable = true
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER
             )
-            GlowBox.applyTo(this, GlowBox.panel(this@ArtefactQuickPreviewActivity, AppColors.gold, AppColors.elevated, 18f))
+            background = LiquidGlass.dock(this@ArtefactQuickPreviewActivity, cornerRadiusDp = 28f, accentColor = Candy.Sky)
         }
         val header = TextView(this).apply {
             text = "Artefact কুইক প্রিভিউ"
@@ -138,18 +140,15 @@ class ArtefactQuickPreviewActivity : AppCompatActivity() {
 
     private fun actionBtn(label: String, primary: Boolean, onClick: () -> Unit): TextView = TextView(this).apply {
         text = label
-        setTextColor(if (primary) AppColors.black else AppColors.ivory)
+        setTextColor(if (primary) android.graphics.Color.WHITE else AppColors.ivory)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
         typeface = if (primary) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        setPadding(dp(14), dp(9), dp(14), dp(9))
+        setPadding(dp(16), dp(10), dp(16), dp(10))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { marginStart = dp(8) }
-        GlowBox.applyTo(
-            this,
-            GlowBox.chip(this@ArtefactQuickPreviewActivity, AppColors.gold, 10f, filled = primary),
-            haloDp = 3
-        )
+        background = LiquidGlass.pill(this@ArtefactQuickPreviewActivity, Candy.Sky, filled = primary, cornerRadiusDp = 20f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 }

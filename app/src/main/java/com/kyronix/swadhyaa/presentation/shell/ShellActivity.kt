@@ -37,6 +37,7 @@ import com.kyronix.swadhyaa.presentation.ramayana.RamayanaActivity
 import com.kyronix.swadhyaa.presentation.reader.ReaderActivity
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
@@ -103,26 +104,34 @@ class ShellActivity : AppCompatActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
         val scroll = ScrollView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             )
+            clipToPadding = false
         }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(16))
+            setPadding(dp(16), dp(16), dp(16), dp(12))
         }
         scroll.addView(content)
         tabBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(4), dp(8), dp(4), dp(8))
+            gravity = Gravity.CENTER_VERTICAL
+            background = LiquidGlass.dock(this@ShellActivity, cornerRadiusDp = 26f)
+            setPadding(dp(6), dp(6), dp(6), dp(6))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                setMargins(dp(12), dp(6), dp(12), dp(12))
+            }
         }
         root.addView(scroll)
         root.addView(tabBar)
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
 
         buildTabs()
         show(Tab.HOME)
@@ -165,14 +174,23 @@ class ShellActivity : AppCompatActivity() {
             Tab.SEARCH to "খুঁজুন",
             Tab.SETTINGS to "সেটিংস"
         ).forEach { (tab, label) ->
+            val isSelected = tab == current
             val t = TextView(this).apply {
                 text = label
                 gravity = Gravity.CENTER
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                typeface = if (isSelected) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
                 setPadding(dp(4), dp(10), dp(4), dp(10))
-                setTextColor(if (tab == current) AppColors.saffron else AppColors.muted)
+                setTextColor(if (isSelected) android.graphics.Color.parseColor("#0B0D14") else AppColors.ivory)
+                if (isSelected) {
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = true, cornerRadiusDp = 20f)
+                }
+                LiquidGlass.attachPressFeedback(this)
                 setOnClickListener { show(tab) }
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = dp(2)
+                    marginEnd = dp(2)
+                }
             }
             tabBar.addView(t)
         }
@@ -694,6 +712,12 @@ class ShellActivity : AppCompatActivity() {
     private suspend fun renderSettings() {
         val settings = settingsRepo.settingsFlow.first()
         content.addView(title("সেটিংস"))
+
+        // ── APPEARANCE (ARTEFACT LIQUID GLASS) ───────────────────────────
+        content.addView(settingsSection("✨  LIQUID GLASS & MOTION"))
+        content.addView(settingsRow("✨", "Liquid Glass & Motion (${com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.glassPreset.displayName})") {
+            com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
+        })
 
         // ── READER ────────────────────────────────────────────────────────
         content.addView(settingsSection("📖  READER"))

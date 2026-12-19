@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.kyronix.swadhyaa.data.local.RamayanaCoreDatabase
 import com.kyronix.swadhyaa.data.prefs.SettingsRepository
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.theme.GlowBox
@@ -99,7 +100,7 @@ class RamayanaActivity : AppCompatActivity() {
 
         val root = buildUi()
         root.attachSwipeNavigation(onSwipeLeft = { vm.next() }, onSwipeRight = { vm.prev() })
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
         observe()
     }
 

@@ -3,103 +3,95 @@ package com.kyronix.swadhyaa.ui.theme
 import android.graphics.Color
 
 /**
- * Design tokens — illuminated manuscript (dark).
+ * Unified Design Tokens — Swadhyay illuminated dark manuscript × Artefact Liquid Glass.
  *
- * Colors verified directly against legacy's www/css/app.css `:root` and
- * `[data-accent="..."]` blocks — not an independent approximation. An
- * earlier version of this file used different, unverified hex values;
- * corrected here for real visual parity (RISK_REGISTER.md R6).
- *
- * IMPORTANT — theme (light/dark) and accent (gold/emerald/indigo/violet)
- * are NOT symmetric in legacy, confirmed by reading the full stylesheet:
- * accent switching is fully implemented (four real CSS palettes). A light
- * theme is NOT — legacy's settings.js exposes a "theme" setting
- * (auto/light/dark) and themes.js sets a `data-theme` attribute for it,
- * but there is no `[data-theme="light"]` CSS block and no
- * `prefers-color-scheme` media query anywhere in app.css or
- * divine-home.css. Selecting "light" in the real legacy app today has
- * ZERO visual effect — it is functionally dark-only. This was confirmed
- * by grepping the full CSS for both patterns, not assumed from the
- * setting's existence. This class therefore only implements accent
- * switching; "theme" is still stored via SettingsRepository (for
- * settings/migration parity — an existing user's stored value shouldn't
- * vanish) but intentionally does not change these colors, matching
- * legacy's real behavior rather than inventing a light mode legacy
- * itself never shipped.
- *
- * All accent-dependent properties are `var ... private set` rather than
- * `val` so [applyAccent] can change every consumer's *next* render
- * without any existing call site (ShellActivity, ReaderActivity,
- * LibraryActivity, etc.) needing to change — they already just reference
- * AppColors.<name> at render time, so this is a drop-in upgrade from
- * static colors to live ones.
+ * Preserves every existing token (`bg`, `ivory`, `muted`, `mutedDim`, `vermilion`,
+ * `black`, `gold`, `goldBright`, `saffron`, `border`, `surface`, `elevated`)
+ * and adds Artefact-inspired Liquid Glass surfaces + Candy action hues so every
+ * screen, floating dock, reader, and tool shares a coherent translucent aesthetic.
  */
 object AppColors {
 
-    // ── Base tokens — accent-independent, verified against :root ──────
-    var bg = Color.parseColor("#07080A"); private set          // --void
-    var ivory = Color.parseColor("#EDE6D6"); private set        // --parchment
-    var muted = Color.parseColor("#8D92A0"); private set        // --ash
-    var mutedDim = Color.parseColor("#5A5F6C"); private set     // --ash-dim
-    var vermilion = Color.parseColor("#E8756C"); private set    // .deleteBtn color
+    // ── Base tokens ──────────────────────────────────────────────────────────
+    var bg = Color.parseColor("#08090E"); private set            // deep obsidian glass void
+    var ivory = Color.parseColor("#F2ECE0"); private set         // high-contrast parchment ink
+    var muted = Color.parseColor("#9DA4B4"); private set         // cool frosted secondary text
+    var mutedDim = Color.parseColor("#676E7F"); private set      // subtle metadata text
+    var vermilion = Color.parseColor("#F27970"); private set     // destructive / tomato tint
     val black = Color.BLACK
 
-    // ── Accent-dependent tokens — recomputed by applyAccent() ─────────
-    var gold = Color.parseColor("#D4A24C"); private set         // --gold (default)
-    var goldBright = Color.parseColor("#F0C26A"); private set   // --gold-bright (default)
-
-    /**
-     * CTA/highlight text color. Legacy has no separate fixed token for
-     * this (an earlier version of this file used a hardcoded "saffron"
-     * hue that never changed with accent) — aliasing it to the live
-     * accent instead means CTAs correctly re-theme when the user picks
-     * emerald/indigo/violet, which is strictly more correct.
-     */
+    // ── Accent-dependent tokens — recomputed by applyAccent() ────────────────
+    var gold = Color.parseColor("#E0B15A"); private set          // primary accent
+    var goldBright = Color.parseColor("#F6CE7E"); private set    // bright accent highlight
     var saffron = gold; private set
 
-    // --panel-border, alpha verified per accent (.18 default / .25 emerald / .22 indigo / .26 violet)
-    var border = Color.argb(46, 212, 162, 76); private set
+    // Luminous glass border rim
+    var border = Color.argb(66, 255, 245, 224); private set
+    var accentGlow = Color.argb(85, 224, 177, 90); private set
 
-    // Real alpha compositing over `bg`, matching CSS's rgba(20,17,14,.72)
-    // --panel exactly (184 ≈ .72 * 255), rather than a pre-blended solid
-    // approximation.
-    val surface = Color.argb(184, 20, 17, 14)
+    // Translucent frosted glass layers
+    var glassFill = Color.argb(122, 24, 27, 38); private set
+    var glassFillStrong = Color.argb(176, 20, 23, 33); private set
+    var glassFillSoft = Color.argb(72, 255, 255, 255); private set
+    var glassRim = Color.argb(74, 255, 255, 255); private set
+    var glassRimSoft = Color.argb(38, 255, 255, 255); private set
+    var glassSpecular = Color.argb(54, 255, 255, 255); private set
+    var glassDivider = Color.argb(32, 255, 255, 255); private set
 
-    // No direct CSS equivalent found — legacy's :root has no distinct
-    // "elevated" surface variable. Kept as a Kotlin-only design addition
-    // (slightly lighter than `surface`, for visual hierarchy on cards
-    // above cards), not a verified port.
-    val elevated = Color.argb(210, 28, 23, 18)
+    // Legacy surface aliases — translucent to act as glass everywhere
+    val surface: Int get() = glassFill
+    val elevated: Int get() = glassFillStrong
 
-    /**
-     * Recomputes the accent-dependent tokens above. Values verified
-     * directly against app.css's four [data-accent="..."] blocks — "gold"
-     * (the default / no-attribute case in legacy) uses the :root values.
-     * Call once at startup (from stored settings) and again whenever the
-     * user changes the accent in Settings, followed by recreate()-ing the
-     * currently visible Activity so it re-reads these at render time.
-     */
+    // ── Artefact Candy action palette (harmonized for dark glass) ────────────
+    val candySky = Color.parseColor("#64B5F6")
+    val candyMint = Color.parseColor("#5CD6A8")
+    val candyLemon = Color.parseColor("#F6D46B")
+    val candyTomato = Color.parseColor("#F27970")
+    val candyLavender = Color.parseColor("#B392F0")
+    val candyPeach = Color.parseColor("#F5A67A")
+
+    // Ambient orb colors for GlassAmbientBackdrop (updated by applyAccent)
+    var ambientOrbPrimary = Color.parseColor("#7A5AF8"); private set
+    var ambientOrbSecondary = Color.parseColor("#2A7BB8"); private set
+    var ambientOrbWarm = Color.parseColor("#D4A24C"); private set
+
     fun applyAccent(accent: String) {
         when (accent) {
             "emerald" -> {
-                gold = Color.parseColor("#4F8C6B")
-                goldBright = Color.parseColor("#7AC99A")
-                border = Color.argb(64, 79, 140, 107) // alpha .25
+                gold = Color.parseColor("#56C596")
+                goldBright = Color.parseColor("#88E5BC")
+                border = Color.argb(80, 136, 229, 188)
+                accentGlow = Color.argb(85, 86, 197, 150)
+                ambientOrbPrimary = Color.parseColor("#1D8F6B")
+                ambientOrbSecondary = Color.parseColor("#2868A8")
+                ambientOrbWarm = Color.parseColor("#56C596")
             }
             "indigo" -> {
-                gold = Color.parseColor("#6482DC")
-                goldBright = Color.parseColor("#94B0F8")
-                border = Color.argb(56, 100, 130, 220) // alpha .22
+                gold = Color.parseColor("#7B9CFF")
+                goldBright = Color.parseColor("#ADC2FF")
+                border = Color.argb(80, 173, 194, 255)
+                accentGlow = Color.argb(85, 123, 156, 255)
+                ambientOrbPrimary = Color.parseColor("#4B5CE0")
+                ambientOrbSecondary = Color.parseColor("#7A44B8")
+                ambientOrbWarm = Color.parseColor("#5CA8E6")
             }
             "violet" -> {
-                gold = Color.parseColor("#9B6FD6")
-                goldBright = Color.parseColor("#C9A6F5")
-                border = Color.argb(66, 155, 111, 214) // alpha .26
+                gold = Color.parseColor("#B589F5")
+                goldBright = Color.parseColor("#D6BBFF")
+                border = Color.argb(82, 214, 187, 255)
+                accentGlow = Color.argb(88, 181, 137, 245)
+                ambientOrbPrimary = Color.parseColor("#7B3FC4")
+                ambientOrbSecondary = Color.parseColor("#B83C7A")
+                ambientOrbWarm = Color.parseColor("#6B72E8")
             }
-            else -> { // "gold" or unrecognized — legacy's own default fallback
-                gold = Color.parseColor("#D4A24C")
-                goldBright = Color.parseColor("#F0C26A")
-                border = Color.argb(46, 212, 162, 76) // alpha .18
+            else -> { // "gold" default
+                gold = Color.parseColor("#E0B15A")
+                goldBright = Color.parseColor("#F6CE7E")
+                border = Color.argb(72, 255, 245, 224)
+                accentGlow = Color.argb(82, 224, 177, 90)
+                ambientOrbPrimary = Color.parseColor("#5E3EA8")
+                ambientOrbSecondary = Color.parseColor("#1E5F8A")
+                ambientOrbWarm = Color.parseColor("#C89238")
             }
         }
         saffron = gold

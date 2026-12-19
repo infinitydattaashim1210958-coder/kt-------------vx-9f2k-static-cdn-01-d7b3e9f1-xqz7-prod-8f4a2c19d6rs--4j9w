@@ -19,6 +19,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.kyronix.swadhyaa.data.repository.Adhyay
 import com.kyronix.swadhyaa.data.prefs.SettingsRepository
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.theme.GlowBox
@@ -83,7 +84,7 @@ class MahabharataActivity : AppCompatActivity() {
 
         val root = buildUi()
         root.attachSwipeNavigation(onSwipeLeft = { vm.nextAdhyay() }, onSwipeRight = { vm.prevAdhyay() })
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
         observe()
     }
 

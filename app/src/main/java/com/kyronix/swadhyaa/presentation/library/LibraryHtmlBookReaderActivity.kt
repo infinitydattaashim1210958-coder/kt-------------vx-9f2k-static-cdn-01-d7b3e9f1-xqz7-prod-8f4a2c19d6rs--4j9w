@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.kyronix.swadhyaa.data.repository.LibraryHtmlBookRepository
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import kotlinx.coroutines.launch
 
@@ -42,7 +43,7 @@ class LibraryHtmlBookReaderActivity : AppCompatActivity() {
         val bookId = intent.getStringExtra(EXTRA_BOOK_ID) ?: run { finish(); return }
         val bookTitle = intent.getStringExtra(EXTRA_BOOK_TITLE) ?: bookId
 
-        setContentView(buildUi(bookTitle))
+        setContentView(LiquidGlass.wrapWithBackdrop(this, buildUi(bookTitle)))
 
         lifecycleScope.launch {
             val entry = LibraryHtmlBookRepository.getDownloadedManifest(this@LibraryHtmlBookReaderActivity)[bookId]
@@ -60,28 +61,17 @@ class LibraryHtmlBookReaderActivity : AppCompatActivity() {
     private fun buildUi(bookTitle: String): LinearLayout {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
 
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), dp(12), dp(12), dp(12))
-        }
-        header.addView(TextView(this).apply {
-            text = "←"
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-            setPadding(dp(4), dp(4), dp(16), dp(4))
-            setOnClickListener { handleBack() }
-        })
-        header.addView(TextView(this).apply {
-            text = bookTitle
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            maxLines = 1
-        })
-        root.addView(header)
+        root.addView(
+            LiquidGlass.headerBar(
+                context = this,
+                title = bookTitle,
+                subtitle = "HTML গ্রন্থ · অফলাইন রিডার",
+                onBack = { handleBack() }
+            )
+        )
 
         progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             isIndeterminate = true

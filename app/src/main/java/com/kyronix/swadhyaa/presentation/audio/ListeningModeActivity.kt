@@ -20,6 +20,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.kyronix.swadhyaa.service.MantraPlayerService
+import com.kyronix.swadhyaa.ui.glass.GlassAmbientBackdrop
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.theme.AppColors
 import kotlinx.coroutines.launch
 
 /**
@@ -115,9 +118,14 @@ class ListeningModeActivity : AppCompatActivity() {
 
     private fun buildUi(): View {
         // Root: full-screen FrameLayout for overlay layering
+        LiquidGlass.applySystemChrome(this)
         val root = FrameLayout(this).apply {
             setBackgroundColor(cBg)
         }
+        root.addView(GlassAmbientBackdrop(this), FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        ))
 
         // ── Layer 1: Om symbol (fills upper ~58% of screen) ──────────────────
         omView = OmSymbolView(this)
@@ -148,19 +156,16 @@ class ListeningModeActivity : AppCompatActivity() {
         }
         root.addView(mantraView, mantraParams)
 
-        // ── Layer 4: close button top-left ────────────────────────────────────
-        val btnClose = TextView(this).apply {
-            text = "✕"
-            setTextColor(cMuted)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-            setPadding(dp(16), dp(48), dp(16), dp(16))
-            setOnClickListener { exitListeningMode() }
+        // ── Layer 4: floating glass close button top-left ────────────────────
+        val btnClose = LiquidGlass.iconButton(this, "✕", AppColors.gold, filled = false, sizeDp = 40) {
+            exitListeningMode()
         }
         root.addView(btnClose, FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.WRAP_CONTENT,
-            FrameLayout.LayoutParams.WRAP_CONTENT,
+            dp(40), dp(40),
             Gravity.START or Gravity.TOP
-        ))
+        ).apply {
+            setMargins(dp(16), dp(44), dp(16), dp(16))
+        })
 
         return root
     }
@@ -170,11 +175,7 @@ class ListeningModeActivity : AppCompatActivity() {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(28), dp(24), dp(36))
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                setColor(cSurface)
-                cornerRadii = floatArrayOf(dp(28f), dp(28f), dp(28f), dp(28f), 0f, 0f, 0f, 0f)
-            }
+            background = LiquidGlass.dock(this@ListeningModeActivity, cornerRadiusDp = 28f)
         }
 
         // Drag handle indicator (like a bottom sheet)

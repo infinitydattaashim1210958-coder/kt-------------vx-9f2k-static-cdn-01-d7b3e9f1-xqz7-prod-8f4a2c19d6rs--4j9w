@@ -22,6 +22,8 @@ import com.kyronix.swadhyaa.R
 import com.kyronix.swadhyaa.data.local.DatabaseVerifier
 import com.kyronix.swadhyaa.data.migration.LegacyMigrationEngine
 import com.kyronix.swadhyaa.presentation.shell.ShellActivity
+import com.kyronix.swadhyaa.ui.glass.GlassAmbientBackdrop
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -76,7 +78,10 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun buildUi(): FrameLayout {
-        val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
+        LiquidGlass.applySystemChrome(this)
+        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#08090E")) }
+        root.addView(GlassAmbientBackdrop(this), FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
         // Floating dots (behind everything).
         val dotLayer = FrameLayout(this)
@@ -135,12 +140,16 @@ class SplashActivity : AppCompatActivity() {
 
         val subtitle = TextView(this).apply {
             text = "নমস্কার, ডাটাবেস লোড হচ্ছে…"
-            setTextColor(Color.parseColor("#B9B5AE"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setTextColor(Color.parseColor("#E6DFD2"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
             gravity = Gravity.CENTER
             typeface = FontManager.banglaTypeface(this@SplashActivity, FontManager.BANGLA_ID)
-            setPadding(0, dp(18), 0, 0)
+            setPadding(dp(18), dp(8), dp(18), dp(8))
+            background = LiquidGlass.pill(this@SplashActivity, Color.parseColor("#E0B15A"), filled = false, cornerRadiusDp = 20f)
         }
+        subtitle.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(18) }
         centre.addView(subtitle)
 
         root.addView(centre, FrameLayout.LayoutParams(

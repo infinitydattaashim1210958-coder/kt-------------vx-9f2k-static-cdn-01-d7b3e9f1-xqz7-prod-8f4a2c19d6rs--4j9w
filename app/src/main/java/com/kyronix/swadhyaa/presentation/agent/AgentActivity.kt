@@ -20,6 +20,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.webkit.WebViewAssetLoader
 import com.kyronix.swadhyaa.data.agent.AgentBridge
 import com.kyronix.swadhyaa.data.agent.GroundedRetriever
+import android.view.Gravity
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 
 /**
@@ -53,12 +55,23 @@ class AgentActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        LiquidGlass.applySystemChrome(this)
         val root = FrameLayout(this).apply { setBackgroundColor(AppColors.bg) }
         webView = WebView(this).apply {
             setBackgroundColor(AppColors.bg)
             layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         }
         root.addView(webView)
+        val backPill = LiquidGlass.iconButton(this, "‹", AppColors.gold, filled = false, sizeDp = 38) {
+            if (popupDialog != null) closePopup() else finish()
+        }
+        root.addView(
+            backPill,
+            FrameLayout.LayoutParams(backPill.layoutParams.width, backPill.layoutParams.height, Gravity.TOP or Gravity.START).apply {
+                val m = (12 * resources.displayMetrics.density).toInt()
+                setMargins(m, m, m, m)
+            }
+        )
         setContentView(root)
 
         webView.settings.apply {

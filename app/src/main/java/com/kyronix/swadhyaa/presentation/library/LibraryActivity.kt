@@ -35,8 +35,14 @@ import com.kyronix.swadhyaa.presentation.artefact.ArtefactDeskActivity
 import com.kyronix.swadhyaa.presentation.artefact.ArtefactDocReaderActivity
 import com.kyronix.swadhyaa.presentation.artefact.ArtefactPdfReaderActivity
 import com.kyronix.swadhyaa.presentation.artefact.ArtefactPdfToolsActivity
+import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
+import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
+import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.glass.Tone
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
+import android.widget.ImageView
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -110,35 +116,34 @@ class LibraryActivity : AppCompatActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
 
-        // Header
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(6))
+        // Floating Liquid Glass Header with quick Glass & Motion switcher
+        val glassBtn = LiquidGlass.iconButton(this, "✦", Candy.Sky, filled = false, sizeDp = 38) {
+            ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
         }
-        header.addView(TextView(this).apply {
-            text = "ডিজিটাল লাইব্রেরি"
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-            typeface = Typeface.DEFAULT_BOLD
-        })
-        header.addView(TextView(this).apply {
-            text = "Artefact অফলাইন রিডার, ৭০,০০০+ মুক্ত বই ও স্টাডি ডেস্ক"
-            setTextColor(AppColors.gold)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-            setPadding(0, dp(2), 0, dp(6))
-        })
-        root.addView(header)
+        root.addView(
+            LiquidGlass.headerBar(
+                context = this,
+                title = "ডিজিটাল লাইব্রেরি",
+                subtitle = "Artefact PDF রিডার · ৭০,০০০+ মুক্ত বই · ডেস্ক",
+                onBack = { finish() },
+                trailing = glassBtn
+            )
+        )
 
-        // Tabs
+        // Floating Liquid Glass 4-Tab Dock
         tabRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12), dp(4), dp(12), dp(8))
+            setPadding(dp(8), dp(6), dp(8), dp(6))
         }
         root.addView(HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
+            background = LiquidGlass.dock(this@LibraryActivity, cornerRadiusDp = 24f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(12), dp(2), dp(12), dp(8)) }
             addView(tabRow)
         })
 
@@ -147,15 +152,16 @@ class LibraryActivity : AppCompatActivity() {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             )
+            clipToPadding = false
         }
         body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(6), dp(16), dp(24))
+            setPadding(dp(16), dp(6), dp(16), dp(28))
         }
         scroll.addView(body)
         root.addView(scroll)
 
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
         renderTabs()
         observeCatalogState()
         refreshShelf()
@@ -416,19 +422,33 @@ class LibraryActivity : AppCompatActivity() {
     }
 
     private fun buildShelfDocCard(d: ArtefactDocument): LinearLayout = card {
+        if (d.format == ArtefactDocFormat.PDF) {
+            val cover = ImageView(this@LibraryActivity).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setBackgroundColor(android.graphics.Color.parseColor("#141926"))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(112)
+                ).apply { bottomMargin = dp(8) }
+            }
+            addView(cover)
+            lifecycleScope.launch {
+                val thumb = ArtefactEnvironment.getOrRenderCoverThumb(this@LibraryActivity, d, 320)
+                if (thumb != null) cover.setImageBitmap(thumb)
+            }
+        }
         val top = LinearLayout(this@LibraryActivity).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
         top.addView(TextView(this@LibraryActivity).apply {
-            text = "${d.format.badge} • ${d.sourceLabel}"
+            text = "${d.format.badge} · ${d.sourceLabel}"
             setTextColor(AppColors.gold)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
         top.addView(TextView(this@LibraryActivity).apply {
             text = if (d.isFavorite) "★" else "☆"
-            setTextColor(AppColors.goldBright)
+            setTextColor(Candy.Lemon)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             setPadding(dp(8), 0, 0, 0)
             setOnClickListener {
@@ -443,7 +463,7 @@ class LibraryActivity : AppCompatActivity() {
         addView(TextView(this@LibraryActivity).apply {
             text = d.title
             setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
             typeface = Typeface.DEFAULT_BOLD
             maxLines = 2
             setPadding(0, dp(2), 0, dp(2))
@@ -452,13 +472,14 @@ class LibraryActivity : AppCompatActivity() {
             addView(TextView(this@LibraryActivity).apply {
                 text = d.author
                 setTextColor(AppColors.muted)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                maxLines = 1
             })
         }
         addView(TextView(this@LibraryActivity).apply {
-            text = "${d.pageCount} পৃষ্ঠা • ${ArtefactPdfEngine.formatBytes(d.sizeBytes)} • পড়া ${d.progressPercent}%"
+            text = "${d.pageCount} পৃষ্ঠা · ${ArtefactPdfEngine.formatBytes(d.sizeBytes)} · ${d.progressPercent}%"
             setTextColor(AppColors.muted)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             setPadding(0, dp(4), 0, 0)
         })
         setOnClickListener { openArtefactDoc(d) }
@@ -469,6 +490,7 @@ class LibraryActivity : AppCompatActivity() {
     }
 
     private fun openArtefactDoc(d: ArtefactDocument) {
+        ArtefactEnvironment.setLastDocId(this, d.id)
         if (d.format == ArtefactDocFormat.PDF) {
             startActivity(
                 Intent(this, ArtefactPdfReaderActivity::class.java)
@@ -791,7 +813,10 @@ class LibraryActivity : AppCompatActivity() {
 
     // ── TAB 4: Artefact PDF Tools & Study Desk ────────────────────────────────
 
+    private var envToneIdx = 0
+
     private fun renderToolsTab() {
+        envToneIdx = 0
         body.addView(sectionHeader("Artefact PDF ও ডকুমেন্ট টুলস"))
         body.addView(toolRowCard("📑  PDF মার্জ / স্প্লিট / ঘোরান / সাজান", "একাধিক PDF জোড়া লাগান, নির্দিষ্ট পৃষ্ঠা আলাদা করুন, ৯০° ঘোরান বা পেজ মুছুন।") {
             startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
@@ -816,52 +841,99 @@ class LibraryActivity : AppCompatActivity() {
         body.addView(toolRowCard("🖼  ফটো নোট (Rotate & B&W)", "ছবির ক্যাপশন, রোটেশন ও সাদা-কালো ফিল্টারসহ নোট রাখুন।") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java).putExtra(ArtefactDeskActivity.EXTRA_INITIAL_TAB, "PHOTOS"))
         })
+
+        body.addView(sectionHeader("Artefact এনভায়রনমেন্ট ও গ্লাস UX"))
+        val statsView = TextView(this).apply {
+            text = "স্টোরেজ ও ক্যাশ লোড হচ্ছে…"
+            setTextColor(AppColors.muted)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setPadding(0, 0, 0, dp(8))
+        }
+        body.addView(card {
+            addView(statsView)
+            val row = LinearLayout(this@LibraryActivity).apply { orientation = LinearLayout.HORIZONTAL }
+            row.addView(chipBtn("গ্লাস ও মোশন", true) {
+                ArtefactGlassSettings.showSettingsDialog(this@LibraryActivity) { recreate() }
+            })
+            row.addView(chipBtn("ZIP ব্যাকআপ", false) {
+                lifecycleScope.launch {
+                    ArtefactEnvironment.exportWorkspaceBackup(this@LibraryActivity)
+                        .onSuccess { z ->
+                            Toast.makeText(this@LibraryActivity, "ব্যাকআপ তৈরি: ${z.name}", Toast.LENGTH_LONG).show()
+                        }
+                        .onFailure { e ->
+                            Toast.makeText(this@LibraryActivity, "ব্যাকআপ ব্যর্থ: ${e.message}", Toast.LENGTH_SHORT).show()
+                        }
+                }
+            })
+            row.addView(chipBtn("ক্যাশ মুছুন", false) {
+                val freed = ArtefactEnvironment.clearThumbCache(this@LibraryActivity)
+                Toast.makeText(this@LibraryActivity, "মুক্ত হয়েছে: ${ArtefactPdfEngine.formatBytes(freed)}", Toast.LENGTH_SHORT).show()
+                renderActiveTab()
+            })
+            addView(row)
+        })
+        lifecycleScope.launch {
+            val allDocs = store.getDocuments()
+            val stats = ArtefactEnvironment.computeStats(this@LibraryActivity, allDocs)
+            statsView.text = "${stats.docCount}টি ডকুমেন্ট (${stats.pdfCount} PDF) · ডেটা ${String.format("%.1f", stats.totalMb)} MB · থাম্ব ক্যাশ ${String.format("%.1f", stats.cacheMb)} MB · ব্যাকআপ ${stats.backupCount}টি"
+        }
     }
 
     private fun sectionHeader(text: String) = TextView(this).apply {
         this.text = text
         setTextColor(AppColors.goldBright)
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
         typeface = Typeface.DEFAULT_BOLD
-        setPadding(0, dp(10), 0, dp(8))
+        setPadding(dp(2), dp(12), 0, dp(8))
     }
 
-    private fun toolRowCard(title: String, desc: String, onClick: () -> Unit): LinearLayout = card {
-        addView(TextView(this@LibraryActivity).apply {
-            text = title
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-            typeface = Typeface.DEFAULT_BOLD
-        })
-        addView(TextView(this@LibraryActivity).apply {
-            text = desc
-            setTextColor(AppColors.muted)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-            setPadding(0, dp(3), 0, 0)
-        })
-        setOnClickListener { onClick() }
+    private fun toolRowCard(title: String, desc: String, onClick: () -> Unit): LinearLayout {
+        val tone = Tone.forIndex(envToneIdx++)
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(10) }
+            background = LiquidGlass.toneCard(this@LibraryActivity, tone, cornerRadiusDp = 22f)
+            LiquidGlass.attachPressFeedback(this)
+            addView(TextView(this@LibraryActivity).apply {
+                text = title
+                setTextColor(tone.inkColor)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                typeface = Typeface.DEFAULT_BOLD
+            })
+            addView(TextView(this@LibraryActivity).apply {
+                text = desc
+                setTextColor(tone.accentColor)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                setPadding(0, dp(3), 0, 0)
+            })
+            setOnClickListener { onClick() }
+        }
     }
 
-    private fun card(block: LinearLayout.() -> Unit): LinearLayout = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(14), dp(12), dp(14), dp(12))
-        layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = dp(10) }
-        GlowBox.applyTo(this, GlowBox.panel(this@LibraryActivity, AppColors.gold, AppColors.surface))
-        block()
-    }
+    private fun card(block: LinearLayout.() -> Unit): LinearLayout =
+        LiquidGlass.card(
+            context = this,
+            cornerRadiusDp = 20f,
+            tintColor = AppColors.glassFill,
+            rimColor = AppColors.glassRim,
+            block = block
+        )
 
     private fun chipBtn(label: String, filled: Boolean, onClick: () -> Unit): TextView = TextView(this).apply {
         text = label
-        setTextColor(if (filled) AppColors.black else AppColors.ivory)
+        setTextColor(if (filled) android.graphics.Color.WHITE else AppColors.ivory)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
         typeface = if (filled) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        setPadding(dp(12), dp(8), dp(12), dp(8))
+        setPadding(dp(13), dp(8), dp(13), dp(8))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { marginEnd = dp(6) }
-        GlowBox.applyTo(this, GlowBox.chip(this@LibraryActivity, AppColors.gold, 10f, filled), haloDp = 2)
+        background = LiquidGlass.pill(this@LibraryActivity, Candy.Sky, filled, cornerRadiusDp = 18f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 }

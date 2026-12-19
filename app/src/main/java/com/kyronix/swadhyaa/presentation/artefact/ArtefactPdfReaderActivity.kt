@@ -30,6 +30,10 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
 import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
+import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
+import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
+import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.launch
@@ -111,17 +115,24 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
     private fun buildUi() {
         rootBg = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        }
+        keepScreenOn = ArtefactEnvironment.isKeepScreenOn(this)
+        window.let {
+            if (keepScreenOn) it.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
 
-        // Top Bar
+        // Floating Liquid Glass Top Capsule Bar
         val topBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(8), dp(8), dp(8), dp(8))
+            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 24f)
+            setPadding(dp(8), dp(7), dp(8), dp(7))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(10), dp(10), dp(10), dp(4)) }
         }
-        topBar.addView(chipBtn("←") { finish() })
+        topBar.addView(chipBtn("‹") { finish() })
         titleText = TextView(this).apply {
             text = "PDF"
             setTextColor(AppColors.ivory)
@@ -147,12 +158,15 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         topBar.addView(chipBtn("⋮") { showMoreMenu() })
         rootBg.addView(topBar)
 
-        // Annotation tools bar (shown when Annotate mode is active)
+        // Floating Annotation glass bar (shown when Annotate mode is active)
         annotateToolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.elevated)
+            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 20f, accentColor = Candy.Sky)
             setPadding(dp(8), dp(6), dp(8), dp(6))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(10), dp(2), dp(10), dp(4)) }
             visibility = View.GONE
         }
         annotateToolbar.addView(chipBtn("হাইলাইট") {
@@ -237,18 +251,18 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             false
         }
 
-        // Bottom Toolbar
+        // Floating Liquid Glass Bottom Action Dock
         val bottomBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(6), dp(8), dp(6), dp(8))
+            setPadding(dp(8), dp(7), dp(8), dp(7))
         }
         bottomBar.addView(chipBtn("◀") { if (currentPage > 0) loadPage(currentPage - 1) })
         bottomBar.addView(chipBtn("থাম্ব") { showThumbnailsDialog() })
         annotateBtn = chipBtn("দাগান") { toggleAnnotateMode() }
         bottomBar.addView(annotateBtn)
         bottomBar.addView(chipBtn("নোট") { showAddPageNoteDialog() })
+        bottomBar.addView(chipBtn("গ্লাস") { ArtefactGlassSettings.showSettingsDialog(this) { recreate() } })
         bottomBar.addView(chipBtn("−") {
             zoomScale = (zoomScale - 0.25f).coerceIn(1.0f, 3.0f)
             applyZoomWidth()
@@ -261,22 +275,30 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
 
         val bottomScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
+            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 26f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(10), dp(4), dp(10), dp(10)) }
             addView(bottomBar)
         }
         rootBg.addView(bottomScroll)
 
-        setContentView(rootBg)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, rootBg))
     }
+
+    private var keepScreenOn: Boolean = false
 
     private fun chipBtn(label: String, onClick: () -> Unit): TextView = TextView(this).apply {
         text = label
         setTextColor(AppColors.ivory)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-        setPadding(dp(10), dp(7), dp(10), dp(7))
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(11), dp(7), dp(11), dp(7))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { marginEnd = dp(4) }
-        GlowBox.applyTo(this, GlowBox.chip(this@ArtefactPdfReaderActivity, AppColors.gold, 8f, filled = false), haloDp = 2)
+        ).apply { marginEnd = dp(5) }
+        background = LiquidGlass.pill(this@ArtefactPdfReaderActivity, Candy.Sky, filled = false, cornerRadiusDp = 16f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 

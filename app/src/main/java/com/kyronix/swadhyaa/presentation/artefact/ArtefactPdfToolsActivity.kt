@@ -26,6 +26,9 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPageOp
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
+import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.glass.Tone
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Dispatchers
@@ -62,32 +65,25 @@ class ArtefactPdfToolsActivity : AppCompatActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(AppColors.bg)
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
-        val topBar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-        }
-        topBar.addView(chipBtn("←", false) { finish() })
-        topBar.addView(TextView(this).apply {
-            text = "Artefact PDF টুলস"
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(dp(10), 0, 0, 0)
-        })
-        root.addView(topBar)
+        root.addView(
+            LiquidGlass.headerBar(
+                context = this,
+                title = "Artefact PDF টুলস",
+                subtitle = "মার্জ · স্প্লিট · অর্গানাইজ · স্ক্যান · সিগনেচার",
+                onBack = { finish() }
+            )
+        )
 
         val scroll = ScrollView(this)
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(24))
+            setPadding(dp(16), dp(8), dp(16), dp(28))
         }
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        setContentView(root)
+        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
 
         renderToolHub()
     }
@@ -126,38 +122,45 @@ class ArtefactPdfToolsActivity : AppCompatActivity() {
         })
     }
 
-    private fun toolCard(title: String, desc: String, onClick: () -> Unit): LinearLayout =
-        LinearLayout(this).apply {
+    private var toolToneIdx = 0
+
+    private fun toolCard(title: String, desc: String, onClick: () -> Unit): LinearLayout {
+        val tone = Tone.forIndex(toolToneIdx++)
+        return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(14), dp(14), dp(14), dp(14))
+            setPadding(dp(16), dp(15), dp(16), dp(15))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = dp(10) }
-            GlowBox.applyTo(this, GlowBox.panel(this@ArtefactPdfToolsActivity, AppColors.gold, AppColors.surface))
+            ).apply { bottomMargin = dp(12) }
+            background = LiquidGlass.toneCard(this@ArtefactPdfToolsActivity, tone, cornerRadiusDp = 22f)
+            LiquidGlass.attachPressFeedback(this)
             addView(TextView(this@ArtefactPdfToolsActivity).apply {
                 text = title
-                setTextColor(AppColors.goldBright)
+                setTextColor(tone.inkColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f)
                 typeface = Typeface.DEFAULT_BOLD
             })
             addView(TextView(this@ArtefactPdfToolsActivity).apply {
                 text = desc
-                setTextColor(AppColors.ivory)
+                setTextColor(tone.accentColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
                 setPadding(0, dp(4), 0, 0)
             })
             setOnClickListener { onClick() }
         }
+    }
 
     private fun chipBtn(label: String, filled: Boolean, onClick: () -> Unit): TextView = TextView(this).apply {
         text = label
-        setTextColor(if (filled) AppColors.black else AppColors.ivory)
+        setTextColor(if (filled) android.graphics.Color.WHITE else AppColors.ivory)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-        setPadding(dp(10), dp(7), dp(10), dp(7))
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(12), dp(8), dp(12), dp(8))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { marginEnd = dp(6) }
-        GlowBox.applyTo(this, GlowBox.chip(this@ArtefactPdfToolsActivity, AppColors.gold, 8f, filled), haloDp = 2)
+        background = LiquidGlass.pill(this@ArtefactPdfToolsActivity, Candy.Sky, filled, cornerRadiusDp = 16f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 

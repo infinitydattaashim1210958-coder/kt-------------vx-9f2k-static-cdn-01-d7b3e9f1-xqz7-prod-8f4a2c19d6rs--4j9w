@@ -24,6 +24,9 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
+import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
+import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Dispatchers
@@ -84,6 +87,7 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
     }
 
     private fun buildUi() {
+        LiquidGlass.applySystemChrome(this)
         rootBg = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(themeMode.bgColor)
@@ -92,10 +96,13 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
         val topBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(8), dp(8), dp(8), dp(8))
+            background = LiquidGlass.dock(this@ArtefactDocReaderActivity, cornerRadiusDp = 24f)
+            setPadding(dp(8), dp(7), dp(8), dp(7))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(10), dp(10), dp(10), dp(6)) }
         }
-        topBar.addView(chipBtn("←") { finish() })
+        topBar.addView(chipBtn("‹") { finish() })
         titleText = TextView(this).apply {
             text = "ডকুমেন্ট"
             setTextColor(AppColors.ivory)
@@ -144,16 +151,17 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
         val bottomBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(AppColors.surface)
-            setPadding(dp(8), dp(8), dp(8), dp(8))
+            setPadding(dp(8), dp(7), dp(8), dp(7))
         }
         bottomBar.addView(chipBtn("A−") {
             fontSizeSp = (fontSizeSp - 1.5f).coerceIn(11f, 28f)
+            ArtefactEnvironment.setDocFontSp(this, fontSizeSp)
             readView.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
             editView.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
         })
         bottomBar.addView(chipBtn("A+") {
             fontSizeSp = (fontSizeSp + 1.5f).coerceIn(11f, 28f)
+            ArtefactEnvironment.setDocFontSp(this, fontSizeSp)
             readView.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
             editView.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
         })
@@ -161,6 +169,10 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
         bottomBar.addView(chipBtn("শেয়ার") { shareDoc() })
         val bottomScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
+            background = LiquidGlass.dock(this@ArtefactDocReaderActivity, cornerRadiusDp = 26f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(10), dp(4), dp(10), dp(10)) }
             addView(bottomBar)
         }
         rootBg.addView(bottomScroll)
@@ -172,11 +184,13 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
         text = label
         setTextColor(AppColors.ivory)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-        setPadding(dp(10), dp(7), dp(10), dp(7))
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(11), dp(7), dp(11), dp(7))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { marginEnd = dp(5) }
-        GlowBox.applyTo(this, GlowBox.chip(this@ArtefactDocReaderActivity, AppColors.gold, 8f, filled = false), haloDp = 2)
+        background = LiquidGlass.pill(this@ArtefactDocReaderActivity, Candy.Sky, filled = false, cornerRadiusDp = 16f)
+        LiquidGlass.attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 
