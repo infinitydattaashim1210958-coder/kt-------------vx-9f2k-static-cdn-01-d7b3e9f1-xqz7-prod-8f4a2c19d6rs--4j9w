@@ -15,7 +15,7 @@ cargo clippy --manifest-path "${RUST_MANIFEST}" --all-targets -- -D warnings
 cargo test --manifest-path "${RUST_MANIFEST}" --all-targets
 
 echo "=== 2. Build host release cdylib & generate UniFFI Kotlin bindings ==="
-cargo build --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --release
+cargo build --manifest-path "${RUST_MANIFEST}" --package swadhyay_core --lib --release
 
 HOST_LIB=""
 for candidate in \
@@ -36,7 +36,7 @@ rm -rf "${OUT_UNIFFI}"
 mkdir -p "${OUT_UNIFFI}"
 (
   cd "${ROOT_DIR}/rust"
-  cargo run --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --bin uniffi-bindgen -- generate \
+  cargo run --package swadhyay_core --features bindgen --bin uniffi-bindgen -- generate \
     --library "${HOST_LIB}" \
     --language kotlin \
     --out-dir "${OUT_UNIFFI}"
@@ -51,9 +51,17 @@ done
 
 (
   cd "${ROOT_DIR}/rust"
-  cargo ndk "${NDK_ARGS[@]}" -P 24 -o "${OUT_JNILIBS}" \
-    build --manifest-path "${RUST_MANIFEST}" -p swadhyay_core --release
+  cargo ndk "${NDK_ARGS[@]}" --platform 24 -o "${OUT_JNILIBS}" \
+    build --package swadhyay_core --lib --release
 )
+
+for abi in ${ABIS}; do
+  SO_PATH="${OUT_JNILIBS}/${abi}/libswadhyay_core.so"
+  if [[ ! -f "${SO_PATH}" ]]; then
+    echo "ERROR: Missing expected native library: ${SO_PATH}" >&2
+    exit 1
+  fi
+done
 
 echo "=== Generated native artifacts ==="
 find "${OUT_JNILIBS}" -name "libswadhyay_core.so" -exec ls -lh {} +

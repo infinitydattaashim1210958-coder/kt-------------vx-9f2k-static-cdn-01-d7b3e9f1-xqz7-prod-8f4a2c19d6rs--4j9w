@@ -11,9 +11,14 @@ name = "swadhyay_core"
 [[bin]]
 name = "uniffi-bindgen"
 path = "src/bin/uniffi_bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+default = []
+bindgen = ["uniffi/cli"]
 
 [dependencies]
-uniffi = { version = "0.28.3", features = ["cli"] }
+uniffi = "0.28.3"
 rusqlite = { version = "0.32.1", features = ["bundled"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["preserve_order"] }
