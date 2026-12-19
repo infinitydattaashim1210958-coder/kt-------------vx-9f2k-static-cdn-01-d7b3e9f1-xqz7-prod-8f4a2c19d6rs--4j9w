@@ -1,0 +1,286 @@
+﻿2026-12-19T16:10:07.0901603Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-19T16:10:07.0901876Z with:
+2026-12-19T16:10:07.0902151Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-19T16:10:07.0902492Z   components: rustfmt,clippy
+2026-12-19T16:10:07.0902697Z   toolchain: stable
+2026-12-19T16:10:07.0902867Z env:
+2026-12-19T16:10:07.0903110Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.0903495Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.0903824Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:07.0904085Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:07.0904352Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:07.0904698Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:07.0905076Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:07.0905339Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:07.0905627Z ##[endgroup]
+2026-12-19T16:10:07.0959887Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-19T16:10:07.1004773Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-19T16:10:07.1005121Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-19T16:10:07.1005561Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-19T16:10:07.1006013Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-19T16:10:07.1006274Z [36;1m  exit 1[0m
+2026-12-19T16:10:07.1006552Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-19T16:10:07.1006889Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-19T16:10:07.1007310Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-19T16:10:07.1007740Z [36;1m  else[0m
+2026-12-19T16:10:07.1008263Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-19T16:10:07.1008632Z [36;1m  fi[0m
+2026-12-19T16:10:07.1008887Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-19T16:10:07.1009305Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-19T16:10:07.1009683Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-19T16:10:07.1010107Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-19T16:10:07.1010483Z [36;1melse[0m
+2026-12-19T16:10:07.1010655Z [36;1m  delimiter=EOF[0m
+2026-12-19T16:10:07.1010908Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-19T16:10:07.1011315Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-19T16:10:07.1011827Z [36;1mfi[0m
+2026-12-19T16:10:07.1046839Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:07.1047145Z env:
+2026-12-19T16:10:07.1047418Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1047809Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1048271Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:07.1048528Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:07.1048782Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:07.1049128Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:07.1049512Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:07.1049779Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:07.1049998Z   toolchain: stable
+2026-12-19T16:10:07.1050175Z ##[endgroup]
+2026-12-19T16:10:07.1145981Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=18]
+2026-12-19T16:10:07.1149885Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-19T16:10:07.1166992Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-19T16:10:07.1167401Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-19T16:10:07.1196681Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:07.1196978Z env:
+2026-12-19T16:10:07.1197233Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1197650Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1197987Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:07.1198352Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:07.1198595Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:07.1198943Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:07.1199342Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:07.1199611Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:07.1199831Z ##[endgroup]
+2026-12-19T16:10:07.1252277Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=10]
+2026-12-19T16:10:07.1254066Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-19T16:10:07.1271535Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-19T16:10:07.1271848Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-19T16:10:07.1272448Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-19T16:10:07.1273033Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-19T16:10:07.1273270Z [36;1mfi[0m
+2026-12-19T16:10:07.1301676Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:07.1301975Z env:
+2026-12-19T16:10:07.1302227Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1302645Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1302980Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:07.1303239Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:07.1303475Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:07.1303816Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:07.1304200Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:07.1304468Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:07.1304762Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:07.1304999Z ##[endgroup]
+2026-12-19T16:10:07.1357420Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=10]
+2026-12-19T16:10:07.1359366Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-19T16:10:07.1363649Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-19T16:10:07.1373832Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-19T16:10:07.1403461Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-19T16:10:07.1403988Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-19T16:10:07.1404333Z [36;1mflags=()[0m
+2026-12-19T16:10:07.1404570Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-19T16:10:07.1404889Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-19T16:10:07.1405285Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-19T16:10:07.1405617Z [36;1mlog=$(mktemp)[0m
+2026-12-19T16:10:07.1405958Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-19T16:10:07.1406174Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-19T16:10:07.1406625Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-19T16:10:07.1407067Z [36;1m    break[0m
+2026-12-19T16:10:07.1407241Z [36;1m  else[0m
+2026-12-19T16:10:07.1407405Z [36;1m    status=$?[0m
+2026-12-19T16:10:07.1407581Z [36;1m  fi[0m
+2026-12-19T16:10:07.1407821Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-19T16:10:07.1408526Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-19T16:10:07.1408907Z [36;1m    exit "$status"[0m
+2026-12-19T16:10:07.1409096Z [36;1m  fi[0m
+2026-12-19T16:10:07.1409385Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-19T16:10:07.1409716Z [36;1m  sleep 30[0m
+2026-12-19T16:10:07.1409895Z [36;1mdone[0m
+2026-12-19T16:10:07.1438520Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:07.1438802Z env:
+2026-12-19T16:10:07.1439050Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1439428Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:07.1439766Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:07.1440020Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:07.1440260Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:07.1440598Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:07.1440975Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:07.1441239Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:07.1441467Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:07.1441670Z   toolchain: stable
+2026-12-19T16:10:07.1441951Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-19T16:10:07.1442291Z   components: rustfmt,clippy
+2026-12-19T16:10:07.1442496Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-19T16:10:07.1442692Z ##[endgroup]
+2026-12-19T16:10:07.4010947Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-19T16:10:07.5528437Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-19T16:10:07.5684008Z info: component clippy is up to date
+2026-12-19T16:10:07.5684766Z info: component rustfmt is up to date
+2026-12-19T16:10:07.5686032Z info: downloading 3 components
+2026-12-19T16:10:12.8213077Z 
+2026-12-19T16:10:12.8289010Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-19T16:10:12.8289693Z 
+2026-12-19T16:10:12.8457533Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=5708]
+2026-12-19T16:10:12.8463868Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-19T16:10:12.8480156Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-19T16:10:12.8480497Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-19T16:10:12.8513250Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.8513534Z env:
+2026-12-19T16:10:12.8513782Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.8514171Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.8514503Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.8514753Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.8514990Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.8515327Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.8515704Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.8515971Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.8516376Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.8516594Z   toolchain: stable
+2026-12-19T16:10:12.8516769Z ##[endgroup]
+2026-12-19T16:10:12.8606144Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-19T16:10:12.8613609Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-19T16:10:12.8613965Z 
+2026-12-19T16:10:12.8685840Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-19T16:10:12.8686286Z 
+2026-12-19T16:10:12.8700956Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=23]
+2026-12-19T16:10:12.8704109Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-19T16:10:12.8719046Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-19T16:10:12.8719712Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-19T16:10:12.8720240Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-19T16:10:12.8720638Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-19T16:10:12.8751662Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.8751928Z env:
+2026-12-19T16:10:12.8752175Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.8752552Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.8752890Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.8753139Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.8753375Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.8753714Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.8754101Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.8754363Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.8754590Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.8754795Z   toolchain: stable
+2026-12-19T16:10:12.8754970Z ##[endgroup]
+2026-12-19T16:10:12.9078478Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=37]
+2026-12-19T16:10:12.9080816Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-19T16:10:12.9097020Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-19T16:10:12.9097348Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-19T16:10:12.9097656Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-19T16:10:12.9097895Z [36;1mfi[0m
+2026-12-19T16:10:12.9130355Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.9130636Z env:
+2026-12-19T16:10:12.9130889Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9131430Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9131762Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.9132009Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.9132254Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.9132593Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.9132981Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.9133240Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.9133463Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.9133664Z ##[endgroup]
+2026-12-19T16:10:12.9185807Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=10]
+2026-12-19T16:10:12.9187595Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-19T16:10:12.9202019Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-19T16:10:12.9202315Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-19T16:10:12.9202590Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-19T16:10:12.9202828Z [36;1mfi[0m
+2026-12-19T16:10:12.9230578Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.9230861Z env:
+2026-12-19T16:10:12.9231110Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9231489Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9231820Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.9232064Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.9232305Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.9232647Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.9233035Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.9233314Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.9233543Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.9233752Z   CARGO_INCREMENTAL: 0
+2026-12-19T16:10:12.9233932Z ##[endgroup]
+2026-12-19T16:10:12.9285782Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=9]
+2026-12-19T16:10:12.9288590Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-19T16:10:12.9303524Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-19T16:10:12.9303930Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-19T16:10:12.9304488Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-19T16:10:12.9305059Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-19T16:10:12.9305513Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-19T16:10:12.9305938Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-19T16:10:12.9306353Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-19T16:10:12.9306796Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-19T16:10:12.9307192Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-19T16:10:12.9307463Z [36;1m  fi[0m
+2026-12-19T16:10:12.9307626Z [36;1mfi[0m
+2026-12-19T16:10:12.9335521Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.9335802Z env:
+2026-12-19T16:10:12.9336048Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9336428Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9336758Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.9337163Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.9337404Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.9337745Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.9338215Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.9338493Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.9338722Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.9338930Z   CARGO_INCREMENTAL: 0
+2026-12-19T16:10:12.9339117Z   CARGO_TERM_COLOR: always
+2026-12-19T16:10:12.9339301Z   toolchain: stable
+2026-12-19T16:10:12.9339473Z ##[endgroup]
+2026-12-19T16:10:12.9615823Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=32]
+2026-12-19T16:10:12.9619391Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-19T16:10:12.9635114Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-19T16:10:12.9635859Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-19T16:10:12.9636344Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-19T16:10:12.9636718Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-19T16:10:12.9636970Z [36;1mfi[0m
+2026-12-19T16:10:12.9669180Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.9669447Z env:
+2026-12-19T16:10:12.9669705Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9670093Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9670425Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.9670678Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.9670922Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.9671272Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.9671655Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.9671915Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.9672139Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.9672346Z   CARGO_INCREMENTAL: 0
+2026-12-19T16:10:12.9672529Z   CARGO_TERM_COLOR: always
+2026-12-19T16:10:12.9672715Z   toolchain: stable
+2026-12-19T16:10:12.9672889Z ##[endgroup]
+2026-12-19T16:10:12.9837995Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=21]
+2026-12-19T16:10:12.9842039Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-19T16:10:12.9856479Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-19T16:10:12.9856788Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-19T16:10:12.9888054Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T16:10:12.9888547Z env:
+2026-12-19T16:10:12.9888793Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9889180Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T16:10:12.9889509Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-19T16:10:12.9889754Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-19T16:10:12.9889990Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-19T16:10:12.9890328Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-19T16:10:12.9890704Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-19T16:10:12.9890973Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-19T16:10:12.9891204Z   CARGO_HOME: /home/runner/.cargo
+2026-12-19T16:10:12.9891410Z   CARGO_INCREMENTAL: 0
+2026-12-19T16:10:12.9891595Z   CARGO_TERM_COLOR: always
+2026-12-19T16:10:12.9891780Z   toolchain: stable
+2026-12-19T16:10:12.9891948Z ##[endgroup]
+2026-12-19T16:10:13.0034590Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-19T16:10:13.0035137Z binary: rustc
+2026-12-19T16:10:13.0035736Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-19T16:10:13.0036248Z commit-date: 2026-11-25
+2026-12-19T16:10:13.0036614Z host: x86_64-unknown-linux-gnu
+2026-12-19T16:10:13.0036915Z release: 1.100.1
+2026-12-19T16:10:13.0037188Z LLVM version: 23.1.5
+2026-12-19T16:10:13.0066308Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=22]

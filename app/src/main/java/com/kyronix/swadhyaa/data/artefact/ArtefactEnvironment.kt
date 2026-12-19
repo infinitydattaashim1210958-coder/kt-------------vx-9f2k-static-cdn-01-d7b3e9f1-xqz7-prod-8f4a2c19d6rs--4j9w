@@ -172,7 +172,7 @@ object ArtefactEnvironment {
         zos.closeEntry()
     }
 
-    /** Copy a PDF/document URI into the app's exports dir and return shareable [Uri]. */
+    /** Return a FileProvider content:// [Uri] for a backup ZIP inside `artefact_library/backups/`. */
     fun shareableBackupUri(context: Context, zipFile: File): Uri =
-        ArtefactLibraryStore.getInstance(context).shareableUri(zipFile)
+        ArtefactLibraryStore.getInstance(context).getShareableUri(zipFile)
 }
