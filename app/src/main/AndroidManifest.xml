@@ -13,6 +13,9 @@
 
     <!-- Android 13+ notification permission -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Optional: voice memo recording inside Artefact Study Desk (requested at runtime) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     
     <!-- Needed to install the downloaded APK update -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -49,6 +52,41 @@
             android:name=".presentation.library.LibraryActivity"
             android:exported="false"
             android:theme="@style/Theme.Swadhyay" />
+        <activity
+            android:name=".presentation.artefact.ArtefactPdfReaderActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Swadhyay.NoBar" />
+        <activity
+            android:name=".presentation.artefact.ArtefactDocReaderActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Swadhyay.NoBar" />
+        <activity
+            android:name=".presentation.artefact.ArtefactPdfToolsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Swadhyay.NoBar" />
+        <activity
+            android:name=".presentation.artefact.ArtefactDeskActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Swadhyay.NoBar" />
+        <activity
+            android:name=".presentation.artefact.ArtefactQuickPreviewActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Swadhyay.NoBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/csv" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".presentation.library.RabindraPickerActivity"
             android:exported="false"
