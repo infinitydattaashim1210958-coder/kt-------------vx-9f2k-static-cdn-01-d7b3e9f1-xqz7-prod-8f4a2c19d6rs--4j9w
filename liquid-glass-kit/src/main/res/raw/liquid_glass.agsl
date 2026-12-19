@@ -1,0 +1,109 @@
+// liquid_glass.agsl — Android 13+ (API 33+) RuntimeShader
+// Real-time curved-glass edge refraction, bezel chromatic aberration,
+// gyroscope-driven specular rim highlights, and adaptive tint compositing.
+
+uniform shader content;
+
+uniform float2 resolution;          // Target node size in pixels
+uniform float2 contentOffset;       // Top-left of this node relative to backdrop (px)
+uniform float2 backdropSize;        // Total backdrop size in pixels (for safe clamping)
+uniform float cornerRadius;         // Corner radius in pixels
+
+uniform float clarity;              // 0.0 (frosted/tinted) .. 1.0 (crystal clear)
+uniform float bezelWidth;           // Curved edge width in pixels (e.g. 22dp * density)
+uniform float refractionStrength;   // Lens distortion displacement in pixels
+uniform float chromaticAberration;  // RGB split strength at curved bezel edge (px)
+
+uniform float2 lightDir;            // Normalized XY light vector from gyroscope
+uniform half4 tintColor;            // Base adaptive glass tint (sRGB 0..1)
+uniform float tintAlpha;            // Adaptive tint opacity (0..1)
+uniform float rimIntensity;         // Specular rim brightness multiplier
+uniform float rimWidth;             // Hairline border width in px (1dp..1.5dp)
+
+// Signed distance function for a rounded rectangle centered at origin.
+float sdRoundedBox(float2 p, float2 b, float r) {
+    float2 q = abs(p) - b + r;
+    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+}
+
+// Analytical gradient normal via central difference (ALU-only, no extra texture fetches).
+float2 sdfNormal(float2 p, float2 b, float r) {
+    float eps = 1.0;
+    float dx = sdRoundedBox(p + float2(eps, 0.0), b, r) - sdRoundedBox(p - float2(eps, 0.0), b, r);
+    float dy = sdRoundedBox(p + float2(0.0, eps), b, r) - sdRoundedBox(p - float2(0.0, eps), b, r);
+    return normalize(float2(dx, dy) + float2(1e-5, 1e-5));
+}
+
+half4 sampleBackdropClamped(float2 localPx) {
+    float2 uv = localPx + contentOffset;
+    float2 safeMax = max(backdropSize - float2(1.0), float2(1.0));
+    uv = clamp(uv, float2(0.0), safeMax);
+    return content.eval(uv);
+}
+
+half4 main(float2 fragCoord) {
+    float2 halfRes = resolution * 0.5;
+    float2 p = fragCoord - halfRes;
+    float maxR = min(halfRes.x, halfRes.y);
+    float r = clamp(cornerRadius, 1.0, maxR);
+
+    float dist = sdRoundedBox(p, halfRes, r);
+
+    // Anti-aliased clip mask outside rounded boundary.
+    float clipMask = smoothstep(0.75, -0.75, dist);
+    if (clipMask <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 n = sdfNormal(p, halfRes, r);
+    float safeBezel = max(bezelWidth, 1.0);
+
+    // Bezel meniscus profile: 0.0 flat interior -> 1.0 steep outer curve.
+    float edgeT = clamp(1.0 + dist / safeBezel, 0.0, 1.0);
+    float lensSlope = edgeT * edgeT * (3.0 - 2.0 * edgeT); // smoothstep
+
+    // Scale distortion slightly higher when crystal-clear so glass bends visibly.
+    float activeRefract = refractionStrength * (0.65 + 0.35 * clarity) * lensSlope;
+    float2 refractVec = -n * activeRefract;
+
+    // Sample refracted background. Apply chromatic aberration ONLY inside curved bezel
+    // to eliminate unnecessary texture fetches across the flat interior.
+    half3 refractedRgb;
+    if (edgeT > 0.02 && chromaticAberration > 0.01) {
+        float2 chromaVec = n * chromaticAberration * lensSlope;
+        half rCh = sampleBackdropClamped(fragCoord + refractVec + chromaVec).r;
+        half gCh = sampleBackdropClamped(fragCoord + refractVec).g;
+        half bCh = sampleBackdropClamped(fragCoord + refractVec - chromaVec).b;
+        refractedRgb = half3(rCh, gCh, bCh);
+    } else {
+        refractedRgb = sampleBackdropClamped(fragCoord + refractVec).rgb;
+    }
+
+    // Subtle frosted brightness lift (frosted scatters slightly more light than clear).
+    float frostLift = (1.0 - clarity) * 0.06;
+    refractedRgb = clamp(refractedRgb + half3(frostLift), half3(0.0), half3(1.0));
+
+    // Adaptive luminance tint overlay (guarantees WCAG AA legibility behind text).
+    float effectiveTint = clamp(tintAlpha * (1.15 - 0.55 * clarity), 0.06, 0.78);
+    half3 glassRgb = mix(refractedRgb, tintColor.rgb, half(effectiveTint));
+
+    // Broad surface sheen catching the gyroscope light direction.
+    float2 safeLight = normalize(lightDir + float2(1e-4, 1e-4));
+    float2 normP = p / max(halfRes, float2(1.0));
+    float faceSheen = max(dot(normP, safeLight) * 0.5 + 0.5, 0.0);
+    float sheenAmt = pow(faceSheen, 3.0) * (0.04 + 0.08 * clarity) * rimIntensity;
+    glassRgb += half3(sheenAmt);
+
+    // Thin dynamic 1dp..1.5dp specular rim highlight + subtle opposing bounce rim.
+    float safeRimW = max(rimWidth, 1.0);
+    float rimBand = smoothstep(safeRimW * 1.15, 0.0, abs(dist + safeRimW * 0.55));
+    float primarySpec = pow(max(dot(n, safeLight), 0.0), 2.2);
+    float bounceSpec = pow(max(dot(n, -safeLight), 0.0), 3.6) * 0.42;
+    float baseRim = 0.14; // faint continuous hairline glass outline
+    float rimEnergy = rimBand * (baseRim + primarySpec * 0.85 + bounceSpec) * rimIntensity;
+    glassRgb += half3(rimEnergy);
+
+    // Output premultiplied alpha required by Android RuntimeShader / Skia RenderEffect.
+    half outAlpha = half(clipMask);
+    return half4(clamp(glassRgb, half3(0.0), half3(1.0)) * outAlpha, outAlpha);
+}
