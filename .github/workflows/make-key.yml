@@ -1,0 +1,27 @@
+name: Make Keystore
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Keystore and Base64
+        run: |
+          keytool -genkey -v \
+            -keystore release-key.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias mykey \
+            -storepass 123456 \
+            -keypass 123456 \
+            -dname "CN=Developer, OU=App, O=Company, L=Dhaka, S=Dhaka, C=BD"
+          base64 -w 0 release-key.jks > key_base64.txt
+
+      - name: Upload Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore-pack
+          path: |
+            release-key.jks
+            key_base64.txt
