@@ -181,9 +181,9 @@ class ShellActivity : AppCompatActivity() {
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 typeface = if (isSelected) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
                 setPadding(dp(4), dp(10), dp(4), dp(10))
-                setTextColor(if (isSelected) android.graphics.Color.parseColor("#0B0D14") else AppColors.ivory)
+                setTextColor(if (isSelected) android.graphics.Color.WHITE else AppColors.ivory)
                 if (isSelected) {
-                    background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = true, cornerRadiusDp = 20f)
+                    background = LiquidGlass.pill(this@ShellActivity, com.kyronix.swadhyaa.ui.glass.Candy.Sky, filled = true, cornerRadiusDp = 20f)
                 }
                 LiquidGlass.attachPressFeedback(this)
                 setOnClickListener { show(tab) }

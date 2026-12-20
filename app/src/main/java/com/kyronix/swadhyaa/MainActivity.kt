@@ -68,11 +68,11 @@ class MainActivity : AppCompatActivity() {
     )
 
     private companion object {
-        val BG = Color.parseColor("#0F0D0A")
-        val SURFACE = Color.parseColor("#17130F")
-        val IVORY = Color.parseColor("#F5E6C8")
-        val GOLD = Color.parseColor("#C4A574")
-        val MUTED = Color.parseColor("#A89070")
+        val BG = Color.parseColor("#F5F7FB")
+        val SURFACE = Color.parseColor("#FFFFFF")
+        val IVORY = Color.parseColor("#111827")
+        val GOLD = Color.parseColor("#B8760A")
+        val MUTED = Color.parseColor("#526071")
     }
 
     private val viewModel: HomeViewModel by viewModels {

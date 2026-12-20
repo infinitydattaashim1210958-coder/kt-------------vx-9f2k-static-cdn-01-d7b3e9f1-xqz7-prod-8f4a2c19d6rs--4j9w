@@ -8,13 +8,11 @@ import android.view.View
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 
 /**
- * Upgraded to render authentic Artefact Liquid Glass surfaces everywhere.
+ * Upgraded to render pure-white Artefact Liquid Glass surfaces everywhere.
  *
  * Keeps the exact original method signatures (`panel`, `chip`, `glowLine`,
- * `applyTo`, `DEFAULT_HALO_DP`) so every existing Activity (`ShellActivity`,
- * `ReaderActivity`, `GitaActivity`, `RamayanaActivity`, `MahabharataActivity`,
- * `LibraryActivity`, `LibraryDbBookReaderActivity`, etc.) upgrades cleanly to
- * translucent frosted glass with specular highlights and luminous rims.
+ * `applyTo`, `DEFAULT_HALO_DP`) so every existing Activity upgrades cleanly to
+ * bright translucent frosted white glass with subtle slate hairline rims.
  */
 object GlowBox {
 
@@ -29,23 +27,21 @@ object GlowBox {
         fillColor: Int,
         cornerRadiusDp: Float = 18f
     ): LayerDrawable {
-        val alpha = Color.alpha(fillColor).coerceIn(108, 186)
-        val glassTint = Color.argb(alpha, Color.red(fillColor), Color.green(fillColor), Color.blue(fillColor))
-        val rim = withAlpha(
-            Color.rgb(
-                (Color.red(color) + 255) / 2,
-                (Color.green(color) + 255) / 2,
-                (Color.blue(color) + 255) / 2
-            ),
-            92
-        )
+        val alpha = Color.alpha(fillColor).coerceIn(196, 238)
+        val isDarkFill = (Color.red(fillColor) + Color.green(fillColor) + Color.blue(fillColor)) < 320
+        val glassTint = if (isDarkFill) {
+            Color.argb(alpha, 255, 255, 255)
+        } else {
+            Color.argb(alpha, Color.red(fillColor), Color.green(fillColor), Color.blue(fillColor))
+        }
+        val rim = withAlpha(color, 44)
         return LiquidGlass.surface(
             context = context,
             tintColor = glassTint,
             rimColor = rim,
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 38,
+            specularAlpha = 115,
             withAmbientHalo = false
         )
     }
@@ -65,7 +61,7 @@ object GlowBox {
     fun glowLine(color: Int): GradientDrawable =
         GradientDrawable(
             GradientDrawable.Orientation.LEFT_RIGHT,
-            intArrayOf(Color.TRANSPARENT, withAlpha(color, 130), Color.TRANSPARENT)
+            intArrayOf(Color.TRANSPARENT, withAlpha(color, 64), Color.TRANSPARENT)
         ).apply { setShape(GradientDrawable.RECTANGLE) }
 
     fun applyTo(view: View, drawable: LayerDrawable, haloDp: Int = DEFAULT_HALO_DP) {

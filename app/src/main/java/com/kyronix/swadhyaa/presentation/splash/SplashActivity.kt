@@ -79,7 +79,7 @@ class SplashActivity : AppCompatActivity() {
 
     private fun buildUi(): FrameLayout {
         LiquidGlass.applySystemChrome(this)
-        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#08090E")) }
+        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#F5F7FB")) }
         root.addView(GlassAmbientBackdrop(this), FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
@@ -95,7 +95,7 @@ class SplashActivity : AppCompatActivity() {
                 setShape(GradientDrawable.RECTANGLE)
                 setGradientType(GradientDrawable.RADIAL_GRADIENT)
                 setGradientRadius(dp(190).toFloat())
-                setColors(intArrayOf(Color.argb(70, 232, 168, 64), Color.argb(0, 232, 168, 64)))
+                setColors(intArrayOf(Color.argb(46, 245, 183, 73), Color.argb(0, 245, 183, 73)))
             }
         }
         root.addView(halo, FrameLayout.LayoutParams(dp(380), dp(380), Gravity.CENTER))
@@ -118,18 +118,14 @@ class SplashActivity : AppCompatActivity() {
             gravity = Gravity.CENTER
             includeFontPadding = false
             typeface = FontManager.devanagariTypeface(this@SplashActivity, FontManager.DEVANAGARI_ID)
-            // setShadowLayer() can make the whole glyph vanish on
-            // hardware-accelerated views on some GPUs — software layer
-            // keeps the glow reliable (see earlier black-screen bugfix).
             setLayerType(View.LAYER_TYPE_SOFTWARE, null)
-            setShadowLayer(dp(14).toFloat(), 0f, 0f, Color.argb(200, 240, 194, 106))
-            setTextColor(Color.parseColor("#E8B24E"))
-            // Gold gradient glyphs (light gold on top → deeper gold below).
+            setShadowLayer(dp(10).toFloat(), 0f, 0f, Color.argb(90, 214, 150, 36))
+            setTextColor(Color.parseColor("#B8760A"))
             post {
                 if (height > 0) {
                     paint.shader = LinearGradient(
                         0f, 0f, 0f, height.toFloat(),
-                        Color.parseColor("#F4CB72"), Color.parseColor("#BF8A32"),
+                        Color.parseColor("#D9961E"), Color.parseColor("#8F5A06"),
                         Shader.TileMode.CLAMP
                     )
                     invalidate()
@@ -140,12 +136,12 @@ class SplashActivity : AppCompatActivity() {
 
         val subtitle = TextView(this).apply {
             text = "নমস্কার, ডাটাবেস লোড হচ্ছে…"
-            setTextColor(Color.parseColor("#E6DFD2"))
+            setTextColor(Color.parseColor("#111827"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
             gravity = Gravity.CENTER
             typeface = FontManager.banglaTypeface(this@SplashActivity, FontManager.BANGLA_ID)
             setPadding(dp(18), dp(8), dp(18), dp(8))
-            background = LiquidGlass.pill(this@SplashActivity, Color.parseColor("#E0B15A"), filled = false, cornerRadiusDp = 20f)
+            background = LiquidGlass.pill(this@SplashActivity, Color.parseColor("#0A84FF"), filled = false, cornerRadiusDp = 20f)
         }
         subtitle.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT

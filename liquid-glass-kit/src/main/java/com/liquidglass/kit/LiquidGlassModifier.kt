@@ -92,7 +92,7 @@ fun Modifier.liquidGlass(
     backdrop: LiquidGlassBackdropState,
     @RawRes shaderResId: Int,
     cornerRadius: Dp = 24.dp,
-    backdropLuma: Float = 0.2f,
+    backdropLuma: Float = 0.92f,
     elevation: Dp = 10.dp,
     clarityOverride: Float? = null,
     tintOverride: Color? = null,

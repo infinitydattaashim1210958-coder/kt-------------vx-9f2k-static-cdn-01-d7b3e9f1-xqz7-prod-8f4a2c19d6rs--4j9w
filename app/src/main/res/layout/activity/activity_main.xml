@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#1A120B">
+    android:background="#F5F7FB">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,7 +18,7 @@
             android:text="স্বাধ্যায়"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="#F5E6C8"
+            android:textColor="#111827"
             android:gravity="center"
             android:paddingBottom="8dp" />
 
@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:text="সনাতন ধর্মশাস্ত্র"
             android:textSize="14sp"
-            android:textColor="#C4A574"
+            android:textColor="#B8760A"
             android:gravity="center"
             android:paddingBottom="24dp" />
 
@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:text="Loading…"
             android:textSize="14sp"
-            android:textColor="#A89070"
+            android:textColor="#526071"
             android:paddingBottom="16dp" />
 
         <TextView
@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:textColor="#F5E6C8"
+            android:textColor="#111827"
             android:lineSpacingExtra="6dp"
             android:fontFamily="monospace" />
 

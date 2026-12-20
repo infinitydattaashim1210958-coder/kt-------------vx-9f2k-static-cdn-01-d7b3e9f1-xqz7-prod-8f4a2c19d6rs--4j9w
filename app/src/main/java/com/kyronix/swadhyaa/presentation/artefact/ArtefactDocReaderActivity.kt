@@ -51,7 +51,7 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
     private var rawText: String = ""
     private var searchQuery: String = ""
     private var fontSizeSp = 15.5f
-    private var themeMode = ArtefactReadingTheme.NIGHT
+    private var themeMode = ArtefactReadingTheme.DAY
     private var editing = false
 
     private lateinit var rootBg: LinearLayout

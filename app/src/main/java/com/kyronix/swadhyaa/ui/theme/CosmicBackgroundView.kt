@@ -49,9 +49,9 @@ class CosmicBackgroundView(context: Context) : View(context) {
         // Mix of white, lavender and pale pink stars
         val tint = Random.nextInt(3)
         val (r, g, b) = when (tint) {
-            0 -> Triple(255, 255, 255)            // white
-            1 -> Triple(220, 200, 255)            // lavender
-            else -> Triple(255, 200, 230)         // pale pink
+            0 -> Triple(14, 165, 233)             // airy sky mist
+            1 -> Triple(20, 184, 166)             // soft mint
+            else -> Triple(245, 183, 73)          // warm champagne
         }
         Star(
             xFrac  = Random.nextFloat(),
@@ -76,22 +76,14 @@ class CosmicBackgroundView(context: Context) : View(context) {
     )
 
     private val nebulas = listOf(
-        // Deep violet centre-left
-        Nebula(.15f, .20f, .50f, .05f, .04f, .28f, .00f, Color.parseColor("#7B2FBE"), 38),
-        // Magenta top-right
-        Nebula(.78f, .12f, .40f, .04f, .05f, .21f, .20f, Color.parseColor("#C2185B"), 32),
-        // Purple centre
-        Nebula(.50f, .50f, .60f, .04f, .03f, .17f, .45f, Color.parseColor("#6A0DAD"), 28),
-        // Hot pink right
-        Nebula(.88f, .65f, .38f, .03f, .05f, .25f, .10f, Color.parseColor("#E91E8C"), 30),
-        // Indigo lower-left
-        Nebula(.10f, .75f, .44f, .05f, .04f, .33f, .65f, Color.parseColor("#4527A0"), 25),
-        // Rose lower-centre
-        Nebula(.55f, .85f, .36f, .04f, .03f, .19f, .30f, Color.parseColor("#AD1457"), 22),
-        // Soft violet top-left
-        Nebula(.30f, .08f, .32f, .03f, .04f, .23f, .80f, Color.parseColor("#9C27B0"), 20),
-        // Deep pink right-mid
-        Nebula(.92f, .38f, .34f, .03f, .05f, .29f, .55f, Color.parseColor("#FF4081"), 26),
+        Nebula(.15f, .20f, .50f, .05f, .04f, .28f, .00f, Color.parseColor("#0A84FF"), 18),
+        Nebula(.78f, .12f, .42f, .04f, .05f, .21f, .20f, Color.parseColor("#38BDF8"), 16),
+        Nebula(.50f, .50f, .60f, .04f, .03f, .17f, .45f, Color.parseColor("#FFFFFF"), 24),
+        Nebula(.88f, .65f, .38f, .03f, .05f, .25f, .10f, Color.parseColor("#0D9488"), 14),
+        Nebula(.10f, .75f, .44f, .05f, .04f, .33f, .65f, Color.parseColor("#BAE6FD"), 18),
+        Nebula(.55f, .85f, .36f, .04f, .03f, .19f, .30f, Color.parseColor("#F5B749"), 14),
+        Nebula(.30f, .08f, .34f, .03f, .04f, .23f, .80f, Color.parseColor("#E0F2FE"), 16),
+        Nebula(.92f, .38f, .34f, .03f, .05f, .29f, .55f, Color.parseColor("#CCFBF1"), 16),
     )
 
     private val nebulaPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -137,9 +129,9 @@ class CosmicBackgroundView(context: Context) : View(context) {
             shader = RadialGradient(
                 w * 0.45f, h * 0.35f, maxOf(w, h).toFloat(),
                 intArrayOf(
-                    Color.parseColor("#120818"),   // deep purple void centre
-                    Color.parseColor("#0A060F"),   // near-black mid
-                    Color.parseColor("#050307")    // pure void edge
+                    Color.parseColor("#FFFFFF"),
+                    Color.parseColor("#F5F7FB"),
+                    Color.parseColor("#ECF0F7")
                 ),
                 floatArrayOf(0f, .50f, 1f),
                 Shader.TileMode.CLAMP

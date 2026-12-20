@@ -49,16 +49,16 @@ import kotlinx.coroutines.launch
  */
 class ListeningModeActivity : AppCompatActivity() {
 
-    // ── Palette (PixelPlayer-inspired: deep cosmic, saffron/gold accents) ──────
-    private val cBg        = Color.parseColor("#06030F")
-    private val cBgMid     = Color.parseColor("#110820")
-    private val cSaffron   = Color.parseColor("#FF9A3C")
-    private val cGold      = Color.parseColor("#D4A24C")
-    private val cAmber     = Color.parseColor("#F0C26A")
-    private val cGoldDim   = Color.parseColor("#3D2A08")
-    private val cWhite     = Color.parseColor("#F5EED8")
-    private val cMuted     = Color.parseColor("#8D7A55")
-    private val cSurface   = Color.argb(180, 12, 8, 24)
+    // ── Palette (Pure White Artefact Liquid Glass) ─────────────────────────────
+    private val cBg        = Color.parseColor("#F5F7FB")
+    private val cBgMid     = Color.parseColor("#FFFFFF")
+    private val cSaffron   = Color.parseColor("#0A84FF")
+    private val cGold      = Color.parseColor("#B8760A")
+    private val cAmber     = Color.parseColor("#0A84FF")
+    private val cGoldDim   = Color.parseColor("#DCE3EE")
+    private val cWhite     = Color.parseColor("#111827")
+    private val cMuted     = Color.parseColor("#526071")
+    private val cSurface   = Color.argb(226, 255, 255, 255)
 
     private lateinit var audioVm: AudioPlayerViewModel
     private lateinit var omView: OmSymbolView

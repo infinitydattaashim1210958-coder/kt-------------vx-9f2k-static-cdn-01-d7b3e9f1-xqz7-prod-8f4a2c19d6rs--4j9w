@@ -425,7 +425,7 @@ class LibraryActivity : AppCompatActivity() {
         if (d.format == ArtefactDocFormat.PDF) {
             val cover = ImageView(this@LibraryActivity).apply {
                 scaleType = ImageView.ScaleType.CENTER_CROP
-                setBackgroundColor(android.graphics.Color.parseColor("#141926"))
+                setBackgroundColor(android.graphics.Color.parseColor("#E9EEF5"))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, dp(112)
                 ).apply { bottomMargin = dp(8) }
@@ -448,7 +448,7 @@ class LibraryActivity : AppCompatActivity() {
         })
         top.addView(TextView(this@LibraryActivity).apply {
             text = if (d.isFavorite) "★" else "☆"
-            setTextColor(Candy.Lemon)
+            setTextColor(android.graphics.Color.parseColor("#D98A0B"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             setPadding(dp(8), 0, 0, 0)
             setOnClickListener {

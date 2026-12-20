@@ -83,7 +83,7 @@ fun LiquidGlassCard(
     backdrop: LiquidGlassBackdropState,
     @RawRes shaderResId: Int,
     modifier: Modifier = Modifier,
-    backdropLuma: Float = 0.2f,
+    backdropLuma: Float = 0.92f,
     cornerRadius: Dp = 24.dp,
     elevation: Dp = 10.dp,
     onClick: (() -> Unit)? = null,
@@ -155,7 +155,7 @@ fun LiquidFloatingNavBar(
     @RawRes shaderResId: Int,
     compression: ScrollEdgeCompressionState,
     modifier: Modifier = Modifier,
-    backdropLuma: Float = 0.2f,
+    backdropLuma: Float = 0.92f,
     accentColor: Color = Color(0xFF0A84FF)
 ) {
     val config = LocalLiquidGlassConfig.current
@@ -257,7 +257,7 @@ fun LiquidMorphButton(
     backdrop: LiquidGlassBackdropState,
     @RawRes shaderResId: Int,
     modifier: Modifier = Modifier,
-    backdropLuma: Float = 0.2f,
+    backdropLuma: Float = 0.92f,
     expandedWidth: Dp = 280.dp,
     expandedContent: @Composable ColumnScope.() -> Unit
 ) {
@@ -326,7 +326,7 @@ fun LiquidGlassSearchBar(
     @RawRes shaderResId: Int,
     compression: ScrollEdgeCompressionState,
     modifier: Modifier = Modifier,
-    backdropLuma: Float = 0.2f
+    backdropLuma: Float = 0.92f
 ) {
     val config = LocalLiquidGlassConfig.current
     val palette = AdaptiveLuminance.resolve(backdropLuma, config.glassClarity)

@@ -14,12 +14,11 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Artefact-inspired ambient light mesh backdrop for Liquid Glass surfaces.
+ * Artefact-inspired luminous WHITE ambient light mesh backdrop for Liquid Glass.
  *
- * Translucent glass panels only look genuinely like frosted glass when rich,
- * soft light flows beneath them. This view draws a deep obsidian base plus
- * four slow-drifting radial light orbs tuned to the active [AppColors] accent
- * (low alpha so text legibility stays well above WCAG contrast targets).
+ * Draws a crisp pure-white / pearl canvas with whisper-soft sky, mint, and warm
+ * champagne light pools drifting smoothly beneath frosted white glass panels
+ * (zero dark void, zero purple haze).
  */
 class GlassAmbientBackdrop(context: Context) : View(context) {
 
@@ -50,10 +49,10 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
     )
 
     private val orbs = listOf(
-        Orb(0.18f, 0.14f, 0.62f, 0.08f, 0.05f, 1f, 0.00f, 68) { AppColors.ambientOrbPrimary },
-        Orb(0.84f, 0.22f, 0.54f, 0.06f, 0.07f, 1f, 0.28f, 54) { AppColors.ambientOrbSecondary },
-        Orb(0.52f, 0.78f, 0.66f, 0.07f, 0.05f, 1f, 0.56f, 50) { AppColors.ambientOrbWarm },
-        Orb(0.12f, 0.86f, 0.44f, 0.05f, 0.06f, 1f, 0.82f, 40) { AppColors.candySky }
+        Orb(0.18f, 0.14f, 0.62f, 0.08f, 0.05f, 1f, 0.00f, 24) { AppColors.ambientOrbPrimary },
+        Orb(0.84f, 0.22f, 0.56f, 0.06f, 0.07f, 1f, 0.28f, 20) { AppColors.ambientOrbSecondary },
+        Orb(0.52f, 0.78f, 0.66f, 0.07f, 0.05f, 1f, 0.56f, 22) { AppColors.ambientOrbWarm },
+        Orb(0.12f, 0.86f, 0.46f, 0.05f, 0.06f, 1f, 0.82f, 16) { Color.parseColor("#FFFFFF") }
     )
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -61,13 +60,13 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
         if (w <= 0 || h <= 0) return
         basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
-                w * 0.35f, h * 0.20f, maxOf(w, h) * 1.15f,
+                w * 0.35f, h * 0.18f, maxOf(w, h) * 1.15f,
                 intArrayOf(
-                    Color.parseColor("#141724"),
-                    Color.parseColor("#0B0D14"),
-                    Color.parseColor("#06070B")
+                    Color.parseColor("#FFFFFF"),
+                    Color.parseColor("#F5F7FB"),
+                    Color.parseColor("#ECEFF6")
                 ),
-                floatArrayOf(0f, 0.52f, 1f),
+                floatArrayOf(0f, 0.56f, 1f),
                 Shader.TileMode.CLAMP
             )
         }

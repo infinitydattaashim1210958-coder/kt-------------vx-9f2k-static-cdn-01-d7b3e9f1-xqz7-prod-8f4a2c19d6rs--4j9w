@@ -9,7 +9,6 @@ import {
   NotebookPen,
   Plus,
   Search,
-  Sparkles,
   Trash2,
   Upload,
   X,
@@ -23,7 +22,7 @@ import migrationReportRaw from "../RUST_MIGRATION_REPORT.md?raw";
 
 type AppSection = "library" | "discover" | "desk" | "archive";
 type GlassPreset = "default" | "frosted" | "crystal" | "lite";
-type ReadingTheme = "night" | "sepia" | "day";
+type ReadingTheme = "day" | "sepia" | "mist";
 type ArchiveTab = "matrix" | "architecture" | "database" | "tests" | "benchmarks" | "report";
 
 interface ShelfDoc {
@@ -138,9 +137,9 @@ export default function App() {
   const [docs, setDocs] = useState<ShelfDoc[]>(STARTER_DOCS);
   const [shelfQuery, setShelfQuery] = useState("");
   const [activeDoc, setActiveDoc] = useState<ShelfDoc | null>(null);
-  const [readingTheme, setReadingTheme] = useState<ReadingTheme>("night");
+  const [readingTheme, setReadingTheme] = useState<ReadingTheme>("day");
   const [annotateMode, setAnnotateMode] = useState(false);
-  const [drawColor, setDrawColor] = useState("#FFC21A");
+  const [drawColor, setDrawColor] = useState("#F5B749");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
@@ -317,7 +316,6 @@ export default function App() {
     );
   }, [parityRows, archiveQuery]);
 
-  // Simple annotation canvas handlers
   const getPos = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -330,8 +328,8 @@ export default function App() {
     drawingRef.current = true;
     const { x, y } = getPos(e);
     ctx.strokeStyle = drawColor;
-    ctx.lineWidth = drawColor === "#FFC21A" ? 14 : 3;
-    ctx.globalAlpha = drawColor === "#FFC21A" ? 0.35 : 0.9;
+    ctx.lineWidth = drawColor === "#F5B749" ? 14 : 3;
+    ctx.globalAlpha = drawColor === "#F5B749" ? 0.35 : 0.9;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(x, y);
@@ -359,23 +357,24 @@ export default function App() {
 
   const readingThemeClasses =
     readingTheme === "day"
-      ? "bg-[#F8F8FA] text-[#172033]"
+      ? "bg-white text-[#111827]"
       : readingTheme === "sepia"
-      ? "bg-[#F3E9D2] text-[#3B2E1E]"
-      : "bg-[#0E111A] text-[#EEF1FF]";
+      ? "bg-[#FBF4E4] text-[#3B2E1E]"
+      : "bg-[#EEF3F9] text-[#152033]";
 
   const activeArchiveDoc = ARCHIVE_DOCS.find((d) => d.id === archiveTab);
 
   return (
-    <div className="relative min-h-screen bg-[#07080D] text-[#EEF1FF]">
-      {/* Ambient Liquid Glass Mesh Background */}
+    <div className="relative min-h-screen bg-[#F5F7FB] text-[#111827]">
+      {/* Pure White Luminous Ambient Light Pools (zero black, zero purple) */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#5E5CE6]/25 blur-[110px]" />
-        <div className="absolute right-[-6rem] top-20 h-[420px] w-[420px] rounded-full bg-[#0A84FF]/22 blur-[120px]" />
-        <div className="absolute bottom-[-8rem] left-1/3 h-[440px] w-[440px] rounded-full bg-[#D4A24C]/18 blur-[120px]" />
+        <div className="absolute -left-28 -top-28 h-[520px] w-[520px] rounded-full bg-white/95 blur-[90px]" />
+        <div className="absolute right-[-6rem] top-10 h-[460px] w-[460px] rounded-full bg-[#0A84FF]/[0.08] blur-[120px]" />
+        <div className="absolute bottom-[-8rem] left-1/4 h-[460px] w-[460px] rounded-full bg-[#0D9488]/[0.07] blur-[120px]" />
+        <div className="absolute bottom-10 right-1/4 h-[380px] w-[380px] rounded-full bg-[#F5B749]/[0.08] blur-[110px]" />
       </div>
 
-      {/* Top Bar: strict 3-zone header */}
+      {/* Top Bar: strict 3-zone frosted white glass header */}
       <header className="sticky top-0 z-30 px-4 pt-3 sm:px-6">
         <div className="glass-dock mx-auto flex max-w-6xl items-center justify-between gap-8 rounded-2xl px-5 py-3">
           <a
@@ -384,54 +383,37 @@ export default function App() {
               e.preventDefault();
               setSection("library");
             }}
-            className="font-display text-2xl font-semibold tracking-wide text-[#EEF1FF] whitespace-nowrap shrink-0"
+            className="font-display text-2xl font-semibold tracking-wide text-[#0F172A] whitespace-nowrap shrink-0"
           >
             স্বাধ্যায় · Artefact
           </a>
 
-          <nav aria-label="Primary sections" className="hidden md:flex items-center gap-6 text-sm text-[#9DA4B4]">
-            <button
-              type="button"
-              onClick={() => setSection("library")}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#EEF1FF] ${
-                section === "library" ? "text-[#64B5F6] underline underline-offset-4" : ""
-              }`}
-            >
-              Digital Library
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection("discover")}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#EEF1FF] ${
-                section === "discover" ? "text-[#64B5F6] underline underline-offset-4" : ""
-              }`}
-            >
-              World Books
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection("desk")}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#EEF1FF] ${
-                section === "desk" ? "text-[#64B5F6] underline underline-offset-4" : ""
-              }`}
-            >
-              Study Desk
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection("archive")}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#EEF1FF] ${
-                section === "archive" ? "text-[#64B5F6] underline underline-offset-4" : ""
-              }`}
-            >
-              Rust Archive
-            </button>
+          <nav aria-label="Primary sections" className="hidden md:flex items-center gap-6 text-sm text-[#526071]">
+            {(
+              [
+                { id: "library", label: "Digital Library" },
+                { id: "discover", label: "World Books" },
+                { id: "desk", label: "Study Desk" },
+                { id: "archive", label: "Rust Archive" },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSection(item.id)}
+                className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#0F172A] ${
+                  section === item.id ? "font-medium text-[#0070E0] underline underline-offset-4" : ""
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="glass-press flex items-center gap-2 whitespace-nowrap shrink-0 rounded-full bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E8EFF]"
+            className="glass-press flex min-h-[40px] items-center gap-2 whitespace-nowrap shrink-0 rounded-full bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(10,132,255,0.28)] hover:bg-[#0070E0]"
           >
             <Upload className="h-3.5 w-3.5" />
             Open PDF
@@ -451,23 +433,28 @@ export default function App() {
         {/* Hero & Glass Preset Selector */}
         <section className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="max-w-2xl font-display text-4xl font-semibold leading-tight text-[#EEF1FF] sm:text-5xl text-balance">
+            <h1 className="max-w-2xl font-display text-4xl font-semibold leading-tight text-[#0F172A] sm:text-5xl text-balance">
               Liquid Glass Scripture &amp; PDF Library
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9DA4B4]">
-              Artefact-এর Liquid Glass ডিজাইন সিস্টেম ও অফলাইন PDF রিডার এনভায়রনমেন্ট — সরাসরি ফাইল আপলোড করে পড়ুন, দাগান, নোট রাখুন, অথবা ৭০,০০০+ মুক্ত বই খুঁজুন।
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#526071]">
+              Artefact-এর স্বচ্ছ সাদা Liquid Glass ডিজাইন সিস্টেম ও অফলাইন PDF রিডার — সরাসরি ফাইল আপলোড করে পড়ুন, দাগান, নোট রাখুন, অথবা ৭০,০০০+ মুক্ত বই খুঁজুন।
             </p>
           </div>
 
-          <div className="glass-surface flex items-center gap-1 rounded-xl p-1 self-start">
-            <Sparkles className="mx-2 h-3.5 w-3.5 text-[#64B5F6] shrink-0" />
+          <div
+            role="group"
+            aria-label="Glass preset"
+            className="glass-surface flex items-center gap-1 rounded-2xl p-1.5 self-start"
+          >
             {(["default", "frosted", "crystal", "lite"] as GlassPreset[]).map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setGlassPreset(p)}
-                className={`glass-press whitespace-nowrap shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium capitalize transition-colors ${
-                  glassPreset === p ? "bg-[#0A84FF] text-white" : "text-[#9DA4B4] hover:text-[#EEF1FF]"
+                className={`glass-press min-h-[36px] whitespace-nowrap shrink-0 rounded-xl px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+                  glassPreset === p
+                    ? "bg-[#0F172A] text-white shadow-sm"
+                    : "text-[#526071] hover:bg-white/70 hover:text-[#0F172A]"
                 }`}
               >
                 {p}
@@ -479,19 +466,19 @@ export default function App() {
         {/* SECTION 1: DIGITAL LIBRARY */}
         {section === "library" && (
           <section className="mt-8 space-y-6">
-            {/* Jewel CardTone quick overview */}
+            {/* Soft luminous Artefact light-glass overview cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="glass-press tone-sky rounded-2xl p-5 text-left"
               >
-                <div className="flex items-center gap-2 text-xs text-[#E8F3FF]/85">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#0070E0]">
                   <Upload className="h-4 w-4" />
                   PDF &amp; Docs
                 </div>
-                <div className="mt-2 font-display text-2xl font-semibold text-white">ফাইল খুলুন</div>
-                <div className="mt-1 text-xs text-[#E8F3FF]/80">PDF, MD, TXT, HTML</div>
+                <div className="mt-2 font-display text-2xl font-semibold text-[#0B2E59]">ফাইল খুলুন</div>
+                <div className="mt-1 text-xs text-[#2B4E78]">PDF · MD · TXT · HTML</div>
               </button>
 
               <button
@@ -499,27 +486,27 @@ export default function App() {
                 onClick={() => setSection("discover")}
                 className="glass-press tone-sage rounded-2xl p-5 text-left"
               >
-                <div className="flex items-center gap-2 text-xs text-[#EAFBF6]/85">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#0F766E]">
                   <Globe className="h-4 w-4" />
                   Project Gutenberg
                 </div>
-                <div className="mt-2 font-display text-2xl font-semibold text-white">৭০,০০০+ বই</div>
-                <div className="mt-1 text-xs text-[#EAFBF6]/80">ফ্রি পড়ুন ও সংরক্ষণ করুন</div>
+                <div className="mt-2 font-display text-2xl font-semibold text-[#0E3B33]">৭০,০০০+ বই</div>
+                <div className="mt-1 text-xs text-[#2C5C52]">ফ্রি পড়ুন ও সংরক্ষণ করুন</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setSection("desk")}
-                className="glass-press tone-lavender rounded-2xl p-5 text-left"
+                className="glass-press tone-slate rounded-2xl p-5 text-left"
               >
-                <div className="flex items-center gap-2 text-xs text-white/85">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
                   <NotebookPen className="h-4 w-4" />
                   Study Desk
                 </div>
-                <div className="mt-2 font-display text-2xl font-semibold text-white">
+                <div className="mt-2 font-display text-2xl font-semibold text-[#0F172A]">
                   {notes.length} নোট · {todos.length} কাজ
                 </div>
-                <div className="mt-1 text-xs text-white/80">কুইক নোটস ও টু-ডু</div>
+                <div className="mt-1 text-xs text-[#526071]">কুইক নোটস ও টু-ডু</div>
               </button>
 
               <button
@@ -527,26 +514,26 @@ export default function App() {
                 onClick={() => setSection("archive")}
                 className="glass-press tone-butter rounded-2xl p-5 text-left"
               >
-                <div className="flex items-center gap-2 text-xs text-[#FFF6DA]/85">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#9A6008]">
                   <Layers className="h-4 w-4" />
                   Kotlin + Rust
                 </div>
-                <div className="mt-2 font-display text-2xl font-semibold text-white">
+                <div className="mt-2 font-display text-2xl font-semibold text-[#4A3408]">
                   {parityRows.length} ফিচার
                 </div>
-                <div className="mt-1 text-xs text-[#FFF6DA]/80">প্যারিটি ও ডাটাবেজ অডিট</div>
+                <div className="mt-1 text-xs text-[#6B4E16]">প্যারিটি ও ডাটাবেজ অডিট</div>
               </button>
             </div>
 
             {/* Search bar */}
             <div className="glass-surface flex items-center gap-3 rounded-2xl px-4 py-3">
-              <Search className="h-4 w-4 text-[#9DA4B4] shrink-0" />
+              <Search className="h-4 w-4 text-[#64748B] shrink-0" />
               <input
                 type="search"
                 value={shelfQuery}
                 onChange={(e) => setShelfQuery(e.target.value)}
                 placeholder="আপনার শেল্ফে বই বা PDF খুঁজুন..."
-                className="w-full bg-transparent text-sm text-[#EEF1FF] placeholder:text-[#676E7F] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#111827] placeholder:text-[#7A8699] focus:outline-none"
               />
             </div>
 
@@ -561,9 +548,9 @@ export default function App() {
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") setActiveDoc(doc);
                   }}
-                  className="glass-surface glass-press cursor-pointer rounded-2xl p-5 text-left hover:border-[#64B5F6]/50"
+                  className="glass-surface glass-press cursor-pointer rounded-2xl p-5 text-left hover:border-[#0A84FF]/35 hover:shadow-[0_14px_34px_rgba(15,23,42,0.09)]"
                 >
-                  <div className="flex items-center justify-between text-xs text-[#9DA4B4]">
+                  <div className="flex items-center justify-between text-xs text-[#64748B]">
                     <span>
                       {doc.format} · {doc.sizeLabel}
                     </span>
@@ -574,17 +561,17 @@ export default function App() {
                         setDocs((prev) => prev.filter((x) => x.id !== doc.id));
                         if (activeDoc?.id === doc.id) setActiveDoc(null);
                       }}
-                      className="rounded-md p-1 text-[#9DA4B4] hover:text-[#FF5B4F]"
+                      className="rounded-md p-1 text-[#64748B] hover:bg-red-50 hover:text-[#E5484D]"
                       aria-label={`Remove ${doc.title}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-semibold text-[#EEF1FF]">
+                  <h3 className="mt-3 font-display text-2xl font-semibold text-[#0F172A]">
                     {doc.title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#9DA4B4]">{doc.author}</p>
-                  <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <p className="mt-1 text-xs text-[#526071]">{doc.author}</p>
+                  <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
                     <div
                       className="h-full rounded-full bg-[#0A84FF]"
                       style={{ width: `${Math.max(8, doc.progress)}%` }}
@@ -604,31 +591,31 @@ export default function App() {
                 e.preventDefault();
                 void fetchOpenBooks(bookQuery);
               }}
-              className="glass-surface flex items-center gap-3 rounded-2xl px-4 py-3"
+              className="glass-surface flex items-center gap-3 rounded-2xl px-4 py-2.5"
             >
-              <Search className="h-4 w-4 text-[#9DA4B4] shrink-0" />
+              <Search className="h-4 w-4 text-[#64748B] shrink-0" />
               <input
                 type="search"
                 value={bookQuery}
                 onChange={(e) => setBookQuery(e.target.value)}
                 placeholder="বই বা লেখকের নাম লিখুন (যেমন: Tagore, Gita, Shakespeare)..."
-                className="w-full bg-transparent text-sm text-[#EEF1FF] placeholder:text-[#676E7F] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#111827] placeholder:text-[#7A8699] focus:outline-none"
               />
               <button
                 type="submit"
-                className="glass-press whitespace-nowrap shrink-0 rounded-xl bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white"
+                className="glass-press min-h-[40px] whitespace-nowrap shrink-0 rounded-xl bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(10,132,255,0.24)] hover:bg-[#0070E0]"
               >
                 খুঁজুন
               </button>
             </form>
 
             {booksLoading && (
-              <div className="glass-surface rounded-2xl p-8 text-center text-sm text-[#9DA4B4]">
+              <div className="glass-surface rounded-2xl p-8 text-center text-sm text-[#526071]">
                 বিশ্ব গ্রন্থাগার থেকে বই লোড হচ্ছে...
               </div>
             )}
             {booksError && (
-              <div className="glass-surface rounded-2xl p-6 text-center text-sm text-[#FF5B4F]">
+              <div className="glass-surface rounded-2xl p-6 text-center text-sm text-[#E5484D]">
                 {booksError}
               </div>
             )}
@@ -637,13 +624,14 @@ export default function App() {
               {books.map((book) => (
                 <div key={book.id} className="glass-surface flex flex-col justify-between rounded-2xl p-5">
                   <div>
-                    <div className="text-xs text-[#9DA4B4]">
-                      {book.languages.join(", ").toUpperCase() || "EN"} · {book.downloadCount.toLocaleString()} downloads
+                    <div className="text-xs text-[#64748B]">
+                      {book.languages.join(", ").toUpperCase() || "EN"} ·{" "}
+                      <span className="font-mono-tabular">{book.downloadCount.toLocaleString()}</span> downloads
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-semibold text-[#EEF1FF]">
+                    <h3 className="mt-2 font-display text-2xl font-semibold text-[#0F172A]">
                       {book.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#9DA4B4]">
+                    <p className="mt-1 text-xs text-[#526071]">
                       {book.authors.join(", ") || "Unknown Author"}
                     </p>
                   </div>
@@ -651,7 +639,7 @@ export default function App() {
                     type="button"
                     disabled={savingBookId === book.id}
                     onClick={() => void handleOpenGutenberg(book)}
-                    className="glass-press mt-4 w-full rounded-xl bg-[#00BFB3] px-4 py-2.5 text-xs font-semibold text-[#07080D] disabled:opacity-60"
+                    className="glass-press mt-4 min-h-[40px] w-full rounded-xl bg-[#0D9488] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(13,148,136,0.22)] hover:bg-[#0F766E] disabled:opacity-60"
                   >
                     {savingBookId === book.id ? "খোলা হচ্ছে..." : "শেল্ফে সেভ ও পড়ুন"}
                   </button>
@@ -665,8 +653,8 @@ export default function App() {
         {section === "desk" && (
           <section className="mt-8 grid gap-6 lg:grid-cols-2">
             <div className="glass-surface rounded-2xl p-6">
-              <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#EEF1FF]">
-                <NotebookPen className="h-5 w-5 text-[#64B5F6]" />
+              <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#0F172A]">
+                <NotebookPen className="h-5 w-5 text-[#0A84FF]" />
                 Quick Notes
               </div>
               <div className="mt-4 space-y-3">
@@ -674,14 +662,14 @@ export default function App() {
                   value={noteTitle}
                   onChange={(e) => setNoteTitle(e.target.value)}
                   placeholder="নোটের শিরোনাম"
-                  className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-[#EEF1FF] placeholder:text-[#676E7F] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-900/10 bg-white/80 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#7A8699] focus:border-[#0A84FF]/50 focus:outline-none"
                 />
                 <textarea
                   value={noteBody}
                   onChange={(e) => setNoteBody(e.target.value)}
                   rows={3}
                   placeholder="পাঠের সারসংক্ষেপ বা মন্তব্য লিখুন..."
-                  className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-[#EEF1FF] placeholder:text-[#676E7F] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-900/10 bg-white/80 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#7A8699] focus:border-[#0A84FF]/50 focus:outline-none"
                 />
                 <button
                   type="button"
@@ -699,7 +687,7 @@ export default function App() {
                     setNoteTitle("");
                     setNoteBody("");
                   }}
-                  className="glass-press flex items-center gap-2 rounded-xl bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white"
+                  className="glass-press flex min-h-[40px] items-center gap-2 rounded-xl bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(10,132,255,0.22)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   নোট সেভ করুন
@@ -707,27 +695,28 @@ export default function App() {
               </div>
               <div className="mt-5 space-y-3">
                 {notes.map((n) => (
-                  <div key={n.id} className="rounded-xl border border-white/10 bg-white/5 p-3.5">
+                  <div key={n.id} className="rounded-xl border border-slate-900/[0.07] bg-white/75 p-3.5">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="text-sm font-semibold text-[#EEF1FF]">{n.title}</div>
+                      <div className="text-sm font-semibold text-[#0F172A]">{n.title}</div>
                       <button
                         type="button"
                         onClick={() => setNotes((prev) => prev.filter((x) => x.id !== n.id))}
-                        className="text-[#9DA4B4] hover:text-[#FF5B4F]"
+                        className="text-[#64748B] hover:text-[#E5484D]"
+                        aria-label={`Delete note ${n.title}`}
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <p className="mt-1 whitespace-pre-wrap text-xs text-[#9DA4B4]">{n.body}</p>
-                    <div className="mt-2 text-[11px] text-[#676E7F]">{n.updatedAt}</div>
+                    <p className="mt-1 whitespace-pre-wrap text-xs text-[#526071]">{n.body}</p>
+                    <div className="mt-2 font-mono-tabular text-[11px] text-[#7A8699]">{n.updatedAt}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="glass-surface rounded-2xl p-6">
-              <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#EEF1FF]">
-                <CheckSquare className="h-5 w-5 text-[#00BFB3]" />
+              <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#0F172A]">
+                <CheckSquare className="h-5 w-5 text-[#0D9488]" />
                 Reading To-Do
               </div>
               <form
@@ -743,11 +732,11 @@ export default function App() {
                   value={todoInput}
                   onChange={(e) => setTodoInput(e.target.value)}
                   placeholder="নতুন পড়ার লক্ষ্য..."
-                  className="flex-1 rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-[#EEF1FF] placeholder:text-[#676E7F] focus:outline-none"
+                  className="flex-1 rounded-xl border border-slate-900/10 bg-white/80 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#7A8699] focus:border-[#0D9488]/50 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="glass-press rounded-xl bg-[#00BFB3] px-4 py-2 text-xs font-semibold text-[#07080D]"
+                  className="glass-press min-h-[40px] rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(13,148,136,0.2)]"
                 >
                   যোগ
                 </button>
@@ -756,7 +745,7 @@ export default function App() {
                 {todos.map((t) => (
                   <div
                     key={t.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-900/[0.07] bg-white/75 px-3.5 py-2.5"
                   >
                     <label className="flex flex-1 cursor-pointer items-center gap-2.5 text-sm">
                       <input
@@ -765,16 +754,17 @@ export default function App() {
                         onChange={() =>
                           setTodos((prev) => prev.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)))
                         }
-                        className="accent-[#00BFB3]"
+                        className="accent-[#0D9488]"
                       />
-                      <span className={t.done ? "line-through text-[#676E7F]" : "text-[#EEF1FF]"}>
+                      <span className={t.done ? "line-through text-[#7A8699]" : "text-[#111827]"}>
                         {t.text}
                       </span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setTodos((prev) => prev.filter((x) => x.id !== t.id))}
-                      className="text-[#9DA4B4] hover:text-[#FF5B4F]"
+                      className="text-[#64748B] hover:text-[#E5484D]"
+                      aria-label={`Delete task ${t.text}`}
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -792,8 +782,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setArchiveTab("matrix")}
-                className={`glass-press rounded-xl px-3.5 py-2 text-xs font-medium ${
-                  archiveTab === "matrix" ? "bg-[#0A84FF] text-white" : "glass-surface text-[#9DA4B4]"
+                className={`glass-press min-h-[36px] rounded-xl px-3.5 py-2 text-xs font-medium ${
+                  archiveTab === "matrix"
+                    ? "bg-[#0F172A] text-white"
+                    : "glass-surface text-[#526071] hover:text-[#0F172A]"
                 }`}
               >
                 Parity Matrix ({parityRows.length})
@@ -803,8 +795,10 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setArchiveTab(tab.id)}
-                  className={`glass-press rounded-xl px-3.5 py-2 text-xs font-medium ${
-                    archiveTab === tab.id ? "bg-[#0A84FF] text-white" : "glass-surface text-[#9DA4B4]"
+                  className={`glass-press min-h-[36px] rounded-xl px-3.5 py-2 text-xs font-medium ${
+                    archiveTab === tab.id
+                      ? "bg-[#0F172A] text-white"
+                      : "glass-surface text-[#526071] hover:text-[#0F172A]"
                   }`}
                 >
                   {tab.label}
@@ -819,24 +813,24 @@ export default function App() {
                   value={archiveQuery}
                   onChange={(e) => setArchiveQuery(e.target.value)}
                   placeholder="Filter parity rows..."
-                  className="mb-4 w-full max-w-xs rounded-xl border border-white/15 bg-black/25 px-3 py-2 text-xs text-[#EEF1FF] placeholder:text-[#676E7F] focus:outline-none"
+                  className="mb-4 w-full max-w-xs rounded-xl border border-slate-900/10 bg-white/80 px-3 py-2 text-xs text-[#111827] placeholder:text-[#7A8699] focus:border-[#0A84FF]/50 focus:outline-none"
                 />
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 text-[#9DA4B4]">
+                    <tr className="border-b border-slate-900/10 text-[#526071]">
                       <th className="px-3 py-2">#</th>
                       <th className="px-3 py-2">Feature</th>
                       <th className="px-3 py-2">Target</th>
                       <th className="px-3 py-2">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-slate-900/[0.06]">
                     {filteredArchive.map((row) => (
                       <tr key={row.index} className="align-top">
-                        <td className="font-mono-tabular px-3 py-2.5 text-[#9DA4B4]">{row.index}</td>
-                        <td className="px-3 py-2.5 text-[#EEF1FF]">{row.feature}</td>
-                        <td className="px-3 py-2.5 text-[#9DA4B4]">{row.target}</td>
-                        <td className="font-mono-tabular whitespace-nowrap px-3 py-2.5 text-[#64B5F6]">
+                        <td className="font-mono-tabular px-3 py-2.5 text-[#64748B]">{row.index}</td>
+                        <td className="px-3 py-2.5 text-[#0F172A]">{row.feature}</td>
+                        <td className="px-3 py-2.5 text-[#526071]">{row.target}</td>
+                        <td className="font-mono-tabular whitespace-nowrap px-3 py-2.5 text-[#0070E0]">
                           {row.status}
                         </td>
                       </tr>
@@ -845,7 +839,7 @@ export default function App() {
                 </table>
               </div>
             ) : (
-              <pre className="glass-surface font-mono-tabular overflow-x-auto whitespace-pre-wrap rounded-2xl p-6 text-xs leading-relaxed text-[#EEF1FF]/90">
+              <pre className="glass-surface font-mono-tabular overflow-x-auto whitespace-pre-wrap rounded-2xl p-6 text-xs leading-relaxed text-[#1E293B]">
                 {activeArchiveDoc?.content}
               </pre>
             )}
@@ -853,27 +847,29 @@ export default function App() {
         )}
       </main>
 
-      {/* FLOATING LIQUID GLASS READER MODAL */}
+      {/* FLOATING WHITE LIQUID GLASS READER MODAL */}
       {activeDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/20 p-4 backdrop-blur-md">
           <div className="glass-dock flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/[0.08] bg-white/60 px-5 py-3">
               <div className="min-w-0">
-                <div className="truncate font-display text-2xl font-semibold text-[#EEF1FF]">
+                <div className="truncate font-display text-2xl font-semibold text-[#0F172A]">
                   {activeDoc.title}
                 </div>
-                <div className="text-xs text-[#9DA4B4]">
+                <div className="text-xs text-[#526071]">
                   {activeDoc.format} · {activeDoc.author}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                {(["night", "sepia", "day"] as ReadingTheme[]).map((t) => (
+                {(["day", "sepia", "mist"] as ReadingTheme[]).map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setReadingTheme(t)}
-                    className={`rounded-lg px-2.5 py-1 text-xs capitalize ${
-                      readingTheme === t ? "bg-[#0A84FF] text-white" : "bg-white/10 text-[#9DA4B4]"
+                    className={`rounded-lg px-2.5 py-1.5 text-xs font-medium capitalize transition-colors ${
+                      readingTheme === t
+                        ? "bg-[#0F172A] text-white"
+                        : "bg-slate-900/[0.06] text-[#526071] hover:text-[#0F172A]"
                     }`}
                   >
                     {t}
@@ -882,8 +878,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setAnnotateMode((v) => !v)}
-                  className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs ${
-                    annotateMode ? "bg-[#FFC21A] text-[#07080D]" : "bg-white/10 text-[#EEF1FF]"
+                  className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    annotateMode
+                      ? "bg-[#F5B749] text-[#111827]"
+                      : "bg-slate-900/[0.06] text-[#111827] hover:bg-slate-900/10"
                   }`}
                 >
                   <Highlighter className="h-3.5 w-3.5" />
@@ -893,20 +891,20 @@ export default function App() {
                   <>
                     <button
                       type="button"
-                      onClick={() => setDrawColor("#FFC21A")}
-                      className="h-6 w-6 rounded-full border border-white/40 bg-[#FFC21A]"
+                      onClick={() => setDrawColor("#F5B749")}
+                      className="h-6 w-6 rounded-full border border-slate-900/20 bg-[#F5B749]"
                       aria-label="Highlighter"
                     />
                     <button
                       type="button"
-                      onClick={() => setDrawColor("#FF5B4F")}
-                      className="h-6 w-6 rounded-full border border-white/40 bg-[#FF5B4F]"
+                      onClick={() => setDrawColor("#E5484D")}
+                      className="h-6 w-6 rounded-full border border-slate-900/20 bg-[#E5484D]"
                       aria-label="Red pen"
                     />
                     <button
                       type="button"
                       onClick={clearCanvas}
-                      className="rounded-lg bg-white/10 px-2 py-1 text-xs text-[#EEF1FF]"
+                      className="rounded-lg bg-slate-900/[0.06] px-2.5 py-1.5 text-xs text-[#111827] hover:bg-slate-900/10"
                     >
                       মুছুন
                     </button>
@@ -918,7 +916,7 @@ export default function App() {
                     setActiveDoc(null);
                     setAnnotateMode(false);
                   }}
-                  className="rounded-full bg-white/10 p-2 text-[#EEF1FF] hover:bg-white/20"
+                  className="rounded-full bg-slate-900/[0.06] p-2 text-[#111827] hover:bg-slate-900/12"
                   aria-label="Close reader"
                 >
                   <X className="h-4 w-4" />
@@ -952,7 +950,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Mobile Glass Bottom Dock */}
+      {/* Floating White Glass Mobile Bottom Dock */}
       <nav
         aria-label="Mobile navigation"
         className="glass-dock fixed bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5 md:hidden"
@@ -969,8 +967,8 @@ export default function App() {
             key={id}
             type="button"
             onClick={() => setSection(id)}
-            className={`glass-press flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium ${
-              section === id ? "bg-[#0A84FF] text-white" : "text-[#9DA4B4]"
+            className={`glass-press flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-2 text-xs font-medium ${
+              section === id ? "bg-[#0A84FF] text-white" : "text-[#526071]"
             }`}
           >
             <Icon className="h-3.5 w-3.5" />

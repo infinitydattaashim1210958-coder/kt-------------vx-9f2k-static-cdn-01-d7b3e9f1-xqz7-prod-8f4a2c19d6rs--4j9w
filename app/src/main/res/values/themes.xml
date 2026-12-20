@@ -1,27 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Swadhyay" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">#E0B15A</item>
-        <item name="colorPrimaryVariant">#141724</item>
-        <item name="colorOnPrimary">#08090E</item>
-        <item name="android:windowBackground">#08090E</item>
-        <item name="android:statusBarColor">#0A0C13</item>
-        <item name="android:navigationBarColor">#0A0C13</item>
+    <style name="Theme.Swadhyay" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">#0A84FF</item>
+        <item name="colorPrimaryVariant">#0070E0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:windowBackground">#F5F7FB</item>
+        <item name="android:statusBarColor">#F5F7FB</item>
+        <item name="android:navigationBarColor">#F5F7FB</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <!-- Full Liquid Glass chrome: no system action bar, dark obsidian edge-to-edge bars. -->
+    <!-- Full white Liquid Glass chrome: no system action bar, crisp light edge-to-edge bars. -->
     <style name="Theme.Swadhyay.NoBar" parent="Theme.Swadhyay">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:windowBackground">#08090E</item>
-        <item name="android:statusBarColor">#0A0C13</item>
-        <item name="android:navigationBarColor">#0A0C13</item>
+        <item name="android:windowBackground">#F5F7FB</item>
+        <item name="android:statusBarColor">#F5F7FB</item>
+        <item name="android:navigationBarColor">#F5F7FB</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <!-- Launch screen: deep obsidian ambient glass backdrop, no bars. -->
+    <!-- Launch screen: pure white ambient glass backdrop, no bars. -->
     <style name="Theme.Swadhyay.Splash" parent="Theme.Swadhyay.NoBar">
-        <item name="android:windowBackground">#08090E</item>
-        <item name="android:statusBarColor">#08090E</item>
-        <item name="android:navigationBarColor">#08090E</item>
+        <item name="android:windowBackground">#F5F7FB</item>
+        <item name="android:statusBarColor">#F5F7FB</item>
+        <item name="android:navigationBarColor">#F5F7FB</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

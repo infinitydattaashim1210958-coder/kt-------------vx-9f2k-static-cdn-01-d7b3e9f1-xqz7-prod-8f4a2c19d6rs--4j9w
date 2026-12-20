@@ -22,12 +22,12 @@ class MantraAudioPlayerView @JvmOverloads constructor(
     defStyle: Int = 0
 ) : LinearLayout(context, attrs, defStyle) {
 
-    private val cGold    = Color.parseColor("#C4A574")
-    private val cIvory   = Color.parseColor("#F5E6C8")
-    private val cMuted   = Color.parseColor("#A89070")
-    private val cSurface = Color.parseColor("#1A1510")
-    private val cTrack   = Color.parseColor("#3C3020")
-    private val cError   = Color.parseColor("#E57373")
+    private val cGold    = Color.parseColor("#B8760A")
+    private val cIvory   = Color.parseColor("#111827")
+    private val cMuted   = Color.parseColor("#526071")
+    private val cSurface = Color.argb(228, 255, 255, 255)
+    private val cTrack   = Color.parseColor("#DCE3EE")
+    private val cError   = Color.parseColor("#D93E46")
 
     private val dm = context.resources.displayMetrics
     private fun dp(v: Number) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), dm).toInt()

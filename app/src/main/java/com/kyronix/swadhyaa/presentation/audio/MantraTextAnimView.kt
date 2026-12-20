@@ -55,10 +55,10 @@ class MantraTextAnimView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {
 
-    // ── Colours ───────────────────────────────────────────────────────────────
-    private val cBg      = Color.parseColor("#CC0A0806")  // near-black, semi-transparent
-    private val cGold    = Color.parseColor("#C4A574")
-    private val cMuted   = Color.parseColor("#A89070")
+    // ── Colours (Pure White Liquid Glass) ────────────────────────────────────
+    private val cBg      = Color.argb(215, 255, 255, 255)
+    private val cGold    = Color.parseColor("#9A6008")
+    private val cMuted   = Color.parseColor("#526071")
 
     // ── Text views ────────────────────────────────────────────────────────────
     private val tvMantra: GlowTextView
@@ -74,8 +74,8 @@ class MantraTextAnimView @JvmOverloads constructor(
         tvMantra = GlowTextView(context).apply {
             textSize  = 18f
             setTextColor(cGold)
-            glowColor = Color.parseColor("#FFD700")
-            glowRadius= 14f
+            glowColor = Color.argb(60, 214, 150, 36)
+            glowRadius= 10f
             gravity   = Gravity.CENTER
         }
         addView(tvMantra, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).also {
