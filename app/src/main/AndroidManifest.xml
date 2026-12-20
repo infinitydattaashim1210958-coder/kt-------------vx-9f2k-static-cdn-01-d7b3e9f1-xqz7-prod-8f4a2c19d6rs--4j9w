@@ -32,7 +32,7 @@
         <activity
             android:name=".presentation.shell.ShellActivity"
             android:exported="false"
-            android:theme="@style/Theme.Swadhyay" />
+            android:theme="@style/Theme.Swadhyay.NoBar" />
         <activity
             android:name=".presentation.splash.SplashActivity"
             android:exported="true"
@@ -64,6 +64,10 @@
             android:theme="@style/Theme.Swadhyay.NoBar" />
         <activity
             android:name=".presentation.artefact.ArtefactPdfToolsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Swadhyay.NoBar" />
+        <activity
+            android:name=".presentation.artefact.DockyardActivity"
             android:exported="false"
             android:theme="@style/Theme.Swadhyay.NoBar" />
         <activity

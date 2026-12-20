@@ -35,6 +35,9 @@ import com.kyronix.swadhyaa.presentation.agent.AgentActivity
 import com.kyronix.swadhyaa.presentation.gita.GitaActivity
 import com.kyronix.swadhyaa.presentation.ramayana.RamayanaActivity
 import com.kyronix.swadhyaa.presentation.reader.ReaderActivity
+import com.kyronix.swadhyaa.presentation.artefact.ArtefactDeskActivity
+import com.kyronix.swadhyaa.presentation.artefact.ArtefactPdfToolsActivity
+import com.kyronix.swadhyaa.presentation.artefact.DockyardActivity
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
@@ -81,6 +84,10 @@ class ShellActivity : AppCompatActivity() {
     private var searchJob: Job? = null
     private var renderJob: Job? = null
     private var settingsScreen: String? = null
+    // ── Collapsible side drawer ───────────────────────────────────────────
+    private var drawerScrim: View? = null
+    private var drawerPanel: LinearLayout? = null
+    private var drawerOpen = false
     // ── In-app update ─────────────────────────────────────────────────────
     private var updateCardContainer: android.widget.FrameLayout? = null
 
@@ -106,6 +113,55 @@ class ShellActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
+        // Editorial top bar with upper-left collapsible hamburger toggle button
+        val topHeader = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = LiquidGlass.dock(this@ShellActivity, cornerRadiusDp = 18f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(12), dp(8), dp(12), dp(4)) }
+        }
+        val menuBtn = TextView(this).apply {
+            text = "☰"
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            setTextColor(AppColors.ivory)
+            background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = false, cornerRadiusDp = 10f)
+            layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(12) }
+            contentDescription = "Open navigation menu"
+            LiquidGlass.attachPressFeedback(this)
+            setOnClickListener { toggleDrawer() }
+        }
+        topHeader.addView(menuBtn)
+        topHeader.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            addView(TextView(this@ShellActivity).apply {
+                text = "স্বাধ্যায়"
+                setTextColor(AppColors.ivory)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
+                typeface = Typeface.DEFAULT_BOLD
+            })
+            addView(TextView(this@ShellActivity).apply {
+                text = "Swadhyay · Dockyard"
+                setTextColor(AppColors.muted)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+            })
+        })
+        topHeader.addView(
+            LiquidGlass.pillButton(
+                context = this,
+                label = "⚓ Dockyard",
+                filled = true,
+                accentColor = AppColors.primaryTerracotta,
+                textSizeSp = 11.5f
+            ) {
+                startActivity(Intent(this@ShellActivity, DockyardActivity::class.java))
+            }
+        )
         val scroll = ScrollView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
@@ -114,7 +170,7 @@ class ShellActivity : AppCompatActivity() {
         }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(12))
+            setPadding(dp(16), dp(12), dp(16), dp(12))
         }
         scroll.addView(content)
         tabBar = LinearLayout(this).apply {
@@ -129,13 +185,176 @@ class ShellActivity : AppCompatActivity() {
                 setMargins(dp(12), dp(6), dp(12), dp(12))
             }
         }
+        root.addView(topHeader)
         root.addView(scroll)
         root.addView(tabBar)
-        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+
+        val backdropRoot = LiquidGlass.wrapWithBackdrop(this, root)
+        attachCollapsibleDrawer(backdropRoot)
+        setContentView(backdropRoot)
 
         buildTabs()
         show(Tab.HOME)
         justCreated = true
+    }
+
+    private fun attachCollapsibleDrawer(host: FrameLayout) {
+        val scrim = View(this).apply {
+            setBackgroundColor(Color.argb(120, 28, 26, 22))
+            visibility = View.GONE
+            alpha = 0f
+            setOnClickListener { closeDrawer() }
+        }
+        val panelWidth = (resources.displayMetrics.widthPixels * 0.78f).toInt().coerceIn(dp(248), dp(312))
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.parseColor("#FAF8F3"))
+            elevation = dp(16).toFloat()
+            visibility = View.GONE
+            translationX = -panelWidth.toFloat()
+            isClickable = true
+        }
+        // Drawer header
+        panel.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(22), dp(14), dp(16))
+            setBackgroundColor(Color.parseColor("#F1ECE1"))
+            addView(LinearLayout(this@ShellActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(TextView(this@ShellActivity).apply {
+                    text = "Swadhyay"
+                    setTextColor(AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+                    typeface = Typeface.DEFAULT_BOLD
+                })
+                addView(TextView(this@ShellActivity).apply {
+                    text = "স্বাধ্যায় · অফলাইন ওয়ার্কস্পেস"
+                    setTextColor(AppColors.muted)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                })
+            })
+            addView(TextView(this@ShellActivity).apply {
+                text = "✕"
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+                setTextColor(AppColors.muted)
+                layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
+                setOnClickListener { closeDrawer() }
+            })
+        })
+
+        val drawerScroll = ScrollView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+        }
+        val list = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(12), dp(12), dp(20))
+        }
+        drawerScroll.addView(list)
+        panel.addView(drawerScroll)
+
+        fun addGroupLabel(label: String) {
+            list.addView(TextView(this).apply {
+                text = label
+                setTextColor(AppColors.muted)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                typeface = Typeface.DEFAULT_BOLD
+                setPadding(dp(10), dp(12), dp(10), dp(4))
+            })
+        }
+
+        fun addItem(icon: String, label: String, highlight: Boolean = false, onClick: () -> Unit) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(12), dp(12), dp(12), dp(12))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(4) }
+                if (highlight) {
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = dp(10).toFloat()
+                        setColor(Color.parseColor("#F5E8DF"))
+                        setStroke(dp(1), Color.parseColor("#E3C2AD"))
+                    }
+                }
+                addView(TextView(this@ShellActivity).apply {
+                    text = icon
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                    setPadding(0, 0, dp(12), 0)
+                })
+                addView(TextView(this@ShellActivity).apply {
+                    text = label
+                    setTextColor(if (highlight) AppColors.primaryTerracotta else AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
+                    typeface = if (highlight) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                })
+                setOnClickListener {
+                    closeDrawer()
+                    onClick()
+                }
+            }
+            list.addView(row)
+        }
+
+        addGroupLabel("ডকুমেন্ট ও পিডিএফ প্ল্যাটফর্ম")
+        addItem("⚓", "ডকইয়ার্ড (Dockyard)", highlight = true) {
+            startActivity(Intent(this, DockyardActivity::class.java))
+        }
+        addItem("🛠", "Artefact PDF টুলস") {
+            startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
+        }
+        addItem("📝", "Artefact স্টাডি ডেস্ক") {
+            startActivity(Intent(this, ArtefactDeskActivity::class.java))
+        }
+
+        addGroupLabel("স্বাধ্যায় নেভিগেশন")
+        addItem("🏠", "হোম") { show(Tab.HOME) }
+        addItem("📚", "লাইব্রেরি") { show(Tab.LIBRARY) }
+        addItem("🔖", "বুকমার্ক") { show(Tab.BOOKMARKS) }
+        addItem("🔍", "খুঁজুন") { show(Tab.SEARCH) }
+        addItem("⚙️", "সেটিংস") { show(Tab.SETTINGS) }
+
+        addGroupLabel("শাস্ত্র")
+        addItem("✦", "শাস্ত্র-সহায়ক") { startActivity(Intent(this, AgentActivity::class.java)) }
+        addItem("🕉", "বেদ") {
+            val vedaId = homeVedaSummaries.firstOrNull()?.id ?: 1
+            startActivity(Intent(this, ReaderActivity::class.java).putExtra(ReaderActivity.EXTRA_VEDA_ID, vedaId))
+        }
+        addItem("🏹", "রামায়ণ") { startActivity(Intent(this, RamayanaActivity::class.java)) }
+        addItem("⚔️", "মহাভারত") { startActivity(Intent(this, MahabharataActivity::class.java)) }
+        addItem("📿", "শ্রীমদ্ভগবদ্গীতা") { startActivity(Intent(this, GitaActivity::class.java)) }
+
+        drawerScrim = scrim
+        drawerPanel = panel
+        host.addView(scrim, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        host.addView(panel, FrameLayout.LayoutParams(panelWidth, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.START))
+    }
+
+    private fun toggleDrawer() {
+        if (drawerOpen) closeDrawer() else openDrawer()
+    }
+
+    private fun openDrawer() {
+        val scrim = drawerScrim ?: return
+        val panel = drawerPanel ?: return
+        drawerOpen = true
+        scrim.visibility = View.VISIBLE
+        panel.visibility = View.VISIBLE
+        scrim.animate().alpha(1f).setDuration(180).start()
+        panel.animate().translationX(0f).setDuration(220).start()
+    }
+
+    private fun closeDrawer() {
+        val scrim = drawerScrim ?: return
+        val panel = drawerPanel ?: return
+        drawerOpen = false
+        scrim.animate().alpha(0f).setDuration(160).withEndAction { scrim.visibility = View.GONE }.start()
+        panel.animate().translationX(-panel.width.toFloat().coerceAtLeast(300f)).setDuration(190)
+            .withEndAction { panel.visibility = View.GONE }.start()
     }
 
     private var justCreated = false
@@ -279,8 +498,38 @@ class ShellActivity : AppCompatActivity() {
     private var homeVedaSummaries: List<VedaSummary> = emptyList()
 
     private suspend fun renderHome() {
-        content.addView(title("স্বাধ্যায়"))
         content.addView(subtitle("ও৩ম্ কৃণ্বন্তো বিশ্বমার্যম্"))
+
+        // Quick-access Dockyard banner (also inside upper-left ☰ collapsible menu)
+        content.addView(card {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(LinearLayout(this@ShellActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(TextView(this@ShellActivity).apply {
+                    text = "⚓  ডকইয়ার্ড (Dockyard)"
+                    setTextColor(AppColors.primaryTerracotta)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f)
+                    typeface = Typeface.DEFAULT_BOLD
+                })
+                addView(TextView(this@ShellActivity).apply {
+                    text = "অফলাইন PDF মার্জ, স্প্লিট, বুকলেট, ওয়াটারমার্ক, ZIP ও স্টাডি ডেস্ক"
+                    setTextColor(AppColors.muted)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                    setPadding(0, dp(2), dp(8), 0)
+                })
+            })
+            addView(TextView(this@ShellActivity).apply {
+                text = "খুলুন →"
+                setTextColor(AppColors.primaryTerracotta)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                typeface = Typeface.DEFAULT_BOLD
+            })
+            setOnClickListener {
+                startActivity(Intent(this@ShellActivity, DockyardActivity::class.java))
+            }
+        })
 
         // Continue reading — kept from the shell's existing behavior
         val cont = prefs.continueFlow.first()
@@ -1552,7 +1801,9 @@ class ShellActivity : AppCompatActivity() {
         return row
     }
     override fun onBackPressed() {
-        if (current == Tab.SETTINGS && settingsScreen != null) {
+        if (drawerOpen) {
+            closeDrawer()
+        } else if (current == Tab.SETTINGS && settingsScreen != null) {
             settingsScreen = null
             content.removeAllViews()
             lifecycleScope.launch { renderSettings() }

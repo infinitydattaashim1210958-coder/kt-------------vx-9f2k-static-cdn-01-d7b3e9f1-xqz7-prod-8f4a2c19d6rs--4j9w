@@ -20,9 +20,13 @@ import android.text.TextPaint
 import android.util.Xml
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
 import java.io.File
+import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 
 /**
  * Pure-Android offline document & PDF engine implementing Artefact's core
@@ -492,4 +496,749 @@ object ArtefactPdfEngine {
         bytes < 1024 * 1024 -> "${bytes / 1024} KB"
         else -> String.format("%.1f MB", bytes / (1024.0 * 1024.0))
     }
+
+    // ── Extended Dockyard Native Android PDF & Archive Engine ──────────────────
+
+    data class PdfInspectionReport(
+        val validHeader: Boolean,
+        val headerVersion: String,
+        val fileSizeBytes: Long,
+        val pageCount: Int,
+        val firstPageSizePt: String,
+        val detectedTokens: List<String>,
+        val warnings: List<String>,
+        val hasAcroForm: Boolean,
+        val hasXfa: Boolean,
+        val hasSignatureDict: Boolean,
+        val hasEmbeddedFiles: Boolean,
+        val isTagged: Boolean,
+        val hasLangTag: Boolean,
+        val isEncrypted: Boolean
+    )
+
+    data class ZipEntryReport(
+        val name: String,
+        val sizeBytes: Long,
+        val isUnsafePath: Boolean
+    )
+
+    private fun renderPageBitmap(renderer: PdfRenderer, index: Int, targetMaxWidth: Int = 1200): Triple<Bitmap, Int, Int> {
+        renderer.openPage(index).use { page ->
+            val w = page.width.coerceAtLeast(1)
+            val h = page.height.coerceAtLeast(1)
+            val scale = (targetMaxWidth.toFloat() / w).coerceIn(1f, 2.2f)
+            val bw = (w * scale).toInt().coerceAtLeast(1)
+            val bh = (h * scale).toInt().coerceAtLeast(1)
+            val bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
+            bmp.eraseColor(Color.WHITE)
+            page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+            return Triple(bmp, w, h)
+        }
+    }
+
+    suspend fun splitOddEvenPdf(source: File, oddOnly: Boolean, output: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val count = getPageCount(source)
+                val indices = (0 until count).filter { if (oddOnly) it % 2 == 0 else it % 2 == 1 }
+                require(indices.isNotEmpty()) { "নির্বাচিত পৃষ্ঠা পাওয়া যায়নি ($count পৃষ্ঠা)" }
+                splitPdf(source, indices, output).getOrThrow()
+            }
+        }
+
+    suspend fun mixAlternatePdfs(pdfA: File, pdfB: File, output: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val pdfDoc = PdfDocument()
+                var written = 0
+                try {
+                    ParcelFileDescriptor.open(pdfA, ParcelFileDescriptor.MODE_READ_ONLY).use { pfdA ->
+                        ParcelFileDescriptor.open(pdfB, ParcelFileDescriptor.MODE_READ_ONLY).use { pfdB ->
+                            PdfRenderer(pfdA).use { rA ->
+                                PdfRenderer(pfdB).use { rB ->
+                                    val maxP = maxOf(rA.pageCount, rB.pageCount)
+                                    for (i in 0 until maxP) {
+                                        if (i < rA.pageCount) {
+                                            val (bmp, w, h) = renderPageBitmap(rA, i)
+                                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, written + 1).create())
+                                            pg.canvas.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                                            pdfDoc.finishPage(pg)
+                                            bmp.recycle()
+                                            written++
+                                        }
+                                        if (i < rB.pageCount) {
+                                            val (bmp, w, h) = renderPageBitmap(rB, i)
+                                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, written + 1).create())
+                                            pg.canvas.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                                            pdfDoc.finishPage(pg)
+                                            bmp.recycle()
+                                            written++
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    output.parentFile?.mkdirs()
+                    output.outputStream().use { pdfDoc.writeTo(it) }
+                } finally {
+                    pdfDoc.close()
+                }
+                written
+            }
+        }
+
+    suspend fun insertPdfPages(
+        base: File,
+        insert: File,
+        afterPageOneBased: Int,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val pdfDoc = PdfDocument()
+            var written = 0
+            try {
+                ParcelFileDescriptor.open(base, ParcelFileDescriptor.MODE_READ_ONLY).use { pfdBase ->
+                    ParcelFileDescriptor.open(insert, ParcelFileDescriptor.MODE_READ_ONLY).use { pfdIns ->
+                        PdfRenderer(pfdBase).use { rBase ->
+                            PdfRenderer(pfdIns).use { rIns ->
+                                val pos = afterPageOneBased.coerceIn(0, rBase.pageCount)
+                                fun appendFrom(r: PdfRenderer, idx: Int) {
+                                    val (bmp, w, h) = renderPageBitmap(r, idx)
+                                    val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, written + 1).create())
+                                    pg.canvas.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                                    pdfDoc.finishPage(pg)
+                                    bmp.recycle()
+                                    written++
+                                }
+                                for (i in 0 until pos) appendFrom(rBase, i)
+                                for (j in 0 until rIns.pageCount) appendFrom(rIns, j)
+                                for (i in pos until rBase.pageCount) appendFrom(rBase, i)
+                            }
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun resizeStandardizePdf(
+        source: File,
+        targetW: Int,
+        targetH: Int,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val pdfDoc = PdfDocument()
+            var written = 0
+            try {
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        for (i in 0 until r.pageCount) {
+                            val (bmp, w, h) = renderPageBitmap(r, i)
+                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(targetW, targetH, i + 1).create())
+                            pg.canvas.drawColor(Color.WHITE)
+                            val scale = minOf(targetW.toFloat() / w, targetH.toFloat() / h)
+                            val dw = w * scale
+                            val dh = h * scale
+                            val left = (targetW - dw) / 2f
+                            val top = (targetH - dh) / 2f
+                            pg.canvas.drawBitmap(bmp, null, RectF(left, top, left + dw, top + dh), null)
+                            pdfDoc.finishPage(pg)
+                            bmp.recycle()
+                            written++
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun cropMarginsPdf(
+        source: File,
+        marginPercent: Float,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val ratio = (marginPercent / 100f).coerceIn(0.02f, 0.30f)
+            val pdfDoc = PdfDocument()
+            var written = 0
+            try {
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        for (i in 0 until r.pageCount) {
+                            val (bmp, w, h) = renderPageBitmap(r, i)
+                            val sx = (bmp.width * ratio).toInt()
+                            val sy = (bmp.height * ratio).toInt()
+                            val srcRect = Rect(sx, sy, (bmp.width - sx).coerceAtLeast(sx + 10), (bmp.height - sy).coerceAtLeast(sy + 10))
+                            val outW = (w * (1f - ratio * 2f)).toInt().coerceAtLeast(100)
+                            val outH = (h * (1f - ratio * 2f)).toInt().coerceAtLeast(100)
+                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(outW, outH, i + 1).create())
+                            pg.canvas.drawColor(Color.WHITE)
+                            pg.canvas.drawBitmap(bmp, srcRect, Rect(0, 0, outW, outH), null)
+                            pdfDoc.finishPage(pg)
+                            bmp.recycle()
+                            written++
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun createNUpPdf(source: File, perSheet: Int, output: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val slots = if (perSheet >= 4) 4 else 2
+                val sheetW = 842
+                val sheetH = 595
+                val cols = 2
+                val rows = if (slots == 4) 2 else 1
+                val cellW = sheetW / cols.toFloat()
+                val cellH = sheetH / rows.toFloat()
+                val pad = 12f
+                val pdfDoc = PdfDocument()
+                var sheetCount = 0
+                try {
+                    ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                        PdfRenderer(pfd).use { r ->
+                            var i = 0
+                            while (i < r.pageCount) {
+                                sheetCount++
+                                val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(sheetW, sheetH, sheetCount).create())
+                                val canvas = pg.canvas
+                                canvas.drawColor(Color.WHITE)
+                                for (s in 0 until slots) {
+                                    val idx = i + s
+                                    if (idx >= r.pageCount) break
+                                    val (bmp, w, h) = renderPageBitmap(r, idx, 900)
+                                    val cx = (s % cols) * cellW + pad
+                                    val cy = (s / cols) * cellH + pad
+                                    val aw = cellW - pad * 2
+                                    val ah = cellH - pad * 2
+                                    val scale = minOf(aw / w, ah / h)
+                                    val dw = w * scale
+                                    val dh = h * scale
+                                    val left = cx + (aw - dw) / 2f
+                                    val top = cy + (ah - dh) / 2f
+                                    canvas.drawBitmap(bmp, null, RectF(left, top, left + dw, top + dh), null)
+                                    bmp.recycle()
+                                }
+                                pdfDoc.finishPage(pg)
+                                i += slots
+                            }
+                        }
+                    }
+                    output.parentFile?.mkdirs()
+                    output.outputStream().use { pdfDoc.writeTo(it) }
+                } finally {
+                    pdfDoc.close()
+                }
+                sheetCount
+            }
+        }
+
+    /** True saddle-stitch 2-up booklet imposition (padded to multiple of 4). */
+    suspend fun createBookletPdf(source: File, output: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val sheetW = 842
+                val sheetH = 595
+                val halfW = sheetW / 2f
+                val pad = 12f
+                val pdfDoc = PdfDocument()
+                var sheetSides = 0
+                try {
+                    ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                        PdfRenderer(pfd).use { r ->
+                            val orig = r.pageCount
+                            require(orig > 0) { "PDF-এ কোনো পৃষ্ঠা নেই" }
+                            val padded = ((orig + 3) / 4) * 4
+                            fun drawSlot(canvas: Canvas, pageOneBased: Int, isRight: Boolean) {
+                                if (pageOneBased !in 1..orig) return
+                                val (bmp, w, h) = renderPageBitmap(r, pageOneBased - 1, 900)
+                                val sx = if (isRight) halfW + pad else pad
+                                val aw = halfW - pad * 2
+                                val ah = sheetH - pad * 2
+                                val scale = minOf(aw / w, ah / h)
+                                val dw = w * scale
+                                val dh = h * scale
+                                val left = sx + (aw - dw) / 2f
+                                val top = pad + (ah - dh) / 2f
+                                canvas.drawBitmap(bmp, null, RectF(left, top, left + dw, top + dh), null)
+                                bmp.recycle()
+                            }
+                            var low = 1
+                            var high = padded
+                            var front = true
+                            while (low < high) {
+                                sheetSides++
+                                val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(sheetW, sheetH, sheetSides).create())
+                                pg.canvas.drawColor(Color.WHITE)
+                                if (front) {
+                                    drawSlot(pg.canvas, high, false)
+                                    drawSlot(pg.canvas, low, true)
+                                } else {
+                                    drawSlot(pg.canvas, low, false)
+                                    drawSlot(pg.canvas, high, true)
+                                }
+                                pdfDoc.finishPage(pg)
+                                front = !front
+                                low++
+                                high--
+                            }
+                        }
+                    }
+                    output.parentFile?.mkdirs()
+                    output.outputStream().use { pdfDoc.writeTo(it) }
+                } finally {
+                    pdfDoc.close()
+                }
+                sheetSides
+            }
+        }
+
+    suspend fun addTextWatermarkPdf(
+        source: File,
+        text: String,
+        opacityAlpha: Int,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val clean = text.trim().ifBlank { "SWADHYAY" }
+            val pdfDoc = PdfDocument()
+            var written = 0
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(opacityAlpha.coerceIn(18, 180), 180, 76, 30)
+                isFakeBoldText = true
+                textAlign = Paint.Align.CENTER
+            }
+            try {
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        for (i in 0 until r.pageCount) {
+                            val (bmp, w, h) = renderPageBitmap(r, i)
+                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+                            val c = pg.canvas
+                            c.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                            paint.textSize = (w * 0.085f).coerceIn(18f, 64f)
+                            c.save()
+                            c.rotate(-35f, w / 2f, h / 2f)
+                            c.drawText(clean, w / 2f, h / 2f, paint)
+                            c.restore()
+                            pdfDoc.finishPage(pg)
+                            bmp.recycle()
+                            written++
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun addPageNumbersPdf(
+        source: File,
+        prefix: String,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val pdfDoc = PdfDocument()
+            var written = 0
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.parseColor("#343028")
+                textAlign = Paint.Align.CENTER
+            }
+            try {
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        val total = r.pageCount
+                        for (i in 0 until total) {
+                            val (bmp, w, h) = renderPageBitmap(r, i)
+                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+                            val c = pg.canvas
+                            c.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                            paint.textSize = (w * 0.02f).coerceIn(8f, 14f)
+                            val label = if (prefix.isBlank()) "${i + 1} / $total" else "$prefix ${i + 1} / $total"
+                            c.drawText(label, w / 2f, h - 14f, paint)
+                            pdfDoc.finishPage(pg)
+                            bmp.recycle()
+                            written++
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun addBatesNumbersPdf(
+        source: File,
+        prefix: String,
+        startNumber: Int,
+        digits: Int,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val safeDigits = digits.coerceIn(3, 10)
+            val safeStart = startNumber.coerceAtLeast(0)
+            val pdfDoc = PdfDocument()
+            var written = 0
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.parseColor("#1C1A16")
+                isFakeBoldText = true
+                textAlign = Paint.Align.RIGHT
+                typeface = android.graphics.Typeface.MONOSPACE
+            }
+            try {
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        for (i in 0 until r.pageCount) {
+                            val (bmp, w, h) = renderPageBitmap(r, i)
+                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+                            val c = pg.canvas
+                            c.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                            paint.textSize = (w * 0.018f).coerceIn(8f, 13f)
+                            val numStr = (safeStart + i).toString().padStart(safeDigits, '0')
+                            c.drawText("$prefix$numStr", w - 18f, h - 14f, paint)
+                            pdfDoc.finishPage(pg)
+                            bmp.recycle()
+                            written++
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun addBackgroundTintPdf(
+        source: File,
+        tintColorArgb: Int,
+        opacityAlpha: Int,
+        output: File
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val pdfDoc = PdfDocument()
+            var written = 0
+            val overlay = Paint().apply {
+                color = Color.argb(opacityAlpha.coerceIn(10, 120), Color.red(tintColorArgb), Color.green(tintColorArgb), Color.blue(tintColorArgb))
+            }
+            try {
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        for (i in 0 until r.pageCount) {
+                            val (bmp, w, h) = renderPageBitmap(r, i)
+                            val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+                            val c = pg.canvas
+                            c.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                            c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), overlay)
+                            pdfDoc.finishPage(pg)
+                            bmp.recycle()
+                            written++
+                        }
+                    }
+                }
+                output.parentFile?.mkdirs()
+                output.outputStream().use { pdfDoc.writeTo(it) }
+            } finally {
+                pdfDoc.close()
+            }
+            written
+        }
+    }
+
+    suspend fun invertColorsPdf(source: File, output: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val invertMatrix = ColorMatrix(
+                    floatArrayOf(
+                        -1f, 0f, 0f, 0f, 255f,
+                        0f, -1f, 0f, 0f, 255f,
+                        0f, 0f, -1f, 0f, 255f,
+                        0f, 0f, 0f, 1f, 0f
+                    )
+                )
+                val paint = Paint().apply { colorFilter = ColorMatrixColorFilter(invertMatrix) }
+                val pdfDoc = PdfDocument()
+                var written = 0
+                try {
+                    ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                        PdfRenderer(pfd).use { r ->
+                            for (i in 0 until r.pageCount) {
+                                val (bmp, w, h) = renderPageBitmap(r, i)
+                                val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, i + 1).create())
+                                pg.canvas.drawBitmap(bmp, null, Rect(0, 0, w, h), paint)
+                                pdfDoc.finishPage(pg)
+                                bmp.recycle()
+                                written++
+                            }
+                        }
+                    }
+                    output.parentFile?.mkdirs()
+                    output.outputStream().use { pdfDoc.writeTo(it) }
+                } finally {
+                    pdfDoc.close()
+                }
+                written
+            }
+        }
+
+    /** Detects nearly blank white pages and writes a cleaned PDF. Returns Pair(kept, removed). */
+    suspend fun removeBlankPagesPdf(source: File, output: File): Result<Pair<Int, Int>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val pdfDoc = PdfDocument()
+                var kept = 0
+                var removed = 0
+                try {
+                    ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                        PdfRenderer(pfd).use { r ->
+                            for (i in 0 until r.pageCount) {
+                                val (thumb, _, _) = renderPageBitmap(r, i, 240)
+                                var darkPixels = 0
+                                val total = thumb.width * thumb.height
+                                val pixels = IntArray(total)
+                                thumb.getPixels(pixels, 0, thumb.width, 0, 0, thumb.width, thumb.height)
+                                for (px in pixels) {
+                                    val lum = (Color.red(px) * 299 + Color.green(px) * 587 + Color.blue(px) * 114) / 1000
+                                    if (lum < 245) darkPixels++
+                                }
+                                thumb.recycle()
+                                val inkRatio = darkPixels.toFloat() / total.coerceAtLeast(1)
+                                if (inkRatio < 0.004f) {
+                                    removed++
+                                    continue
+                                }
+                                val (bmp, w, h) = renderPageBitmap(r, i)
+                                val pg = pdfDoc.startPage(PdfDocument.PageInfo.Builder(w, h, kept + 1).create())
+                                pg.canvas.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
+                                pdfDoc.finishPage(pg)
+                                bmp.recycle()
+                                kept++
+                            }
+                        }
+                    }
+                    require(kept > 0) { "সব পৃষ্ঠাই ফাঁকা মনে হয়েছে — কিছু মুছে ফেলা হয়নি" }
+                    output.parentFile?.mkdirs()
+                    output.outputStream().use { pdfDoc.writeTo(it) }
+                } finally {
+                    pdfDoc.close()
+                }
+                kept to removed
+            }
+        }
+
+    /** Rebuilds a flattened clean PDF stripping embedded JS, annotations, actions, and metadata. */
+    suspend fun sanitizeRebuildPdf(source: File, output: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val count = getPageCount(source)
+                require(count > 0) { "PDF পড়া যায়নি" }
+                splitPdf(source, (0 until count).toList(), output).getOrThrow()
+            }
+        }
+
+    suspend fun exportPdfToImagesZip(
+        source: File,
+        outputZip: File,
+        grayscale: Boolean = false
+    ): Result<Int> = withContext(Dispatchers.IO) {
+        runCatching {
+            val grayPaint = Paint().apply {
+                colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+            }
+            var count = 0
+            outputZip.parentFile?.mkdirs()
+            ZipOutputStream(outputZip.outputStream().buffered()).use { zos ->
+                ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { r ->
+                        for (i in 0 until r.pageCount) {
+                            val (raw, _, _) = renderPageBitmap(r, i, 1240)
+                            val bmp = if (grayscale) {
+                                Bitmap.createBitmap(raw.width, raw.height, Bitmap.Config.ARGB_8888).also { g ->
+                                    Canvas(g).drawBitmap(raw, 0f, 0f, grayPaint)
+                                    raw.recycle()
+                                }
+                            } else raw
+                            val entryName = "page_${(i + 1).toString().padStart(3, '0')}.png"
+                            zos.putNextEntry(ZipEntry(entryName))
+                            bmp.compress(Bitmap.CompressFormat.PNG, 95, zos)
+                            zos.closeEntry()
+                            bmp.recycle()
+                            count++
+                        }
+                    }
+                }
+            }
+            count
+        }
+    }
+
+    suspend fun inspectPdfBasic(file: File): PdfInspectionReport = withContext(Dispatchers.IO) {
+        val size = file.length()
+        val headBytes = ByteArray(minOf(size, 6 * 1024 * 1024L).toInt().coerceAtLeast(1))
+        runCatching {
+            file.inputStream().use { it.read(headBytes) }
+        }
+        val text = String(headBytes, Charsets.ISO_8859_1)
+        val validHeader = text.startsWith("%PDF-")
+        val version = Regex("""%PDF-(\d+\.\d+)""").find(text.take(24))?.groupValues?.get(1) ?: "unknown"
+        val warnings = mutableListOf<String>()
+        if (!validHeader) warnings += "Missing %PDF- header signature."
+
+        var pageCount = 0
+        var firstSize = "0 × 0 pt"
+        runCatching {
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { r ->
+                    pageCount = r.pageCount
+                    if (pageCount > 0) {
+                        r.openPage(0).use { p -> firstSize = "${p.width} × ${p.height} pt" }
+                    }
+                }
+            }
+        }.onFailure {
+            warnings += "PdfRenderer could not open file (${it.message ?: "encrypted or malformed"})."
+        }
+
+        val tokenList = listOf("/JavaScript", "/JS", "/Launch", "/OpenAction", "/AA", "/EmbeddedFile", "/RichMedia", "/URI", "/Encrypt", "/XFA", "/AcroForm", "/Sig", "/ByteRange", "/StructTreeRoot", "/Lang")
+        val found = tokenList.filter { tok -> Regex("""${Regex.escape(tok)}\b""").containsMatchIn(text) }
+
+        val hasAcroForm = "/AcroForm" in found
+        val hasXfa = "/XFA" in found
+        val hasSig = "/Sig" in found || "/ByteRange" in found
+        val hasEmbedded = "/EmbeddedFile" in found
+        val isTagged = "/StructTreeRoot" in found
+        val hasLang = "/Lang" in found
+        val isEnc = "/Encrypt" in found
+
+        if (isEnc) warnings += "PDF contains /Encrypt dictionary; AES-256 decrypt requires qpdf/external library."
+        if (hasXfa) warnings += "PDF contains /XFA dynamic form data (not editable natively on Android)."
+        if (hasSig) warnings += "Signature dictionary found — cryptographic chain verification is NOT performed offline."
+        if ("/JavaScript" in found || "/JS" in found) warnings += "High-risk token: Embedded PDF JavaScript detected."
+        if (!isTagged) warnings += "Accessibility: Missing /StructTreeRoot reading-order tree."
+        if (!hasLang) warnings += "Accessibility: Missing /Lang document language tag."
+
+        PdfInspectionReport(
+            validHeader = validHeader,
+            headerVersion = version,
+            fileSizeBytes = size,
+            pageCount = pageCount,
+            firstPageSizePt = firstSize,
+            detectedTokens = found,
+            warnings = warnings,
+            hasAcroForm = hasAcroForm,
+            hasXfa = hasXfa,
+            hasSignatureDict = hasSig,
+            hasEmbeddedFiles = hasEmbedded,
+            isTagged = isTagged,
+            hasLangTag = hasLang,
+            isEncrypted = isEnc
+        )
+    }
+
+    suspend fun exportPdfInfoJson(source: File, title: String, outputJson: File): Result<PdfInspectionReport> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val report = inspectPdfBasic(source)
+                val obj = JSONObject().apply {
+                    put("schema", "swadhyay.android.pdf.inspect.v1")
+                    put("title", title)
+                    put("validHeader", report.validHeader)
+                    put("headerVersion", report.headerVersion)
+                    put("fileSizeBytes", report.fileSizeBytes)
+                    put("pageCount", report.pageCount)
+                    put("firstPageSizePt", report.firstPageSizePt)
+                    put("hasAcroForm", report.hasAcroForm)
+                    put("hasXfa", report.hasXfa)
+                    put("hasSignatureDict", report.hasSignatureDict)
+                    put("hasEmbeddedFiles", report.hasEmbeddedFiles)
+                    put("isTagged", report.isTagged)
+                    put("hasLangTag", report.hasLangTag)
+                    put("isEncrypted", report.isEncrypted)
+                    put("detectedTokens", JSONArray(report.detectedTokens))
+                    put("warnings", JSONArray(report.warnings))
+                }
+                outputJson.parentFile?.mkdirs()
+                outputJson.writeText(obj.toString(2), Charsets.UTF_8)
+                report
+            }
+        }
+
+    fun isSafeZipPath(entryName: String): Boolean {
+        val norm = entryName.replace('\\', '/')
+        if (norm.startsWith("/") || norm.contains('\u0000')) return false
+        if (Regex("^[A-Za-z]:").containsMatchIn(norm)) return false
+        return norm.split('/').none { it == ".." }
+    }
+
+    suspend fun inspectZipSafe(zipFile: File): Result<List<ZipEntryReport>> = withContext(Dispatchers.IO) {
+        runCatching {
+            val out = mutableListOf<ZipEntryReport>()
+            ZipInputStream(zipFile.inputStream().buffered()).use { zis ->
+                while (true) {
+                    val e = zis.nextEntry ?: break
+                    if (!e.isDirectory) {
+                        out += ZipEntryReport(
+                            name = e.name,
+                            sizeBytes = e.size.coerceAtLeast(0L),
+                            isUnsafePath = !isSafeZipPath(e.name)
+                        )
+                    }
+                    zis.closeEntry()
+                }
+            }
+            out
+        }
+    }
+
+    suspend fun createZipFromFiles(files: List<Pair<String, File>>, outputZip: File): Result<Int> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(files.isNotEmpty()) { "প্যাকেজ করতে অন্তত ১টি ফাইল নির্বাচন করুন" }
+                outputZip.parentFile?.mkdirs()
+                var count = 0
+                val usedNames = mutableSetOf<String>()
+                ZipOutputStream(outputZip.outputStream().buffered()).use { zos ->
+                    files.forEach { (rawName, file) ->
+                        if (!file.exists()) return@forEach
+                        var safe = rawName.replace(Regex("[\\\\/:*?\"<>|\\u0000]"), "_").ifBlank { "file_${count + 1}" }
+                        while (!usedNames.add(safe)) safe = "${count + 1}_$safe"
+                        zos.putNextEntry(ZipEntry(safe))
+                        file.inputStream().buffered().use { it.copyTo(zos) }
+                        zos.closeEntry()
+                        count++
+                    }
+                }
+                count
+            }
+        }
 }
