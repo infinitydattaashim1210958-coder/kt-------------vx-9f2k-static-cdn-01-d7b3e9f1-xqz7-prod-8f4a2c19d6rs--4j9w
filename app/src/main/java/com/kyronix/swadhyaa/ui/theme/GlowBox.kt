@@ -27,21 +27,25 @@ object GlowBox {
         fillColor: Int,
         cornerRadiusDp: Float = 18f
     ): LayerDrawable {
-        val alpha = Color.alpha(fillColor).coerceIn(196, 238)
-        val isDarkFill = (Color.red(fillColor) + Color.green(fillColor) + Color.blue(fillColor)) < 320
-        val glassTint = if (isDarkFill) {
-            Color.argb(alpha, 255, 255, 255)
+        val alpha = Color.alpha(fillColor).coerceIn(196, 240)
+        val glassTint = if (AppColors.isDark) {
+            AppColors.glassFill
         } else {
-            Color.argb(alpha, Color.red(fillColor), Color.green(fillColor), Color.blue(fillColor))
+            val isDarkFill = (Color.red(fillColor) + Color.green(fillColor) + Color.blue(fillColor)) < 320
+            if (isDarkFill) {
+                Color.argb(alpha, 255, 255, 255)
+            } else {
+                Color.argb(alpha, Color.red(fillColor), Color.green(fillColor), Color.blue(fillColor))
+            }
         }
-        val rim = withAlpha(color, 44)
+        val rim = if (AppColors.isDark) Color.argb(56, 255, 255, 255) else withAlpha(color, 44)
         return LiquidGlass.surface(
             context = context,
             tintColor = glassTint,
             rimColor = rim,
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 115,
+            specularAlpha = if (AppColors.isDark) 62 else 115,
             withAmbientHalo = false
         )
     }

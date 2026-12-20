@@ -3,7 +3,12 @@ package com.kyronix.swadhyaa.ui.glass
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.Paint
+import android.graphics.PixelFormat
+import android.graphics.RadialGradient
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -20,16 +25,21 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 
 /**
- * Pure White Artefact-style Liquid Glass UI Kit for Android View API 24+.
+ * Apple-style Liquid Glass UI Engine for Android (API 24+, GPU RenderEffect on API 31+).
  *
- * Dynamically reads [ArtefactGlassSettings] (`Default`, `Frosted`, `Crystal`, `Lite`)
- * and `MotionPreset` (`Calm`, `Normal`, `Bouncy`, `Jelly`) so Settings updates glass
- * clarity, specular sheen, rim light, and spring physics across every screen.
+ * Features:
+ *  - True GPU [RenderEffect.createBlurEffect] on backdrop layers (API 31+)
+ *  - Live touch-tracking specular glare overlay that glides under your finger
+ *  - Multi-layer frosted body, specular top-edge sheen, and prismatic rim highlight
+ *  - Interactive damped spring scale rebound driven by [MotionPreset]
+ *  - Automatic pure-black Dark Mode and warm-ivory Light Mode adaptation
  */
 object LiquidGlass {
 
@@ -41,7 +51,7 @@ object LiquidGlass {
     private fun withAlpha(color: Int, alpha: Int): Int =
         Color.argb(alpha.coerceIn(0, 255), Color.red(color), Color.green(color), Color.blue(color))
 
-    /** Multi-layer luminous white frosted glass surface driven by [GlassPreset]. */
+    /** Multi-layer luminous frosted glass surface driven by [GlassPreset] and [AppColors.isDark]. */
     fun surface(
         context: Context,
         tintColor: Int = AppColors.glassFill,
@@ -52,49 +62,57 @@ object LiquidGlass {
         withAmbientHalo: Boolean = false
     ): LayerDrawable {
         val preset = ArtefactGlassSettings.glassPreset
+        val dark = AppColors.isDark
         val radiusPx = cornerRadiusDp.coerceAtLeast(2f) * context.resources.displayMetrics.density
         val strokePx = (strokeWidthDp * context.resources.displayMetrics.density).toInt().coerceAtLeast(1)
 
-        val scaledTintAlpha = (Color.alpha(tintColor) * preset.tintScale).toInt().coerceIn(115, 248)
-        val scaledSpecular = (specularAlpha * preset.specularScale).toInt().coerceIn(0, 220)
+        val baseAlpha = (Color.alpha(tintColor) * preset.tintScale).toInt().coerceIn(
+            if (dark) 128 else 115,
+            if (dark) 232 else 248
+        )
+        val specAlpha = (specularAlpha * preset.specularScale * if (dark) 0.36f else 1f).toInt().coerceIn(0, 210)
         val rawRimAlpha = if (Color.alpha(rimColor) > 180) preset.rimAlpha else Color.alpha(rimColor)
-        val scaledRimAlpha = (rawRimAlpha * (preset.rimAlpha / 32f)).toInt().coerceIn(16, 86)
+        val scaledRimAlpha = (rawRimAlpha * (preset.rimAlpha / 32f)).toInt().coerceIn(24, 110)
 
         val layers = mutableListOf<Drawable>()
 
-        // Subtle soft shadow halo under floating docks/cards on white canvas
+        // Soft ambient drop halo under floating docks
         if (withAmbientHalo) {
             layers.add(GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
                 cornerRadius = radiusPx + dp(context, 1.5f)
                 setColor(Color.TRANSPARENT)
-                setStroke(dp(context, 2.5f).coerceAtLeast(2), Color.argb(14, 15, 23, 42))
+                setStroke(
+                    dp(context, 2.5f).coerceAtLeast(2),
+                    if (dark) Color.argb(90, 0, 0, 0) else Color.argb(18, 15, 23, 42)
+                )
             })
         }
 
-        // Frosted white translucent body gradient (brighter top lip)
+        // Translucent glass body with luminous upper lip
+        val lift = if (dark) 14 else 12
         val topTint = withAlpha(
             Color.rgb(
-                (Color.red(tintColor) + 12).coerceAtMost(255),
-                (Color.green(tintColor) + 12).coerceAtMost(255),
-                (Color.blue(tintColor) + 14).coerceAtMost(255)
+                (Color.red(tintColor) + lift).coerceAtMost(255),
+                (Color.green(tintColor) + lift).coerceAtMost(255),
+                (Color.blue(tintColor) + lift + 2).coerceAtMost(255)
             ),
-            (scaledTintAlpha + 14).coerceAtMost(252)
+            (baseAlpha + 12).coerceAtMost(252)
         )
-        val bottomTint = withAlpha(tintColor, scaledTintAlpha)
+        val bottomTint = withAlpha(tintColor, baseAlpha)
         layers.add(GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(topTint, bottomTint)).apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = radiusPx
         })
 
-        // Diagonal glossy white specular highlight across upper glass face
-        if (scaledSpecular > 0) {
+        // Diagonal glossy specular sheen across the upper glass face
+        if (specAlpha > 0) {
             layers.add(
                 GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
                     intArrayOf(
-                        Color.argb(scaledSpecular, 255, 255, 255),
-                        Color.argb(scaledSpecular / 3, 255, 255, 255),
+                        Color.argb(specAlpha, 255, 255, 255),
+                        Color.argb(specAlpha / 3, 255, 255, 255),
                         Color.TRANSPARENT
                     )
                 ).apply {
@@ -104,9 +122,27 @@ object LiquidGlass {
             )
         }
 
-        // Warm hairline edge border (subtle parchment edge matching DESIGN.md)
-        val edgeColor = if (rimColor == Color.WHITE || rimColor == AppColors.glassRim) {
-            Color.argb(scaledRimAlpha.coerceAtLeast(180), 226, 218, 203)
+        // Top-edge refractive hairline (iOS Liquid Glass lip)
+        if (preset.refraction) {
+            layers.add(
+                GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    intArrayOf(
+                        Color.argb(if (dark) 54 else 145, 255, 255, 255),
+                        Color.TRANSPARENT
+                    )
+                ).apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = radiusPx
+                }
+            )
+        }
+
+        // Crisp rim border
+        val edgeColor = if (dark) {
+            Color.argb(scaledRimAlpha.coerceIn(38, 92), 255, 255, 255)
+        } else if (rimColor == Color.WHITE || rimColor == AppColors.glassRim) {
+            Color.argb(scaledRimAlpha.coerceAtLeast(165), 226, 218, 203)
         } else {
             withAlpha(rimColor, scaledRimAlpha.coerceAtLeast(110))
         }
@@ -127,12 +163,22 @@ object LiquidGlass {
         }
     }
 
-    /** Airy pastel light-glass card matching Artefact's bright [Tone] cards. */
+    /** Pastel light-glass card (adapts automatically in pure-black Dark Mode). */
     fun toneCard(
         context: Context,
         tone: Tone,
         cornerRadiusDp: Float = 22f
     ): LayerDrawable {
+        if (AppColors.isDark) {
+            return surface(
+                context = context,
+                tintColor = AppColors.glassFill,
+                rimColor = withAlpha(tone.accentColor, 72),
+                cornerRadiusDp = cornerRadiusDp,
+                strokeWidthDp = 1f,
+                specularAlpha = 64
+            )
+        }
         val radiusPx = cornerRadiusDp * context.resources.displayMetrics.density
         val strokePx = dp(context, 1f).coerceAtLeast(1)
         val body = GradientDrawable(
@@ -162,69 +208,66 @@ object LiquidGlass {
         return LayerDrawable(arrayOf(body, spec, rim))
     }
 
-    /** Floating frosted ivory dock / toolbar bar with warm hairline rim. */
-    fun dock(context: Context, cornerRadiusDp: Float = 16f, accentColor: Int = AppColors.gold): LayerDrawable =
+    /** Floating frosted Liquid Glass dock / toolbar bar (Light OR Dark). */
+    fun dock(context: Context, cornerRadiusDp: Float = 22f, accentColor: Int = AppColors.gold): LayerDrawable =
         surface(
             context = context,
-            tintColor = Color.argb(222, 255, 253, 248),
-            rimColor = Color.parseColor("#E2DACB"),
+            tintColor = AppColors.glassFillStrong,
+            rimColor = if (AppColors.isDark) Color.argb(72, 255, 255, 255) else AppColors.glassRimSoft,
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 60,
+            specularAlpha = if (AppColors.isDark) 78 else 92,
             withAmbientHalo = true
         )
 
-    /** Action button drawable (filled terracotta-saffron or crisp ivory hairline). */
+    /** Action capsule button drawable. */
     fun pill(
         context: Context,
         accentColor: Int = Candy.Sky,
         filled: Boolean = false,
-        cornerRadiusDp: Float = 10f
+        cornerRadiusDp: Float = 14f
     ): LayerDrawable = if (filled) {
         surface(
             context = context,
-            tintColor = withAlpha(accentColor, 248),
-            rimColor = withAlpha(accentColor, 120),
+            tintColor = withAlpha(accentColor, 245),
+            rimColor = withAlpha(Color.WHITE, 90),
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 28,
+            specularAlpha = 68,
             withAmbientHalo = false
         )
     } else {
         surface(
             context = context,
-            tintColor = Color.argb(245, 255, 255, 255),
-            rimColor = Color.parseColor("#E2DACB"),
+            tintColor = AppColors.glassFill,
+            rimColor = AppColors.glassRimSoft,
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 36,
+            specularAlpha = 52,
             withAmbientHalo = false
         )
     }
 
-    /** Crisp editorial search / text input field with warm hairline border. */
-    fun input(context: Context, cornerRadiusDp: Float = 10f): LayerDrawable =
+    /** Glass search / text input field. */
+    fun input(context: Context, cornerRadiusDp: Float = 14f): LayerDrawable =
         surface(
             context = context,
-            tintColor = Color.argb(252, 255, 255, 255),
-            rimColor = Color.parseColor("#E2DACB"),
+            tintColor = if (AppColors.isDark) Color.argb(228, 20, 20, 24) else Color.argb(252, 255, 255, 255),
+            rimColor = AppColors.glassRimSoft,
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
             specularAlpha = 0,
             withAmbientHalo = false
         )
 
-    /** Subtle cool hairline glass divider. */
+    /** Subtle hairline divider. */
     fun divider(): GradientDrawable = GradientDrawable(
         GradientDrawable.Orientation.LEFT_RIGHT,
         intArrayOf(Color.TRANSPARENT, AppColors.glassDivider, Color.TRANSPARENT)
     ).apply { shape = GradientDrawable.RECTANGLE }
 
-    /**
-     * Applies a real GPU RenderEffect blur on Android 12+ (API 31+) to a dedicated
-     * backdrop layer View (never to text foregrounds, so glyphs stay crisp).
-     */
-    fun applyBlurIfSupported(target: View, radiusDp: Float = 20f) {
+    /** Real GPU RenderEffect blur on Android 12+ (API 31+). */
+    fun applyBlurIfSupported(target: View, radiusDp: Float = 24f) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val scale = ArtefactGlassSettings.glassPreset.blurScale
             if (scale <= 0f) {
@@ -238,20 +281,29 @@ object LiquidGlass {
         }
     }
 
-    /** Configure bright light status & navigation bars matching white Liquid Glass chrome. */
+    /** Configure system status & navigation bar colors matching current Light/Dark mode. */
     fun applySystemChrome(activity: Activity) {
         ArtefactGlassSettings.init(activity)
         runCatching {
             val w = activity.window
             w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
             w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            w.statusBarColor = Color.parseColor("#FAF8F3")
-            w.navigationBarColor = Color.parseColor("#FAF8F3")
+            val barColor = if (AppColors.isDark) Color.parseColor("#000000") else Color.parseColor("#FAF8F3")
+            w.statusBarColor = barColor
+            w.navigationBarColor = barColor
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 @Suppress("DEPRECATION")
-                var flags = w.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    flags = flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                var flags = w.decorView.systemUiVisibility
+                if (AppColors.isDark) {
+                    flags = flags and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        flags = flags and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
+                    }
+                } else {
+                    flags = flags or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        flags = flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                    }
                 }
                 @Suppress("DEPRECATION")
                 w.decorView.systemUiVisibility = flags
@@ -259,13 +311,16 @@ object LiquidGlass {
         }
     }
 
-    /** Wraps any screen's root View inside a [FrameLayout] with [GlassAmbientBackdrop]. */
+    /** Wraps any screen's root View inside a [FrameLayout] with blurred [GlassAmbientBackdrop]. */
     fun wrapWithBackdrop(activity: Activity, content: View): FrameLayout {
         applySystemChrome(activity)
         content.setBackgroundColor(Color.TRANSPARENT)
+        val backdrop = GlassAmbientBackdrop(activity)
+        applyBlurIfSupported(backdrop, radiusDp = 26f)
         return FrameLayout(activity).apply {
+            setBackgroundColor(AppColors.bg)
             addView(
-                GlassAmbientBackdrop(activity),
+                backdrop,
                 FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
@@ -281,27 +336,38 @@ object LiquidGlass {
         }
     }
 
-    /** Attach Artefact-style spring scale + gentle haptic tick driven by [MotionPreset]. */
+    /**
+     * Interactive touch-tracking specular glare + damped spring physics (iOS Liquid Glass feel).
+     */
     @SuppressLint("ClickableViewAccessibility")
     fun attachPressFeedback(view: View) {
+        val glare = TouchGlareDrawable()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            view.foreground = glare
+        }
         view.setOnTouchListener { v, event ->
             val mp = ArtefactGlassSettings.motionPreset
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
+                    glare.showAt(event.x, event.y, v.width.toFloat(), v.height.toFloat())
                     v.animate()
                         .scaleX(mp.pressScale)
                         .scaleY(mp.pressScale)
-                        .alpha(0.92f)
-                        .setDuration((85f / mp.speed).toLong().coerceAtLeast(45L))
+                        .alpha(0.95f)
+                        .setDuration((90f / mp.speed).toLong().coerceAtLeast(45L))
                         .start()
                     v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                 }
+                MotionEvent.ACTION_MOVE -> {
+                    glare.moveTo(event.x, event.y)
+                }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    glare.hide()
                     v.animate()
                         .scaleX(1f)
                         .scaleY(1f)
                         .alpha(1f)
-                        .setDuration((210f / mp.speed).toLong().coerceAtLeast(110L))
+                        .setDuration((240f / mp.speed).toLong().coerceAtLeast(120L))
                         .setInterpolator(OvershootInterpolator(mp.overshoot))
                         .start()
                 }
@@ -310,7 +376,56 @@ object LiquidGlass {
         }
     }
 
-    /** Applies a glass drawable and adds subtle halo padding once (idempotent). */
+    /** Radial specular glare Drawable that tracks finger contact across glass controls. */
+    private class TouchGlareDrawable : Drawable() {
+        private var cx = 0f
+        private var cy = 0f
+        private var radius = 120f
+        private var visible = false
+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun showAt(x: Float, y: Float, w: Float, h: Float) {
+            cx = x
+            cy = y
+            radius = maxOf(w, h, 80f) * 0.72f
+            visible = true
+            invalidateSelf()
+        }
+
+        fun moveTo(x: Float, y: Float) {
+            if (!visible) return
+            cx = x
+            cy = y
+            invalidateSelf()
+        }
+
+        fun hide() {
+            visible = false
+            invalidateSelf()
+        }
+
+        override fun draw(canvas: Canvas) {
+            if (!visible) return
+            val peak = if (AppColors.isDark) 58 else 96
+            paint.shader = RadialGradient(
+                cx, cy, radius,
+                intArrayOf(
+                    Color.argb(peak, 255, 255, 255),
+                    Color.argb(peak / 3, 255, 255, 255),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 0.5f, 1f),
+                Shader.TileMode.CLAMP
+            )
+            canvas.drawRect(bounds, paint)
+        }
+
+        override fun setAlpha(alpha: Int) { paint.alpha = alpha }
+        override fun setColorFilter(cf: ColorFilter?) { paint.colorFilter = cf }
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+    }
+
     fun applyTo(view: View, drawable: LayerDrawable, extraPadDp: Int = 0) {
         view.background = drawable
         if (extraPadDp <= 0 || view.tag == GLASS_PADDED_TAG) return
@@ -324,7 +439,6 @@ object LiquidGlass {
         view.tag = GLASS_PADDED_TAG
     }
 
-    /** Ready-to-use frosted white glass card with optional click + spring feedback. */
     fun card(
         context: Context,
         cornerRadiusDp: Float = 20f,
@@ -354,7 +468,6 @@ object LiquidGlass {
         }
     }
 
-    /** Ready-to-use glass pill button with spring haptic feedback. */
     fun pillButton(
         context: Context,
         label: String,
@@ -367,17 +480,47 @@ object LiquidGlass {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp)
         typeface = Typeface.DEFAULT_BOLD
         gravity = Gravity.CENTER
-        val darkInk = accentColor == Candy.Chip
+        val darkInk = accentColor == Candy.Chip && !AppColors.isDark
         setTextColor(if (filled && darkInk) Color.parseColor("#1C1A16") else if (filled) Color.WHITE else AppColors.ivory)
-        setPadding(dp(context, 14f), dp(context, 9f), dp(context, 14f), dp(context, 9f))
-        background = pill(context, accentColor, filled, cornerRadiusDp = 10f)
+        setPadding(dp(context, 14f), dp(9f), dp(14f), dp(9f))
+        background = pill(context, accentColor, filled, cornerRadiusDp = 14f)
         isClickable = true
         isFocusable = true
         attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 
-    /** Ready-to-use circular editorial icon button. */
+    /** Vector icon button (preferred over emoji/symbol buttons). */
+    fun vectorIconButton(
+        context: Context,
+        icon: SwadhyayIcons.IconKind,
+        tintColor: Int = AppColors.ivory,
+        accentColor: Int = AppColors.gold,
+        filled: Boolean = false,
+        sizeDp: Int = 40,
+        iconSizeDp: Float = 20f,
+        onClick: () -> Unit
+    ): FrameLayout {
+        val px = dp(context, sizeDp.toFloat())
+        val iconPx = dp(context, iconSizeDp)
+        return FrameLayout(context).apply {
+            background = pill(context, accentColor, filled, cornerRadiusDp = 12f)
+            layoutParams = LinearLayout.LayoutParams(px, px)
+            isClickable = true
+            isFocusable = true
+            attachPressFeedback(this)
+            addView(
+                ImageView(context).apply {
+                    setImageDrawable(SwadhyayIcons.drawable(icon, if (filled) Color.WHITE else tintColor))
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                },
+                FrameLayout.LayoutParams(iconPx, iconPx, Gravity.CENTER)
+            )
+            setOnClickListener { onClick() }
+        }
+    }
+
+    /** Backwards-compatible symbol iconButton for existing call sites. */
     fun iconButton(
         context: Context,
         symbol: String,
@@ -389,9 +532,9 @@ object LiquidGlass {
         text = symbol
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         gravity = Gravity.CENTER
-        val darkInk = accentColor == Candy.Chip
+        val darkInk = accentColor == Candy.Chip && !AppColors.isDark
         setTextColor(if (filled && darkInk) Color.parseColor("#1C1A16") else if (filled) Color.WHITE else AppColors.ivory)
-        background = pill(context, accentColor, filled, cornerRadiusDp = 10f)
+        background = pill(context, accentColor, filled, cornerRadiusDp = 12f)
         layoutParams = LinearLayout.LayoutParams(dp(context, sizeDp.toFloat()), dp(context, sizeDp.toFloat()))
         isClickable = true
         isFocusable = true
@@ -399,7 +542,6 @@ object LiquidGlass {
         setOnClickListener { onClick() }
     }
 
-    /** Floating frosted white glass top header bar. */
     fun headerBar(
         context: Context,
         title: String,
@@ -409,20 +551,27 @@ object LiquidGlass {
     ): LinearLayout = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(context, 12f), dp(context, 10f), dp(context, 12f), dp(context, 10f))
-        background = dock(context, cornerRadiusDp = 24f)
+        setPadding(dp(context, 12f), dp(10f), dp(12f), dp(10f))
+        background = dock(context, cornerRadiusDp = 22f)
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            setMargins(dp(context, 12f), dp(context, 10f), dp(context, 12f), dp(context, 8f))
+            setMargins(dp(context, 12f), dp(10f), dp(12f), dp(8f))
         }
 
         if (onBack != null) {
-            addView(iconButton(context, "‹", AppColors.gold, filled = false, sizeDp = 38) { onBack() }.apply {
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-                (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(context, 10f)
-            })
+            addView(
+                vectorIconButton(
+                    context = context,
+                    icon = SwadhyayIcons.IconKind.BACK,
+                    tintColor = AppColors.ivory,
+                    sizeDp = 38,
+                    iconSizeDp = 20f
+                ) { onBack() }.apply {
+                    (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(10f)
+                }
+            )
         }
 
         addView(LinearLayout(context).apply {

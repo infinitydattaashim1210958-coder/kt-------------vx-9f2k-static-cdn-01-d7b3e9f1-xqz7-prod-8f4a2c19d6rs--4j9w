@@ -6,17 +6,15 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.util.TypedValue
 import android.view.Gravity
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
+import com.kyronix.swadhyaa.ui.theme.AppColors
 
 /**
- * Functional port of ArtefactApp/Artefact (MIT / Apache-2.0) design & motion system:
- *  - `Candy` hues adapted for bright white Liquid Glass
- *  - Luminous light-pastel `CardTone`s (zero dark/purple cards)
- *  - `GlassStyle` presets (`Default`, `Frosted`, `Crystal`, `Lite`)
- *  - `MotionStyle` presets (`Calm`, `Normal`, `Bouncy`, `Jelly`)
- *  - Persistent `GlassSettings` + `MotionSettings` backed by `SharedPreferences("artefact_glass")`
+ * Persistent Liquid Glass & Motion preferences (Light + Dark Mode aware, English UI, zero emojis).
  */
 object Candy {
     val Tomato: Int = Color.parseColor("#B42318")
@@ -33,7 +31,6 @@ object Candy {
     val All = listOf(Tomato, Tangerine, Lemon, Lime, Mint, Sky, Grape, Bubblegum)
 }
 
-/** Calm archival parchment tones matching Swadhyay DESIGN.md. */
 enum class Tone(val topHex: String, val bottomHex: String, val inkHex: String, val accentHex: String) {
     Paper("#FFFFFF", "#FAF8F3", "#1C1A16", "#635D52"),
     Sage("#F4F7F4", "#EAF1EC", "#1C1A16", "#1F6E4A"),
@@ -58,7 +55,7 @@ enum class Tone(val topHex: String, val bottomHex: String, val inkHex: String, v
             Color.green(Color.parseColor(bottomHex)),
             Color.blue(Color.parseColor(bottomHex))
         )
-    val inkColor: Int get() = Color.parseColor(inkHex)
+    val inkColor: Int get() = if (AppColors.isDark) Color.parseColor("#F5F5F7") else Color.parseColor(inkHex)
     val accentColor: Int get() = Color.parseColor(accentHex)
 
     companion object {
@@ -78,10 +75,10 @@ enum class GlassPreset(
     val rimAlpha: Int,
     val refraction: Boolean
 ) {
-    DEFAULT("Default", "স্বচ্ছ সাদা ব্যালেন্সড লিকুইড গ্লাস", 1.0f, 1.0f, 1.0f, 32, true),
-    FROSTED("Frosted", "বেশি ফ্রস্ট, স্পষ্ট লেখা ও উজ্জ্বল ভাব", 2.2f, 1.15f, 0.85f, 44, true),
-    CRYSTAL("Crystal", "পাতলা স্বচ্ছ গ্লাস ও প্রিজম রিম", 0.35f, 0.72f, 1.35f, 64, true),
-    LITE("Lite", "হালকা সাদা গ্লাস, পুরনো ফোনে দ্রুত", 0.0f, 1.12f, 0.5f, 30, false)
+    DEFAULT("Default", "Balanced Apple-style frosted Liquid Glass", 1.0f, 1.0f, 1.0f, 36, true),
+    FROSTED("Frosted", "Deep GPU blur with crisp readable foreground", 2.0f, 1.12f, 0.9f, 48, true),
+    CRYSTAL("Crystal", "Ultra-clear thin glass with high specular rim", 0.45f, 0.72f, 1.4f, 68, true),
+    LITE("Lite", "Zero blur overhead for older hardware", 0.0f, 1.12f, 0.45f, 28, false)
 }
 
 enum class MotionPreset(
@@ -97,7 +94,6 @@ enum class MotionPreset(
     JELLY("Jelly", 0.95f, 0.82f, 0.93f, 2.3f)
 }
 
-/** Persistent global Liquid Glass & Motion preferences. */
 object ArtefactGlassSettings {
     private const val PREFS = "artefact_glass"
     private const val KEY_GLASS = "glass_preset"
@@ -145,7 +141,7 @@ object ArtefactGlassSettings {
             .edit().putBoolean(KEY_AMBIENT, enabled).apply()
     }
 
-    /** Clean light Artefact Settings ▸ Liquid glass & motion picker dialog. */
+    /** English, Dark-Mode aware Liquid Glass & Motion picker dialog (zero emojis). */
     fun showSettingsDialog(context: Context, onChanged: () -> Unit = {}) {
         init(context)
         val density = context.resources.displayMetrics.density
@@ -154,14 +150,14 @@ object ArtefactGlassSettings {
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(14), dp(18), dp(10))
-            setBackgroundColor(Color.parseColor("#FAF8F3"))
+            setBackgroundColor(AppColors.bg)
         }
 
         root.addView(TextView(context).apply {
-            text = "গ্লাস প্রিসেট"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            text = "GLASS PRESET"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Candy.InkBlue)
+            setTextColor(AppColors.goldBright)
             setPadding(0, 0, 0, dp(8))
         })
 
@@ -169,23 +165,34 @@ object ArtefactGlassSettings {
         GlassPreset.values().forEach { preset ->
             val selected = preset == glassPreset
             val row = LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(12), dp(10), dp(12), dp(10))
-                background = LiquidGlass.pill(context, Candy.Sky, filled = selected, cornerRadiusDp = 10f)
+                background = LiquidGlass.pill(context, Candy.Sky, filled = selected, cornerRadiusDp = 12f)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = dp(6) }
-                addView(TextView(context).apply {
-                    text = "${if (selected) "✓ " else ""}${preset.displayName}"
-                    setTextColor(if (selected) Color.WHITE else Color.parseColor("#1C1A16"))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
-                    typeface = Typeface.DEFAULT_BOLD
-                })
-                addView(TextView(context).apply {
-                    text = preset.subtitle
-                    setTextColor(if (selected) Color.parseColor("#FBEAE1") else Color.parseColor("#635D52"))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                if (selected) {
+                    addView(ImageView(context).apply {
+                        setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.CHECK, Color.WHITE))
+                        layoutParams = LinearLayout.LayoutParams(dp(16), dp(16)).apply { marginEnd = dp(8) }
+                    })
+                }
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    addView(TextView(context).apply {
+                        text = preset.displayName
+                        setTextColor(if (selected) Color.WHITE else AppColors.ivory)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                        typeface = Typeface.DEFAULT_BOLD
+                    })
+                    addView(TextView(context).apply {
+                        text = preset.subtitle
+                        setTextColor(if (selected) Color.parseColor("#FBEAE1") else AppColors.muted)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                    })
                 })
                 setOnClickListener {
                     setGlassPreset(context, preset)
@@ -198,10 +205,10 @@ object ArtefactGlassSettings {
         }
 
         root.addView(TextView(context).apply {
-            text = "মোশন ও স্প্রিং"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            text = "MOTION & SPRING"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Candy.Mint)
+            setTextColor(AppColors.groundedGreen)
             setPadding(0, dp(10), 0, dp(8))
         })
 
@@ -216,9 +223,9 @@ object ArtefactGlassSettings {
                 gravity = Gravity.CENTER
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 typeface = Typeface.DEFAULT_BOLD
-                setTextColor(if (selected) Color.WHITE else Color.parseColor("#1C1A16"))
+                setTextColor(if (selected) Color.WHITE else AppColors.ivory)
                 setPadding(dp(8), dp(8), dp(8), dp(8))
-                background = LiquidGlass.pill(context, Candy.Mint, filled = selected, cornerRadiusDp = 10f)
+                background = LiquidGlass.pill(context, Candy.Mint, filled = selected, cornerRadiusDp = 12f)
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                     marginEnd = dp(4)
                 }
@@ -233,10 +240,39 @@ object ArtefactGlassSettings {
         }
         root.addView(motionRow)
 
+        val ambientRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            background = LiquidGlass.pill(context, AppColors.gold, filled = false, cornerRadiusDp = 12f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(10) }
+            addView(TextView(context).apply {
+                text = "Ambient Backdrop Drift"
+                setTextColor(AppColors.ivory)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            })
+            addView(TextView(context).apply {
+                text = if (ambientMotionEnabled) "ON" else "OFF"
+                setTextColor(if (ambientMotionEnabled) AppColors.goldBright else AppColors.muted)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                typeface = Typeface.DEFAULT_BOLD
+            })
+            setOnClickListener {
+                setAmbientMotion(context, !ambientMotionEnabled)
+                dialog?.dismiss()
+                onChanged()
+            }
+        }
+        root.addView(ambientRow)
+
         dialog = AlertDialog.Builder(context)
-            .setTitle("Artefact Liquid Glass & Motion")
+            .setTitle("Liquid Glass & Motion")
             .setView(root)
-            .setPositiveButton("বন্ধ", null)
+            .setPositiveButton("Close", null)
             .create()
         dialog.show()
     }

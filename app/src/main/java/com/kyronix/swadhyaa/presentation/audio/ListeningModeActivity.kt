@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
@@ -22,6 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.kyronix.swadhyaa.service.MantraPlayerService
 import com.kyronix.swadhyaa.ui.glass.GlassAmbientBackdrop
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import kotlinx.coroutines.launch
 
@@ -37,11 +39,11 @@ import kotlinx.coroutines.launch
  *  │  Veda + mantra label                                     │
  *  │  Progress bar (wavy style, saffron)                      │
  *  │  Time row                                                │
- *  │  Transport controls  ⏮  ❚❚/▶  ⏭                        │
+ *  │  Transport controls  [Prev] [Play/Pause] [Next]          │
  *  └──────────────────────────────────────────────────────────│
  *
  * This Activity is launched by:
- *  (a) Tapping the dedicated "🎧 Audio Player" button in MantraAudioPlayerView
+ *  (a) Tapping the dedicated "Audio Player" button in MantraAudioPlayerView
  *  (b) Tapping the mode-toggle icon in MantraAudioPlayerView when audio is active
  *
  * MantraPlayerService continues to run/auto-advance; this screen
@@ -68,9 +70,9 @@ class ListeningModeActivity : AppCompatActivity() {
     private lateinit var tvPos: TextView
     private lateinit var tvDur: TextView
     private lateinit var seek: SeekBar
-    private lateinit var btnPlayPause: TextView
-    private lateinit var btnPrev: TextView
-    private lateinit var btnNext: TextView
+    private lateinit var btnPlayPause: ImageView
+    private lateinit var btnPrev: ImageView
+    private lateinit var btnNext: ImageView
     private lateinit var tvRepeatHint: TextView
 
     private var lastShownRef: String? = null
@@ -157,7 +159,9 @@ class ListeningModeActivity : AppCompatActivity() {
         root.addView(mantraView, mantraParams)
 
         // ── Layer 4: floating glass close button top-left ────────────────────
-        val btnClose = LiquidGlass.iconButton(this, "✕", AppColors.gold, filled = false, sizeDp = 44) {
+        val btnClose = LiquidGlass.vectorIconButton(
+            this, SwadhyayIcons.IconKind.CLOSE, tintColor = AppColors.gold, accentColor = AppColors.gold, filled = false, sizeDp = 44, iconSizeDp = 20f
+        ) {
             exitListeningMode()
         }
         root.addView(btnClose, FrameLayout.LayoutParams(
@@ -252,8 +256,10 @@ class ListeningModeActivity : AppCompatActivity() {
         }
 
         // Prev button
-        btnPrev = tv("⏮", 24f, cGold).apply {
-            gravity = Gravity.CENTER
+        btnPrev = ImageView(this).apply {
+            setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.SKIP_PREV, cGold))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(14), dp(14), dp(14), dp(14))
             setOnClickListener {
                 startService(
                     Intent(this@ListeningModeActivity, MantraPlayerService::class.java)
@@ -264,15 +270,13 @@ class ListeningModeActivity : AppCompatActivity() {
         controls.addView(btnPrev, LinearLayout.LayoutParams(dp(56), dp(56)))
 
         // Play/Pause — large glowing pill button (PixelPlayer style)
-        btnPlayPause = TextView(this).apply {
-            text = "▶"
-            setTextColor(cBg)
-            gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
+        btnPlayPause = ImageView(this).apply {
+            setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.PLAY, Color.WHITE))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(20), dp(20), dp(20), dp(20))
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(cAmber)
-                // Outer glow via shadow — needs software layer on parent
             }
             elevation = dp(4f)
             setOnClickListener { audioVm.togglePlayPause() }
@@ -283,8 +287,10 @@ class ListeningModeActivity : AppCompatActivity() {
         controls.addView(btnPlayPause, ppParams)
 
         // Next button
-        btnNext = tv("⏭", 24f, cGold).apply {
-            gravity = Gravity.CENTER
+        btnNext = ImageView(this).apply {
+            setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.SKIP_NEXT, cGold))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(14), dp(14), dp(14), dp(14))
             setOnClickListener {
                 startService(
                     Intent(this@ListeningModeActivity, MantraPlayerService::class.java)
@@ -329,8 +335,13 @@ class ListeningModeActivity : AppCompatActivity() {
                             mantraView.showMantra(ref.devanagariText, ref.displayLabel)
                         }
 
-                        // Play/pause icon
-                        btnPlayPause.text = if (s.isPlaying) "❚❚" else "▶"
+                        // Play/pause vector icon
+                        btnPlayPause.setImageDrawable(
+                            SwadhyayIcons.drawable(
+                                if (s.isPlaying) SwadhyayIcons.IconKind.PAUSE else SwadhyayIcons.IconKind.PLAY,
+                                Color.WHITE
+                            )
+                        )
 
                         // Seek + time
                         if (!userSeeking) {

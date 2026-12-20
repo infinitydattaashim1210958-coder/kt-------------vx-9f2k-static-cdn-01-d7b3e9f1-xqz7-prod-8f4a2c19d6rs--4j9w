@@ -25,6 +25,7 @@ import com.kyronix.swadhyaa.presentation.home.HomeViewModel
 import com.kyronix.swadhyaa.presentation.mahabharata.MahabharataActivity
 import com.kyronix.swadhyaa.presentation.reader.ReaderActivity
 import com.kyronix.swadhyaa.presentation.ramayana.RamayanaActivity
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.launch
 
@@ -35,7 +36,8 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
 
     private data class HomeSection(
-        val icon: String,
+        val icon: SwadhyayIcons.IconKind,
+        val hue: Int,
         val label: String,
         val action: HomeAction
     )
@@ -48,23 +50,23 @@ class MainActivity : AppCompatActivity() {
         data object Soon : HomeAction()
     }
 
-    // 1:1 port of HOME_SECTIONS from the old app/js/app.js
+    // 1:1 port of HOME_SECTIONS with crisp vector icons (zero emojis)
     private val sections = listOf(
-        HomeSection("🕉", "বেদ", HomeAction.Vedas),
-        HomeSection("🏹", "রামায়ণ", HomeAction.Ramayana),
-        HomeSection("⚔️", "মহাভারত", HomeAction.Mahabharata),
-        HomeSection("📖", "পুরাণ", HomeAction.Soon),
-        HomeSection("🔥", "ব্রাহ্মণ", HomeAction.Soon),
-        HomeSection("🪔", "উপনিষদ", HomeAction.Soon),
-        HomeSection("🌳", "আরণ্যক", HomeAction.Soon),
-        HomeSection("🔤", "নিরুক্তশাস্ত্র", HomeAction.Soon),
-        HomeSection("🎵", "ছন্দশাস্ত্র", HomeAction.Soon),
-        HomeSection("🎓", "শিক্ষাশাস্ত্র", HomeAction.Soon),
-        HomeSection("🕯", "তন্ত্র", HomeAction.Soon),
-        HomeSection("📜", "স্মৃতি", HomeAction.Soon),
-        HomeSection("🏠", "গৃহ্যসূত্র", HomeAction.Soon),
-        HomeSection("⚖️", "ধর্মসূত্র", HomeAction.Soon),
-        HomeSection("📚", "ডিজিটাল লাইব্রেরি", HomeAction.Library)
+        HomeSection(SwadhyayIcons.IconKind.OM, SwadhyayIcons.Hue.Terracotta, "বেদ", HomeAction.Vedas),
+        HomeSection(SwadhyayIcons.IconKind.BOW, SwadhyayIcons.Hue.Amber, "রামায়ণ", HomeAction.Ramayana),
+        HomeSection(SwadhyayIcons.IconKind.SWORD, SwadhyayIcons.Hue.Rose, "মহাভারত", HomeAction.Mahabharata),
+        HomeSection(SwadhyayIcons.IconKind.BOOK, SwadhyayIcons.Hue.Blue, "পুরাণ", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.FLAME, SwadhyayIcons.Hue.Terracotta, "ব্রাহ্মণ", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.LAMP, SwadhyayIcons.Hue.Amber, "উপনিষদ", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.TREE, SwadhyayIcons.Hue.Emerald, "আরণ্যক", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.TYPE_A, SwadhyayIcons.Hue.Indigo, "নিরুক্তশাস্ত্র", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.MUSIC, SwadhyayIcons.Hue.Violet, "ছন্দশাস্ত্র", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.CAP, SwadhyayIcons.Hue.Teal, "শিক্ষাশাস্ত্র", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.SPARK, SwadhyayIcons.Hue.Cyan, "তন্ত্র", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.SCROLL, SwadhyayIcons.Hue.Slate, "স্মৃতি", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.HOME, SwadhyayIcons.Hue.Teal, "গৃহ্যসূত্র", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.BALANCE, SwadhyayIcons.Hue.Blue, "ধর্মসূত্র", HomeAction.Soon),
+        HomeSection(SwadhyayIcons.IconKind.LIBRARY, SwadhyayIcons.Hue.Emerald, "ডিজিটাল লাইব্রেরি", HomeAction.Library)
     )
 
     private companion object {
@@ -128,11 +130,13 @@ class MainActivity : AppCompatActivity() {
                 GlowBox.panel(this, color = if (enabled) GOLD else MUTED, fillColor = SURFACE, cornerRadiusDp = 12f),
                 haloDp = 6
             )
-            card.addView(TextView(this).apply {
-                text = section.icon
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
-                gravity = Gravity.CENTER
-            })
+            card.addView(
+                SwadhyayIcons.badgeView(this, section.icon, section.hue, badgeSizeDp = 46f, iconSizeDp = 22f).apply {
+                    layoutParams = LinearLayout.LayoutParams(dp(46), dp(46)).apply {
+                        gravity = Gravity.CENTER_HORIZONTAL
+                    }
+                }
+            )
             card.addView(TextView(this).apply {
                 text = section.label
                 setTextColor(if (enabled) IVORY else MUTED)

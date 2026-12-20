@@ -14,25 +14,25 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Artefact-inspired luminous WHITE ambient light mesh backdrop for Liquid Glass.
- *
- * Draws a crisp pure-white / pearl canvas with whisper-soft sky, mint, and warm
- * champagne light pools drifting smoothly beneath frosted white glass panels
- * (zero dark void, zero purple haze).
+ * Adaptive Liquid Glass ambient mesh backdrop (Light warm-ivory OR pure-black Dark Mode).
+ * Blurred on API 31+ with GPU RenderEffect so translucent glass docks/cards genuinely refract light.
  */
 class GlassAmbientBackdrop(context: Context) : View(context) {
 
     private var phase: Float = 0f
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var basePaint: Paint? = null
+    private var lastDarkState: Boolean = AppColors.isDark
 
     private val animator = ValueAnimator.ofFloat(0f, 1f).apply {
-        duration = 38_000L
+        duration = 28_000L
         repeatCount = ValueAnimator.INFINITE
         interpolator = LinearInterpolator()
         addUpdateListener {
-            phase = it.animatedValue as Float
-            invalidate()
+            if (ArtefactGlassSettings.ambientMotionEnabled) {
+                phase = it.animatedValue as Float
+                invalidate()
+            }
         }
     }
 
@@ -44,43 +44,63 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
         val driftY: Float,
         val speed: Float,
         val offset: Float,
-        val alpha: Int,
+        val lightAlpha: Int,
+        val darkAlpha: Int,
         val colorProvider: () -> Int
     )
 
     private val orbs = listOf(
-        Orb(0.18f, 0.14f, 0.62f, 0.08f, 0.05f, 1f, 0.00f, 24) { AppColors.ambientOrbPrimary },
-        Orb(0.84f, 0.22f, 0.56f, 0.06f, 0.07f, 1f, 0.28f, 20) { AppColors.ambientOrbSecondary },
-        Orb(0.52f, 0.78f, 0.66f, 0.07f, 0.05f, 1f, 0.56f, 22) { AppColors.ambientOrbWarm },
-        Orb(0.12f, 0.86f, 0.46f, 0.05f, 0.06f, 1f, 0.82f, 16) { Color.parseColor("#FFFFFF") }
+        Orb(0.18f, 0.14f, 0.62f, 0.08f, 0.06f, 1f, 0.00f, 28, 72) { AppColors.ambientOrbPrimary },
+        Orb(0.84f, 0.22f, 0.56f, 0.06f, 0.07f, 1f, 0.28f, 24, 56) { AppColors.ambientOrbSecondary },
+        Orb(0.52f, 0.78f, 0.66f, 0.07f, 0.05f, 1f, 0.56f, 26, 68) { AppColors.ambientOrbWarm },
+        Orb(0.16f, 0.86f, 0.48f, 0.06f, 0.06f, 1f, 0.82f, 18, 22) {
+            if (AppColors.isDark) Color.parseColor("#1D1D24") else Color.parseColor("#FFFFFF")
+        }
     )
 
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        super.onSizeChanged(w, h, oldw, oldh)
+    private fun rebuildBasePaint(w: Int, h: Int) {
         if (w <= 0 || h <= 0) return
+        lastDarkState = AppColors.isDark
+        val colors = if (AppColors.isDark) {
+            intArrayOf(
+                Color.parseColor("#0A0A0D"),
+                Color.parseColor("#040406"),
+                Color.parseColor("#000000")
+            )
+        } else {
+            intArrayOf(
+                Color.parseColor("#FDFBF7"),
+                Color.parseColor("#FAF8F3"),
+                Color.parseColor("#F1ECE1")
+            )
+        }
         basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 w * 0.35f, h * 0.18f, maxOf(w, h) * 1.15f,
-                intArrayOf(
-                    Color.parseColor("#FDFBF7"),
-                    Color.parseColor("#FAF8F3"),
-                    Color.parseColor("#F1ECE1")
-                ),
+                colors,
                 floatArrayOf(0f, 0.58f, 1f),
                 Shader.TileMode.CLAMP
             )
         }
     }
 
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        rebuildBasePaint(w, h)
+        LiquidGlass.applyBlurIfSupported(this, radiusDp = 28f)
+    }
+
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        if (lastDarkState != AppColors.isDark) rebuildBasePaint(width, height)
 
         basePaint?.let { canvas.drawRect(0f, 0f, w, h, it) }
 
         val twoPi = (Math.PI * 2.0).toFloat()
         val baseRad = maxOf(w, h)
+        val dark = AppColors.isDark
 
         for (orb in orbs) {
             val angle = (phase * orb.speed + orb.offset) * twoPi
@@ -88,8 +108,9 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
             val cy = h * (orb.yFrac + orb.driftY * cos(angle))
             val rad = baseRad * orb.radiusFrac
             val c = orb.colorProvider()
-            val inner = Color.argb(orb.alpha, Color.red(c), Color.green(c), Color.blue(c))
-            val mid = Color.argb(orb.alpha / 3, Color.red(c), Color.green(c), Color.blue(c))
+            val alpha = if (dark) orb.darkAlpha else orb.lightAlpha
+            val inner = Color.argb(alpha, Color.red(c), Color.green(c), Color.blue(c))
+            val mid = Color.argb(alpha / 3, Color.red(c), Color.green(c), Color.blue(c))
             paint.shader = RadialGradient(
                 cx, cy, rad,
                 intArrayOf(inner, mid, Color.TRANSPARENT),
@@ -102,6 +123,7 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        LiquidGlass.applyBlurIfSupported(this, radiusDp = 28f)
         if (!animator.isStarted) animator.start()
     }
 

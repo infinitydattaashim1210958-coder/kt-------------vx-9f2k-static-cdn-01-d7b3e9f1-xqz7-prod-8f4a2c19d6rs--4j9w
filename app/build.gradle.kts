@@ -147,6 +147,11 @@ dependencies {
     // 2. Google ML Kit bundled offline OCR (Latin/English + Devanagari/Sanskrit/Hindi)
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+    // 3. BouncyCastle PKIX/CMS (matches pdfbox-android 2.0.27.0 exact 1.72 transitive version — zero duplicate class risk)
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.72")
+    implementation("org.bouncycastle:bcpkix-jdk15to18:1.72")
+    // 4. Apache ZXing offline vector QR & Barcode encoder/decoder
+    implementation("com.google.zxing:core:3.5.4")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")

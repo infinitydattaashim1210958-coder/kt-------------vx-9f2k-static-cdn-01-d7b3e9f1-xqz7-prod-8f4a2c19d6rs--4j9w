@@ -27,6 +27,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
 import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Dispatchers
@@ -115,7 +116,13 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
             }
         }
         topBar.addView(titleText)
-        topBar.addView(chipBtn("🔍") { showSearchDialog() })
+        topBar.addView(
+            LiquidGlass.vectorIconButton(
+                this, SwadhyayIcons.IconKind.SEARCH, tintColor = AppColors.ivory, accentColor = Candy.Sky, filled = false, sizeDp = 34, iconSizeDp = 17f
+            ) { showSearchDialog() }.apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.marginEnd = dp(5)
+            }
+        )
         themeBtn = chipBtn(themeMode.label) { cycleTheme() }
         topBar.addView(themeBtn)
         editBtn = chipBtn("এডিট") { toggleEditMode() }

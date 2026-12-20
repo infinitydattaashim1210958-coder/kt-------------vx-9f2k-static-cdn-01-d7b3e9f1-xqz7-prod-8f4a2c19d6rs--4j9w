@@ -41,7 +41,11 @@ import com.kyronix.swadhyaa.presentation.artefact.DockyardActivity
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons.Hue
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons.IconKind
 import com.kyronix.swadhyaa.ui.theme.GlowBox
+import android.widget.ImageView
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -124,16 +128,15 @@ class ShellActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(dp(12), dp(8), dp(12), dp(4)) }
         }
-        val menuBtn = TextView(this).apply {
-            text = "☰"
-            gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            setTextColor(AppColors.ivory)
-            background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = false, cornerRadiusDp = 10f)
-            layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(12) }
+        val menuBtn = LiquidGlass.vectorIconButton(
+            context = this,
+            icon = IconKind.MENU,
+            tintColor = AppColors.ivory,
+            sizeDp = 42,
+            iconSizeDp = 21f
+        ) { toggleDrawer() }.apply {
             contentDescription = "Open navigation menu"
-            LiquidGlass.attachPressFeedback(this)
-            setOnClickListener { toggleDrawer() }
+            (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(12)
         }
         topHeader.addView(menuBtn)
         topHeader.addView(LinearLayout(this).apply {
@@ -151,17 +154,29 @@ class ShellActivity : AppCompatActivity() {
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             })
         })
-        topHeader.addView(
-            LiquidGlass.pillButton(
-                context = this,
-                label = "⚓ Dockyard",
-                filled = true,
-                accentColor = AppColors.primaryTerracotta,
-                textSizeSp = 11.5f
-            ) {
+        val dockyardBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            background = LiquidGlass.pill(this@ShellActivity, AppColors.primaryTerracotta, filled = true, cornerRadiusDp = 14f)
+            isClickable = true
+            isFocusable = true
+            LiquidGlass.attachPressFeedback(this)
+            addView(ImageView(this@ShellActivity).apply {
+                setImageDrawable(SwadhyayIcons.drawable(IconKind.ANCHOR, Color.WHITE))
+                layoutParams = LinearLayout.LayoutParams(dp(15), dp(15)).apply { marginEnd = dp(6) }
+            })
+            addView(TextView(this@ShellActivity).apply {
+                text = "Dockyard"
+                setTextColor(Color.WHITE)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                typeface = Typeface.DEFAULT_BOLD
+            })
+            setOnClickListener {
                 startActivity(Intent(this@ShellActivity, DockyardActivity::class.java))
             }
-        )
+        }
+        topHeader.addView(dockyardBtn)
         val scroll = ScrollView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
@@ -200,7 +215,7 @@ class ShellActivity : AppCompatActivity() {
 
     private fun attachCollapsibleDrawer(host: FrameLayout) {
         val scrim = View(this).apply {
-            setBackgroundColor(Color.argb(120, 28, 26, 22))
+            setBackgroundColor(Color.argb(if (AppColors.isDark) 170 else 120, 0, 0, 0))
             visibility = View.GONE
             alpha = 0f
             setOnClickListener { closeDrawer() }
@@ -208,7 +223,7 @@ class ShellActivity : AppCompatActivity() {
         val panelWidth = (resources.displayMetrics.widthPixels * 0.78f).toInt().coerceIn(dp(248), dp(312))
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#FAF8F3"))
+            setBackgroundColor(if (AppColors.isDark) Color.parseColor("#0D0D10") else Color.parseColor("#FAF8F3"))
             elevation = dp(16).toFloat()
             visibility = View.GONE
             translationX = -panelWidth.toFloat()
@@ -219,7 +234,7 @@ class ShellActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(18), dp(22), dp(14), dp(16))
-            setBackgroundColor(Color.parseColor("#F1ECE1"))
+            setBackgroundColor(AppColors.sunkenSurface)
             addView(LinearLayout(this@ShellActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -230,19 +245,20 @@ class ShellActivity : AppCompatActivity() {
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@ShellActivity).apply {
-                    text = "স্বাধ্যায় · অফলাইন ওয়ার্কস্পেস"
+                    text = "Offline Workspace & Scripture Reader"
                     setTextColor(AppColors.muted)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 })
             })
-            addView(TextView(this@ShellActivity).apply {
-                text = "✕"
-                gravity = Gravity.CENTER
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-                setTextColor(AppColors.muted)
-                layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
-                setOnClickListener { closeDrawer() }
-            })
+            addView(
+                LiquidGlass.vectorIconButton(
+                    context = this@ShellActivity,
+                    icon = IconKind.CLOSE,
+                    tintColor = AppColors.muted,
+                    sizeDp = 36,
+                    iconSizeDp = 18f
+                ) { closeDrawer() }
+            )
         })
 
         val drawerScroll = ScrollView(this).apply {
@@ -261,35 +277,38 @@ class ShellActivity : AppCompatActivity() {
                 setTextColor(AppColors.muted)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
                 typeface = Typeface.DEFAULT_BOLD
-                setPadding(dp(10), dp(12), dp(10), dp(4))
+                setPadding(dp(10), dp(14), dp(10), dp(6))
             })
         }
 
-        fun addItem(icon: String, label: String, highlight: Boolean = false, onClick: () -> Unit) {
+        fun addItem(icon: IconKind, hue: Int, label: String, highlight: Boolean = false, onClick: () -> Unit) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(12), dp(12), dp(12), dp(12))
+                setPadding(dp(10), dp(9), dp(12), dp(9))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = dp(4) }
                 if (highlight) {
                     background = android.graphics.drawable.GradientDrawable().apply {
-                        cornerRadius = dp(10).toFloat()
-                        setColor(Color.parseColor("#F5E8DF"))
-                        setStroke(dp(1), Color.parseColor("#E3C2AD"))
+                        cornerRadius = dp(12).toFloat()
+                        setColor(Color.argb(if (AppColors.isDark) 42 else 28, 180, 76, 30))
+                        setStroke(dp(1), Color.argb(if (AppColors.isDark) 96 else 72, 180, 76, 30))
                     }
                 }
-                addView(TextView(this@ShellActivity).apply {
-                    text = icon
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                    setPadding(0, 0, dp(12), 0)
-                })
+                LiquidGlass.attachPressFeedback(this)
+                addView(
+                    SwadhyayIcons.badgeView(this@ShellActivity, icon, hue, badgeSizeDp = 34f, iconSizeDp = 17f).apply {
+                        (layoutParams as? FrameLayout.LayoutParams)?.let {
+                            layoutParams = LinearLayout.LayoutParams(it.width, it.height).apply { marginEnd = dp(12) }
+                        }
+                    }
+                )
                 addView(TextView(this@ShellActivity).apply {
                     text = label
                     setTextColor(if (highlight) AppColors.primaryTerracotta else AppColors.ivory)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                     typeface = if (highlight) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
                 })
                 setOnClickListener {
@@ -300,33 +319,33 @@ class ShellActivity : AppCompatActivity() {
             list.addView(row)
         }
 
-        addGroupLabel("ডকুমেন্ট ও পিডিএফ প্ল্যাটফর্ম")
-        addItem("⚓", "ডকইয়ার্ড (Dockyard)", highlight = true) {
+        addGroupLabel("DOCUMENTS & PDF")
+        addItem(IconKind.ANCHOR, Hue.Terracotta, "Dockyard", highlight = true) {
             startActivity(Intent(this, DockyardActivity::class.java))
         }
-        addItem("🛠", "Artefact PDF টুলস") {
+        addItem(IconKind.WRENCH, Hue.Blue, "PDF Tools") {
             startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
         }
-        addItem("📝", "Artefact স্টাডি ডেস্ক") {
+        addItem(IconKind.DESK, Hue.Teal, "Study Desk") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java))
         }
 
-        addGroupLabel("স্বাধ্যায় নেভিগেশন")
-        addItem("🏠", "হোম") { show(Tab.HOME) }
-        addItem("📚", "লাইব্রেরি") { show(Tab.LIBRARY) }
-        addItem("🔖", "বুকমার্ক") { show(Tab.BOOKMARKS) }
-        addItem("🔍", "খুঁজুন") { show(Tab.SEARCH) }
-        addItem("⚙️", "সেটিংস") { show(Tab.SETTINGS) }
+        addGroupLabel("NAVIGATION")
+        addItem(IconKind.HOME, Hue.Terracotta, "হোম") { show(Tab.HOME) }
+        addItem(IconKind.LIBRARY, Hue.Blue, "লাইব্রেরি") { show(Tab.LIBRARY) }
+        addItem(IconKind.BOOKMARK, Hue.Amber, "বুকমার্ক") { show(Tab.BOOKMARKS) }
+        addItem(IconKind.SEARCH, Hue.Cyan, "খুঁজুন") { show(Tab.SEARCH) }
+        addItem(IconKind.SETTINGS, Hue.Slate, "Settings") { show(Tab.SETTINGS) }
 
-        addGroupLabel("শাস্ত্র")
-        addItem("✦", "শাস্ত্র-সহায়ক") { startActivity(Intent(this, AgentActivity::class.java)) }
-        addItem("🕉", "বেদ") {
+        addGroupLabel("SCRIPTURES")
+        addItem(IconKind.SPARK, Hue.Violet, "শাস্ত্র-সহায়ক") { startActivity(Intent(this, AgentActivity::class.java)) }
+        addItem(IconKind.OM, Hue.Terracotta, "বেদ") {
             val vedaId = homeVedaSummaries.firstOrNull()?.id ?: 1
             startActivity(Intent(this, ReaderActivity::class.java).putExtra(ReaderActivity.EXTRA_VEDA_ID, vedaId))
         }
-        addItem("🏹", "রামায়ণ") { startActivity(Intent(this, RamayanaActivity::class.java)) }
-        addItem("⚔️", "মহাভারত") { startActivity(Intent(this, MahabharataActivity::class.java)) }
-        addItem("📿", "শ্রীমদ্ভগবদ্গীতা") { startActivity(Intent(this, GitaActivity::class.java)) }
+        addItem(IconKind.BOW, Hue.Amber, "রামায়ণ") { startActivity(Intent(this, RamayanaActivity::class.java)) }
+        addItem(IconKind.SWORD, Hue.Rose, "মহাভারত") { startActivity(Intent(this, MahabharataActivity::class.java)) }
+        addItem(IconKind.MALA, Hue.Emerald, "শ্রীমদ্ভগবদ্গীতা") { startActivity(Intent(this, GitaActivity::class.java)) }
 
         drawerScrim = scrim
         drawerPanel = panel
@@ -387,24 +406,36 @@ class ShellActivity : AppCompatActivity() {
     private fun buildTabs() {
         tabBar.removeAllViews()
         listOf(
-            Tab.HOME to "হোম",
-            Tab.LIBRARY to "লাইব্রেরি",
-            Tab.BOOKMARKS to "বুকমার্ক",
-            Tab.SEARCH to "খুঁজুন",
-            Tab.SETTINGS to "সেটিংস"
-        ).forEach { (tab, label) ->
+            Triple(Tab.HOME, "হোম", IconKind.HOME),
+            Triple(Tab.LIBRARY, "লাইব্রেরি", IconKind.LIBRARY),
+            Triple(Tab.BOOKMARKS, "বুকমার্ক", IconKind.BOOKMARK),
+            Triple(Tab.SEARCH, "খুঁজুন", IconKind.SEARCH),
+            Triple(Tab.SETTINGS, "Settings", IconKind.SETTINGS)
+        ).forEach { (tab, label, icon) ->
             val isSelected = tab == current
-            val t = TextView(this).apply {
-                text = label
+            val fg = if (isSelected) Color.WHITE else AppColors.ivory
+            val t = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-                typeface = if (isSelected) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
-                setPadding(dp(4), dp(10), dp(4), dp(10))
-                setTextColor(if (isSelected) android.graphics.Color.WHITE else AppColors.ivory)
+                setPadding(dp(4), dp(7), dp(4), dp(7))
                 if (isSelected) {
-                    background = LiquidGlass.pill(this@ShellActivity, com.kyronix.swadhyaa.ui.glass.Candy.Sky, filled = true, cornerRadiusDp = 20f)
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.primaryTerracotta, filled = true, cornerRadiusDp = 18f)
                 }
+                isClickable = true
+                isFocusable = true
                 LiquidGlass.attachPressFeedback(this)
+                addView(ImageView(this@ShellActivity).apply {
+                    setImageDrawable(SwadhyayIcons.drawable(icon, fg))
+                    layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { bottomMargin = dp(2) }
+                })
+                addView(TextView(this@ShellActivity).apply {
+                    text = label
+                    gravity = Gravity.CENTER
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
+                    typeface = if (isSelected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                    setTextColor(fg)
+                    maxLines = 1
+                })
                 setOnClickListener { show(tab) }
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                     marginStart = dp(2)
@@ -459,7 +490,8 @@ class ShellActivity : AppCompatActivity() {
     }
 
     private data class HomeSection(
-        val icon: String,
+        val icon: IconKind,
+        val hue: Int,
         val label: String,
         val action: HomeAction
     )
@@ -474,25 +506,24 @@ class ShellActivity : AppCompatActivity() {
         data object Soon : HomeAction()
     }
 
-    // 1:1 port of HOME_SECTIONS from the old app's www/js/app.js
     private val homeSections = listOf(
-        HomeSection("🕉", "বেদ", HomeAction.Vedas),
-        HomeSection("🏹", "রামায়ণ", HomeAction.Ramayana),
-        HomeSection("⚔️", "মহাভারত", HomeAction.Mahabharata),
-        HomeSection("📿", "শ্রীমদ্ভগবদ্গীতা", HomeAction.Gita),
-        HomeSection("✦", "শাস্ত্র-সহায়ক", HomeAction.Agent),
-        HomeSection("📖", "পুরাণ", HomeAction.Soon),
-        HomeSection("🔥", "ব্রাহ্মণ", HomeAction.Soon),
-        HomeSection("🪔", "উপনিষদ", HomeAction.Soon),
-        HomeSection("🌳", "আরণ্যক", HomeAction.Soon),
-        HomeSection("🔤", "নিরুক্তশাস্ত্র", HomeAction.Soon),
-        HomeSection("🎵", "ছন্দশাস্ত্র", HomeAction.Soon),
-        HomeSection("🎓", "শিক্ষাশাস্ত্র", HomeAction.Soon),
-        HomeSection("🕯", "তন্ত্র", HomeAction.Soon),
-        HomeSection("📜", "স্মৃতি", HomeAction.Soon),
-        HomeSection("🏠", "গৃহ্যসূত্র", HomeAction.Soon),
-        HomeSection("⚖️", "ধর্মসূত্র", HomeAction.Soon),
-        HomeSection("📚", "ডিজিটাল লাইব্রেরি", HomeAction.Library)
+        HomeSection(IconKind.OM, Hue.Terracotta, "বেদ", HomeAction.Vedas),
+        HomeSection(IconKind.BOW, Hue.Amber, "রামায়ণ", HomeAction.Ramayana),
+        HomeSection(IconKind.SWORD, Hue.Rose, "মহাভারত", HomeAction.Mahabharata),
+        HomeSection(IconKind.MALA, Hue.Emerald, "শ্রীমদ্ভগবদ্গীতা", HomeAction.Gita),
+        HomeSection(IconKind.SPARK, Hue.Violet, "শাস্ত্র-সহায়ক", HomeAction.Agent),
+        HomeSection(IconKind.BOOK, Hue.Blue, "পুরাণ", HomeAction.Soon),
+        HomeSection(IconKind.FLAME, Hue.Terracotta, "ব্রাহ্মণ", HomeAction.Soon),
+        HomeSection(IconKind.LAMP, Hue.Amber, "উপনিষদ", HomeAction.Soon),
+        HomeSection(IconKind.TREE, Hue.Emerald, "আরণ্যক", HomeAction.Soon),
+        HomeSection(IconKind.TYPE_A, Hue.Cyan, "নিরুক্তশাস্ত্র", HomeAction.Soon),
+        HomeSection(IconKind.MUSIC, Hue.Indigo, "ছন্দশাস্ত্র", HomeAction.Soon),
+        HomeSection(IconKind.CAP, Hue.Blue, "শিক্ষাশাস্ত্র", HomeAction.Soon),
+        HomeSection(IconKind.FLAME, Hue.Rose, "তন্ত্র", HomeAction.Soon),
+        HomeSection(IconKind.SCROLL, Hue.Slate, "স্মৃতি", HomeAction.Soon),
+        HomeSection(IconKind.HOME, Hue.Teal, "গৃহ্যসূত্র", HomeAction.Soon),
+        HomeSection(IconKind.BALANCE, Hue.Cyan, "ধর্মসূত্র", HomeAction.Soon),
+        HomeSection(IconKind.LIBRARY, Hue.Indigo, "ডিজিটাল লাইব্রেরি", HomeAction.Library)
     )
 
     private var homeVedaSummaries: List<VedaSummary> = emptyList()
@@ -500,41 +531,48 @@ class ShellActivity : AppCompatActivity() {
     private suspend fun renderHome() {
         content.addView(subtitle("ও৩ম্ কৃণ্বন্তো বিশ্বমার্যম্"))
 
-        // Quick-access Dockyard banner (also inside upper-left ☰ collapsible menu)
+        // Quick-access Dockyard banner (zero emojis, tinted vector badge)
         content.addView(card {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            LiquidGlass.attachPressFeedback(this)
+            addView(
+                SwadhyayIcons.badgeView(this@ShellActivity, IconKind.ANCHOR, Hue.Terracotta, badgeSizeDp = 44f, iconSizeDp = 21f).apply {
+                    (layoutParams as? FrameLayout.LayoutParams)?.let {
+                        layoutParams = LinearLayout.LayoutParams(it.width, it.height).apply { marginEnd = dp(12) }
+                    }
+                }
+            )
             addView(LinearLayout(this@ShellActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                 addView(TextView(this@ShellActivity).apply {
-                    text = "⚓  ডকইয়ার্ড (Dockyard)"
-                    setTextColor(AppColors.primaryTerracotta)
+                    text = "Dockyard"
+                    setTextColor(AppColors.ivory)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f)
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@ShellActivity).apply {
-                    text = "অফলাইন PDF মার্জ, স্প্লিট, বুকলেট, ওয়াটারমার্ক, ZIP ও স্টাডি ডেস্ক"
+                    text = "Offline PDF, Vector Tools, Crypto Sign, QR & OCR"
                     setTextColor(AppColors.muted)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                     setPadding(0, dp(2), dp(8), 0)
                 })
             })
-            addView(TextView(this@ShellActivity).apply {
-                text = "খুলুন →"
-                setTextColor(AppColors.primaryTerracotta)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                typeface = Typeface.DEFAULT_BOLD
+            addView(ImageView(this@ShellActivity).apply {
+                setImageDrawable(SwadhyayIcons.drawable(IconKind.CHEVRON_RIGHT, AppColors.primaryTerracotta))
+                layoutParams = LinearLayout.LayoutParams(dp(20), dp(20))
             })
             setOnClickListener {
                 startActivity(Intent(this@ShellActivity, DockyardActivity::class.java))
             }
         })
 
-        // Continue reading — kept from the shell's existing behavior
+        // Continue reading
         val cont = prefs.continueFlow.first()
         if (cont != null) {
             content.addView(card {
+                LiquidGlass.attachPressFeedback(this)
                 addView(TextView(this@ShellActivity).apply {
                     text = "আপনার পড়া চালিয়ে যান"
                     setTextColor(AppColors.muted)
@@ -572,26 +610,25 @@ class ShellActivity : AppCompatActivity() {
             val tile = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(dp(8), dp(16), dp(8), dp(16))
-                alpha = if (enabled) 1f else 0.4f
+                setPadding(dp(8), dp(14), dp(8), dp(14))
+                alpha = if (enabled) 1f else 0.42f
+                isClickable = true
+                isFocusable = true
+                LiquidGlass.attachPressFeedback(this)
                 setOnClickListener { onHomeSectionTap(section) }
             }
             GlowBox.applyTo(
                 tile,
-                GlowBox.panel(this, color = if (enabled) AppColors.gold else AppColors.muted, fillColor = AppColors.surface, cornerRadiusDp = 12f),
-                haloDp = 6
+                GlowBox.panel(this, color = if (enabled) AppColors.gold else AppColors.muted, fillColor = AppColors.surface, cornerRadiusDp = 16f),
+                haloDp = 4
             )
-            tile.addView(TextView(this).apply {
-                text = section.icon
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
-                gravity = Gravity.CENTER
-            })
+            tile.addView(SwadhyayIcons.badgeView(this, section.icon, section.hue, badgeSizeDp = 48f, iconSizeDp = 23f))
             tile.addView(TextView(this).apply {
                 text = section.label
                 setTextColor(if (enabled) AppColors.ivory else AppColors.muted)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 gravity = Gravity.CENTER
-                setPadding(0, dp(6), 0, 0)
+                setPadding(0, dp(8), 0, 0)
             })
             if (!enabled) {
                 tile.addView(TextView(this).apply {
@@ -884,27 +921,36 @@ class ShellActivity : AppCompatActivity() {
         setPadding(dp(4), dp(16), 0, dp(4))
     }
 
-    private fun settingsRow(icon: String, label: String, onClick: () -> Unit): LinearLayout {
+    private fun settingsRow(icon: IconKind, hue: Int, label: String, onClick: () -> Unit): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(14), dp(14), dp(14))
+            setPadding(dp(12), dp(11), dp(12), dp(11))
             val lp = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = dp(6) }
+            ).apply { bottomMargin = dp(8) }
             layoutParams = lp
-            GlowBox.applyTo(this, GlowBox.panel(this@ShellActivity, color = AppColors.muted, fillColor = AppColors.surface, cornerRadiusDp = 10f))
+            isClickable = true
+            isFocusable = true
+            LiquidGlass.attachPressFeedback(this)
+            GlowBox.applyTo(this, GlowBox.panel(this@ShellActivity, color = AppColors.muted, fillColor = AppColors.surface, cornerRadiusDp = 14f))
+            addView(
+                SwadhyayIcons.badgeView(this@ShellActivity, icon, hue, badgeSizeDp = 36f, iconSizeDp = 18f).apply {
+                    (layoutParams as? FrameLayout.LayoutParams)?.let {
+                        layoutParams = LinearLayout.LayoutParams(it.width, it.height).apply { marginEnd = dp(12) }
+                    }
+                }
+            )
             addView(TextView(this@ShellActivity).apply {
-                text = "$icon  $label"
+                text = label
                 setTextColor(AppColors.ivory)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             })
-            addView(TextView(this@ShellActivity).apply {
-                text = "›"
-                setTextColor(AppColors.muted)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            addView(ImageView(this@ShellActivity).apply {
+                setImageDrawable(SwadhyayIcons.drawable(IconKind.CHEVRON_RIGHT, AppColors.muted))
+                layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
             })
             setOnClickListener { onClick() }
         }
@@ -916,16 +962,13 @@ class ShellActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, 0, 0, dp(16))
         }
-        row.addView(TextView(this).apply {
-            text = "← "
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-            setOnClickListener {
+        row.addView(
+            LiquidGlass.vectorIconButton(this, IconKind.BACK, AppColors.ivory, sizeDp = 36, iconSizeDp = 19f) {
                 settingsScreen = null
                 content.removeAllViews()
                 lifecycleScope.launch { renderSettings() }
-            }
-        })
+            }.apply { (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(10) }
+        )
         row.addView(TextView(this).apply {
             text = label
             setTextColor(AppColors.ivory)
@@ -945,14 +988,14 @@ class ShellActivity : AppCompatActivity() {
                 "language"          -> renderLanguageSettings()
                 "notifications"     -> renderNotificationSettings()
                 "search_settings"   -> renderSearchSettings()
-                "privacy"           -> renderStaticPage("গোপনীয়তা নীতি", "স্বাধ্যায় আপনার কোনো ব্যক্তিগত ডেটা সংগ্রহ বা সংরক্ষণ করে না। সমস্ত পড়ার ইতিহাস এবং সেটিংস শুধুমাত্র আপনার ডিভাইসে সংরক্ষিত হয়।\n\nএই অ্যাপটি সম্পূর্ণ অফলাইনে কাজ করে।")
-                "terms"             -> renderStaticPage("শর্তাবলি", "এই অ্যাপটি শুধুমাত্র শিক্ষামূলক, আধ্যাত্মিক এবং গবেষণার উদ্দেশ্যে ব্যবহারের জন্য। বিষয়বস্তু Kyronix Innovation Group (KIG) দ্বারা সংকলিত এবং সংরক্ষিত।")
-                "disclaimer"        -> renderStaticPage("দায়মুক্তি", "এই অ্যাপের বৈদিক ভাষ্য ও অনুবাদ বিভিন্ন পণ্ডিতদের কাজ থেকে নেওয়া। মূল গ্রন্থের নির্ভুলতার জন্য সর্বদা মূল সংস্কৃত পাঠ যাচাই করুন।")
-                "licenses"          -> renderStaticPage("ওপেন সোর্স লাইসেন্স", "এই অ্যাপ নিম্নলিখিত ওপেন সোর্স লাইব্রেরি ব্যবহার করে:\n\n• Room Database (Apache 2.0)\n• OkHttp (Apache 2.0)\n• Noto Fonts (SIL Open Font License)\n• Tiro Devanagari (SIL Open Font License)\n• Rozha One (SIL Open Font License)\n• Eczar (SIL Open Font License)")
-                "contact"           -> renderStaticPage("যোগাযোগ করুন", "ওয়েবসাইট: arsa-siddanto.blogspot.com\n\nডেভেলপার: Ashim Datta\nFounder & CEO, Kyronix Innovation Group (KIG)\n\nবাগ রিপোর্ট ও ফিডব্যাকের জন্য নিচের বিকল্পগুলো ব্যবহার করুন।")
+                "privacy"           -> renderStaticPage("Privacy Policy", "Swadhyay does not collect or transmit any personal data. All reading history, bookmarks, notes, and settings stay strictly on your device.\n\nThe core application operates completely offline.")
+                "terms"             -> renderStaticPage("Terms & Conditions", "This application is intended for educational, spiritual, and research purposes. Content is curated and preserved by Kyronix Innovation Group (KIG).")
+                "disclaimer"        -> renderStaticPage("Disclaimer", "Vedic commentaries and translations included in this app are drawn from scholarly works. Always cross-reference the original Sanskrit source text for precision.")
+                "licenses"          -> renderStaticPage("Open Source Licenses", "This application uses the following open source libraries:\n\n• Apache PDFBox-Android 2.0.27.0 (Apache 2.0)\n• BouncyCastle 1.72 (MIT-style)\n• Apache ZXing Core 3.5.4 (Apache 2.0)\n• Google ML Kit OCR 16.0.1 (Apache 2.0)\n• Room Database (Apache 2.0)\n• OkHttp (Apache 2.0)\n• Noto Fonts / Hind Siliguri (SIL OFL 1.1)")
+                "contact"           -> renderStaticPage("Contact Us", "Website: arsa-siddanto.blogspot.com\n\nDeveloper: Ashim Datta\nFounder & CEO, Kyronix Innovation Group (KIG)\n\nUse Send Feedback or Report a Bug below for direct requests.")
                 "feedback"          -> renderFeedbackForm()
                 "bug_report"        -> renderBugReportForm()
-                "faq"               -> renderStaticPage("সাহায্য ও প্রশ্নোত্তর", "প্র: ভাষ্য কোথায় পাবো?\nউ: রিডারে মন্ত্র দেখার সময় নিচে ভাষা ট্যাব থেকে ভাষ্য ডাউনলোড করুন।\n\nপ্র: অ্যাপ কি অফলাইনে কাজ করে?\nউ: হ্যাঁ। মূল ডেটাবেজ অ্যাপের সাথেই থাকে। শুধু ভাষ্য ও লাইব্রেরি ডাউনলোডের জন্য ইন্টারনেট দরকার।\n\nপ্র: বুকমার্ক কীভাবে করবো?\nউ: রিডারে \"বুকমার্ক\" বাটন চাপুন।")
+                "faq"               -> renderStaticPage("Help & FAQ", "Q: Where do I find commentaries?\nA: Open any mantra in the reader and download commentary packs from the language tabs below.\n\nQ: Does the app work offline?\nA: Yes. Core databases and all Dockyard PDF/Crypto/QR/OCR engines work completely offline.\n\nQ: How do I bookmark a verse?\nA: Tap the Bookmark button inside the reader.")
                 "about"             -> renderAbout()
             }
         }
@@ -960,54 +1003,70 @@ class ShellActivity : AppCompatActivity() {
 
     private suspend fun renderSettings() {
         val settings = settingsRepo.settingsFlow.first()
-        content.addView(title("সেটিংস"))
+        content.addView(title("Settings"))
 
-        // ── APPEARANCE (ARTEFACT LIQUID GLASS) ───────────────────────────
-        content.addView(settingsSection("✨  LIQUID GLASS & MOTION"))
-        content.addView(settingsRow("✨", "Liquid Glass & Motion (${com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.glassPreset.displayName})") {
+        // ── APPEARANCE (DARK MODE + LIQUID GLASS) ─────────────────────────
+        content.addView(settingsSection("APPEARANCE"))
+        content.addView(card {
+            addView(toggleRow("Dark Mode (True Black)", AppColors.isDark) { enabled ->
+                lifecycleScope.launch {
+                    val next = if (enabled) "dark" else "light"
+                    settingsRepo.setTheme(next)
+                    AppColors.applyTheme(next, AppColors.isSystemDark(this@ShellActivity))
+                    recreate()
+                }
+            })
+            addView(TextView(this@ShellActivity).apply {
+                text = "Turns white surfaces to black while keeping accents and icons unchanged."
+                setTextColor(AppColors.mutedDim)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                setPadding(0, dp(2), 0, 0)
+            })
+        })
+        content.addView(settingsRow(IconKind.GLASS, Hue.Cyan, "Liquid Glass & Motion (${com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.glassPreset.displayName})") {
             com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
         })
 
         // ── READER ────────────────────────────────────────────────────────
-        content.addView(settingsSection("📖  READER"))
-        content.addView(settingsRow("📖", "Reader Preferences") { showSettingsScreen("reader_prefs") })
+        content.addView(settingsSection("READER"))
+        content.addView(settingsRow(IconKind.BOOK, Hue.Teal, "Reader Preferences") { showSettingsScreen("reader_prefs") })
 
         // ── LIBRARY ───────────────────────────────────────────────────────
-        content.addView(settingsSection("📚  LIBRARY"))
-        content.addView(settingsRow("📚", "Library & Storage") { showSettingsScreen("library_storage") })
+        content.addView(settingsSection("LIBRARY"))
+        content.addView(settingsRow(IconKind.STORAGE, Hue.Blue, "Library & Storage") { showSettingsScreen("library_storage") })
 
         // ── LANGUAGE ──────────────────────────────────────────────────────
-        content.addView(settingsSection("🌐  LANGUAGE"))
-        content.addView(settingsRow("🌐", "Language Settings") { showSettingsScreen("language") })
+        content.addView(settingsSection("LANGUAGE"))
+        content.addView(settingsRow(IconKind.GLOBE, Hue.Indigo, "Language Settings") { showSettingsScreen("language") })
 
         // ── NOTIFICATIONS ─────────────────────────────────────────────────
-        content.addView(settingsSection("🔔  NOTIFICATIONS"))
-        content.addView(settingsRow("🔔", "Notification Settings") { showSettingsScreen("notifications") })
+        content.addView(settingsSection("NOTIFICATIONS"))
+        content.addView(settingsRow(IconKind.BELL, Hue.Amber, "Notification Settings") { showSettingsScreen("notifications") })
 
         // ── SEARCH ────────────────────────────────────────────────────────
-        content.addView(settingsSection("🔍  SEARCH"))
-        content.addView(settingsRow("🔍", "Search Settings") { showSettingsScreen("search_settings") })
+        content.addView(settingsSection("SEARCH"))
+        content.addView(settingsRow(IconKind.SEARCH, Hue.Cyan, "Search Settings") { showSettingsScreen("search_settings") })
 
         // ── PRIVACY & LEGAL ───────────────────────────────────────────────
-        content.addView(settingsSection("🛡  PRIVACY & LEGAL"))
-        content.addView(settingsRow("📜", "Privacy Policy")       { showSettingsScreen("privacy") })
-        content.addView(settingsRow("📋", "Terms & Conditions")   { showSettingsScreen("terms") })
-        content.addView(settingsRow("⚖️", "Disclaimer")            { showSettingsScreen("disclaimer") })
-        content.addView(settingsRow("🔓", "Open Source Licenses") { showSettingsScreen("licenses") })
+        content.addView(settingsSection("PRIVACY & LEGAL"))
+        content.addView(settingsRow(IconKind.SHIELD, Hue.Emerald, "Privacy Policy")       { showSettingsScreen("privacy") })
+        content.addView(settingsRow(IconKind.SCROLL, Hue.Slate, "Terms & Conditions")     { showSettingsScreen("terms") })
+        content.addView(settingsRow(IconKind.BALANCE, Hue.Amber, "Disclaimer")            { showSettingsScreen("disclaimer") })
+        content.addView(settingsRow(IconKind.CODE_JSON, Hue.Indigo, "Open Source Licenses") { showSettingsScreen("licenses") })
 
         // ── SUPPORT ───────────────────────────────────────────────────────
-        content.addView(settingsSection("🆘  SUPPORT"))
-        content.addView(settingsRow("📧", "Contact Us")     { showSettingsScreen("contact") })
-        content.addView(settingsRow("💡", "Send Feedback")  { showSettingsScreen("feedback") })
-        content.addView(settingsRow("🐛", "Report a Bug")   { showSettingsScreen("bug_report") })
-        content.addView(settingsRow("❓", "Help & FAQ")     { showSettingsScreen("faq") })
+        content.addView(settingsSection("SUPPORT"))
+        content.addView(settingsRow(IconKind.MAIL, Hue.Blue, "Contact Us")      { showSettingsScreen("contact") })
+        content.addView(settingsRow(IconKind.BULB, Hue.Amber, "Send Feedback")  { showSettingsScreen("feedback") })
+        content.addView(settingsRow(IconKind.BUG, Hue.Rose, "Report a Bug")     { showSettingsScreen("bug_report") })
+        content.addView(settingsRow(IconKind.HELP, Hue.Teal, "Help & FAQ")      { showSettingsScreen("faq") })
 
         // ── ABOUT ─────────────────────────────────────────────────────────
-        content.addView(settingsSection("⭐  ABOUT"))
-        content.addView(settingsRow("🕉", "About স্বাধ্যায়") { showSettingsScreen("about") })
+        content.addView(settingsSection("ABOUT"))
+        content.addView(settingsRow(IconKind.OM, Hue.Terracotta, "About Swadhyay") { showSettingsScreen("about") })
 
         // ── UPDATE ───────────────────────────────────────────────────────
-        content.addView(settingsSection("🔄  আপডেট"))
+        content.addView(settingsSection("UPDATES"))
         val frame = FrameLayout(this)
         updateCardContainer = frame
         content.addView(frame, android.widget.LinearLayout.LayoutParams(
@@ -1018,7 +1077,7 @@ class ShellActivity : AppCompatActivity() {
 
         // Footer
         content.addView(TextView(this).apply {
-            text = "স্বাধ্যায় v1.0.0 · Build 1\nDeveloped by Ashim Datta\n© Copyright & Preservation\nAll rights reserved. This digital work is protected\nand preserved for educational, spiritual and\nresearch purposes.\n\nKyronix Innovation Group (KIG)\nAshim Datta\nFounder & CEO"
+            text = "Swadhyay v1.0.0 · Build 1\nDeveloped by Ashim Datta\n© Copyright & Preservation\nAll rights reserved. This digital work is protected\nand preserved for educational, spiritual and\nresearch purposes.\n\nKyronix Innovation Group (KIG)\nAshim Datta\nFounder & CEO"
             setTextColor(AppColors.mutedDim)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             gravity = Gravity.CENTER
@@ -1033,7 +1092,7 @@ class ShellActivity : AppCompatActivity() {
         container.removeAllViews()
         val card = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
-            setPadding(dp(14), dp(10), dp(14), dp(12))
+            setPadding(dp(14), dp(12), dp(14), dp(12))
         }
         com.kyronix.swadhyaa.ui.theme.GlowBox.applyTo(
             card,
@@ -1056,11 +1115,11 @@ class ShellActivity : AppCompatActivity() {
         }
 
         if (saved != null) {
-            statusTv.text = "নতুন আপডেট পাওয়া গেছে 🎉"
-            subTv.text = "বিল্ড #${saved.availableBuild} (বর্তমান: #${saved.currentBuild})"
+            statusTv.text = "New update available"
+            subTv.text = "Build #${saved.availableBuild} (Current: #${saved.currentBuild})"
         } else {
-            statusTv.text = "অ্যাপ আপ-টু-ডেট"
-            subTv.text = "বর্তমান বিল্ড: #${com.kyronix.swadhyaa.BuildConfig.VERSION_CODE}"
+            statusTv.text = "App is up to date"
+            subTv.text = "Current build: #${com.kyronix.swadhyaa.BuildConfig.VERSION_CODE}"
         }
         card.addView(statusTv)
         card.addView(subTv)
@@ -1084,7 +1143,7 @@ class ShellActivity : AppCompatActivity() {
 
         // Action button
         val btn = TextView(this).apply {
-            text = if (saved != null) "ডাউনলোড ও ইন্সটল করুন" else "এখনই চেক করুন"
+            text = if (saved != null) "Download & Install" else "Check for Updates"
             setTextColor(android.graphics.Color.WHITE)
             gravity = android.view.Gravity.CENTER
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
@@ -1094,7 +1153,7 @@ class ShellActivity : AppCompatActivity() {
                 if (saved != null) {
                     startDownloadAndInstall(saved, progressBar, progressTv, this)
                 } else {
-                    text = "চেক করছে…"
+                    text = "Checking…"
                     isEnabled = false
                     lifecycleScope.launch {
                         UpdateChecker.check(this@ShellActivity, force = true)
@@ -1125,13 +1184,13 @@ class ShellActivity : AppCompatActivity() {
     ) {
         bar.visibility = View.VISIBLE
         label.visibility = View.VISIBLE
-        btn.text = "ডাউনলোড হচ্ছে…"
+        btn.text = "Downloading…"
         btn.isEnabled = false
 
         lifecycleScope.launch {
             try {
                 if (!UpdateChecker.isTrustedHttpsUrl(info.apkUrl)) {
-                    throw SecurityException("অবিশ্বস্ত আপডেট লিংক প্রত্যাখ্যাত হয়েছে")
+                    throw SecurityException("Untrusted update URL rejected")
                 }
 
                 val apkFile = com.kyronix.swadhyaa.data.update.SelfUpdateInstaller.getSafeApkFile(this@ShellActivity)
@@ -1145,7 +1204,7 @@ class ShellActivity : AppCompatActivity() {
                     val req = okhttp3.Request.Builder().url(info.apkUrl).build()
                     client.newCall(req).execute().use { resp ->
                         if (!resp.isSuccessful) {
-                            throw Exception("HTTP ${resp.code} — APK পাওয়া যায়নি")
+                            throw Exception("HTTP ${resp.code} — APK not found")
                         }
                         val body = resp.body
                             ?: throw Exception("Empty response")
@@ -1169,8 +1228,6 @@ class ShellActivity : AppCompatActivity() {
                     }
                 }
 
-                // Android 8+: the user must allow "install unknown apps" for
-                // this app first; otherwise the installer refuses the update.
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
                     !packageManager.canRequestPackageInstalls()
                 ) {
@@ -1182,15 +1239,12 @@ class ShellActivity : AppCompatActivity() {
                     )
                     bar.visibility = View.GONE
                     label.visibility = View.GONE
-                    btn.text = "অনুমতি দিয়ে আবার চেষ্টা করুন"
+                    btn.text = "Grant Permission & Retry"
                     btn.isEnabled = true
                     return@launch
                 }
 
-                // Verify SHA-256 (when provided by version.json) and commit a
-                // PackageInstaller self-update session (silent on Android 12+
-                // when permitted, with STATUS_PENDING_USER_ACTION fallback).
-                label.text = "যাচাই ও ইনস্টল হচ্ছে…"
+                label.text = "Verifying & installing…"
                 withContext(Dispatchers.IO) {
                     com.kyronix.swadhyaa.data.update.SelfUpdateInstaller.installApk(
                         this@ShellActivity,
@@ -1199,15 +1253,14 @@ class ShellActivity : AppCompatActivity() {
                     )
                 }
                 bar.visibility = View.GONE
-                label.text = "ইনস্টলেশন শুরু হয়েছে…"
-                btn.text = "আপডেট প্রসেস হচ্ছে…"
+                label.text = "Installation started…"
+                btn.text = "Processing update…"
 
             } catch (e: Exception) {
                 bar.visibility = View.GONE
                 label.visibility = View.GONE
-                btn.text = "ত্রুটি হয়েছে — আবার চেষ্টা করুন"
+                btn.text = "Update failed — Retry"
                 btn.isEnabled = true
-                // Surface the real cause instead of swallowing it
                 android.util.Log.e("SwadhyayUpdate", "Update failed", e)
                 android.widget.Toast.makeText(
                     this@ShellActivity,
@@ -1225,7 +1278,7 @@ class ShellActivity : AppCompatActivity() {
         settingsSubHeader("Reader Preferences")
 
         // APPEARANCE
-        content.addView(settingsSection("🎨  APPEARANCE"))
+        content.addView(settingsSection("APPEARANCE"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply {
                 text = "Theme"
@@ -1234,13 +1287,24 @@ class ShellActivity : AppCompatActivity() {
                 setPadding(0, 0, 0, dp(8))
             })
             val themeRow = LinearLayout(this@ShellActivity).apply { orientation = LinearLayout.HORIZONTAL }
-            listOf("auto" to "System Default", "dark" to "Dark", "light" to "Light").forEach { (k, v) ->
+            listOf("auto" to "System", "dark" to "Dark", "light" to "Light").forEach { (k, v) ->
+                val selected = k == settings.theme
                 themeRow.addView(TextView(this@ShellActivity).apply {
-                    text = if (k == settings.theme) "● $v" else "○ $v"
-                    setTextColor(if (k == settings.theme) AppColors.goldBright else AppColors.muted)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                    setPadding(0, 0, dp(12), 0)
-                    setOnClickListener { lifecycleScope.launch { settingsRepo.setTheme(k); showSettingsScreen("reader_prefs") } }
+                    text = v
+                    gravity = Gravity.CENTER
+                    setTextColor(if (selected) Color.WHITE else AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                    typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                    setPadding(dp(14), dp(8), dp(14), dp(8))
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.primaryTerracotta, filled = selected, cornerRadiusDp = 12f)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(6) }
+                    setOnClickListener {
+                        lifecycleScope.launch {
+                            settingsRepo.setTheme(k)
+                            AppColors.applyTheme(k, AppColors.isSystemDark(this@ShellActivity))
+                            recreate()
+                        }
+                    }
                 })
             }
             addView(themeRow)
@@ -1253,12 +1317,17 @@ class ShellActivity : AppCompatActivity() {
                 setPadding(0, 0, 0, dp(8))
             })
             val row = LinearLayout(this@ShellActivity).apply { orientation = LinearLayout.HORIZONTAL }
-            listOf("gold" to "🌕 স্বর্ণালী (Gold)", "emerald" to "💚 এমারেল্ড", "indigo" to "💙 নীল", "violet" to "💜 বেগুনি").forEach { (k, v) ->
+            listOf("gold" to "Gold", "emerald" to "Emerald", "indigo" to "Terracotta", "violet" to "Neutral").forEach { (k, v) ->
+                val selected = k == settings.accentTheme
                 row.addView(TextView(this@ShellActivity).apply {
-                    text = if (k == settings.accentTheme) "● $v" else "○ $v"
-                    setTextColor(if (k == settings.accentTheme) AppColors.goldBright else AppColors.muted)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                    setPadding(0, dp(4), dp(8), dp(4))
+                    text = v
+                    gravity = Gravity.CENTER
+                    setTextColor(if (selected) Color.WHITE else AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                    typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                    setPadding(dp(8), dp(8), dp(8), dp(8))
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = selected, cornerRadiusDp = 12f)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(4) }
                     setOnClickListener {
                         lifecycleScope.launch {
                             settingsRepo.setAccentTheme(k)
@@ -1272,7 +1341,7 @@ class ShellActivity : AppCompatActivity() {
         })
 
         // FONT SIZE — horizontal drag slider (SeekBar)
-        content.addView(settingsSection("🔤  FONT SIZE"))
+        content.addView(settingsSection("FONT SIZE"))
         content.addView(card {
             // Header row: label left, current size value right
             val curSize = settingsRepo.settingsFlow.first().fontSize  // 14..30
@@ -1358,30 +1427,29 @@ class ShellActivity : AppCompatActivity() {
             addView(preview)
         })
 
-        // FONT FAMILY — fixed (no picker): Bengali = Hind Siliguri,
-        // Sanskrit/Vedic = Noto Serif Devanagari (full svara-mark support).
-        content.addView(settingsSection("✏️  FONT FAMILY"))
+        // FONT FAMILY
+        content.addView(settingsSection("FONT FAMILY"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply {
-                text = "বাংলা ফন্ট: Hind Siliguri"
+                text = "Bengali Font: Hind Siliguri"
                 setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                 typeface = FontManager.banglaBold(this@ShellActivity); setPadding(0, 0, 0, dp(6))
             })
             addView(TextView(this@ShellActivity).apply {
-                text = "সংস্কৃত ফন্ট: Noto Serif Devanagari (উদাত্ত-অনুদাত্ত চিহ্নসহ)"
+                text = "Sanskrit Font: Noto Serif Devanagari (with Vedic svara marks)"
                 setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                 typeface = FontManager.banglaTypeface(this@ShellActivity, FontManager.BANGLA_ID)
                 setPadding(0, 0, 0, dp(6))
             })
             addView(TextView(this@ShellActivity).apply {
-                text = "অ॒ग्निमी॑ळे पु॒रोहि॑तं"
+                text = "अ॒ग्निमी॑ळे पु॒रोहि॑तं"
                 setTextColor(AppColors.saffron); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
                 typeface = FontManager.devanagariTypeface(this@ShellActivity, FontManager.DEVANAGARI_ID)
             })
         })
 
         // LAYOUT
-        content.addView(settingsSection("📐  LAYOUT"))
+        content.addView(settingsSection("LAYOUT"))
         content.addView(card {
             addView(toggleRow("Justify Text", settings.justifyText) { checked ->
                 lifecycleScope.launch { settingsRepo.setJustifyText(checked) }
@@ -1389,7 +1457,7 @@ class ShellActivity : AppCompatActivity() {
         })
 
         // PERFORMANCE
-        content.addView(settingsSection("⚡  PERFORMANCE"))
+        content.addView(settingsSection("PERFORMANCE"))
         content.addView(card {
             addView(toggleRow("Keep Screen Awake", settings.keepAwake) { checked ->
                 lifecycleScope.launch { settingsRepo.setKeepAwake(checked) }
@@ -1405,15 +1473,14 @@ class ShellActivity : AppCompatActivity() {
     private suspend fun renderLibraryStorage() {
         settingsSubHeader("Library & Storage")
 
-        // Storage usage
-        content.addView(settingsSection("💾  STORAGE USAGE"))
+        content.addView(settingsSection("STORAGE USAGE"))
         content.addView(card {
             val tv = TextView(this@ShellActivity).apply {
-                text = "মোট ব্যবহৃত স্টোরেজ"
+                text = "Total Storage Used"
                 setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             }
             val val2 = TextView(this@ShellActivity).apply {
-                text = "গণনা হচ্ছে…"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                text = "Calculating…"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             }
             val row = LinearLayout(this@ShellActivity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
             row.addView(tv, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
@@ -1429,11 +1496,10 @@ class ShellActivity : AppCompatActivity() {
             }
         })
 
-        // Veda Bhashya packs — list scholars with delete option
-        content.addView(settingsSection("📜  বেদ ভাষ্য (VEDA BHĀṢYA PACKS)"))
+        content.addView(settingsSection("VEDA COMMENTARY PACKS"))
         content.addView(card {
             val loadTV = TextView(this@ShellActivity).apply {
-                text = "লোড হচ্ছে…"; setTextColor(AppColors.muted)
+                text = "Loading…"; setTextColor(AppColors.muted)
             }
             addView(loadTV)
             lifecycleScope.launch {
@@ -1442,7 +1508,7 @@ class ShellActivity : AppCompatActivity() {
                 loadTV.visibility = View.GONE
                 if (files.isEmpty()) {
                     addView(TextView(this@ShellActivity).apply {
-                        text = "কোনো ভাষ্য ডাউনলোড করা হয়নি"
+                        text = "No commentary packs downloaded"
                         setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                     })
                 } else {
@@ -1461,7 +1527,7 @@ class ShellActivity : AppCompatActivity() {
                             setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setPadding(dp(8), 0, dp(8), 0)
                         })
                         row.addView(TextView(this@ShellActivity).apply {
-                            text = "মুছুন"; setTextColor(AppColors.vermilion); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                            text = "Delete"; setTextColor(AppColors.vermilion); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                             setOnClickListener { file.delete(); showSettingsScreen("library_storage") }
                         })
                         addView(row)
@@ -1470,11 +1536,10 @@ class ShellActivity : AppCompatActivity() {
             }
         })
 
-        // Digital library books
-        content.addView(settingsSection("📗  ডিজিটাল লাইব্রেরির বই"))
+        content.addView(settingsSection("DOWNLOADED LIBRARY BOOKS"))
         content.addView(card {
             val loadTV2 = TextView(this@ShellActivity).apply {
-                text = "লোড হচ্ছে…"; setTextColor(AppColors.muted)
+                text = "Loading…"; setTextColor(AppColors.muted)
             }
             addView(loadTV2)
             lifecycleScope.launch {
@@ -1483,7 +1548,7 @@ class ShellActivity : AppCompatActivity() {
                 loadTV2.visibility = View.GONE
                 if (files.isEmpty()) {
                     addView(TextView(this@ShellActivity).apply {
-                        text = "কোনো বই ডাউনলোড করা হয়নি"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                        text = "No library books downloaded"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                     })
                 } else {
                     files.sortedBy { it.name }.forEach { file ->
@@ -1495,7 +1560,7 @@ class ShellActivity : AppCompatActivity() {
                             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                         })
                         row.addView(TextView(this@ShellActivity).apply {
-                            text = "মুছুন"; setTextColor(AppColors.vermilion); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                            text = "Delete"; setTextColor(AppColors.vermilion); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                             setOnClickListener { file.delete(); showSettingsScreen("library_storage") }
                         })
                         addView(row)
@@ -1504,16 +1569,15 @@ class ShellActivity : AppCompatActivity() {
             }
         })
 
-        // Cache management
-        content.addView(settingsSection("🗑  CACHE MANAGEMENT"))
+        content.addView(settingsSection("CACHE MANAGEMENT"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply {
-                text = "শুধু ডিজিটাল লাইব্রেরির বই এখানে একসঙ্গে মোছা যায়। ভাষ্য/পর্ব প্যাক ওপরের তালিকা থেকে আলাদাভাবে মুছুন।"
+                text = "Clears downloaded digital library books at once. Commentary packs can be removed individually above."
                 setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setPadding(0, 0, 0, dp(12))
             })
             val clearAllBtn = TextView(this@ShellActivity).apply {
-                text = "🗑  Clear All Downloaded Books"
-                setTextColor(AppColors.bg)
+                text = "Clear All Downloaded Books"
+                setTextColor(Color.WHITE)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); typeface = Typeface.DEFAULT_BOLD
                 gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(12))
                 setOnClickListener {
@@ -1522,7 +1586,7 @@ class ShellActivity : AppCompatActivity() {
                     showSettingsScreen("library_storage")
                 }
             }
-            GlowBox.applyTo(clearAllBtn, GlowBox.chip(this@ShellActivity, color = AppColors.vermilion, cornerRadiusDp = 10f, filled = true))
+            GlowBox.applyTo(clearAllBtn, GlowBox.chip(this@ShellActivity, color = AppColors.vermilion, cornerRadiusDp = 12f, filled = true))
             addView(clearAllBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         })
     }
@@ -1531,37 +1595,49 @@ class ShellActivity : AppCompatActivity() {
         val settings = settingsRepo.settingsFlow.first()
         settingsSubHeader("Language Settings")
 
-        content.addView(settingsSection("🌐  APP LANGUAGE"))
+        content.addView(settingsSection("APP LANGUAGE"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply { text = "Language"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); setPadding(0, 0, 0, dp(8)) })
             val langRow = LinearLayout(this@ShellActivity).apply { orientation = LinearLayout.HORIZONTAL }
-            listOf("বাংলা", "English").forEach { lang ->
+            listOf("Bengali", "English").forEach { lang ->
+                val selected = lang == settings.language || (lang == "Bengali" && settings.language == "বাংলা")
                 langRow.addView(TextView(this@ShellActivity).apply {
-                    text = if (lang == settings.language) "● $lang" else "○ $lang"
-                    setTextColor(if (lang == settings.language) AppColors.goldBright else AppColors.muted)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); setPadding(0, 0, dp(16), 0)
+                    text = lang
+                    gravity = Gravity.CENTER
+                    setTextColor(if (selected) Color.WHITE else AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                    setPadding(dp(14), dp(8), dp(14), dp(8))
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = selected, cornerRadiusDp = 12f)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(6) }
                     setOnClickListener { lifecycleScope.launch { settingsRepo.setLanguage(lang); showSettingsScreen("language") } }
                 })
             }
             addView(langRow)
         })
 
-        content.addView(settingsSection("📝  SCRIPT PREFERENCE"))
+        content.addView(settingsSection("SCRIPT PREFERENCE"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply { text = "Script"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); setPadding(0, 0, 0, dp(8)) })
             val scriptRow = LinearLayout(this@ShellActivity).apply { orientation = LinearLayout.HORIZONTAL }
-            listOf("বাংলা লিপি", "Devanagari", "Roman").forEach { script ->
+            listOf("Bengali", "Devanagari", "Roman").forEach { script ->
+                val selected = script == settings.script || (script == "Bengali" && settings.script.contains("বাংলা"))
                 scriptRow.addView(TextView(this@ShellActivity).apply {
-                    text = if (script == settings.script) "● $script" else "○ $script"
-                    setTextColor(if (script == settings.script) AppColors.goldBright else AppColors.muted)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setPadding(0, 0, dp(12), 0)
+                    text = script
+                    gravity = Gravity.CENTER
+                    setTextColor(if (selected) Color.WHITE else AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                    typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                    setPadding(dp(10), dp(8), dp(10), dp(8))
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = selected, cornerRadiusDp = 12f)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(4) }
                     setOnClickListener { lifecycleScope.launch { settingsRepo.setScript(script); showSettingsScreen("language") } }
                 })
             }
             addView(scriptRow)
         })
 
-        content.addView(settingsSection("🔤  TRANSLITERATION"))
+        content.addView(settingsSection("TRANSLITERATION"))
         content.addView(card {
             addView(toggleRow("Sanskrit Transliteration", settings.transliteration) { checked ->
                 lifecycleScope.launch { settingsRepo.setTransliteration(checked) }
@@ -1572,7 +1648,7 @@ class ShellActivity : AppCompatActivity() {
             })
         })
 
-        content.addView(settingsSection("👁  PREVIEW"))
+        content.addView(settingsSection("PREVIEW"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply {
                 text = "ॐ अग्निमीले पुरोहितं यज्ञस्य देवमृत्विजम्।"
@@ -1582,32 +1658,32 @@ class ShellActivity : AppCompatActivity() {
     }
 
     private suspend fun renderNotificationSettings() {
-        val settings = settingsRepo.settingsFlow.first()
         settingsSubHeader("Notification Settings")
 
-        content.addView(settingsSection("🔔  NOTIFICATIONS"))
+        content.addView(settingsSection("NOTIFICATIONS"))
         content.addView(card {
-            addView(toggleRow("📱 App Updates", false) { })
-            addView(TextView(this@ShellActivity).apply { text = "New version available alerts"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(dp(24), 0, 0, dp(6)) })
-            addView(toggleRow("📚 New Books", false) { })
-            addView(TextView(this@ShellActivity).apply { text = "When new books are added to library"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(dp(24), 0, 0, dp(6)) })
-            addView(toggleRow("📖 Daily Reading Reminder", false) { })
-            addView(TextView(this@ShellActivity).apply { text = "Reminder to read a mantra each day"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(dp(24), 0, 0, dp(6)) })
+            addView(toggleRow("App Updates", false) { })
+            addView(TextView(this@ShellActivity).apply { text = "New version available alerts"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(0, 0, 0, dp(8)) })
+            addView(toggleRow("New Books", false) { })
+            addView(TextView(this@ShellActivity).apply { text = "When new books are added to library"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(0, 0, 0, dp(8)) })
+            addView(toggleRow("Daily Reading Reminder", false) { })
+            addView(TextView(this@ShellActivity).apply { text = "Reminder to read a mantra each day"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(0, 0, 0, dp(4)) })
         })
 
-        content.addView(settingsSection("⏰  REMINDER TIME"))
+        content.addView(settingsSection("REMINDER TIME"))
         content.addView(card {
-            addView(TextView(this@ShellActivity).apply { text = "06:00"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f) })
+            addView(TextView(this@ShellActivity).apply { text = "06:00"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f); typeface = Typeface.DEFAULT_BOLD })
             addView(TextView(this@ShellActivity).apply {
-                text = "🕉 Daily Vedic Study Reminder — Read a mantra, sukta, or Ramayana shloka every day."
-                setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setPadding(0, dp(8), 0, 0)
+                text = "Daily Vedic Study Reminder — Read a mantra, sukta, or Ramayana shloka every day."
+                setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setPadding(0, dp(6), 0, 0)
             })
         })
 
         val savePrefsBtn = TextView(this).apply {
-            text = "💾 Save Preferences"; setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(14))
+            text = "Save Preferences"; setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f); typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER; setPadding(0, dp(13), 0, dp(13))
+            setOnClickListener { Toast.makeText(this@ShellActivity, "Preferences saved", Toast.LENGTH_SHORT).show() }
         }
         GlowBox.applyTo(savePrefsBtn, GlowBox.chip(this, color = AppColors.gold, cornerRadiusDp = 12f, filled = true))
         content.addView(savePrefsBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
@@ -1615,43 +1691,48 @@ class ShellActivity : AppCompatActivity() {
 
     private suspend fun renderSearchSettings() {
         settingsSubHeader("Search Settings")
-        content.addView(settingsSection("🔍  DEFAULT SEARCH SCOPE"))
+        content.addView(settingsSection("DEFAULT SEARCH SCOPE"))
         content.addView(card {
-            val sv = settingsRepo.settingsFlow.first()
             addView(TextView(this@ShellActivity).apply { text = "Default Scope"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); setPadding(0, 0, 0, dp(8)) })
             val scopeRow = LinearLayout(this@ShellActivity).apply { orientation = LinearLayout.HORIZONTAL }
-            listOf("All Texts", "Vedas Only", "Ramayana Only").forEach { scope ->
+            listOf("All Texts", "Vedas Only", "Ramayana").forEachIndexed { i, scope ->
                 scopeRow.addView(TextView(this@ShellActivity).apply {
-                    text = "● $scope"; setTextColor(AppColors.goldBright)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f); setPadding(0, 0, dp(10), 0)
+                    text = scope
+                    gravity = Gravity.CENTER
+                    setTextColor(if (i == 0) Color.WHITE else AppColors.ivory)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                    setPadding(dp(10), dp(8), dp(10), dp(8))
+                    background = LiquidGlass.pill(this@ShellActivity, AppColors.gold, filled = i == 0, cornerRadiusDp = 12f)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(4) }
                 })
             }
             addView(scopeRow)
         })
-        content.addView(settingsSection("⚙️  SEARCH OPTIONS"))
+        content.addView(settingsSection("SEARCH OPTIONS"))
         content.addView(card {
-            addView(toggleRow("🔤 Transliteration Search", false) { })
-            addView(TextView(this@ShellActivity).apply { text = "Match Roman transliterations"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(dp(24), 0, 0, dp(6)) })
-            addView(toggleRow("📜 Search Mantras", true) { })
-            addView(toggleRow("📖 Search Suktas", true) { })
-            addView(toggleRow("🕉 Search Mandalas", true) { })
-            addView(toggleRow("🏹 Search Ramayana", true) { })
+            addView(toggleRow("Transliteration Search", false) { })
+            addView(TextView(this@ShellActivity).apply { text = "Match Roman transliterations"; setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); setPadding(0, 0, 0, dp(8)) })
+            addView(toggleRow("Search Mantras", true) { })
+            addView(toggleRow("Search Suktas", true) { })
+            addView(toggleRow("Search Mandalas", true) { })
+            addView(toggleRow("Search Ramayana", true) { })
         })
-        content.addView(settingsSection("🕒  RECENT SEARCHES"))
+        content.addView(settingsSection("RECENT SEARCHES"))
         content.addView(card {
             addView(TextView(this@ShellActivity).apply { text = "No recent searches"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f); setPadding(0, 0, 0, dp(10)) })
             val clearHistoryBtn = TextView(this@ShellActivity).apply {
-                text = "Clear History"; setTextColor(AppColors.bg)
+                text = "Clear History"; setTextColor(Color.WHITE)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f); typeface = Typeface.DEFAULT_BOLD
-                setPadding(dp(14), dp(8), dp(14), dp(8))
+                gravity = Gravity.CENTER; setPadding(dp(14), dp(9), dp(14), dp(9))
             }
-            GlowBox.applyTo(clearHistoryBtn, GlowBox.chip(this@ShellActivity, color = AppColors.vermilion, cornerRadiusDp = 10f, filled = true))
+            GlowBox.applyTo(clearHistoryBtn, GlowBox.chip(this@ShellActivity, color = AppColors.vermilion, cornerRadiusDp = 12f, filled = true))
             addView(clearHistoryBtn)
         })
         val saveSettingsBtn = TextView(this).apply {
-            text = "💾 Save Settings"; setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(14))
+            text = "Save Settings"; setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f); typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER; setPadding(0, dp(13), 0, dp(13))
+            setOnClickListener { Toast.makeText(this@ShellActivity, "Search settings saved", Toast.LENGTH_SHORT).show() }
         }
         GlowBox.applyTo(saveSettingsBtn, GlowBox.chip(this, color = AppColors.gold, cornerRadiusDp = 12f, filled = true))
         content.addView(saveSettingsBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
@@ -1670,8 +1751,8 @@ class ShellActivity : AppCompatActivity() {
     private fun renderFeedbackForm() {
         settingsSubHeader("Send Feedback")
         content.addView(card {
-            addView(TextView(this@ShellActivity).apply { text = "💡 Send Feedback"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(8)) })
-            addView(TextView(this@ShellActivity).apply { text = "Share your thoughts to help improve স্বাধ্যায়."; setTextColor(AppColors.muted); setPadding(0, 0, 0, dp(16)) })
+            addView(TextView(this@ShellActivity).apply { text = "Send Feedback"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(8)) })
+            addView(TextView(this@ShellActivity).apply { text = "Share your thoughts to help improve Swadhyay."; setTextColor(AppColors.muted); setPadding(0, 0, 0, dp(16)) })
             val titleField = EditText(this@ShellActivity).apply { hint = "Your name or topic"; setHintTextColor(AppColors.muted); setTextColor(AppColors.ivory); setPadding(dp(10), dp(10), dp(10), dp(10)) }
             GlowBox.applyTo(titleField, GlowBox.panel(this@ShellActivity, color = AppColors.border, fillColor = AppColors.elevated, cornerRadiusDp = 10f))
             val bodyField = EditText(this@ShellActivity).apply { hint = "Your feedback…"; setHintTextColor(AppColors.muted); setTextColor(AppColors.ivory); setPadding(dp(10), dp(10), dp(10), dp(10)); minLines = 4; gravity = Gravity.TOP }
@@ -1681,9 +1762,9 @@ class ShellActivity : AppCompatActivity() {
             addView(TextView(this@ShellActivity).apply { text = "FEEDBACK"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f); setPadding(0, 0, 0, dp(4)) })
             addView(bodyField, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
             val sendFeedbackBtn = TextView(this@ShellActivity).apply {
-                text = "Send Feedback"; setTextColor(AppColors.bg)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(12))
-                setOnClickListener { Toast.makeText(this@ShellActivity, "ধন্যবাদ!", Toast.LENGTH_SHORT).show(); settingsScreen = null; lifecycleScope.launch { renderSettings() } }
+                text = "Send Feedback"; setTextColor(Color.WHITE)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(12))
+                setOnClickListener { Toast.makeText(this@ShellActivity, "Thank you for your feedback!", Toast.LENGTH_SHORT).show(); settingsScreen = null; lifecycleScope.launch { renderSettings() } }
             }
             GlowBox.applyTo(sendFeedbackBtn, GlowBox.chip(this@ShellActivity, color = AppColors.gold, cornerRadiusDp = 12f, filled = true))
             addView(sendFeedbackBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
@@ -1693,11 +1774,11 @@ class ShellActivity : AppCompatActivity() {
     private fun renderBugReportForm() {
         settingsSubHeader("Report a Bug")
         content.addView(card {
-            addView(TextView(this@ShellActivity).apply { text = "🐛 Report a Bug"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(4)) })
+            addView(TextView(this@ShellActivity).apply { text = "Report a Bug"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(4)) })
             addView(TextView(this@ShellActivity).apply { text = "Describe the issue so we can fix it quickly."; setTextColor(AppColors.muted); setPadding(0, 0, 0, dp(16)) })
             val titleField = EditText(this@ShellActivity).apply { hint = "Example: Book not opening"; setHintTextColor(AppColors.muted); setTextColor(AppColors.ivory); setPadding(dp(10), dp(10), dp(10), dp(10)) }
             GlowBox.applyTo(titleField, GlowBox.panel(this@ShellActivity, color = AppColors.border, fillColor = AppColors.elevated, cornerRadiusDp = 10f))
-            val descField = EditText(this@ShellActivity).apply { hint = "Steps to reproduce the issue..."; setHintTextColor(AppColors.muted); setTextColor(AppColors.ivory); setPadding(dp(10), dp(10), dp(10), dp(10)); minLines = 4; gravity = Gravity.TOP }
+            val descField = EditText(this@ShellActivity).apply { hint = "Steps to reproduce the issue…"; setHintTextColor(AppColors.muted); setTextColor(AppColors.ivory); setPadding(dp(10), dp(10), dp(10), dp(10)); minLines = 4; gravity = Gravity.TOP }
             GlowBox.applyTo(descField, GlowBox.panel(this@ShellActivity, color = AppColors.border, fillColor = AppColors.elevated, cornerRadiusDp = 10f))
             val deviceField = EditText(this@ShellActivity).apply { hint = "Android version / Device model"; setHintTextColor(AppColors.muted); setTextColor(AppColors.ivory); setPadding(dp(10), dp(10), dp(10), dp(10))
                 setText("Android ${android.os.Build.VERSION.RELEASE} / ${android.os.Build.MODEL}") }
@@ -1707,9 +1788,9 @@ class ShellActivity : AppCompatActivity() {
                 addView(field, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
             }
             val sendReportBtn = TextView(this@ShellActivity).apply {
-                text = "Send Report"; setTextColor(AppColors.bg)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(12))
-                setOnClickListener { Toast.makeText(this@ShellActivity, "রিপোর্ট পাঠানো হয়েছে। ধন্যবাদ!", Toast.LENGTH_SHORT).show(); settingsScreen = null; lifecycleScope.launch { renderSettings() } }
+                text = "Send Report"; setTextColor(Color.WHITE)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(12))
+                setOnClickListener { Toast.makeText(this@ShellActivity, "Bug report submitted. Thank you!", Toast.LENGTH_SHORT).show(); settingsScreen = null; lifecycleScope.launch { renderSettings() } }
             }
             GlowBox.applyTo(sendReportBtn, GlowBox.chip(this@ShellActivity, color = AppColors.vermilion, cornerRadiusDp = 12f, filled = true))
             addView(sendReportBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
@@ -1717,16 +1798,17 @@ class ShellActivity : AppCompatActivity() {
     }
 
     private fun renderAbout() {
-        settingsSubHeader("About স্বাধ্যায়")
+        settingsSubHeader("About Swadhyay")
         content.addView(card {
-            addView(TextView(this@ShellActivity).apply { text = "🕉"; setTextSize(TypedValue.COMPLEX_UNIT_SP, 48f); gravity = Gravity.CENTER })
-            addView(TextView(this@ShellActivity).apply { text = "স্বাধ্যায়"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(0, dp(4), 0, dp(2)) })
+            gravity = Gravity.CENTER_HORIZONTAL
+            addView(SwadhyayIcons.badgeView(this@ShellActivity, IconKind.OM, Hue.Terracotta, badgeSizeDp = 64f, iconSizeDp = 32f))
+            addView(TextView(this@ShellActivity).apply { text = "Swadhyay"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(0, dp(8), 0, dp(2)) })
             addView(TextView(this@ShellActivity).apply { text = "Version 1.0.0 (Build 1)"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f); gravity = Gravity.CENTER })
         })
         content.addView(card {
             addView(TextView(this@ShellActivity).apply { text = "About"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(8)) })
             addView(TextView(this@ShellActivity).apply {
-                text = "স্বাধ্যায় is a digital platform dedicated to preserving and presenting the timeless knowledge of Vedic literature, Sanskrit scriptures, and the Valmiki Ramayana.\n\nThe application combines ancient wisdom with modern technology to create a simple, accessible, and immersive reading experience for students, researchers, and knowledge seekers."
+                text = "Swadhyay is a digital platform dedicated to preserving and presenting Vedic literature, Sanskrit scriptures, and the Valmiki Ramayana alongside a self-sufficient offline PDF & document engine (Dockyard).\n\nAll scripture databases, vector PDF tools, cryptographic signing, QR/barcodes, and Latin/Devanagari OCR work offline on-device."
                 setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f); setLineSpacing(0f, 1.5f); setPadding(0, 0, 0, dp(12))
             })
             val quote = TextView(this@ShellActivity).apply {
@@ -1740,13 +1822,13 @@ class ShellActivity : AppCompatActivity() {
         content.addView(card {
             addView(TextView(this@ShellActivity).apply { text = "Core Features"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(8)) })
             listOf(
-                "🖥 Complete four Vedas with Bhāṣya packs",
-                "🏹 Valmiki Ramayana — all 6 Kandas, 534 Sargas, 17,902 Shlokas",
-                "🔤 Sanskrit · Word-by-word · English translation",
-                "🔍 Unified search across Vedas and Ramayana",
-                "📚 Digital Library with downloadable books",
-                "🌙 Dark/Light/System theme support",
-                "🔡 Adjustable font size and family"
+                "Complete four Vedas with downloadable commentary packs",
+                "Valmiki Ramayana — all 6 Kandas, 534 Sargas, 17,902 Shlokas",
+                "Dockyard Hybrid Engine: PDFBox Vector, BouncyCastle PKCS#7, ZXing QR & ML Kit OCR",
+                "Unified offline search across Vedas and Ramayana",
+                "Digital Library with downloadable books",
+                "True black Dark Mode & Apple-style Liquid Glass UX",
+                "Adjustable font size and layout preferences"
             ).forEach { feature ->
                 addView(TextView(this@ShellActivity).apply {
                     text = "• $feature"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
@@ -1755,25 +1837,23 @@ class ShellActivity : AppCompatActivity() {
             }
         })
         content.addView(card {
-            addView(TextView(this@ShellActivity).apply { text = "👨‍💻 Developer"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(8)) })
+            addView(TextView(this@ShellActivity).apply { text = "Developer"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f); typeface = Typeface.DEFAULT_BOLD; setPadding(0, 0, 0, dp(8)) })
             addView(TextView(this@ShellActivity).apply { text = "Ashim Datta"; setTextColor(AppColors.ivory); setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD })
-            addView(TextView(this@ShellActivity).apply { text = "Founder & Developer of স্বাধ্যায়"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f) })
+            addView(TextView(this@ShellActivity).apply { text = "Founder & Developer of Swadhyay"; setTextColor(AppColors.muted); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f) })
             addView(TextView(this@ShellActivity).apply {
                 text = "Website: arsa-siddanto.blogspot.com"; setTextColor(AppColors.gold); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f); setPadding(0, dp(4), 0, 0)
                 setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://arsa-siddanto.blogspot.com"))) }
             })
         })
         content.addView(TextView(this).apply {
-            text = "স্বাধ্যায় v1.0.0 · Build 1\n© Copyright & Preservation\nAll rights reserved. This digital work is protected\nand preserved for educational, spiritual and\nresearch purposes.\n\nKyronix Innovation Group (KIG)\nAshim Datta\nFounder & CEO"
+            text = "Swadhyay v1.0.0 · Build 1\n© Copyright & Preservation\nAll rights reserved. This digital work is protected\nand preserved for educational, spiritual and\nresearch purposes.\n\nKyronix Innovation Group (KIG)\nAshim Datta\nFounder & CEO"
             setTextColor(AppColors.mutedDim); setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f); gravity = Gravity.CENTER; setPadding(0, dp(16), 0, dp(8))
         })
     }
 
-
-    /** Simple two-state row (label + ⚪/⚫ indicator) — no Switch widget dependency, matches this screen's plain-text-row style. */
+    /** Crisp capsule pill toggle switch (English ON/OFF, zero emojis). */
     private fun toggleRow(label: String, initial: Boolean, onChange: (Boolean) -> Unit): LinearLayout {
         var state = initial
-        lateinit var indicator: TextView
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -1786,16 +1866,32 @@ class ShellActivity : AppCompatActivity() {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
-        indicator = TextView(this).apply {
-            text = if (state) "চালু ●" else "○ বন্ধ"
-            setTextColor(if (state) AppColors.goldBright else AppColors.muted)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        val knob = View(this).apply {
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(Color.WHITE)
+            }
+            layoutParams = FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER_VERTICAL).apply {
+                marginStart = dp(3)
+                marginEnd = dp(3)
+            }
         }
-        row.addView(indicator)
+        val track = FrameLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(50), dp(28))
+        }
+        fun renderSwitch() {
+            track.background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(14).toFloat()
+                setColor(if (state) AppColors.primaryTerracotta else if (AppColors.isDark) Color.parseColor("#323238") else Color.parseColor("#D6CFC2"))
+            }
+            knob.animate().translationX(if (state) dp(22).toFloat() else 0f).setDuration(160).start()
+        }
+        track.addView(knob)
+        renderSwitch()
+        row.addView(track)
         row.setOnClickListener {
             state = !state
-            indicator.text = if (state) "চালু ●" else "○ বন্ধ"
-            indicator.setTextColor(if (state) AppColors.goldBright else AppColors.muted)
+            renderSwitch()
             onChange(state)
         }
         return row

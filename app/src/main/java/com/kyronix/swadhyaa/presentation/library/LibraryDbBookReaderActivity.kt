@@ -216,7 +216,7 @@ class LibraryDbBookReaderActivity : AppCompatActivity() {
             ).apply { topMargin = dp(8); bottomMargin = dp(8) }
         }
         row.addView(navButton(
-            label   = if (prev != null) "◀ ${abbrev(prev.heading ?: prev.chapterId)}" else "◀ শুরু",
+            label   = if (prev != null) "‹ ${abbrev(prev.heading ?: prev.chapterId)}" else "‹ শুরু",
             enabled = prev != null
         ) { viewModel.selectChapter(prev!!.chapterId); scrollView.smoothScrollTo(0, 0) },
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
@@ -228,7 +228,7 @@ class LibraryDbBookReaderActivity : AppCompatActivity() {
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.3f))
 
         row.addView(navButton(
-            label   = if (next != null) "${abbrev(next.heading ?: next.chapterId)} ▶" else "শেষ ▶",
+            label   = if (next != null) "${abbrev(next.heading ?: next.chapterId)} ›" else "শেষ ›",
             enabled = next != null
         ) { viewModel.selectChapter(next!!.chapterId); scrollView.smoothScrollTo(0, 0) },
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -265,7 +265,7 @@ class LibraryDbBookReaderActivity : AppCompatActivity() {
     private fun buildPicker(chapters: List<LibraryChapter>, current: LibraryChapter): TextView {
         val heading = current.heading?.takeIf { it.isNotBlank() } ?: current.chapterId
         return TextView(this).apply {
-            text = "📑 $heading"
+            text = heading
             setTextColor(AppColors.saffron); setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             typeface = banglaTypeface; setPadding(dp(12), dp(8), dp(12), dp(8))
             GlowBox.applyTo(this,
@@ -466,7 +466,7 @@ class LibraryDbBookReaderActivity : AppCompatActivity() {
                     start - indentOff, end - indentOff, selected, "bookmark")
                 android.widget.Toast.makeText(
                     this@LibraryDbBookReaderActivity,
-                    "বুকমার্ক সংরক্ষিত হয়েছে ✓", android.widget.Toast.LENGTH_SHORT
+                    "বুকমার্ক সংরক্ষিত হয়েছে", android.widget.Toast.LENGTH_SHORT
                 ).show()
             }
             if (markerSpans.isNotEmpty()) {

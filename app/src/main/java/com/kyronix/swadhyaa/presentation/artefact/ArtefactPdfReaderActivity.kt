@@ -34,6 +34,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
 import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.launch
@@ -149,7 +150,7 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         pageCounterText = chipBtn("1/1") { showJumpDialog() }
         topBar.addView(pageCounterText)
 
-        bookmarkBtn = chipBtn("☆") { toggleBookmarkCurrent() }
+        bookmarkBtn = chipBtn("বুক") { toggleBookmarkCurrent() }
         topBar.addView(bookmarkBtn)
 
         themeBtn = chipBtn("দিন") { cycleTheme() }
@@ -186,7 +187,7 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             annotationView.strokeWidthDp = 4f
             annotationView.strokeColor = Color.parseColor("#3B82F6")
         })
-        annotateToolbar.addView(chipBtn("↩") { annotationView.undoLastStroke() })
+        annotateToolbar.addView(chipBtn("আন্ডু") { annotationView.undoLastStroke() })
         annotateToolbar.addView(chipBtn("মুছুন") { annotationView.clearStrokes() })
         rootBg.addView(annotateToolbar)
 
@@ -257,7 +258,13 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(8), dp(7), dp(8), dp(7))
         }
-        bottomBar.addView(chipBtn("◀") { if (currentPage > 0) loadPage(currentPage - 1) })
+        bottomBar.addView(
+            LiquidGlass.vectorIconButton(
+                this, SwadhyayIcons.IconKind.BACK, tintColor = AppColors.ivory, accentColor = Candy.Sky, filled = false, sizeDp = 34, iconSizeDp = 16f
+            ) { if (currentPage > 0) loadPage(currentPage - 1) }.apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.marginEnd = dp(5)
+            }
+        )
         bottomBar.addView(chipBtn("থাম্ব") { showThumbnailsDialog() })
         annotateBtn = chipBtn("দাগান") { toggleAnnotateMode() }
         bottomBar.addView(annotateBtn)
@@ -271,7 +278,11 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             zoomScale = (zoomScale + 0.25f).coerceIn(1.0f, 3.0f)
             applyZoomWidth()
         })
-        bottomBar.addView(chipBtn("▶") { if (currentPage + 1 < pageCount) loadPage(currentPage + 1) })
+        bottomBar.addView(
+            LiquidGlass.vectorIconButton(
+                this, SwadhyayIcons.IconKind.CHEVRON_RIGHT, tintColor = AppColors.ivory, accentColor = Candy.Sky, filled = false, sizeDp = 34, iconSizeDp = 16f
+            ) { if (currentPage + 1 < pageCount) loadPage(currentPage + 1) }
+        )
 
         val bottomScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
@@ -350,7 +361,7 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         val next = !annotationView.drawEnabled
         annotationView.drawEnabled = next
         annotateToolbar.visibility = if (next) View.VISIBLE else View.GONE
-        annotateBtn.text = if (next) "বন্ধ ✓" else "দাগান"
+        annotateBtn.text = if (next) "বন্ধ" else "দাগান"
     }
 
     private fun loadPage(index: Int) {
@@ -386,7 +397,9 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
     }
 
     private fun updateBookmarkIcon() {
-        bookmarkBtn.text = if (currentPage in bookmarkedPages) "★" else "☆"
+        val saved = currentPage in bookmarkedPages
+        bookmarkBtn.text = if (saved) "বুকমার্ক" else "বুক"
+        bookmarkBtn.setTextColor(if (saved) SwadhyayIcons.Hue.Amber else AppColors.ivory)
     }
 
     private fun toggleBookmarkCurrent() {
@@ -413,7 +426,7 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         pageNotesStrip.visibility = View.VISIBLE
         notes.forEach { n ->
             val tv = TextView(this).apply {
-                text = "📝 ${n.text}"
+                text = "নোট: ${n.text}"
                 setTextColor(AppColors.ivory)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setPadding(dp(8), dp(6), dp(8), dp(6))

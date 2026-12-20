@@ -8,12 +8,14 @@ import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import kotlinx.coroutines.launch
 
 class MantraAudioPlayerView @JvmOverloads constructor(
@@ -35,14 +37,14 @@ class MantraAudioPlayerView @JvmOverloads constructor(
 
     private val vLabel:          TextView
     private val vPlayerRow:      LinearLayout
-    private val vPlayBtn:        TextView
+    private val vPlayBtn:        ImageView
     private val vSeek:           SeekBar
     private val vTime:           TextView
     private val vPlayerLaunchBtn: LinearLayout   // opens ListeningModeActivity directly
-    private val vPlayerLaunchIcon: TextView
+    private val vPlayerLaunchIcon: ImageView
     private val vPlayerLaunchLbl:  TextView
     private val vModeBtn:        LinearLayout
-    private val vModeIcon:       TextView
+    private val vModeIcon:       ImageView
     private val vModeLbl:        TextView
     private val vStatusRow:      LinearLayout
     private val vSpinner:        ProgressBar
@@ -52,7 +54,7 @@ class MantraAudioPlayerView @JvmOverloads constructor(
     private var isSeeking = false
 
     /**
-     * Called when ▶ is tapped and nothing is loaded yet for the mantra
+     * Called when Play is tapped and nothing is loaded yet for the mantra
      * currently shown on screen (fresh state, or a different mantra's audio
      * happens to be active in the background). The host screen
      * (ReaderActivity) supplies the current mantra's details and calls
@@ -66,7 +68,7 @@ class MantraAudioPlayerView @JvmOverloads constructor(
      * host screen every time the displayed mantra changes. Used to detect
      * when the globally playing/paused track belongs to a DIFFERENT mantra
      * (e.g. Listening Mode still advancing in the background while the user
-     * manually browsed elsewhere) so this card shows a fresh ▶ instead of
+     * manually browsed elsewhere) so this card shows a fresh Play icon instead of
      * silently mirroring another mantra's progress.
      */
     var currentMantraId: Int? = null
@@ -114,9 +116,10 @@ class MantraAudioPlayerView @JvmOverloads constructor(
 
         vPlayerRow = row(Gravity.CENTER_VERTICAL).also { addView(it, lp(MP, WC)) }
 
-        vPlayBtn = tv("▶", 22f, cGold).apply {
-            gravity = Gravity.CENTER
-            setPadding(0, 0, dp(4), 0)
+        vPlayBtn = ImageView(context).apply {
+            setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.PLAY, cGold))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(9), dp(9), dp(9), dp(9))
             setOnClickListener {
                 if (isFreshForThisCard(vm?.state?.value)) onRequestLoad?.invoke()
                 else vm?.togglePlayPause()
@@ -159,11 +162,14 @@ class MantraAudioPlayerView @JvmOverloads constructor(
                 )
             }
         }
-        vPlayerLaunchIcon = tv("🎧", 17f, cGold).apply { gravity = Gravity.CENTER }
+        vPlayerLaunchIcon = ImageView(context).apply {
+            setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.HEADPHONES, cGold))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
         vPlayerLaunchLbl  = tv("Audio\nPlayer", 8f, cGold).apply {
             gravity = Gravity.CENTER; maxLines = 2
         }
-        vPlayerLaunchBtn.addView(vPlayerLaunchIcon, lp(WC, WC))
+        vPlayerLaunchBtn.addView(vPlayerLaunchIcon, lp(dp(18), dp(18)))
         vPlayerLaunchBtn.addView(vPlayerLaunchLbl,  lp(WC, WC))
         vPlayerRow.addView(vPlayerLaunchBtn, lp(dp(58), WC).apply { marginStart = dp(2) })
 
@@ -187,11 +193,14 @@ class MantraAudioPlayerView @JvmOverloads constructor(
                 }
             }
         }
-        vModeIcon = tv("📖", 18f, cMuted).apply { gravity = Gravity.CENTER }
+        vModeIcon = ImageView(context).apply {
+            setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.BOOK, cMuted))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
         vModeLbl  = tv("Reading\nMode", 8.5f, cMuted).apply {
             gravity = Gravity.CENTER; maxLines = 2
         }
-        vModeBtn.addView(vModeIcon, lp(WC, WC))
+        vModeBtn.addView(vModeIcon, lp(dp(18), dp(18)))
         vModeBtn.addView(vModeLbl,  lp(WC, WC))
         vPlayerRow.addView(vModeBtn, lp(dp(58), WC))
 
@@ -247,8 +256,12 @@ class MantraAudioPlayerView @JvmOverloads constructor(
                 val durMs     = s.durationMs
                 val listening = s.isListeningMode
 
-                vPlayBtn.text = if (playing) "⏸" else "▶"
-                vPlayBtn.setTextColor(cGold)
+                vPlayBtn.setImageDrawable(
+                    SwadhyayIcons.drawable(
+                        if (playing) SwadhyayIcons.IconKind.PAUSE else SwadhyayIcons.IconKind.PLAY,
+                        cGold
+                    )
+                )
 
                 if (!isSeeking) {
                     vSeek.progress = (fraction * 1000).toInt()
@@ -256,14 +269,12 @@ class MantraAudioPlayerView @JvmOverloads constructor(
                 }
 
                 if (listening) {
-                    vModeIcon.text = "🎧"
+                    vModeIcon.setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.HEADPHONES, cGold))
                     vModeLbl.text  = "Listening\nMode"
-                    vModeIcon.setTextColor(cGold)
                     vModeLbl.setTextColor(cGold)
                 } else {
-                    vModeIcon.text = "📖"
+                    vModeIcon.setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.BOOK, cMuted))
                     vModeLbl.text  = "Reading\nMode"
-                    vModeIcon.setTextColor(cMuted)
                     vModeLbl.setTextColor(cMuted)
                 }
             }
@@ -278,14 +289,14 @@ class MantraAudioPlayerView @JvmOverloads constructor(
                 vPlayerRow.visibility = GONE
                 vPlayerLaunchBtn.visibility = GONE
                 showStatus(spinner = false,
-                    text  = "⚠  ${s.message}",
+                    text  = s.message,
                     color = cError)
             }
         }
     }
 
     /**
-     * Fresh, unplayed ▶ state for the card currently on screen — used both
+     * Fresh, unplayed Play state for the card currently on screen — used both
      * for true [MantraPlaybackState.Idle] (nothing ever loaded) and for the
      * case where a different mantra's audio is active in the background.
      */
@@ -294,15 +305,13 @@ class MantraAudioPlayerView @JvmOverloads constructor(
         vPlayerRow.visibility       = VISIBLE
         // Show the launch button only when audio is available
         vPlayerLaunchBtn.visibility = if (audioAvailableForCurrent) VISIBLE else GONE
-        vPlayBtn.text = "▶"
-        vPlayBtn.setTextColor(cGold)
+        vPlayBtn.setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.PLAY, cGold))
         if (!isSeeking) {
             vSeek.progress = 0
             vTime.text = "0:00 / 0:00"
         }
-        vModeIcon.text = "📖"
+        vModeIcon.setImageDrawable(SwadhyayIcons.drawable(SwadhyayIcons.IconKind.BOOK, cMuted))
         vModeLbl.text  = "Reading\nMode"
-        vModeIcon.setTextColor(cMuted)
         vModeLbl.setTextColor(cMuted)
     }
 

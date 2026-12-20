@@ -37,6 +37,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactPhotoNote
 import com.kyronix.swadhyaa.data.artefact.ArtefactVoiceMemo
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Dispatchers
@@ -196,7 +197,7 @@ class ArtefactDeskActivity : AppCompatActivity() {
             notes.forEach { n ->
                 content.addView(card {
                     addView(TextView(this@ArtefactDeskActivity).apply {
-                        text = (if (n.isPinned) "📌 " else "") + n.title.ifBlank { "শিরোনামহীন নোট" }
+                        text = (if (n.isPinned) "[পিন] " else "") + n.title.ifBlank { "শিরোনামহীন নোট" }
                         setTextColor(AppColors.goldBright)
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
                         typeface = Typeface.DEFAULT_BOLD
@@ -325,12 +326,16 @@ class ArtefactDeskActivity : AppCompatActivity() {
                         }
                     }
                     row.addView(cb)
-                    row.addView(chipBtn("✕", false) {
-                        lifecycleScope.launch {
-                            store.deleteTodo(item.id)
-                            renderCurrentTab()
+                    row.addView(
+                        LiquidGlass.vectorIconButton(
+                            this@ArtefactDeskActivity, SwadhyayIcons.IconKind.CLOSE, tintColor = SwadhyayIcons.Hue.Rose, accentColor = SwadhyayIcons.Hue.Rose, filled = false, sizeDp = 32, iconSizeDp = 15f
+                        ) {
+                            lifecycleScope.launch {
+                                store.deleteTodo(item.id)
+                                renderCurrentTab()
+                            }
                         }
-                    })
+                    )
                     addView(row)
                 })
             }
@@ -342,7 +347,7 @@ class ArtefactDeskActivity : AppCompatActivity() {
     private fun renderVoiceMemos() {
         val controls = card {
             val status = TextView(this@ArtefactDeskActivity).apply {
-                text = if (recorder != null) "🔴 রেকর্ডিং চলছে…" else "ভয়েস নোট রেকর্ড করুন (ওয়েভফর্মসহ)"
+                text = if (recorder != null) "রেকর্ডিং চলছে…" else "ভয়েস নোট রেকর্ড করুন (ওয়েভফর্মসহ)"
                 setTextColor(AppColors.goldBright)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             }
@@ -354,7 +359,7 @@ class ArtefactDeskActivity : AppCompatActivity() {
             }
             liveWaveformView = wave
             val row = LinearLayout(this@ArtefactDeskActivity).apply { orientation = LinearLayout.HORIZONTAL }
-            row.addView(chipBtn(if (recorder == null) "🎙 রেকর্ড শুরু" else "⏹ থামুন ও সেভ", true) {
+            row.addView(chipBtn(if (recorder == null) "রেকর্ড শুরু" else "থামুন ও সেভ", true) {
                 if (recorder == null) {
                     if (ContextCompat.checkSelfPermission(this@ArtefactDeskActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                         startRecordingVoice()
@@ -380,7 +385,7 @@ class ArtefactDeskActivity : AppCompatActivity() {
             memos.forEach { memo ->
                 content.addView(card {
                     addView(TextView(this@ArtefactDeskActivity).apply {
-                        text = "🎙 ${memo.title} (${memo.durationMs / 1000}s)"
+                        text = "${memo.title} (${memo.durationMs / 1000}s)"
                         setTextColor(AppColors.ivory)
                         setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                         typeface = Typeface.DEFAULT_BOLD
@@ -395,7 +400,7 @@ class ArtefactDeskActivity : AppCompatActivity() {
                     }
                     addView(wave)
                     val row = LinearLayout(this@ArtefactDeskActivity).apply { orientation = LinearLayout.HORIZONTAL }
-                    row.addView(chipBtn("▶ শুনুন", false) { playVoiceMemo(memo) })
+                    row.addView(chipBtn("শুনুন", false) { playVoiceMemo(memo) })
                     row.addView(chipBtn("মুছুন", false) {
                         lifecycleScope.launch {
                             store.deleteVoiceMemo(memo)

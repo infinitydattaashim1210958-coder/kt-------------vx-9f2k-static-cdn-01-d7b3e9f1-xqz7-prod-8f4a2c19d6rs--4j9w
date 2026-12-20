@@ -74,10 +74,12 @@ class SwadhyayApp : Application() {
         AppUpdateWorker.schedule(this)
 
         try {
-            val accent = runBlocking { SettingsRepository(this@SwadhyayApp).settingsFlow.first().accentTheme }
-            AppColors.applyAccent(accent)
+            val saved = runBlocking { SettingsRepository(this@SwadhyayApp).settingsFlow.first() }
+            AppColors.applyTheme(saved.theme, AppColors.isSystemDark(this@SwadhyayApp))
+            AppColors.applyAccent(saved.accentTheme)
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to apply stored accent, using default", e)
+            Log.e(TAG, "Failed to apply stored theme/accent, using defaults", e)
+            AppColors.applyTheme("auto", AppColors.isSystemDark(this@SwadhyayApp))
             AppColors.applyAccent("gold")
         }
     }

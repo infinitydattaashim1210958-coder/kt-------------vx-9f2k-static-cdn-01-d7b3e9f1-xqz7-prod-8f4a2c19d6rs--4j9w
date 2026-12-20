@@ -29,6 +29,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.glass.Tone
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.Dispatchers
@@ -97,55 +98,66 @@ class ArtefactPdfToolsActivity : AppCompatActivity() {
             setPadding(0, 0, 0, dp(14))
         })
 
-        content.addView(toolCard("📑  PDF মার্জ (Merge)", "২ বা তার বেশি PDF একত্রে একটি বই/ডকুমেন্ট বানান।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.MERGE, SwadhyayIcons.Hue.Teal, "PDF মার্জ (Merge)", "২ বা তার বেশি PDF একত্রে একটি বই/ডকুমেন্ট বানান।") {
             openMergeDialog()
         })
-        content.addView(toolCard("✂️  PDF স্প্লিট (Split Range)", "নির্দিষ্ট পৃষ্ঠা (যেমন 1-5, 8, 12-15) আলাদা PDF করুন।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.SPLIT, SwadhyayIcons.Hue.Blue, "PDF স্প্লিট (Split Range)", "নির্দিষ্ট পৃষ্ঠা (যেমন 1-5, 8, 12-15) আলাদা PDF করুন।") {
             pickPdfDoc("স্প্লিট করতে PDF নির্বাচন করুন") { openSplitDialog(it) }
         })
-        content.addView(toolCard("🔄  পেজ সাজান / ঘোরান / মুছুন", "পৃষ্ঠা ৯০° ঘোরান, ক্রম বদলান বা অপ্রয়োজনীয় পৃষ্ঠা বাদ দিন।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.REFRESH, SwadhyayIcons.Hue.Indigo, "পেজ সাজান / ঘোরান / মুছুন", "পৃষ্ঠা ৯০° ঘোরান, ক্রম বদলান বা অপ্রয়োজনীয় পৃষ্ঠা বাদ দিন।") {
             pickPdfDoc("সাজাতে PDF নির্বাচন করুন") { openOrganizeDialog(it) }
         })
-        content.addView(toolCard("📷  ছবি → PDF (Color)", "একাধিক ছবি একত্রে মাল্টি-পেজ PDF হিসেবে শেল্ফে সেভ করুন।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.IMAGE, SwadhyayIcons.Hue.Emerald, "ছবি → PDF (Color)", "একাধিক ছবি একত্রে মাল্টি-পেজ PDF হিসেবে শেল্ফে সেভ করুন।") {
             pendingScanGrayscale = false
             pickImagesForPdf.launch(arrayOf("image/*"))
         })
-        content.addView(toolCard("🖤  ডকুমেন্ট স্ক্যান → PDF (B&W)", "ছবিকে সাদা-কালো স্ক্যান PDF-এ রূপান্তর করুন।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.SCAN, SwadhyayIcons.Hue.Slate, "ডকুমেন্ট স্ক্যান → PDF (B&W)", "ছবিকে সাদা-কালো স্ক্যান PDF-এ রূপান্তর করুন।") {
             pendingScanGrayscale = true
             pickImagesForPdf.launch(arrayOf("image/*"))
         })
-        content.addView(toolCard("✍️  ডিজিটাল সিগনেচার প্যাড", "নিজের স্বাক্ষর এঁকে সেভ করুন এবং যেকোনো PDF-এ বসান।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.PEN_SIGN, SwadhyayIcons.Hue.Terracotta, "ডিজিটাল সিগনেচার প্যাড", "নিজের স্বাক্ষর এঁকে সেভ করুন এবং যেকোনো PDF-এ বসান।") {
             openSignatureManager()
         })
-        content.addView(toolCard("📝  নোট / Markdown → PDF", "নতুন লেখা বা নোট লিখে সাথে সাথে PDF তৈরি করুন।") {
+        content.addView(toolCard(SwadhyayIcons.IconKind.FILE_TEXT, SwadhyayIcons.Hue.Amber, "নোট / Markdown → PDF", "নতুন লেখা বা নোট লিখে সাথে সাথে PDF তৈরি করুন।") {
             openWriteToPdfDialog()
         })
     }
 
     private var toolToneIdx = 0
 
-    private fun toolCard(title: String, desc: String, onClick: () -> Unit): LinearLayout {
+    private fun toolCard(icon: SwadhyayIcons.IconKind, hue: Int, title: String, desc: String, onClick: () -> Unit): LinearLayout {
         val tone = Tone.forIndex(toolToneIdx++)
         return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(15), dp(16), dp(15))
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(13), dp(14), dp(13))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(12) }
             background = LiquidGlass.toneCard(this@ArtefactPdfToolsActivity, tone, cornerRadiusDp = 22f)
             LiquidGlass.attachPressFeedback(this)
-            addView(TextView(this@ArtefactPdfToolsActivity).apply {
+            addView(
+                SwadhyayIcons.badgeView(this@ArtefactPdfToolsActivity, icon, hue, badgeSizeDp = 46f, iconSizeDp = 22f).apply {
+                    layoutParams = LinearLayout.LayoutParams(dp(46), dp(46)).apply { marginEnd = dp(12) }
+                }
+            )
+            val textCol = LinearLayout(this@ArtefactPdfToolsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            textCol.addView(TextView(this@ArtefactPdfToolsActivity).apply {
                 text = title
                 setTextColor(tone.inkColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f)
                 typeface = Typeface.DEFAULT_BOLD
             })
-            addView(TextView(this@ArtefactPdfToolsActivity).apply {
+            textCol.addView(TextView(this@ArtefactPdfToolsActivity).apply {
                 text = desc
                 setTextColor(tone.accentColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                setPadding(0, dp(4), 0, 0)
+                setPadding(0, dp(3), 0, 0)
             })
+            addView(textCol)
             setOnClickListener { onClick() }
         }
     }
@@ -307,12 +319,16 @@ class ArtefactPdfToolsActivity : AppCompatActivity() {
                         rebuild()
                     }
                 })
-                row.addView(chipBtn("✕", false) {
-                    if (ops.size > 1) {
-                        ops.removeAt(idx)
-                        rebuild()
+                row.addView(
+                    LiquidGlass.vectorIconButton(
+                        this, SwadhyayIcons.IconKind.CLOSE, tintColor = SwadhyayIcons.Hue.Rose, accentColor = SwadhyayIcons.Hue.Rose, filled = false, sizeDp = 32, iconSizeDp = 15f
+                    ) {
+                        if (ops.size > 1) {
+                            ops.removeAt(idx)
+                            rebuild()
+                        }
                     }
-                })
+                )
                 listBox.addView(row)
             }
         }

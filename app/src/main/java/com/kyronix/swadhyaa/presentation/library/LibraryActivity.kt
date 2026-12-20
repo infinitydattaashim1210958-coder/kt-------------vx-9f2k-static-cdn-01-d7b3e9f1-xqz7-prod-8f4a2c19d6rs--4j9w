@@ -40,6 +40,7 @@ import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.glass.Tone
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.GlowBox
 import android.widget.ImageView
@@ -120,7 +121,9 @@ class LibraryActivity : AppCompatActivity() {
         }
 
         // Floating Liquid Glass Header with quick Glass & Motion switcher
-        val glassBtn = LiquidGlass.iconButton(this, "✦", Candy.Sky, filled = false, sizeDp = 38) {
+        val glassBtn = LiquidGlass.vectorIconButton(
+            this, SwadhyayIcons.IconKind.GLASS, tintColor = Candy.Sky, accentColor = Candy.Sky, filled = false, sizeDp = 38, iconSizeDp = 18f
+        ) {
             ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
         }
         root.addView(
@@ -318,7 +321,7 @@ class LibraryActivity : AppCompatActivity() {
         filterRow.addView(chipBtn("সব (${shelfDocs.size})", selectedShelfId == null && !favoritesOnly) {
             selectedShelfId = null; favoritesOnly = false; refreshShelf()
         })
-        filterRow.addView(chipBtn("★ প্রিয়", favoritesOnly) {
+        filterRow.addView(chipBtn("প্রিয়", favoritesOnly) {
             favoritesOnly = !favoritesOnly; refreshShelf()
         })
         shelves.forEach { s ->
@@ -446,11 +449,16 @@ class LibraryActivity : AppCompatActivity() {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
-        top.addView(TextView(this@LibraryActivity).apply {
-            text = if (d.isFavorite) "★" else "☆"
-            setTextColor(android.graphics.Color.parseColor("#D98A0B"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-            setPadding(dp(8), 0, 0, 0)
+        top.addView(ImageView(this@LibraryActivity).apply {
+            setImageDrawable(
+                SwadhyayIcons.drawable(
+                    if (d.isFavorite) SwadhyayIcons.IconKind.BOOKMARK_FILLED else SwadhyayIcons.IconKind.BOOKMARK,
+                    if (d.isFavorite) SwadhyayIcons.Hue.Amber else AppColors.muted
+                )
+            )
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(8), dp(2), dp(2), dp(2))
+            layoutParams = LinearLayout.LayoutParams(dp(28), dp(24))
             setOnClickListener {
                 lifecycleScope.launch {
                     store.toggleFavorite(d.id, !d.isFavorite)
@@ -638,7 +646,7 @@ class LibraryActivity : AppCompatActivity() {
                         addView(TextView(this@LibraryActivity).apply {
                             text = when {
                                 inProgress != null -> inProgress
-                                entry.status == LibraryBookStatus.DOWNLOADED -> "✅ ডাউনলোড করা আছে — পড়তে চাপুন"
+                                entry.status == LibraryBookStatus.DOWNLOADED -> "ডাউনলোড করা আছে — পড়তে চাপুন"
                                 else -> "ডাউনলোড করতে চাপুন"
                             }
                             setTextColor(if (entry.status == LibraryBookStatus.DOWNLOADED) AppColors.gold else AppColors.saffron)
@@ -818,27 +826,27 @@ class LibraryActivity : AppCompatActivity() {
     private fun renderToolsTab() {
         envToneIdx = 0
         body.addView(sectionHeader("Artefact PDF ও ডকুমেন্ট টুলস"))
-        body.addView(toolRowCard("📑  PDF মার্জ / স্প্লিট / ঘোরান / সাজান", "একাধিক PDF জোড়া লাগান, নির্দিষ্ট পৃষ্ঠা আলাদা করুন, ৯০° ঘোরান বা পেজ মুছুন।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.MERGE, SwadhyayIcons.Hue.Teal, "PDF মার্জ / স্প্লিট / ঘোরান / সাজান", "একাধিক PDF জোড়া লাগান, নির্দিষ্ট পৃষ্ঠা আলাদা করুন, ৯০° ঘোরান বা পেজ মুছুন।") {
             startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
         })
-        body.addView(toolRowCard("📷  ছবি / স্ক্যান → PDF", "বইয়ের পাতার ছবি বা গ্যালারি ইমেজ থেকে Color বা B&W PDF তৈরি করুন।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.SCAN, SwadhyayIcons.Hue.Emerald, "ছবি / স্ক্যান → PDF", "বইয়ের পাতার ছবি বা গ্যালারি ইমেজ থেকে Color বা B&W PDF তৈরি করুন।") {
             startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
         })
-        body.addView(toolRowCard("✍️  ডিজিটাল সিগনেচার ও নোট→PDF", "স্বাক্ষর আঁকুন, PDF-এ স্ট্যাম্প বসান, অথবা Markdown/লেখা থেকে PDF বানান।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.PEN_SIGN, SwadhyayIcons.Hue.Terracotta, "ডিজিটাল সিগনেচার ও নোট→PDF", "স্বাক্ষর আঁকুন, PDF-এ স্ট্যাম্প বসান, অথবা Markdown/লেখা থেকে PDF বানান।") {
             startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
         })
 
         body.addView(sectionHeader("Artefact স্টাডি ডেস্ক"))
-        body.addView(toolRowCard("📝  দ্রুত নোটস (Quick Notes)", "পড়ার নোট লিখুন, পিন করুন ও এক ট্যাপে PDF বানান।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.FILE_TEXT, SwadhyayIcons.Hue.Amber, "দ্রুত নোটস (Quick Notes)", "পড়ার নোট লিখুন, পিন করুন ও এক ট্যাপে PDF বানান।") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java).putExtra(ArtefactDeskActivity.EXTRA_INITIAL_TAB, "NOTES"))
         })
-        body.addView(toolRowCard("☑  পড়ার তালিকা (To-Do Checklists)", "কোন বই বা অধ্যায় কখন পড়বেন তার তালিকা রাখুন।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.CHECK_SQUARE, SwadhyayIcons.Hue.Blue, "পড়ার তালিকা (To-Do Checklists)", "কোন বই বা অধ্যায় কখন পড়বেন তার তালিকা রাখুন।") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java).putExtra(ArtefactDeskActivity.EXTRA_INITIAL_TAB, "TODOS"))
         })
-        body.addView(toolRowCard("🎙  ভয়েস মেমো (Waveform)", "বই পড়ার সময় ভয়েস নোট রেকর্ড ও প্লে করুন।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.MIC, SwadhyayIcons.Hue.Rose, "ভয়েস মেমো (Waveform)", "বই পড়ার সময় ভয়েস নোট রেকর্ড ও প্লে করুন।") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java).putExtra(ArtefactDeskActivity.EXTRA_INITIAL_TAB, "VOICE"))
         })
-        body.addView(toolRowCard("🖼  ফটো নোট (Rotate & B&W)", "ছবির ক্যাপশন, রোটেশন ও সাদা-কালো ফিল্টারসহ নোট রাখুন।") {
+        body.addView(toolRowCard(SwadhyayIcons.IconKind.IMAGE, SwadhyayIcons.Hue.Indigo, "ফটো নোট (Rotate & B&W)", "ছবির ক্যাপশন, রোটেশন ও সাদা-কালো ফিল্টারসহ নোট রাখুন।") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java).putExtra(ArtefactDeskActivity.EXTRA_INITIAL_TAB, "PHOTOS"))
         })
 
@@ -888,28 +896,39 @@ class LibraryActivity : AppCompatActivity() {
         setPadding(dp(2), dp(12), 0, dp(8))
     }
 
-    private fun toolRowCard(title: String, desc: String, onClick: () -> Unit): LinearLayout {
+    private fun toolRowCard(icon: SwadhyayIcons.IconKind, hue: Int, title: String, desc: String, onClick: () -> Unit): LinearLayout {
         val tone = Tone.forIndex(envToneIdx++)
         return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(14))
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(12), dp(14), dp(12))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(10) }
             background = LiquidGlass.toneCard(this@LibraryActivity, tone, cornerRadiusDp = 22f)
             LiquidGlass.attachPressFeedback(this)
-            addView(TextView(this@LibraryActivity).apply {
+            addView(
+                SwadhyayIcons.badgeView(this@LibraryActivity, icon, hue, badgeSizeDp = 44f, iconSizeDp = 21f).apply {
+                    layoutParams = LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(12) }
+                }
+            )
+            val col = LinearLayout(this@LibraryActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            col.addView(TextView(this@LibraryActivity).apply {
                 text = title
                 setTextColor(tone.inkColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
                 typeface = Typeface.DEFAULT_BOLD
             })
-            addView(TextView(this@LibraryActivity).apply {
+            col.addView(TextView(this@LibraryActivity).apply {
                 text = desc
                 setTextColor(tone.accentColor)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setPadding(0, dp(3), 0, 0)
             })
+            addView(col)
             setOnClickListener { onClick() }
         }
     }

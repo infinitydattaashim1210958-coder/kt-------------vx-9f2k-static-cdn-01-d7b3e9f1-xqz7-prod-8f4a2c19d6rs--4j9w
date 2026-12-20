@@ -514,7 +514,7 @@ class MantraPlayerService : Service() {
         }
         val subtitle = buildString {
             append(vedaDisplayName(ref?.vedaCode ?: ""))
-            if (isListeningMode) append(" • 🎧 শ্রবণ মোড")
+            if (isListeningMode) append(" • শ্রবণ মোড")
         }
 
         // Reuse cached art

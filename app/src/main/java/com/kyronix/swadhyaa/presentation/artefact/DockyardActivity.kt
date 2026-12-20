@@ -13,6 +13,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.GridLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -25,9 +26,13 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
+import com.kyronix.swadhyaa.data.artefact.DockyardCryptoAndQrEngine
 import com.kyronix.swadhyaa.data.artefact.DockyardOcrEngine
 import com.kyronix.swadhyaa.data.artefact.DockyardVectorEngine
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons.Hue
+import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons.IconKind
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -43,26 +48,27 @@ import java.util.UUID
 /**
  * Native Android Dockyard Hub — Swadhyay Hybrid PDF & Document Engine.
  *
- * Engine Architecture (100% offline & license-safe, zero AGPL/GPL code copied):
- *  • Apache PDFBox-Android (Apache-2.0): True lossless vector PDF merge, split, impose,
- *    AES-256 encrypt/decrypt, AcroForms, embedded files, bookmarks, metadata, watermarks,
- *    Bates numbering, background tint, text extraction, compare, repair, & structural audit.
- *  • Google ML Kit Bundled OCR (Apache-2.0): Offline Latin/English + Devanagari/Sanskrit/Hindi OCR.
- *  • Android System PDFium (PdfRenderer / Canvas): Fast rendering, blank-page detection,
- *    color inversion, scan-to-PDF, PNG ZIP export, & true irreversible raster redaction.
- *  • Existing Rust swadhyay_core (UniFFI): Scripture SQLite/FTS5/claim verification core.
- *  • java.util.zip: Safe ZIP packaging & ZIP-Slip security inspection.
+ * Designed as a crisp 4-column circular tinted-badge icon grid (zero emojis, zero long cards).
+ * 100% offline & license-safe native engines:
+ *  - Apache PDFBox-Android (Apache-2.0): lossless vector PDF engine
+ *  - BouncyCastle 1.72 (MIT-style): X.509/PKCS#12 cert gen, CMS/PKCS#7 signing & crypto verify
+ *  - Apache ZXing 3.5.4 (Apache-2.0): vector QR & Code 128 barcode stamping & decoding
+ *  - Google ML Kit Bundled OCR (Apache-2.0): offline Latin + Devanagari/Sanskrit OCR
+ *  - Android System PDFium / PdfDocument & java.util.zip: fast render, blank trim, safe ZIP
+ *  - Existing Rust swadhyay_core (UniFFI): scripture SQLite/FTS5/claim verification core
  */
 class DockyardActivity : AppCompatActivity() {
 
     private enum class HubTab(val label: String) {
-        TOOLS("টুলস"),
-        JOBS("হিস্ট্রি"),
-        STATUS("ইঞ্জিন ও লাইসেন্স")
+        TOOLS("Tools"),
+        JOBS("History"),
+        STATUS("Engines")
     }
 
     private enum class CapStatus(val badge: String, val bgHex: String, val fgHex: String) {
-        VECTOR("Vector Engine", "#E6F4EC", "#1F6E4A"),
+        VECTOR("PDFBox Vector", "#E6F4EC", "#1F6E4A"),
+        CRYPTO("BouncyCastle", "#ECE9FD", "#5B46C9"),
+        QR("ZXing Vector", "#E4F4F7", "#147589"),
         OCR("ML Kit OCR", "#E7F0FA", "#1B5299"),
         RASTER("System PDFium", "#F5ECE6", "#B44C1E"),
         DELEGATED("Swadhyay", "#F5ECE6", "#B44C1E"),
@@ -81,107 +87,118 @@ class DockyardActivity : AppCompatActivity() {
         val engine: String,
         val status: CapStatus,
         val note: String,
-        val action: String
+        val action: String,
+        val icon: IconKind,
+        val hue: Int
     )
 
     private val categories = listOf(
-        CategoryMeta("all", "সব (All)"),
-        CategoryMeta("conversion", "কনভার্সন"),
-        CategoryMeta("organization", "অর্গানাইজ"),
-        CategoryMeta("editing", "এডিটিং"),
-        CategoryMeta("annotations", "অ্যানোটেশন"),
-        CategoryMeta("forms", "ফর্মস"),
-        CategoryMeta("security", "সিকিউরিটি"),
-        CategoryMeta("signatures", "সিগনেচার"),
-        CategoryMeta("ocr", "অফলাইন OCR"),
-        CategoryMeta("optimization", "অপ্টিমাইজ"),
-        CategoryMeta("structure", "স্ট্রাকচার"),
-        CategoryMeta("viewer", "রিডার ও ডেস্ক"),
-        CategoryMeta("automation", "অটোমেশন ও ZIP")
+        CategoryMeta("all", "All"),
+        CategoryMeta("conversion", "Convert"),
+        CategoryMeta("organization", "Organize"),
+        CategoryMeta("editing", "Edit"),
+        CategoryMeta("annotations", "Annotate"),
+        CategoryMeta("forms", "Forms"),
+        CategoryMeta("security", "Security"),
+        CategoryMeta("signatures", "Sign & Crypto"),
+        CategoryMeta("qr", "QR & Barcode"),
+        CategoryMeta("ocr", "OCR"),
+        CategoryMeta("optimization", "Optimize"),
+        CategoryMeta("structure", "Structure"),
+        CategoryMeta("viewer", "Reader"),
+        CategoryMeta("automation", "Archive")
     )
 
     private val capabilities = listOf(
-        // 1. Conversion
-        Capability("PDF-CONV-001", "conversion", "Images → PDF (Color)", "একাধিক ছবি একত্রে মাল্টি-পেজ PDF বানান।", "Android PdfDocument", CapStatus.RASTER, "সম্পূর্ণ অফলাইন।", "img2pdf"),
-        Capability("PDF-CONV-002", "conversion", "Scan → PDF (B&W Grayscale)", "ডকুমেন্ট ছবিকে সাদা-কালো স্ক্যান PDF করুন।", "Android PdfDocument", CapStatus.RASTER, "সম্পূর্ণ অফলাইন।", "scan2pdf"),
-        Capability("PDF-CONV-003", "conversion", "Text / Markdown → PDF", "লেখা বা Markdown থেকে পৃষ্ঠাভিত্তিক PDF তৈরি করুন।", "StaticLayout + PdfDocument", CapStatus.RASTER, "বাংলা ও সংস্কৃত ফন্ট সমর্থিত।", "txt2pdf"),
-        Capability("PDF-CONV-004", "conversion", "CSV Table → Vector PDF", "CSV ডেটা থেকে ভেক্টর টেবিল PDF বানান।", "PDFBox-Android", CapStatus.VECTOR, "সিলেক্টেবল টেক্সট অক্ষুণ্ণ।", "csv2pdf"),
-        Capability("PDF-CONV-005", "conversion", "DOCX → Text / PDF", "DOCX ফাইল থেকে টেক্সট বের করে PDF-এ সেভ করুন।", "ZipInputStream + XmlPullParser", CapStatus.RASTER, "প্যারাগ্রাফ ও টেবিল টেক্সট।", "docx2pdf"),
-        Capability("PDF-CONV-006", "conversion", "PDF → Selectable Text / Markdown", "PDF-এর আসল ইউনিকোড টেক্সট বের করুন।", "PDFBox PDFTextStripper", CapStatus.VECTOR, "অরিজিনাল টেক্সট লেয়ার।", "pdf2txt"),
-        Capability("PDF-CONV-007", "conversion", "PDF → Sanitized HTML", "পৃষ্ঠাভিত্তিক পরিষ্কার HTML ডকুমেন্ট তৈরি করুন।", "PDFBox PDFTextStripper", CapStatus.VECTOR, "স্ক্রিপ্ট-মুক্ত HTML।", "pdf2html"),
-        Capability("PDF-CONV-008", "conversion", "PDF → Structured JSON", "মেটাডেটা, শব্দসংখ্যা ও প্রতি পৃষ্ঠার টেক্সট JSON-এ।", "PDFBox + JSONObject", CapStatus.VECTOR, "সম্পূর্ণ অফলাইন।", "pdf2json"),
-        Capability("PDF-CONV-009", "conversion", "PDF → Tables CSV", "ট্যাব বা কলামভিত্তিক সারি CSV হিসেবে বের করুন।", "PDFBox PDFTextStripper", CapStatus.VECTOR, "টেবিল এক্সট্রাকশন।", "pdf2csv"),
-        Capability("PDF-CONV-010", "conversion", "PDF → Images ZIP (Color PNG)", "প্রতিটি পৃষ্ঠা PNG হিসেবে ZIP প্যাকেজে এক্সপোর্ট।", "PdfRenderer + ZipOutputStream", CapStatus.RASTER, "সম্পূর্ণ অফলাইন।", "pdf2imgZip"),
-        Capability("PDF-CONV-011", "conversion", "PDF → Grayscale Images ZIP", "সব পৃষ্ঠা সাদা-কালো PNG ZIP হিসেবে এক্সপোর্ট।", "PdfRenderer + ColorMatrix", CapStatus.RASTER, "সম্পূর্ণ অফলাইন।", "pdf2grayZip"),
-        Capability("PDF-CONV-012", "conversion", "Office / EPUB / CAD / PDF/A", "পূর্ণ ফরম্যাট কনভার্সনের জন্য LibreOffice / সার্ভার প্রয়োজন।", "External Optional", CapStatus.EXTERNAL, "APK-তে LibreOffice বান্ডল নেই।", "info"),
+        // 1. Scan & Convert
+        Capability("PDF-CONV-001", "conversion", "Images to PDF", "Combine multiple images into a PDF.", "Android PdfDocument", CapStatus.RASTER, "Offline.", "img2pdf", IconKind.IMAGES, Hue.Teal),
+        Capability("PDF-CONV-002", "conversion", "Scan B&W", "Create a crisp grayscale scan PDF.", "Android PdfDocument", CapStatus.RASTER, "Offline.", "scan2pdf", IconKind.SCAN, Hue.Teal),
+        Capability("PDF-CONV-003", "conversion", "Text to PDF", "Convert text or Markdown into PDF.", "StaticLayout + PdfDocument", CapStatus.RASTER, "Unicode fonts.", "txt2pdf", IconKind.FILE_TEXT, Hue.Blue),
+        Capability("PDF-CONV-004", "conversion", "CSV to PDF", "Render CSV data as vector table PDF.", "PDFBox-Android", CapStatus.VECTOR, "Selectable text.", "csv2pdf", IconKind.TABLE, Hue.Emerald),
+        Capability("PDF-CONV-005", "conversion", "DOCX to PDF", "Extract DOCX text and export PDF.", "Zip + XmlPullParser", CapStatus.RASTER, "Paragraphs & tables.", "docx2pdf", IconKind.DOC_WORD, Hue.Blue),
+        Capability("PDF-CONV-006", "conversion", "PDF to Text", "Extract original Unicode text layer.", "PDFBox TextStripper", CapStatus.VECTOR, "Lossless extract.", "pdf2txt", IconKind.FILE_TEXT, Hue.Cyan),
+        Capability("PDF-CONV-007", "conversion", "PDF to HTML", "Export clean, sanitized page HTML.", "PDFBox TextStripper", CapStatus.VECTOR, "Script-free.", "pdf2html", IconKind.HTML, Hue.Terracotta),
+        Capability("PDF-CONV-008", "conversion", "PDF to JSON", "Structured metadata and page text.", "PDFBox + JSONObject", CapStatus.VECTOR, "Offline.", "pdf2json", IconKind.CODE_JSON, Hue.Indigo),
+        Capability("PDF-CONV-009", "conversion", "To CSV", "Extract tabular lines into CSV.", "PDFBox TextStripper", CapStatus.VECTOR, "Offline.", "pdf2csv", IconKind.TABLE, Hue.Emerald),
+        Capability("PDF-CONV-010", "conversion", "To Images", "Export color PNG pages as a ZIP.", "PdfRenderer + ZIP", CapStatus.RASTER, "Offline.", "pdf2imgZip", IconKind.IMAGE, Hue.Teal),
+        Capability("PDF-CONV-011", "conversion", "Gray ZIP", "Export grayscale PNG pages as ZIP.", "PdfRenderer + ColorMatrix", CapStatus.RASTER, "Offline.", "pdf2grayZip", IconKind.INVERT_COLOR, Hue.Slate),
+        Capability("PDF-CONV-012", "conversion", "Office / CAD", "Full Office/PDF-A needs LibreOffice.", "External Optional", CapStatus.EXTERNAL, "Not bundled.", "info", IconKind.GLOBE, Hue.Amber),
 
-        // 2. Organization (Lossless Vector PDFBox-Android!)
-        Capability("PDF-ORG-001", "organization", "Merge Multiple PDFs (Vector)", "সিলেক্টেবল টেক্সট ও ভেক্টর অক্ষুণ্ণ রেখে মার্জ করুন।", "PDFBox PDFMergerUtility", CapStatus.VECTOR, "লসলেস মার্জ।", "merge"),
-        Capability("PDF-ORG-002", "organization", "Alternate Mix (Interleave) PDFs", "A1, B1, A2, B2 ক্রমে লসলেসভাবে মেশান।", "PDFBox-Android", CapStatus.VECTOR, "ভেক্টর অক্ষুণ্ণ।", "mix"),
-        Capability("PDF-ORG-003", "organization", "Split Odd / Even Pages (Vector)", "বিজোড় বা জোড় পৃষ্ঠা ভেক্টর মান রেখে বের করুন।", "PDFBox-Android", CapStatus.VECTOR, "লসলেস স্প্লিট।", "splitOddEven"),
-        Capability("PDF-ORG-004", "organization", "Insert Pages from Another PDF", "নির্দিষ্ট পৃষ্ঠার পর অন্য PDF লসলেসভাবে যোগ করুন।", "PDFBox-Android", CapStatus.VECTOR, "ভেক্টর অক্ষুণ্ণ।", "insertPages"),
-        Capability("PDF-ORG-005", "organization", "Split / Organize / Rotate / Delete", "পৃষ্ঠা ক্রম বদল, ৯০° ঘোরানো ও রেঞ্জ স্প্লিট।", "ArtefactPdfToolsActivity", CapStatus.DELEGATED, "ইন্টারেক্টিভ তালিকা ভিউ।", "openTools"),
-        Capability("PDF-ORG-006", "organization", "Crop Page Margins (Vector CropBox)", "র‍্যাস্টারাইজ ছাড়াই চারপাশের মার্জিন ক্রপ করুন।", "PDFBox CropBox", CapStatus.VECTOR, "লসলেস ক্রপ।", "crop"),
-        Capability("PDF-ORG-007", "organization", "Resize / Standardize (A4/Letter/Legal)", "ভেক্টর ফর্ম XObject হিসেবে সব পৃষ্ঠা একই মাপে।", "PDFBox LayerUtility", CapStatus.VECTOR, "টেক্সট ও ভেক্টর শার্প থাকে।", "resize"),
-        Capability("PDF-ORG-008", "organization", "N-Up Sheet Layout (2-Up / 4-Up)", "এক পাতায় ২ বা ৪ পৃষ্ঠা লসলেস ভেক্টর লেআউট।", "PDFBox LayerUtility", CapStatus.VECTOR, "প্রিন্ট-রেডি।", "nup"),
-        Capability("PDF-ORG-009", "organization", "Saddle-Stitch Booklet Imposition", "৪-এর গুণিতকে প্যাড করে ভেক্টর বুকলেট ক্রমে সাজান।", "PDFBox LayerUtility", CapStatus.VECTOR, "লসলেস ইম্পোজিশন।", "booklet"),
-        Capability("PDF-ORG-010", "organization", "Bates Numbering (Vector)", "আইনি/আর্কাইভাল ক্রমিক Bates নম্বর বসান।", "PDFBox PDPageContentStream", CapStatus.VECTOR, "কাস্টম প্রিফিক্স ও শুরু।", "bates"),
-        Capability("PDF-ORG-011", "organization", "Page Numbers / Footer (Vector)", "প্রতি পৃষ্ঠার নিচে পরিষ্কার ভেক্টর পৃষ্ঠা নম্বর।", "PDFBox PDPageContentStream", CapStatus.VECTOR, "লসলেস ফুটার।", "pageNumbers"),
+        // 2. Organize
+        Capability("PDF-ORG-001", "organization", "Merge PDF", "Lossless vector merge preserving text.", "PDFBox MergerUtility", CapStatus.VECTOR, "Lossless.", "merge", IconKind.MERGE, Hue.Blue),
+        Capability("PDF-ORG-002", "organization", "Alternate Mix", "Interleave A1, B1, A2, B2 losslessly.", "PDFBox-Android", CapStatus.VECTOR, "Lossless.", "mix", IconKind.MIX, Hue.Indigo),
+        Capability("PDF-ORG-003", "organization", "Odd / Even", "Split odd or even pages as vector PDF.", "PDFBox-Android", CapStatus.VECTOR, "Lossless.", "splitOddEven", IconKind.SPLIT, Hue.Blue),
+        Capability("PDF-ORG-004", "organization", "Insert Pages", "Insert pages from another PDF.", "PDFBox-Android", CapStatus.VECTOR, "Lossless.", "insertPages", IconKind.INSERT_PAGE, Hue.Teal),
+        Capability("PDF-ORG-005", "organization", "Reorder", "Organize, rotate 90°, delete & split.", "ArtefactPdfTools", CapStatus.DELEGATED, "Interactive UI.", "openTools", IconKind.LAYOUT, Hue.Terracotta),
+        Capability("PDF-ORG-006", "organization", "Crop Margins", "Trim margins losslessly via CropBox.", "PDFBox CropBox", CapStatus.VECTOR, "Lossless.", "crop", IconKind.CROP, Hue.Cyan),
+        Capability("PDF-ORG-007", "organization", "Resize Page", "Standardize to A4, Letter, or Legal.", "PDFBox LayerUtility", CapStatus.VECTOR, "Vector XObject.", "resize", IconKind.RESIZE, Hue.Emerald),
+        Capability("PDF-ORG-008", "organization", "N-Up Layout", "Place 2 or 4 pages per sheet.", "PDFBox LayerUtility", CapStatus.VECTOR, "Print-ready.", "nup", IconKind.NUP, Hue.Indigo),
+        Capability("PDF-ORG-009", "organization", "Booklet", "Saddle-stitch booklet imposition.", "PDFBox LayerUtility", CapStatus.VECTOR, "Vector layout.", "booklet", IconKind.BOOKLET, Hue.Terracotta),
+        Capability("PDF-ORG-010", "organization", "Bates Number", "Stamp sequential archival Bates IDs.", "PDFBox ContentStream", CapStatus.VECTOR, "Custom prefix.", "bates", IconKind.BATES, Hue.Slate),
+        Capability("PDF-ORG-011", "organization", "Page Numbers", "Add crisp vector footer numbering.", "PDFBox ContentStream", CapStatus.VECTOR, "Lossless.", "pageNumbers", IconKind.HASH, Hue.Blue),
 
-        // 3. Editing
-        Capability("PDF-EDIT-001", "editing", "Diagonal Text Watermark (Vector)", "আসল লেখার ওপর তেরছা স্বচ্ছ ভেক্টর ওয়াটারমার্ক।", "PDFBox ExtendedGraphicsState", CapStatus.VECTOR, "Latin টেক্সট সমর্থিত।", "watermark"),
-        Capability("PDF-EDIT-002", "editing", "Background Tint Layer (Behind Text)", "পৃষ্ঠার লেখার পেছনে হালকা ক্রিম/সেপিয়া টিন্ট দিন।", "PDFBox AppendMode.PREPEND", CapStatus.VECTOR, "টেক্সট সিলেক্টেবল থাকে।", "bgTint"),
-        Capability("PDF-EDIT-003", "editing", "Direct In-Place Vector Text Editing", "বিদ্যমান PDF-এর ভেতরের প্যারাগ্রাফ সরাসরি এডিট।", "Unavailable Natively", CapStatus.UNAVAILABLE, "PDFBox/Pdfium সরাসরি WYSIWYG টেক্সট এডিট দেয় না।", "info"),
+        // 3. Edit
+        Capability("PDF-EDIT-001", "editing", "Watermark", "Diagonal transparent vector stamp.", "PDFBox GraphicsState", CapStatus.VECTOR, "Latin text.", "watermark", IconKind.WATERMARK, Hue.Cyan),
+        Capability("PDF-EDIT-002", "editing", "Paper Tint", "Soft cream/sepia tint behind text.", "PDFBox PREPEND", CapStatus.VECTOR, "Selectable text.", "bgTint", IconKind.DROPLET, Hue.Amber),
+        Capability("PDF-EDIT-003", "editing", "In-Place Edit", "Direct WYSIWYG paragraph edit.", "Unavailable Natively", CapStatus.UNAVAILABLE, "Not in PDFBox.", "info", IconKind.FILE_TEXT, Hue.Slate),
 
         // 4. Annotations
-        Capability("PDF-ANNO-001", "annotations", "Pen, Highlighter & Sticky Notes", "পৃষ্ঠায় আঁকুন, হাইলাইট ও স্টিকি নোট রাখুন।", "ArtefactPdfReaderActivity", CapStatus.DELEGATED, "PDF এক্সপোর্ট সহ।", "openReader"),
-        Capability("PDF-ANNO-002", "annotations", "Remove All Annotations (Vector)", "টেক্সট অক্ষুণ্ণ রেখে সব অ্যানোটেশন ও লিঙ্ক মুছুন।", "PDFBox-Android", CapStatus.VECTOR, "লসলেস স্ট্রিপ।", "stripAnnots"),
+        Capability("PDF-ANNO-001", "annotations", "Annotate", "Pen, highlighter, and sticky notes.", "ArtefactPdfReader", CapStatus.DELEGATED, "Exportable.", "openReader", IconKind.PEN_SIGN, Hue.Teal),
+        Capability("PDF-ANNO-002", "annotations", "Strip Marks", "Remove annotations without rasterizing.", "PDFBox-Android", CapStatus.VECTOR, "Lossless.", "stripAnnots", IconKind.ERASER, Hue.Rose),
 
-        // 5. Interactive AcroForms (TRUE Vector Engine!)
-        Capability("PDF-FORM-001", "forms", "Generate Sample Interactive AcroForm", "টেস্টের জন্য টেক্সট, ড্রপডাউন ও চেকবক্স ফর্ম বানান।", "PDFBox PDAcroForm", CapStatus.VECTOR, "আসল PDF ফর্ম।", "sampleForm"),
-        Capability("PDF-FORM-002", "forms", "Inspect AcroForm Fields & XFA", "ফর্মের সব ফিল্ড নাম, ধরন ও মান দেখুন।", "PDFBox PDAcroForm", CapStatus.VECTOR, "XFA শুধু ডিটেক্ট হয়।", "inspectForms"),
-        Capability("PDF-FORM-003", "forms", "Fill & Save Interactive Form", "ফর্ম ফিল্ডে নতুন মান লিখে সেভ করুন।", "PDFBox PDAcroForm", CapStatus.VECTOR, "সম্পূর্ণ অফলাইন।", "fillForms"),
-        Capability("PDF-FORM-004", "forms", "Flatten Form Fields", "ইন্টারঅ্যাক্টিভ ফর্ম স্থির (non-editable) করুন।", "PDFBox acroForm.flatten()", CapStatus.VECTOR, "লসলেস ফ্ল্যাটেন।", "flattenForms"),
+        // 5. Forms
+        Capability("PDF-FORM-001", "forms", "Sample Form", "Create interactive AcroForm sample.", "PDFBox PDAcroForm", CapStatus.VECTOR, "Text/combo/check.", "sampleForm", IconKind.FORM, Hue.Blue),
+        Capability("PDF-FORM-002", "forms", "Inspect Form", "List AcroForm fields and XFA flags.", "PDFBox PDAcroForm", CapStatus.VECTOR, "XFA read-only.", "inspectForms", IconKind.INSPECT_FORM, Hue.Indigo),
+        Capability("PDF-FORM-003", "forms", "Fill Form", "Edit field values and save PDF.", "PDFBox PDAcroForm", CapStatus.VECTOR, "Offline.", "fillForms", IconKind.CHECK_SQUARE, Hue.Emerald),
+        Capability("PDF-FORM-004", "forms", "Flatten Form", "Lock form fields into static content.", "PDFBox flatten()", CapStatus.VECTOR, "Lossless.", "flattenForms", IconKind.FLATTEN, Hue.Terracotta),
 
-        // 6. Security (TRUE AES-256 + Irreversible Redaction!)
-        Capability("PDF-SEC-001", "security", "Encrypt PDF (True AES-256)", "আসল ২৫৬-বিট AES পাসওয়ার্ড ও প্রিন্ট/কপি পারমিশন দিন।", "PDFBox StandardProtectionPolicy", CapStatus.VECTOR, "আসল এনক্রিপশন।", "encrypt"),
-        Capability("PDF-SEC-002", "security", "Decrypt Password-Protected PDF", "সঠিক পাসওয়ার্ড দিয়ে এনক্রিপশন স্থায়ীভাবে খুলুন।", "PDFBox-Android", CapStatus.VECTOR, "সম্পূর্ণ অফলাইন।", "decrypt"),
-        Capability("PDF-SEC-003", "security", "True Irreversible Redaction (Verified)", "নির্বাচিত অংশের পিক্সেল স্থায়ীভাবে কালো করে PDFBox দিয়ে যাচাই।", "PdfRenderer + PDFBox Verify", CapStatus.RASTER, "জিরো টেক্সট-লিক চেক সহ।", "redact"),
-        Capability("PDF-SEC-004", "security", "Security & Risk Token Scanner", "/JavaScript, /Launch, /OpenAction, /AA ইত্যাদি স্ক্যান।", "PDFBox + Token Scanner", CapStatus.VECTOR, "সম্পূর্ণ অফলাইন।", "inspect"),
-        Capability("PDF-SEC-005", "security", "Sanitize & Rebuild Clean Copy", "সব স্ক্রিপ্ট, অ্যাকশন ও মেটাডেটা বাদ দিয়ে পরিষ্কার কপি।", "PdfRenderer + PdfDocument", CapStatus.RASTER, "নিরাপদ র‍্যাস্টার কপি।", "sanitize"),
+        // 6. Security
+        Capability("PDF-SEC-001", "security", "AES Encrypt", "True AES-256 password & permissions.", "PDFBox ProtectionPolicy", CapStatus.VECTOR, "Strong AES-256.", "encrypt", IconKind.LOCK, Hue.Rose),
+        Capability("PDF-SEC-002", "security", "Decrypt PDF", "Unlock password-protected PDF.", "PDFBox-Android", CapStatus.VECTOR, "Offline.", "decrypt", IconKind.UNLOCK, Hue.Emerald),
+        Capability("PDF-SEC-003", "security", "Redact Area", "Irreversible wipe + zero-leak verify.", "PdfRenderer + PDFBox", CapStatus.RASTER, "Verified.", "redact", IconKind.REDACT, Hue.Rose),
+        Capability("PDF-SEC-004", "security", "Risk Scanner", "Scan JS, Launch, OpenAction & AA.", "PDFBox + Scanner", CapStatus.VECTOR, "Offline.", "inspect", IconKind.SHIELD, Hue.Amber),
+        Capability("PDF-SEC-005", "security", "Sanitize PDF", "Rebuild clean script-free PDF copy.", "PdfRenderer + PdfDoc", CapStatus.RASTER, "Safe copy.", "sanitize", IconKind.SANITIZE, Hue.Teal),
 
-        // 7. Signatures
-        Capability("PDF-SIGN-001", "signatures", "Visual Signature Pad & Stamp", "স্বাক্ষর এঁকে সেভ করুন এবং যেকোনো PDF-এ বসান।", "ArtefactPdfToolsActivity", CapStatus.DELEGATED, "স্বচ্ছ PNG স্বাক্ষর।", "openTools"),
-        Capability("PDF-SIGN-002", "signatures", "Inspect Digital Signature Dictionaries", "/Sig নাম, ফিল্টার, কারণ ও লোকেশন দেখুন।", "PDFBox signatureDictionaries", CapStatus.VECTOR, "ক্রিপ্টো চেইন যাচাই নয়।", "inspect"),
-        Capability("PDF-SIGN-003", "signatures", "PKCS#12 / PAdES Cryptographic Signing", "আইনি ডিজিটাল সাইন করার জন্য কীস্টোর ও ক্রিপ্টো প্রোভাইডার।", "External Optional", CapStatus.EXTERNAL, "অফলাইন ডেমো সাইন দেওয়া হয়নি।", "info"),
+        // 7. Signatures & Crypto (BouncyCastle 1.72!)
+        Capability("PDF-SIGN-001", "signatures", "Sign Pad", "Draw and stamp visual PNG signature.", "ArtefactPdfTools", CapStatus.DELEGATED, "Visual stamp.", "openTools", IconKind.PEN_SIGN, Hue.Terracotta),
+        Capability("PDF-SIGN-002", "signatures", "New Cert", "Generate X.509 / PKCS#12 keystore.", "BouncyCastle 1.72", CapStatus.CRYPTO, "RSA-2048 self-signed.", "genCert", IconKind.KEY_CERT, Hue.Violet),
+        Capability("PDF-SIGN-003", "signatures", "Sign PKCS#7", "Real CMS detached digital signature.", "BouncyCastle + PDFBox", CapStatus.CRYPTO, "Incremental save.", "signPdf", IconKind.SHIELD, Hue.Violet),
+        Capability("PDF-SIGN-004", "signatures", "Verify Sig", "Cryptographically verify CMS digest.", "BouncyCastle CMS", CapStatus.CRYPTO, "Offline check.", "verifySig", IconKind.CHECK_SQUARE, Hue.Emerald),
 
-        // 8. On-Device Offline OCR (Google ML Kit Bundled!)
-        Capability("PDF-OCR-001", "ocr", "Offline OCR — Image (English/Latin)", "ছবি থেকে সম্পূর্ণ অফলাইনে ইংরেজি টেক্সট পড়ুন।", "ML Kit Bundled OCR", CapStatus.OCR, "ইন্টারনেট লাগে না।", "ocrImgLatin"),
-        Capability("PDF-OCR-002", "ocr", "Offline OCR — Image (संस्कृत / हिन्दी)", "ছবি থেকে অফলাইনে দেবনাগরী/সংস্কৃত টেক্সট পড়ুন।", "ML Kit Devanagari OCR", CapStatus.OCR, "ইন্টারনেট লাগে না।", "ocrImgDeva"),
-        Capability("PDF-OCR-003", "ocr", "Offline OCR — Scanned PDF (Latin / Deva)", "স্ক্যান করা PDF-এর সব পৃষ্ঠা অফলাইন OCR করুন।", "PdfRenderer + ML Kit OCR", CapStatus.OCR, "TXT হিসেবে সেভ/শেয়ার।", "ocrPdf"),
-        Capability("PDF-OCR-004", "ocr", "Offline Bengali (বাংলা) OCR Model", "ML Kit-এ বান্ডল্ড বাংলা মডেল নেই; Tesseract4Android লাগবে।", "External Optional", CapStatus.EXTERNAL, "ওয়েব ডকইয়ার্ডে Tesseract আছে।", "info"),
+        // 8. QR & Barcode (Apache ZXing 3.5.4!)
+        Capability("PDF-QR-001", "qr", "Stamp QR", "Embed sharp vector QR on PDF page.", "ZXing + PDFBox", CapStatus.QR, "Infinite zoom.", "stampQr", IconKind.QR_CODE, Hue.Cyan),
+        Capability("PDF-QR-002", "qr", "Barcode 128", "Stamp vector Code 128 barcode.", "ZXing + PDFBox", CapStatus.QR, "Print-sharp.", "stampBarcode", IconKind.BARCODE, Hue.Blue),
+        Capability("PDF-QR-003", "qr", "Scan PDF QR", "Decode QR & barcodes across pages.", "ZXing Reader", CapStatus.QR, "Offline.", "decodeQrPdf", IconKind.SCAN, Hue.Teal),
+        Capability("PDF-QR-004", "qr", "Scan Img QR", "Decode QR or barcode from photo.", "ZXing Reader", CapStatus.QR, "Offline.", "decodeQrImg", IconKind.IMAGE, Hue.Cyan),
+        Capability("PDF-QR-005", "qr", "QR PNG", "Generate and share a standalone QR.", "ZXing Writer", CapStatus.QR, "640px PNG.", "qrPng", IconKind.QR_CODE, Hue.Indigo),
 
-        // 9. Optimization
-        Capability("PDF-OPT-001", "optimization", "Repair & Rewrite PDF Structure", "PDFBox দিয়ে নতুন করে ক্রস-রেফারেন্সসহ সেভ করুন।", "PDFBox-Android", CapStatus.VECTOR, "লসলেস রিবিল্ড।", "repair"),
-        Capability("PDF-OPT-002", "optimization", "Detect & Remove Blank Pages", "ফাঁকা সাদা পৃষ্ঠা শনাক্ত করে বাদ দিন।", "PdfRenderer + Luminance", CapStatus.RASTER, "কত পৃষ্ঠা রাখা/বাদ জানায়।", "removeBlank"),
-        Capability("PDF-OPT-003", "optimization", "Invert Colors (Night Copy)", "সাদা পৃষ্ঠা কালো ও লেখা সাদা করে নাইট রিডিং কপি।", "PdfRenderer + ColorMatrix", CapStatus.RASTER, "সম্পূর্ণ অফলাইন।", "invertColors"),
+        // 9. On-Device Offline OCR (ML Kit Bundled!)
+        Capability("PDF-OCR-001", "ocr", "OCR Latin", "Offline English / Latin image OCR.", "ML Kit OCR", CapStatus.OCR, "Bundled.", "ocrImgLatin", IconKind.OCR, Hue.Blue),
+        Capability("PDF-OCR-002", "ocr", "OCR Sanskrit", "Offline Devanagari / Hindi OCR.", "ML Kit Devanagari", CapStatus.OCR, "Bundled.", "ocrImgDeva", IconKind.OCR_DEVANAGARI, Hue.Terracotta),
+        Capability("PDF-OCR-003", "ocr", "PDF OCR", "Batch OCR scanned PDF to TXT.", "PdfRenderer + ML Kit", CapStatus.OCR, "Latin / Deva.", "ocrPdf", IconKind.FILE_TEXT, Hue.Indigo),
+        Capability("PDF-OCR-004", "ocr", "Bengali OCR", "Needs Tesseract4Android + ben data.", "External Optional", CapStatus.EXTERNAL, "Not in ML Kit.", "info", IconKind.GLOBE, Hue.Amber),
 
-        // 10. Structure & Metadata
-        Capability("PDF-META-001", "structure", "Full Audit (Structure/Security/A11y)", "ট্যাগড PDF, ভাষা, ফর্ম, সিগনেচার, বুকমার্ক ও ঝুঁকি।", "PDFBox-Android", CapStatus.VECTOR, "সঠিক A11y স্কোর সহ।", "inspect"),
-        Capability("PDF-META-002", "structure", "Metadata Editor & Stripper", "Title, Author, Subject, Keywords এডিট বা মুছুন।", "PDFBox PDDocumentInformation", CapStatus.VECTOR, "লসলেস আপডেট।", "metadata"),
-        Capability("PDF-META-003", "structure", "Read Bookmarks / Outline Tree", "PDF-এর চ্যাপ্টার ও বুকমার্ক সূচিপত্র দেখুন।", "PDFBox PDDocumentOutline", CapStatus.VECTOR, "সম্পূর্ণ অফলাইন।", "bookmarks"),
-        Capability("PDF-META-004", "structure", "Embed Attachment into PDF", "যেকোনো ফাইল PDF-এর ভেতর যুক্ত করুন।", "PDFBox EmbeddedFiles", CapStatus.VECTOR, "লসলেস সংযুক্তি।", "addAttachment"),
-        Capability("PDF-META-005", "structure", "Extract Embedded Attachments", "PDF-এর ভেতরের অ্যাটাচমেন্ট ফাইল বের করুন।", "PDFBox EmbeddedFiles", CapStatus.VECTOR, "শেয়ার/সেভ সহ।", "extractAttachments"),
-        Capability("PDF-META-006", "structure", "Compare Two PDFs (Text Diff)", "২টি PDF-এর পৃষ্ঠাভিত্তিক টেক্সট পার্থক্য দেখুন।", "PDFBox PDFTextStripper", CapStatus.VECTOR, "সম্পূর্ণ অফলাইন।", "compare"),
+        // 10. Optimize
+        Capability("PDF-OPT-001", "optimization", "Repair PDF", "Rewrite xref table & object tree.", "PDFBox-Android", CapStatus.VECTOR, "Lossless.", "repair", IconKind.WRENCH, Hue.Emerald),
+        Capability("PDF-OPT-002", "optimization", "Trim Blanks", "Detect and remove blank white pages.", "PdfRenderer + Luma", CapStatus.RASTER, "Offline.", "removeBlank", IconKind.BLANK_PAGE, Hue.Slate),
+        Capability("PDF-OPT-003", "optimization", "Night Copy", "Invert PDF colors for night reading.", "PdfRenderer + Matrix", CapStatus.RASTER, "Offline.", "invertColors", IconKind.MOON, Hue.Indigo),
 
-        // 11. Viewer & Desk
-        Capability("PDF-VIEW-001", "viewer", "Artefact PDF & Doc Reader", "শেল্ফের PDF, DOCX, MD, TXT ও CSV পড়ুন ও অ্যানোটেট।", "ArtefactPdfReaderActivity", CapStatus.DELEGATED, "বুকমার্ক ও প্রোগ্রেস সেভ।", "openReader"),
-        Capability("PDF-VIEW-002", "viewer", "Study Desk (Notes, Todo, Voice, Photos)", "নোট, তালিকা, ভয়েস মেমো ও ফটো নোট ডেস্ক।", "ArtefactDeskActivity", CapStatus.DELEGATED, "নোট PDF-এ এক্সপোর্ট।", "openDesk"),
+        // 11. Structure & Metadata
+        Capability("PDF-META-001", "structure", "Full Audit", "Structure, A11y, forms & risk report.", "PDFBox-Android", CapStatus.VECTOR, "Offline.", "inspect", IconKind.INFO, Hue.Blue),
+        Capability("PDF-META-002", "structure", "Metadata", "Edit or strip Title/Author/Keywords.", "PDFBox DocInfo", CapStatus.VECTOR, "Lossless.", "metadata", IconKind.TAG, Hue.Cyan),
+        Capability("PDF-META-003", "structure", "Bookmarks", "Read PDF outline / chapter tree.", "PDFBox Outline", CapStatus.VECTOR, "Offline.", "bookmarks", IconKind.OUTLINE, Hue.Teal),
+        Capability("PDF-META-004", "structure", "Attach File", "Embed any file inside the PDF.", "PDFBox EmbeddedFiles", CapStatus.VECTOR, "Lossless.", "addAttachment", IconKind.PAPERCLIP, Hue.Indigo),
+        Capability("PDF-META-005", "structure", "Get Attach", "Extract embedded files from PDF.", "PDFBox EmbeddedFiles", CapStatus.VECTOR, "Share/save.", "extractAttachments", IconKind.EXTRACT_CLIP, Hue.Emerald),
+        Capability("PDF-META-006", "structure", "Compare PDF", "Page-by-page text diff of two PDFs.", "PDFBox TextStripper", CapStatus.VECTOR, "Offline.", "compare", IconKind.COMPARE, Hue.Terracotta),
 
-        // 12. Automation & Archive
-        Capability("PDF-AUTO-001", "automation", "Safe ZIP Packager (Shelf Files)", "শেল্ফের একাধিক ফাইল নিরাপদ ZIP-এ প্যাকেজ করুন।", "ZipOutputStream", CapStatus.RASTER, "পাথ ট্রাভার্সাল স্যানিটাইজড।", "packZip"),
-        Capability("PDF-AUTO-002", "automation", "ZIP Safety Inspector (ZIP-Slip Check)", "ZIP ফাইলের ভেতরের তালিকা ও বিপজ্জনক ../ পাথ পরীক্ষা।", "ZipInputStream", CapStatus.RASTER, "সম্পূর্ণ অফলাইন।", "inspectZip"),
-        Capability("PDF-AUTO-003", "automation", "CLI / REST API / MCP Automation", "ডেস্কটপ বা সার্ভার অটোমেশন ইন্টারফেস।", "Planned", CapStatus.PLANNED, "অ্যান্ড্রয়েড ক্লায়েন্টে প্রযোজ্য নয়।", "info")
+        // 12. Viewer & Desk
+        Capability("PDF-VIEW-001", "viewer", "Doc Reader", "Read & annotate PDF, DOCX, MD, TXT.", "ArtefactPdfReader", CapStatus.DELEGATED, "Bookmarks.", "openReader", IconKind.BOOK, Hue.Teal),
+        Capability("PDF-VIEW-002", "viewer", "Study Desk", "Notes, todos, voice memos & photos.", "ArtefactDesk", CapStatus.DELEGATED, "PDF export.", "openDesk", IconKind.DESK, Hue.Terracotta),
+
+        // 13. Automation & Archive
+        Capability("PDF-AUTO-001", "automation", "Pack ZIP", "Bundle shelf files into a safe ZIP.", "ZipOutputStream", CapStatus.RASTER, "Sanitized.", "packZip", IconKind.ZIP, Hue.Amber),
+        Capability("PDF-AUTO-002", "automation", "Inspect ZIP", "Check ZIP contents & ../ path risks.", "ZipInputStream", CapStatus.RASTER, "ZIP-Slip safe.", "inspectZip", IconKind.SHIELD, Hue.Emerald),
+        Capability("PDF-AUTO-003", "automation", "CLI / API", "Desktop/server automation endpoints.", "Planned", CapStatus.PLANNED, "Server only.", "info", IconKind.CODE_JSON, Hue.Slate)
     )
 
     private val store by lazy { ArtefactLibraryStore.getInstance(applicationContext) }
@@ -195,6 +212,8 @@ class DockyardActivity : AppCompatActivity() {
     private var pendingScanGray = false
     private var pendingOcrScript = DockyardOcrEngine.OcrScript.LATIN
     private var pendingAttachDoc: ArtefactDocument? = null
+    private var pendingSignPdf: ArtefactDocument? = null
+    private var pendingP12Password: String = ""
 
     private lateinit var tabRow: LinearLayout
     private lateinit var bodyContainer: LinearLayout
@@ -239,6 +258,20 @@ class DockyardActivity : AppCompatActivity() {
             if (uri != null) inspectZipFromUri(uri)
         }
 
+    private val pickQrImageLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) runDecodeQrFromImage(uri)
+        }
+
+    private val pickP12ForSignLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            val target = pendingSignPdf ?: return@registerForActivityResult
+            val pwd = pendingP12Password
+            pendingSignPdf = null
+            pendingP12Password = ""
+            if (uri != null) signPdfWithUriP12(target, uri, pwd)
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DockyardVectorEngine.ensureInit(applicationContext)
@@ -248,14 +281,14 @@ class DockyardActivity : AppCompatActivity() {
             setBackgroundColor(Color.TRANSPARENT)
         }
 
-        val importBtn = LiquidGlass.pillButton(this, "+ ফাইল", filled = true, accentColor = AppColors.primaryTerracotta, textSizeSp = 12f) {
+        val importBtn = LiquidGlass.pillButton(this, "+ Import", filled = true, accentColor = AppColors.primaryTerracotta, textSizeSp = 12f) {
             importDocLauncher.launch(arrayOf("*/*"))
         }
         root.addView(
             LiquidGlass.headerBar(
                 context = this,
-                title = "ডকইয়ার্ড (Hybrid Engine)",
-                subtitle = "PDFBox Vector · ML Kit OCR · PDFium · Rust Core",
+                title = "Dockyard",
+                subtitle = "PDFBox · BouncyCastle · ZXing · ML Kit OCR",
                 onBack = { finish() },
                 trailing = importBtn
             )
@@ -302,10 +335,11 @@ class DockyardActivity : AppCompatActivity() {
             val docs = store.getDocuments()
             val pdfCount = docs.count { it.format == ArtefactDocFormat.PDF }
             val active = capabilities.count {
-                it.status == CapStatus.VECTOR || it.status == CapStatus.OCR ||
+                it.status == CapStatus.VECTOR || it.status == CapStatus.CRYPTO ||
+                    it.status == CapStatus.QR || it.status == CapStatus.OCR ||
                     it.status == CapStatus.RASTER || it.status == CapStatus.DELEGATED
             }
-            statsText.text = "$active টি সক্রিয় অফলাইন টুল (${capabilities.size} মোট) · শেল্ফে $pdfCount টি PDF"
+            statsText.text = "$active active offline tools (${capabilities.size} total) · $pdfCount PDFs on shelf"
         }
     }
 
@@ -340,13 +374,13 @@ class DockyardActivity : AppCompatActivity() {
 
     private fun renderToolsTab() {
         bodyContainer.addView(EditText(this).apply {
-            hint = "টুল খুঁজুন (merge, aes, ocr, form, booklet, zip)…"
+            hint = "Search tools (merge, aes, qr, sign, ocr, booklet)…"
             setText(searchQuery)
             setTextColor(AppColors.ivory)
             setHintTextColor(AppColors.mutedDim)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
             setPadding(dp(14), dp(11), dp(14), dp(11))
-            background = LiquidGlass.input(this@DockyardActivity, cornerRadiusDp = 12f)
+            background = LiquidGlass.input(this@DockyardActivity, cornerRadiusDp = 14f)
             isSingleLine = true
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
@@ -395,50 +429,78 @@ class DockyardActivity : AppCompatActivity() {
         }
         if (filtered.isEmpty()) {
             box.addView(TextView(this).apply {
-                text = "কোনো টুল পাওয়া যায়নি।"
+                text = "No matching tools found."
                 setTextColor(AppColors.muted)
                 gravity = Gravity.CENTER
-                setPadding(dp(4), dp(24), dp(4), dp(24))
+                setPadding(dp(4), dp(28), dp(4), dp(28))
             })
             return
         }
-        filtered.forEach { cap ->
-            box.addView(LiquidGlass.card(this, cornerRadiusDp = 14f, onClick = { handleCapabilityClick(cap) }) {
-                val topRow = LinearLayout(this@DockyardActivity).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    gravity = Gravity.CENTER_VERTICAL
-                }
-                topRow.addView(TextView(this@DockyardActivity).apply {
-                    text = cap.title
-                    setTextColor(AppColors.ivory)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
-                    typeface = Typeface.DEFAULT_BOLD
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                })
-                topRow.addView(TextView(this@DockyardActivity).apply {
-                    text = cap.status.badge
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
-                    typeface = Typeface.DEFAULT_BOLD
-                    setTextColor(Color.parseColor(cap.status.fgHex))
-                    setPadding(dp(8), dp(3), dp(8), dp(3))
-                    background = android.graphics.drawable.GradientDrawable().apply {
-                        cornerRadius = dp(6).toFloat()
-                        setColor(Color.parseColor(cap.status.bgHex))
-                    }
-                })
-                addView(topRow)
-                addView(TextView(this@DockyardActivity).apply {
-                    text = cap.subtitle
-                    setTextColor(AppColors.body)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                    setPadding(0, dp(4), 0, dp(5))
-                })
-                addView(TextView(this@DockyardActivity).apply {
-                    text = "${cap.id} · ${cap.engine} · ${cap.note}"
-                    setTextColor(AppColors.muted)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-                })
+
+        // Group by category and render as a crisp 4-column circular tinted-badge icon grid
+        val grouped = filtered.groupBy { it.category }
+        val catLabelMap = categories.associate { it.id to it.label }
+
+        grouped.forEach { (catId, items) ->
+            // Section Heading
+            box.addView(TextView(this).apply {
+                text = catLabelMap[catId] ?: catId.replaceFirstChar { it.uppercase() }
+                setTextColor(AppColors.ivory)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                typeface = Typeface.DEFAULT_BOLD
+                setPadding(dp(4), dp(14), dp(4), dp(10))
             })
+
+            val grid = GridLayout(this).apply {
+                columnCount = 4
+                useDefaultMargins = false
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(8) }
+            }
+
+            items.forEachIndexed { idx, cap ->
+                val unavailable = cap.status == CapStatus.UNAVAILABLE ||
+                    cap.status == CapStatus.EXTERNAL || cap.status == CapStatus.PLANNED
+                val tile = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    setPadding(dp(4), dp(8), dp(4), dp(10))
+                    alpha = if (unavailable) 0.55f else 1f
+                    isClickable = true
+                    isFocusable = true
+                    LiquidGlass.attachPressFeedback(this)
+                    setOnClickListener { handleCapabilityClick(cap) }
+                    setOnLongClickListener {
+                        AlertDialog.Builder(this@DockyardActivity)
+                            .setTitle(cap.title)
+                            .setMessage("Engine: ${cap.engine}\nStatus: ${cap.status.badge}\n\n${cap.subtitle}\n${cap.note}")
+                            .setPositiveButton("Run") { _, _ -> handleCapabilityClick(cap) }
+                            .setNegativeButton("Close", null)
+                            .show()
+                        true
+                    }
+                    addView(SwadhyayIcons.badgeView(this@DockyardActivity, cap.icon, cap.hue, badgeSizeDp = 52f, iconSizeDp = 24f))
+                    addView(TextView(this@DockyardActivity).apply {
+                        text = cap.title
+                        setTextColor(AppColors.ivory)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f)
+                        gravity = Gravity.CENTER
+                        maxLines = 2
+                        setLineSpacing(0f, 1.12f)
+                        setPadding(0, dp(7), 0, 0)
+                    })
+                }
+                val lp = GridLayout.LayoutParams().apply {
+                    width = 0
+                    height = GridLayout.LayoutParams.WRAP_CONTENT
+                    columnSpec = GridLayout.spec(idx % 4, 1f)
+                    rowSpec = GridLayout.spec(idx / 4)
+                }
+                grid.addView(tile, lp)
+            }
+            box.addView(grid)
         }
     }
 
@@ -493,13 +555,15 @@ class DockyardActivity : AppCompatActivity() {
 
     private fun renderStatusTab() {
         val vec = capabilities.count { it.status == CapStatus.VECTOR }
+        val cry = capabilities.count { it.status == CapStatus.CRYPTO }
+        val qr = capabilities.count { it.status == CapStatus.QR }
         val ocr = capabilities.count { it.status == CapStatus.OCR }
         val ras = capabilities.count { it.status == CapStatus.RASTER }
         val del = capabilities.count { it.status == CapStatus.DELEGATED }
         val ext = capabilities.count { it.status == CapStatus.EXTERNAL }
         val una = capabilities.count { it.status == CapStatus.UNAVAILABLE || it.status == CapStatus.PLANNED }
 
-        bodyContainer.addView(LiquidGlass.card(this, cornerRadiusDp = 14f) {
+        bodyContainer.addView(LiquidGlass.card(this, cornerRadiusDp = 16f) {
             addView(TextView(this@DockyardActivity).apply {
                 text = "Swadhyay Hybrid Native Engine"
                 setTextColor(AppColors.ivory)
@@ -507,33 +571,37 @@ class DockyardActivity : AppCompatActivity() {
                 typeface = Typeface.DEFAULT_BOLD
             })
             addView(TextView(this@DockyardActivity).apply {
-                text = "• Lossless Vector Engine (PDFBox-Android): $vec টি টুল\n" +
-                    "• Bundled Offline OCR (ML Kit Latin + Devanagari): $ocr টি টুল\n" +
-                    "• System PDFium / Raster / ZIP: $ras টি টুল\n" +
-                    "• Swadhyay Built-in Views: $del টি টুল\n" +
-                    "• বাহ্যিক ইঞ্জিন প্রয়োজন: $ext টি\n" +
-                    "• অসমর্থিত / পরিকল্পিত: $una টি\n\n" +
-                    "শাস্ত্র SQLite/FTS5/ভেরিফিকেশন ইঞ্জিন বিদ্যমান Rust libswadhyay_core.so (UniFFI) দিয়েই চলছে।"
+                text = "• PDFBox-Android Vector Engine: $vec tools\n" +
+                    "• BouncyCastle 1.72 Crypto / PKCS#7: $cry tools\n" +
+                    "• Apache ZXing Vector QR / Barcode: $qr tools\n" +
+                    "• Google ML Kit Bundled OCR: $ocr tools\n" +
+                    "• System PDFium / Raster / Safe ZIP: $ras tools\n" +
+                    "• Swadhyay Built-in Views: $del tools\n" +
+                    "• External Engine Required: $ext\n" +
+                    "• Unavailable / Planned: $una\n\n" +
+                    "Scripture SQLite/FTS5/verification runs on Rust libswadhyay_core.so (UniFFI)."
                 setTextColor(AppColors.body)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                setLineSpacing(4f, 1.25f)
+                setLineSpacing(4f, 1.28f)
                 setPadding(0, dp(8), 0, 0)
             })
         })
-        bodyContainer.addView(LiquidGlass.card(this, cornerRadiusDp = 14f) {
+        bodyContainer.addView(LiquidGlass.card(this, cornerRadiusDp = 16f) {
             addView(TextView(this@DockyardActivity).apply {
-                text = "Clean-Room লাইসেন্স ম্যাট্রিক্স"
+                text = "Clean-Room License Matrix"
                 setTextColor(AppColors.ivory)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
                 typeface = Typeface.DEFAULT_BOLD
             })
             addView(TextView(this@DockyardActivity).apply {
-                text = "• Apache PDFBox-Android (2.0.27.0) — Apache-2.0 (Safe)\n" +
-                    "• Google ML Kit Bundled OCR (16.0.1) — Apache-2.0 (Safe)\n" +
-                    "• Android PdfRenderer / PdfDocument — Apache-2.0 (Safe)\n" +
-                    "• Rust swadhyay_core — First-party Swadhyay (Safe)\n" +
-                    "• BentoPDF / PDFCraft-Browser / PDFsam — AGPL-3.0 (Zero Code Copied)\n" +
-                    "• Okular — GPL-2.0 (Zero Code Copied)"
+                text = "• Apache PDFBox-Android 2.0.27.0 — Apache-2.0\n" +
+                    "• BouncyCastle 1.72 (jdk15to18) — MIT-style\n" +
+                    "• Apache ZXing Core 3.5.4 — Apache-2.0\n" +
+                    "• Google ML Kit OCR 16.0.1 — Apache-2.0\n" +
+                    "• Android PdfRenderer / PdfDocument — Apache-2.0\n" +
+                    "• Rust swadhyay_core — First-party Swadhyay\n" +
+                    "• BentoPDF / PDFCraft / PDFsam — AGPL-3.0 (Zero code copied)\n" +
+                    "• Okular — GPL-2.0 (Zero code copied)"
                 setTextColor(AppColors.body)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setLineSpacing(4f, 1.25f)
@@ -598,10 +666,18 @@ class DockyardActivity : AppCompatActivity() {
             "compare" -> runComparePdfs()
             "packZip" -> runPackZip()
             "inspectZip" -> pickZipLauncher.launch(arrayOf("application/zip", "application/x-zip-compressed", "*/*"))
+            "genCert" -> runGenerateCert()
+            "signPdf" -> pickPdf("Select PDF to sign digitally") { runSignPdfPrompt(it) }
+            "verifySig" -> pickPdf("Verify digital signatures") { runVerifySignatures(it) }
+            "stampQr" -> pickPdf("Select PDF for vector QR stamp") { runStampQrPrompt(it) }
+            "stampBarcode" -> pickPdf("Select PDF for vector Code 128") { runStampBarcodePrompt(it) }
+            "decodeQrPdf" -> pickPdf("Decode QR / Barcode in PDF") { runDecodeQrInPdf(it) }
+            "decodeQrImg" -> pickQrImageLauncher.launch(arrayOf("image/*"))
+            "qrPng" -> runGenerateQrPng()
             else -> AlertDialog.Builder(this)
                 .setTitle(cap.title)
-                .setMessage("স্ট্যাটাস: ${cap.status.badge}\nইঞ্জিন: ${cap.engine}\n\n${cap.subtitle}\n\nনোট: ${cap.note}")
-                .setPositiveButton("ঠিক আছে", null)
+                .setMessage("Status: ${cap.status.badge}\nEngine: ${cap.engine}\n\n${cap.subtitle}\n\nNote: ${cap.note}")
+                .setPositiveButton("OK", null)
                 .show()
         }
     }
@@ -1328,13 +1404,167 @@ class DockyardActivity : AppCompatActivity() {
                     val text = buildString {
                         appendLine("মোট ফাইল: ${entries.size} · বিপজ্জনক পাথ: $unsafe\n")
                         entries.take(40).forEach { e ->
-                            appendLine("${if (e.isUnsafePath) "⚠️ " else "✓ "}${e.name} (${ArtefactPdfEngine.formatBytes(e.sizeBytes)})")
+                            appendLine("${if (e.isUnsafePath) "[UNSAFE] " else "[OK] "}${e.name} (${ArtefactPdfEngine.formatBytes(e.sizeBytes)})")
                         }
                     }
-                    AlertDialog.Builder(this@DockyardActivity).setTitle("ZIP সেফটি রিপোর্ট").setMessage(text.trim()).setPositiveButton("বন্ধ", null).show()
+                    AlertDialog.Builder(this@DockyardActivity).setTitle("ZIP Safety Report").setMessage(text.trim()).setPositiveButton("Close", null).show()
                 }.onFailure { toastFail(it.message) }
             tmp.delete()
         }
+    }
+
+    // ── BouncyCastle PKCS#12 / CMS & ZXing Vector QR/Barcode Runners ───────────
+
+    private fun runGenerateCert() {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)) }
+        val cnIn = EditText(this).apply { hint = "Common Name (e.g. Ashim Datta)" }
+        val orgIn = EditText(this).apply { hint = "Organization (optional)" }
+        val pwdIn = EditText(this).apply { hint = "Keystore password (min 4 chars)"; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        box.addView(cnIn); box.addView(orgIn); box.addView(pwdIn)
+        AlertDialog.Builder(this).setTitle("Generate X.509 / PKCS#12 Keystore").setView(box)
+            .setPositiveButton("Generate") { _, _ ->
+                val pwd = pwdIn.text.toString()
+                if (pwd.length < 4) { toastFail("Password must be at least 4 characters"); return@setPositiveButton }
+                lifecycleScope.launch {
+                    val out = File(store.docsDir, "swadhyay_cert_${UUID.randomUUID().toString().take(6)}.p12")
+                    DockyardCryptoAndQrEngine.generateSelfSignedPkcs12(cnIn.text.toString(), orgIn.text.toString(), pwd, out)
+                        .onSuccess { file ->
+                            recordJob("New PKCS#12 Cert", file.name, "completed", file.length())
+                            shareFileDialog("PKCS#12 Certificate Ready", file, "application/x-pkcs12")
+                        }.onFailure { toastFail(it.message) }
+                }
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun runSignPdfPrompt(doc: ArtefactDocument) {
+        val pwdIn = EditText(this).apply { hint = "PKCS#12 password"; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)); addView(pwdIn) }
+        AlertDialog.Builder(this).setTitle("Sign PDF with PKCS#12")
+            .setMessage("Enter your keystore password, then select your .p12 / .pfx file.")
+            .setView(box)
+            .setPositiveButton("Choose .p12") { _, _ ->
+                pendingSignPdf = doc
+                pendingP12Password = pwdIn.text.toString()
+                pickP12ForSignLauncher.launch(arrayOf("*/*"))
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun signPdfWithUriP12(doc: ArtefactDocument, p12Uri: Uri, password: String) {
+        lifecycleScope.launch {
+            val tmp = File(cacheDir, "sign_${System.currentTimeMillis()}.p12")
+            withContext(Dispatchers.IO) {
+                contentResolver.openInputStream(p12Uri)?.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
+            }
+            val out = outPdf("signed")
+            DockyardCryptoAndQrEngine.signPdfWithPkcs12(
+                this@DockyardActivity, File(doc.filePath), tmp, password,
+                "Signed offline in Swadhyay Dockyard", "Local Device", out
+            ).onSuccess { signer ->
+                saveAndOpen(out, "${doc.title} (Signed)", "BouncyCastle CMS", "Sign PKCS#7", signer)
+            }.onFailure { toastFail(it.message) }
+            tmp.delete()
+        }
+    }
+
+    private fun runVerifySignatures(doc: ArtefactDocument) {
+        lifecycleScope.launch {
+            DockyardCryptoAndQrEngine.verifyPdfSignatures(this@DockyardActivity, File(doc.filePath))
+                .onSuccess { list ->
+                    val msg = if (list.isEmpty()) {
+                        "This PDF contains no digital signatures."
+                    } else {
+                        buildString {
+                            list.forEachIndexed { idx, r ->
+                                appendLine("Signature #${idx + 1}: ${if (r.cryptoValid) "VALID" else "INVALID"}")
+                                appendLine("Signer: ${r.signerSubject.ifBlank { r.name }}")
+                                if (r.issuer.isNotBlank()) appendLine("Issuer: ${r.issuer}")
+                                if (r.validUntil.isNotBlank()) appendLine("Valid until: ${r.validUntil}")
+                                appendLine("Reason: ${r.reason}")
+                                appendLine("Note: ${r.note}")
+                                appendLine()
+                            }
+                        }.trim()
+                    }
+                    recordJob("Verify Signatures", "${list.size} found", "completed", 0L)
+                    AlertDialog.Builder(this@DockyardActivity).setTitle("Signature Verification").setMessage(msg).setPositiveButton("Close", null).show()
+                }.onFailure { toastFail(it.message) }
+        }
+    }
+
+    private fun runStampQrPrompt(doc: ArtefactDocument) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)) }
+        val dataIn = EditText(this).apply { hint = "URL or text for QR code" }
+        val pageIn = EditText(this).apply { hint = "Page number (default 1)"; inputType = InputType.TYPE_CLASS_NUMBER }
+        box.addView(dataIn); box.addView(pageIn)
+        AlertDialog.Builder(this).setTitle("Stamp Vector QR Code").setView(box)
+            .setPositiveButton("Stamp") { _, _ ->
+                val idx = ((pageIn.text.toString().toIntOrNull() ?: 1) - 1).coerceAtLeast(0)
+                lifecycleScope.launch {
+                    val out = outPdf("qr_stamped")
+                    DockyardCryptoAndQrEngine.stampQrCodeVector(this@DockyardActivity, File(doc.filePath), dataIn.text.toString().trim(), idx, 96f, out)
+                        .onSuccess { saveAndOpen(out, "${doc.title} (QR)", "ZXing Vector", "Stamp QR", "Page ${idx + 1}") }
+                        .onFailure { toastFail(it.message) }
+                }
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun runStampBarcodePrompt(doc: ArtefactDocument) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)) }
+        val dataIn = EditText(this).apply { hint = "Code 128 value (e.g. SW-2026-001)" }
+        val pageIn = EditText(this).apply { hint = "Page number (default 1)"; inputType = InputType.TYPE_CLASS_NUMBER }
+        box.addView(dataIn); box.addView(pageIn)
+        AlertDialog.Builder(this).setTitle("Stamp Vector Code 128 Barcode").setView(box)
+            .setPositiveButton("Stamp") { _, _ ->
+                val idx = ((pageIn.text.toString().toIntOrNull() ?: 1) - 1).coerceAtLeast(0)
+                lifecycleScope.launch {
+                    val out = outPdf("barcode")
+                    DockyardCryptoAndQrEngine.stampBarcodeVector(this@DockyardActivity, File(doc.filePath), dataIn.text.toString().trim(), idx, out)
+                        .onSuccess { saveAndOpen(out, "${doc.title} (Barcode)", "ZXing Vector", "Stamp Barcode", "Page ${idx + 1}") }
+                        .onFailure { toastFail(it.message) }
+                }
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun runDecodeQrInPdf(doc: ArtefactDocument) {
+        lifecycleScope.launch {
+            DockyardCryptoAndQrEngine.decodeCodesInPdf(File(doc.filePath))
+                .onSuccess { items ->
+                    val msg = if (items.isEmpty()) "No QR codes or barcodes found." else items.joinToString("\n\n") { "Page ${it.page} [${it.format}]\n${it.text}" }
+                    recordJob("Decode PDF Codes", "${items.size} decoded", "completed", 0L)
+                    AlertDialog.Builder(this@DockyardActivity).setTitle("Decoded Codes (${items.size})").setMessage(msg).setPositiveButton("Close", null).show()
+                }.onFailure { toastFail(it.message) }
+        }
+    }
+
+    private fun runDecodeQrFromImage(uri: Uri) {
+        lifecycleScope.launch {
+            val tmp = File(cacheDir, "qr_${System.currentTimeMillis()}.jpg")
+            withContext(Dispatchers.IO) {
+                contentResolver.openInputStream(uri)?.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
+            }
+            DockyardCryptoAndQrEngine.decodeCodeInImage(tmp)
+                .onSuccess { item ->
+                    val msg = if (item == null) "No QR code or barcode detected in image." else "Format: ${item.format}\n\n${item.text}"
+                    AlertDialog.Builder(this@DockyardActivity).setTitle("Image Code Scan").setMessage(msg).setPositiveButton("Close", null).show()
+                }.onFailure { toastFail(it.message) }
+            tmp.delete()
+        }
+    }
+
+    private fun runGenerateQrPng() {
+        val dataIn = EditText(this).apply { hint = "Text or URL to encode" }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)); addView(dataIn) }
+        AlertDialog.Builder(this).setTitle("Generate Standalone QR PNG").setView(box)
+            .setPositiveButton("Create") { _, _ ->
+                lifecycleScope.launch {
+                    val out = File(store.docsDir, "qr_${UUID.randomUUID().toString().take(6)}.png")
+                    DockyardCryptoAndQrEngine.generateQrPng(dataIn.text.toString().trim(), 640, out)
+                        .onSuccess { f ->
+                            recordJob("QR PNG", f.name, "completed", f.length())
+                            shareFileDialog("QR PNG Ready", f, "image/png")
+                        }.onFailure { toastFail(it.message) }
+                }
+            }.setNegativeButton("Cancel", null).show()
     }
 
     // ── Helpers ────────────────────────────────────────────────────────────────
