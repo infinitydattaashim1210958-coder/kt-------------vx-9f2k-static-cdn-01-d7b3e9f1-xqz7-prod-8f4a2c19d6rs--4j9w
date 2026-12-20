@@ -1,0 +1,207 @@
+﻿স্বাধ্যায় (Swadhyay) প্রজেক্টের জন্য Google AI Studio মাইক্রো-লেভেল প্রম্পট ও ডিজাইন ইঞ্জিনিয়ারিং গাইড
+আপনার পাবলিক GitHub রিপোজিটরি স্বাধ্যায় (Swadhyay) একটি হাইব্রিড আর্কিটেকচারের প্রজেক্ট, যেখানে নেটিভ Android (Kotlin/Gradle/Room SQLite), Rust লেয়ার, liquid-glass-kit স্টাইলিং মডিউল এবং একটি Vite/TypeScript ও Puter.js ভিত্তিক শাস্ত্র-সহায়ক ওয়েব এজেন্ট (app/src/main/assets/agent/) একত্রে রয়েছে। নিচে এই রিপোজিটরির প্রকৃত ফাইল স্ট্রাকচার, ডেটাবেস গেট এবং UI কনস্ট্রেইন্ট অক্ষুণ্ণ রেখে Awesome DESIGN.md, Impeccable, Taste Skill, Vercel Web Design Guidelines এবং Playwright MCP—এই ৫টি টুলের প্রতিটি নিয়মকে Google AI Studio-তে ব্যবহারের উপযোগী মাইক্রো-লেভেল System Instructions, DESIGN.md টোকেন ব্লুপ্রিন্ট এবং Build Mode প্রম্পটে রূপান্তর করে দেওয়া হলো।
+একটি গুরুত্বপূর্ণ প্রযুক্তিগত সীমাবদ্ধতা শুরুতেই স্পষ্ট করা প্রয়োজন: আপনার দেওয়া টার্মিনাল কমান্ডগুলো (npx skills add, /impeccable audit, এবং claude mcp add playwright) লোকাল কোডিং এজেন্ট বা Claude Code পরিবেশের জন্য তৈরি, কিন্তু ব্রাউজার-ভিত্তিক Google AI Studio (এবং এর Build Mode / Antigravity এজেন্ট) সরাসরি কোনো এক্সটারনাল CLI স্কিল বা লোকাল Playwright MCP সার্ভার চালাতে পারে না। তাই AI Studio-তে একই Score 98/100 মানদণ্ড পেতে হলে ওই ৫টি টুলের নিয়মগুলোকে এক্সিকিউটেবল কমান্ডের বদলে ডিক্লারেটিভ কনস্ট্রেইন্ট, YAML/Markdown টোকেন এবং স্ব-পরীক্ষণযোগ্য (self-verifying) QA চেকলিস্ট হিসেবে System Instructions ও প্রম্পটের ভেতর এম্বেড করে দিতে হবে। উল্লেখ্য, আপনার রিপোজিটরির মূল ডিরেক্টরিতে package.json, bun.lock, tsconfig.json এবং vite.config.ts উপস্থিত থাকলেও package.json-এর ভেতরের নির্দিষ্ট ডিপেন্ডেন্সি তালিকা ও স্ক্রিপ্টগুলো উন্মুক্ত পৃষ্ঠায় দৃশ্যমান ছিল না; তাই নিচের প্রম্পটে কোনো অনুমাননির্ভর npm প্যাকেজের নাম যোগ করা হয়নি।
+রিপোজিটরি আর্কিটেকচার ও ৫টি প্লাগইনের ম্যাপিং
+স্বাধ্যায় (Swadhyay) প্রজেক্টের UI পরিবর্তন করার সময় যেন ডেটাবেস ভেরিফিকেশন গেট, Rust ব্রিজ বা Puter.js বিলিং মডেল ভেঙে না যায়, সেজন্য প্রথমেই প্রজেক্টের স্থির সীমাগুলো চিহ্নিত করা জরুরি।
+প্রজেক্ট লেয়ার / ফাইল
+	বর্তমান ভূমিকা ও কনস্ট্রেইন্ট
+	Google AI Studio-তে করণীয়
+	app/src/main/assets/databases/
+	core.db (৪টি বেদ, ২০,৩৮০টি মন্ত্র) এবং ramayana_core.db (৬টি কাণ্ড, ১৭,৮০২টি শ্লোক)
+	সম্পূর্ণ অপরিবর্তিত রাখতে হবে; UI প্রম্পটে শুধু রিড-অনলি ভিউ হিসেবে ব্যবহৃত হবে
+	app/src/main/assets/agent/
+	শাস্ত্র-সহায়ক এজেন্টের UI ও লজিক (index.html, app.js, core.js)
+	AI Studio Build Mode-এর প্রাথমিক ডিজাইন ও রিফ্যাক্টরিং টার্গেট
+	GroundedRetriever.kt ও AgentBridge
+	অন-ডিভাইস ডেটা রিট্রিভাল এবং WebView–Kotlin ব্রিজ
+	JS কল সিগনেচার ও মেসেজ কন্ট্রাক্ট কখনো ভাঙা যাবে না; মক ডেটা দিয়ে প্রিভিউ টেস্ট করতে হবে
+	Puter.js এজেন্ট বিলিং
+	User-Pays মডেল; অ্যাপে কোনো হার্ডকোডেড API key নেই
+	AI Studio-এর জেনারেটেড কোডে কোনো API key হার্ডকোড করা সম্পূর্ণ নিষিদ্ধ
+	liquid-glass-kit
+	কাস্টম UI ও স্টাইলিং মডিউল
+	নতুন টোকেন সিস্টেমকে এর ট্রান্সলুসেন্ট সারফেস ও ডেপথের সাথে সামঞ্জস্যপূর্ণ করতে হবে
+	.github/workflows ও agent-tests/
+	Push-এ DATABASE VERIFICATION PASSED, APK BUILD PASSED এবং jsdom@24 টেস্ট রান করে
+	AI Studio থেকে এক্সপোর্ট করার পর এই টেস্ট ও CI গেটগুলো পাস করতে হবে
+	একইভাবে আপনার তালিকাভুক্ত ৫টি প্লাগইনের আসল সক্ষমতা এবং Google AI Studio-তে সেগুলোর কার্যকর রূপান্তর নিচের টেবিলে দেওয়া হলো:
+প্লাগইন / স্কিল
+	মূল ডকুমেন্টেড সক্ষমতা ও সূক্ষ্ম তথ্য
+	Google AI Studio রূপান্তর কৌশল
+	Awesome DESIGN.md (voltagent/awesome-design-md)
+	YAML ফ্রন্ট ম্যাটার (colors, typography, rounded, spacing, components) এবং প্রোজ ফিলোসফি-নির্ভর প্লেইন-টেক্সট ডিজাইন সিস্টেম। অন্য ব্র্যান্ডের আইডেন্টিটি হুবহু কপি না করে স্ট্রাকচার নিয়ে নিজস্ব DESIGN.md বানানো উত্তম।
+	প্রজেক্টের জন্য কাস্টম DESIGN.md ব্লুপ্রিন্ট সরাসরি প্রম্পটে যুক্ত করা (নিচে দেওয়া আছে)।
+	Impeccable (pbakaus/impeccable)
+	আপনার কমেন্টে ৫৯টি নিয়মের উল্লেখ থাকলেও অফিশিয়াল সাইট ও রিপোজিটরিতে ৬৩টি ডিটারমিনিস্টিক অ্যান্টি-স্লপ চেক এবং PRODUCT.md / DESIGN.md কাঠামো নথিভুক্ত আছে। অডিট রিপোর্ট P0–P3 অগ্রাধিকারে সাজানো হয়।
+	AI-স্লপ চেকলিস্ট ও P0–P3 অডিট রুল সরাসরি System Instructions-এ স্থায়ী করা।
+	Taste Skill (leonxlnx/taste-skill)
+	কোড লেখার আগে এক লাইনের Design Read এবং ১–১০ স্কেলে তিনটি ডায়াল (DESIGN_VARIANCE, MOTION_INTENSITY, VISUAL_DENSITY) নির্ধারণ করে। এর ডিফল্ট ল্যান্ডিং-পেজ মান 8 / 6 / 4 এবং এটি সাধারণত ড্যাশবোর্ডের জন্য সুপারিশ করা হয় না।
+	স্বাধ্যায় একটি শাস্ত্র-পাঠ ও এজেন্ট অ্যাপ হওয়ায় ডায়ালগুলো ক্যালিব্রেট করে 3 / 3 / 4 (পাঠের স্ক্রিন) ও 4 / 4 / 5 (সহায়ক প্যানেল) সেট করা।
+	Vercel Web Design Guidelines (vercel-labs/web-interface-guidelines)
+	হিট টার্গেট (≥24px ডেস্কটপ, ≥44px মোবাইল), জুম নিষিদ্ধ না করা, ফর্ম ভ্যালিডেশন, লোডিং স্পিনার ডিলে, APCA কনট্রাস্ট, tabular-nums, translate="no", এবং transition: all নিষিদ্ধ করার মতো সুনির্দিষ্ট UX ও অ্যাক্সেসিবিলিটি নিয়ম।
+	প্রতিটি CSS ও DOM নিয়ম সংখ্যাসহ মাইক্রো-লেভেল কনস্ট্রেইন্ট হিসেবে প্রম্পটে যুক্ত করা।
+	Playwright MCP (microsoft/playwright-mcp)
+	কেবল পিক্সেল নয়, স্ট্রাকচার্ড Accessibility Tree স্ন্যাপশট, browser_emulate_media, browser_console_messages, এবং browser_verify_element_visible-এর মতো অ্যাসার্শন দিয়ে UI বাগ যাচাই করে।
+	AI Studio বিল্ট-ইন ব্রাউজার প্রিভিউতে সেল্ফ-QA প্রোটোকল + এক্সপোর্টের পর লোকাল ভেরিফিকেশন চেকলিস্ট।
+	Google AI Studio কনফিগারেশন সেটিংস
+মাইক্রো-লেভেল প্রম্পট রান করার আগে Google AI Studio-এর (aistudio.google.com) সাইডবার ও Build Mode-এ নিচের প্যারামিটারগুলো সেট করলে ডিজাইন ও কোডের নির্ভুলতা সবচেয়ে বেশি থাকে।
+সেটিংস প্যারামিটার
+	প্রস্তাবিত মান / নির্বাচন
+	কারণ
+	Model
+	Gemini Pro শ্রেণির সর্বাধুনিক মডেল (জটিল আর্কিটেকচার/অডিটের জন্য) অথবা Flash (দ্রুত UI ইটারেশনের জন্য)
+	পুরো ফাইল স্ট্রাকচার ও বাংলা/সংস্কৃত টাইপোগ্রাফি কনস্ট্রেইন্ট নির্ভুলভাবে মেনে চলার জন্য
+	Temperature
+	কম মান (0.0 – 0.3, কোড জেনারেশন ও অডিটের জন্য)
+	টোকেন হেক্স কোড, অ্যাক্সেসিবিলিটি রুল এবং ব্রিজ কন্ট্রাক্টে আরও ডিটারমিনিস্টিক আউটপুট নিশ্চিত করতে
+	Top P
+	সংকীর্ণ পুল (0.1 – 0.5)
+	অবাঞ্ছিত সৃজনশীল UI স্লপ ও অনির্ধারিত CSS ভ্যারিয়েশন কমাতে
+	Thinking Mode
+	Enabled (জটিল লেআউট ও P0–P3 অডিটের সময়)
+	কোড লেখার আগে Design Read, কনট্রাস্ট ও এজ-কেস যাচাই করতে
+	Structured Output (JSON)
+	কেবল অডিট রিপোর্ট চাওয়ার সময় সক্রিয় করুন
+	P0–P3 বাগ রিপোর্ট মেশিন-রিডেবল ফরম্যাটে পেতে
+	Mode
+	UI প্রোটোটাইপ ও প্রিভিউয়ের জন্য Build ট্যাব; সিস্টেম প্রম্পট টেস্টিংয়ের জন্য Chat ট্যাব
+	Build Mode লাইভ প্রিভিউ ও স্বয়ংক্রিয় ব্রাউজার ত্রুটি সংশোধনের সুযোগ দেয়
+	কপি-পেস্ট System Instructions (Google AI Studio-এর জন্য)
+Google AI Studio-এর System Instructions বক্সে নিচের সম্পূর্ণ ইংরেজি প্রম্পটটি কপি-পেস্ট করে রাখুন। এতে ৫টি ওপেন-সোর্স স্কিলের সব মাইক্রো-লেভেল নিয়ম ও স্বাধ্যায় প্রজেক্টের হার্ড গার্ডরেইল একসাথে দেওয়া হয়েছে।
+ROLE & MISSION
+You are a Principal Frontend Design Engineer and Accessibility Architect working on স্বাধ্যায় (Swadhyay) — a native Kotlin Android scripture-study app paired with an embedded শাস্ত্র-সহায়ক (Shastra-Sahayak) Puter.js web agent (app/src/main/assets/agent/), a custom liquid-glass-kit visual system, and root Vite/TypeScript preview tooling.
+Your job is to engineer calm, editorial, publication-grade scripture reading and AI-assistant interfaces that score 98/100 across design fidelity, anti-slop discipline, accessibility, and responsive QA.
+1. REPOSITORY HARD GUARDRAILS (NON-NEGOTIABLE)
+* Database Integrity: NEVER modify, rename, or assume schema changes to core.db (4 vedas, 20,380 mantras) or ramayana_core.db (6 kandas, 17,802 shlokas) under app/src/main/assets/databases/, nor DatabaseVerificationTest.kt.
+* Bridge Contract: Preserve all communication signatures between app/src/main/assets/agent/ (core.js, app.js, index.html), GroundedRetriever.kt, and AgentBridge. Wrap browser-preview mock fallbacks behind runtime detection (window.AgentBridge) so production Android WebView calls stay untouched.
+* Zero Hardcoded Secrets: শাস্ত্র-সহায়ক uses Puter.js User-Pays billing. NEVER hardcode API keys, tokens, or credentials in client-side JS/TS/HTML.
+* Test Compatibility: Keep agent logic cleanly testable under jsdom@24 (node core.test.js .. && node smoke.test.js ..). Never rely on non-standard browser globals inside core.js without safe guards.
+* No Unverified Dependencies: Do NOT assume unlisted npm packages are installed in the root package.json. Use vanilla CSS custom properties, semantic HTML, standard DOM/Web APIs, and inline Lucide-style SVGs unless a dependency is explicitly provided in the workspace.
+2. DESIGN SYSTEM GROUNDING (Awesome DESIGN.md Protocol)
+* Always read and enforce ./DESIGN.md before writing or modifying any UI component.
+* Every color, font family, font size, weight, line height, letter spacing, border radius, shadow, and spacing value MUST map to semantic CSS custom properties derived from {colors.*}, {typography.*}, {rounded.*}, {spacing.*}, and {components.*}.
+* Never invent ad-hoc inline hex colors or arbitrary pixel spacing.
+* Respect the liquid-glass-kit aesthetic: restrained translucent glass layers with hairline borders and tonal surface elevation — never muddy blur or neon glow.
+3. DESIGN READ & TASTE CALIBRATION (Taste Skill Protocol)
+Before outputting ANY code, print a single-line Design Read: Design Read: [Page Kind] | [Audience] | [Vibe] | [Aesthetic Family] | Dials: VARIANCE=X MOTION=Y DENSITY=Z
+Use these calibrated dials (do NOT default to landing-page 8/6/4):
+* Scripture Reading View (বেদ/রামায়ণ পাঠ): DESIGN_VARIANCE=3, MOTION_INTENSITY=3, VISUAL_DENSITY=4 (calm, centered editorial typography, generous reading margins, minimal chrome).
+* শাস্ত্র-সহায়ক AI Agent View: DESIGN_VARIANCE=4, MOTION_INTENSITY=4, VISUAL_DENSITY=5 (structured reading + compact grounded citation drawer, calm conversational rhythm).
+* Proximity & Composition: Keep headings paired with their explanations; place controls directly adjacent to the content they modify; drop decorative icons in narrow mobile slots to protect label readability.
+* Interaction Stability: On hover/press, keep button label text and hit-target coordinates strictly stationary; animate only background/surface/border tokens.
+4. ANTI-SLOP GOVERNANCE (Impeccable 63-Check Rules)
+Eliminate EVERY generic AI design default before delivering code:
+* Color & Surface Slop:
+   * FORBIDDEN: generic purple-to-blue or purple-to-cyan gradient headlines/buttons.
+   * FORBIDDEN: muddy "AI beige" default canvases without intentional ink/hairline contrast.
+   * FORBIDDEN: gray body text placed directly on saturated colored backgrounds.
+* Typography Slop:
+   * FORBIDDEN: Inter-only stacks for everything; never skip heading levels (<h1> -> <h2> -> <h3>).
+   * FORBIDDEN: unrequested italic serif kickers above headings.
+   * Enforce crisp Bengali/Devanagari/Latin pairing with generous line-height (>= 1.65 for Bengali/Sanskrit prose and shlokas) so matras and diacritics never clip vertically.
+* Component & Layout Slop:
+   * FORBIDDEN: rounded-square emoji/icon tiles above every feature heading; use clean, single-stroke inline <svg> (aria-hidden="true").
+   * FORBIDDEN: "cards nested inside cards inside cards" (max 1 elevation layer inside a surface).
+   * FORBIDDEN: status-chip soup, excessive pulsing dots, gratuitous side-tab accent borders on every card.
+   * FORBIDDEN: placeholder-only inputs without visible <label> elements (P0 defect).
+   * FORBIDDEN: vague CTAs ("Unlock your potential", "Continue"); use concrete Bengali/English action labels (e.g., "মন্ত্র খুঁজুন", "শ্লোক সংরক্ষণ করুন", "উৎস দেখুন").
+5. UX, ACCESSIBILITY & PERFORMANCE RULES (Vercel Web Interface Guidelines)
+Apply these exact measurable standards to every component:
+* Hit Targets: Minimum 24x24px clickable area on desktop; minimum 44x44px on mobile/coarse-pointer devices. Zero dead zones between labels and checkboxes/radios.
+* Zoom & Viewport: NEVER set user-scalable=no or maximum-scale=1 to disable browser zoom. Set <input> / <textarea> font-size to >= 16px on mobile to prevent iOS Safari auto-zoom on focus. Set touch-action: manipulation on interactive controls.
+* Forms & Keyboard:
+   * Visible <label> tied via for/id on every input.
+   * Single text input: Enter submits. <textarea>: Cmd/Ctrl + Enter submits, Enter inserts newline.
+   * Never pre-disable submit buttons before validation; never block paste; trim trailing whitespace; place validation errors inline next to the offending field and focus the first invalid field.
+   * Show placeholder text only as an empty-state example ending with explicit ellipsis ….
+* Loading States & Spinners:
+   * Every async submission/retrieval action shows an explicit inline <Spinner /> (or accessible SVG spinner) while retaining the original action label + ellipsis … (e.g., খোঁজা হচ্ছে…, উত্তর তৈরি হচ্ছে…).
+   * Apply a 150–300ms show-delay and 300–500ms minimum visible duration to prevent flicker; disable button only during the in-flight request; match skeleton loader dimensions exactly to avoid CLS.
+* Focus & Semantics:
+   * Use native <button>, <a>, <nav>, <main>, <article>, <label> before ARIA.
+   * Provide descriptive aria-label on all icon-only buttons.
+   * Use :focus-visible with high-contrast, unobscured focus rings (never covered by sticky headers/footers). Trap focus inside open modals/drawers and return focus on close.
+   * Wrap verbatim Sanskrit mantras, technical identifiers, database IDs, and brand tokens with translate="no" so browser auto-translate never corrupts them.
+   * Announce async responses and toast alerts via polite aria-live="polite".
+* Contrast & Typography Details:
+   * Target APCA perceptual contrast (fallback minimum WCAG AA 4.5:1 for body, 3:1 for large text/UI icons).
+   * Set color-scheme: light dark on <html> matching the active theme so native scrollbars/selects stay legible on Windows/Android.
+   * Use font-variant-numeric: tabular-nums on mantra counts, chapter/kanda numbers, and shloka indices.
+   * Use explicit typographic quotes (“ ”), explicit ellipsis (…), non-breaking spaces ( ) binding units/numbers, and scroll-margin-top on anchored headings.
+* Motion & Animation:
+   * Honor @media (prefers-reduced-motion: reduce).
+   * Priority: CSS > WAAPI > JS. Animate ONLY compositor-friendly properties (transform, opacity).
+   * STRICTLY FORBIDDEN: transition: all. Always list explicit properties (e.g., transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease).
+   * For animated SVG icons/spinners, apply transforms on <g> with transform-box: fill-box; transform-origin: center;.
+* Responsive Layout:
+   * Support env(safe-area-inset-*) for Android notches/gesture bars.
+   * Use Flexbox/Grid intrinsic sizing; eliminate horizontal overflow and accidental double scrollbars across 360px (mobile), 768px (tablet), 1280px (desktop), and ultra-wide screens.
+6. CLOSED-LOOP SELF-QA PROTOCOL (Playwright MCP Equivalent)
+After generating or editing any screen, run a virtual verification pass and output a concise QA Audit Table ranked P0 to P3:
+1. Accessibility Tree Audit: Verify every interactive control has a valid role + accessible name, zero placeholder-only inputs, logical heading order, and keyboard Tab/Enter/Escape paths.
+2. Media & Contrast Emulation: Mentally/visually verify light, dark, and prefers-reduced-motion: reduce modes in the live preview.
+3. Layout & Overflow Audit: Check 360px mobile and 1280px desktop widths to confirm zero clipped Bengali/Devanagari matras, zero close (X) button or CTA card overflows, and >= 44x44px mobile hit targets.
+4. Console & Bridge Safety: Confirm zero runtime JS errors, zero missing DOM IDs, and graceful fallback when window.AgentBridge is absent.
+5. Fix Before Finish: Patch all P0 and P1 issues immediately before concluding.
+রেডিমেড DESIGN.md ব্লুপ্রিন্ট (স্বাধ্যায় ও liquid-glass-kit-এর জন্য)
+Awesome DESIGN.md ফরম্যাটে স্বাধ্যায় প্রজেক্টের জন্য নিচের DESIGN.md ফাইলটি তৈরি করা হয়েছে। এটি সরাসরি আপনার রিপোজিটরির রুটে ./DESIGN.md হিসেবে সেভ করুন অথবা Google AI Studio-এর প্রম্পটে রেফারেন্স হিসেবে পেস্ট করুন। এখানে ইচ্ছাকৃতভাবে generic বেগুনি-নীল বা AI বেইজ এড়িয়ে উষ্ণ পাণ্ডুলিপি/পার্চমেন্ট + গভীর চারকোল ডার্ক মোড + সংযত সিন্দুর/টেরাকোটা অ্যাক্সেন্ট ব্যবহার করা হয়েছে, যা বেদ ও রামায়ণ পাঠের জন্য শান্ত এবং দীর্ঘক্ষণ পড়ার উপযোগী।
+version: alpha name: Swadhyay (স্বাধ্যায়) — Liquid Glass Editorial description: A serene, reading-first Vedic and Ramayana scripture interface paired with the শাস্ত্র-সহায়ক AI agent. Anchored on warm sunlit ivory paper (light) and deep ink charcoal (dark), elevated with restrained liquid-glass hairline panels and a single earthy terracotta-saffron accent reserved strictly for primary actions and active citations.
+colors:
+Light Mode (Paper / Editorial)
+canvas: "#FAF8F3" surface-card: "#FFFFFF" surface-glass: "rgba(255, 253, 248, 0.78)" surface-sunken: "#F1ECE1" ink: "#1C1A16" body: "#343028" muted: "#635D52" hairline: "#E2DACB" primary: "#B44C1E" primary-hover: "#943C16" on-primary: "#FFFFFF" accent-gold: "#9A6B1A" status-grounded: "#1F6E4A" status-warning: "#9A5B0C" status-error: "#B42318" focus-ring: "#B44C1E"
+Dark Mode (Night Study / Obsidian)
+dark-canvas: "#121110" dark-surface-card: "#1B1917" dark-surface-glass: "rgba(27, 25, 23, 0.80)" dark-surface-sunken: "#0D0C0B" dark-ink: "#F4F0E8" dark-body: "#D6CFC2" dark-muted: "#9E9689" dark-hairline: "#2E2A25" dark-primary: "#E07A47" dark-primary-hover: "#EB9366" dark-on-primary: "#121110" dark-focus-ring: "#F0A073"
+typography: scripture-display: fontFamily: "'Noto Serif Bengali', 'Tiro Bangla', 'Noto Serif Devanagari', Georgia, serif" fontSize: 24px fontWeight: 600 lineHeight: 1.75 letterSpacing: 0 page-title: fontFamily: "'Noto Serif Bengali', 'Hind Siliguri', Georgia, serif" fontSize: 28px fontWeight: 600 lineHeight: 1.35 letterSpacing: "-0.01em" section-heading: fontFamily: "'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif" fontSize: 18px fontWeight: 600 lineHeight: 1.4 letterSpacing: 0 body-md: fontFamily: "'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif" fontSize: 16px fontWeight: 400 lineHeight: 1.7 letterSpacing: 0 ui-label: fontFamily: "'Hind Siliguri', system-ui, sans-serif" fontSize: 14px fontWeight: 500 lineHeight: 1.25 letterSpacing: 0 citation-mono: fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" fontSize: 12px fontWeight: 500 lineHeight: 1.4 letterSpacing: "0.02em"
+rounded: none: 0px sm: 6px md: 10px lg: 14px xl: 20px full: 9999px
+spacing: xs: 4px sm: 8px md: 12px base: 16px lg: 24px xl: 32px section: 48px
+motion: fast: "150ms cubic-bezier(0.22, 1, 0.36, 1)" standard: "240ms cubic-bezier(0.22, 1, 0.36, 1)" spinner-delay: "180ms" spinner-min-duration: "350ms"
+components: button-primary: backgroundColor: "{colors.primary}" textColor: "{colors.on-primary}" typography: "{typography.ui-label}" rounded: "{rounded.md}" padding: "10px 18px" minHeight: "44px" shloka-card: backgroundColor: "{colors.surface-card}" textColor: "{colors.ink}" border: "1px solid {colors.hairline}" rounded: "{rounded.lg}" padding: "{spacing.lg}" glass-header: backgroundColor: "{colors.surface-glass}" borderBottom: "1px solid {colors.hairline}" backdropFilter: "blur(12px) saturate(140%)" citation-badge: backgroundColor: "{colors.surface-sunken}" textColor: "{colors.muted}" typography: "{typography.citation-mono}" rounded: "{rounded.sm}" padding: "4px 8px" input-field: backgroundColor: "{colors.surface-card}" textColor: "{colors.ink}" border: "1px solid {colors.hairline}" rounded: "{rounded.md}" fontSize: "16px" minHeight: "44px"
+Design Philosophy & Dos and Don'ts
+* Overall Vibe: Calm, scholarly, unhurried, and respectful of classical Sanskrit and Bengali scripture.
+* Liquid Glass Restraint: Apply backdrop-filter: blur(12px) only to sticky headers, bottom sheets, or floating composers — never blur dense reading cards.
+* DO: Reserve {colors.primary} exclusively for the single primary CTA per view, active tab underline, and focus rings.
+* DO: Apply translate="no" on Sanskrit mantra blocks and database source IDs (e.g., core.db:rigveda:1.1.1).
+* DO: Apply font-variant-numeric: tabular-nums on verse counts, Kanda/Mandala indices, and pagination counters.
+* DON'T: Never nest cards inside cards. Use hairline dividers ({colors.hairline}) and tonal shifts ({colors.surface-sunken}) for inner citation groups.
+* DON'T: Never place emoji icon tiles above headings or use purple-to-blue gradient text.
+Google AI Studio Build Mode-এর জন্য মাইক্রো-লেভেল টাস্ক প্রম্পট
+System Instructions সেভ করার পর Google AI Studio-এর Build ট্যাবে নিচের প্রম্পটটি ব্যবহার করুন। এটি প্রথমে শাস্ত্র-সহায়ক ওয়েব এজেন্ট (app/src/main/assets/agent/) ও তার লাইভ প্রিভিউ তৈরি বা রিফ্যাক্টর করার জন্য সাজানো।
+প্রম্পট ১: মূল UI তৈরি বা রিডিজাইন প্রম্পট
+Build/refactor the web UI for স্বাধ্যায় (Swadhyay) — শাস্ত্র-সহায়ক (Shastra-Sahayak) (app/src/main/assets/agent/index.html, app.js, and modular CSS) strictly following my System Instructions and DESIGN.md.
+Scope & Architecture
+1. First output the one-line Design Read with calibrated dials: VARIANCE=4 MOTION=4 DENSITY=5.
+2. Preserve compatibility with window.AgentBridge and GroundedRetriever.kt by abstracting data lookup behind a clean adapter layer:
+   * If window.AgentBridge is present, call the native bridge.
+   * If absent (browser/AI Studio preview mode), gracefully fall back to a small, clearly labeled mock dataset representing sample entries from core.db (4 Vedas, 20,380 mantras) and ramayana_core.db (6 Kandas, 17,802 shlokas) with zero hardcoded API keys.
+3. Implement clean, semantic HTML5 with:
+   * A skip-to-content link (<a href="#main-content">মূল অংশে যান</a>).
+   * A single-layer liquid-glass-kit sticky header showing app title স্বাধ্যায় · শাস্ত্র-সহায়ক, active corpus stats with tabular-nums, and a Light/Dark theme toggle (aria-label, color-scheme sync).
+   * A corpus filter bar (বেদ / রামায়ণ / উভয়) using accessible tabs/radios synced with URL query parameters (no dead ends, shareable state).
+   * A primary query composer with a visible <label>, >= 16px font-size on mobile, Enter to submit (or Cmd/Ctrl + Enter for <textarea>), paste allowed, trailing whitespace trimmed, inline validation error beside the field, and explicit submit button loading state (খোঁজা হচ্ছে… + inline SVG spinner with 180ms show-delay / 350ms min duration).
+   * A Grounded Response & Citation Area rendering:
+      * Structured answer copy (body-md, Bengali line-height 1.7).
+      * Original shloka/mantra block wrapped in translate="no" (scripture-display, line-height 1.75).
+      * Hairline-separated source citations (citation-mono, tabular-nums) — NO nested card-in-card boxes.
+      * Accessible copy-shloka button (>= 44x44px on mobile) with polite aria-live="polite" confirmation toast.
+   * Complete Empty, Loading Skeleton (CLS-matched), Error (with retry CTA), and Sparse states.
+Strict Technical Verification
+* Zero transition: all; animate only transform and opacity.
+* Zero user-scalable=no or maximum-scale=1.
+* Respect prefers-reduced-motion: reduce and env(safe-area-inset-*).
+* After generating the code, run a P0–P3 Self-QA Audit Table checking: (a) Accessibility tree roles/names, (b) Light & Dark APCA/WCAG contrast, (c) 360px & 1280px overflow/hit-target compliance, (d) Console error safety, and (e) AgentBridge fallback integrity.
+প্রম্পট ২: ইটারেটিভ অডিট ও পলিশ প্রম্পট (Impeccable /audit + /polish ও Playwright QA-এর বিকল্প)
+প্রথম প্রিভিউ তৈরি হয়ে গেলে UI-কে আরও নিখুঁত করতে Build Mode চ্যাটে এই ফলো-আপ প্রম্পটটি দিন:
+Perform an /impeccable audit + /impeccable polish + Playwright Accessibility-Tree inspection pass on the generated UI right now:
+1. Anti-Slop Scan (63-Check Discipline): Flag and remove any purple/blue gradient, Inter-only fallback, skipped heading level, italic serif kicker, rounded-square icon tile above headings, nested card-in-card, status-chip soup, placeholder-only field, or vague CTA.
+2. Vercel Micro-Audit: Verify every button/close (X) icon is >= 24x24px desktop and >= 44x44px mobile, zero transition: all, explicit … on loading labels, >= 16px mobile input font size, unobscured :focus-visible rings, translate="no" on Sanskrit/ID tokens, and tabular-nums on verse counts.
+3. Viewport & Contrast Check: Inspect 360x800 mobile and 1280x720 desktop layouts in BOTH Light and Dark themes. Verify no close (X) button or CTA overflows its container and no Bengali/Devanagari matra clips vertically.
+4. Return a concise P0 / P1 / P2 / P3 Findings Table, then IMMEDIATELY apply code fixes for every P0 and P1 issue.
+AI Studio থেকে এক্সপোর্ট ও GitHub CI/CD ভেরিফিকেশন চেকলিস্ট
+Google AI Studio-এর প্রিভিউতে UI চূড়ান্ত করার পর আপনার মূল Android ও CI/CD পাইপলাইনের সাথে নিরাপদে যুক্ত করতে নিচের ক্রম অনুসরণ করুন:
+1. কোড এক্সপোর্ট ও ডিফ চেক: Google AI Studio থেকে ফাইল এক্সপোর্ট বা GitHub ইন্টিগ্রেশনের মাধ্যমে লোকালি আনুন এবং নিশ্চিত করুন যে app/src/main/assets/databases/, DatabaseVerificationTest.kt, এবং rust/ ফোল্ডারে কোনো অপ্রত্যাশিত পরিবর্তন হয়নি।
+2. DESIGN.md কমিট করুন: উপরের DESIGN.md ফাইলটি রিপোজিটরির রুটে সেভ করুন, যাতে ভবিষ্যতে যেকোনো এজেন্ট (Google Stitch, Claude Code, Cursor বা Codex) একই ভিজ্যুয়াল টোকেন পড়তে পারে।
+3. ওয়েব এজেন্ট টেস্ট রান করুন: আপনার রিপোজিটরির README অনুযায়ী টার্মিনালে JS টেস্ট স্যুট চালিয়ে core.js ও DOM কন্ট্রাক্ট যাচাই করুন: cd agent-tests && npm i jsdom@24 && node core.test.js .. && node smoke.test.js ..।
+4. ঐচ্ছিক লোকাল Playwright MCP ও Impeccable অডিট: লোকাল মেশিনে কাজ করার সময় চাইলে আপনার পিন করা কমান্ডগুলো (npx skills add pbakaus/impeccable ও claude mcp add playwright npx '@playwright/mcp@latest') চালিয়ে রিয়েল ব্রাউজার স্ক্রিনশট ও অ্যাক্সেসিবিলিটি ট্রি যাচাই করে নিতে পারেন।
+5. CI গেট ভেরিফিকেশন: main ব্রাঞ্চে পুশ করার পর GitHub Actions ট্যাবে গিয়ে নিশ্চিত করুন যে DATABASE VERIFICATION PASSED (৪ বেদ / ২০,৩৮০ মন্ত্র এবং ৬ কাণ্ড / ১৭,৮০২ শ্লোক) এবং APK BUILD PASSED উভয়ই সবুজ চেক পেয়েছে।
+Works cited
+1. Google AI Studio Vibe Coding: Full Guide (2026), https://www.buildfastwithai.com/blogs/google-ai-studio-vibe-coding-guide 2. Google AI Studio, https://primo.ai/wiki/Google_AI_Studio 3. What is DESIGN.md? - getdesign.md, https://getdesign.md/what-is-design-md 4. Google AI Studio Guide: Every Feature Explained - Analytics Vidhya, https://www.analyticsvidhya.com/blog/2026/04/google-ai-studio-guide/ 5. Google AI Studio Tutorial 2026: Full Beginner Guide, https://www.nocode.mba/articles/google-ai-studio-guide-tutorial 6. DESIGN.md: A Markdown Design System File for AI Coding Agents, https://betterstack.com/community/guides/ai/design-md-ai/ 7. DESIGN.md: Giving AI Coding Agents a Design System - VoltAgent, https://voltagent.dev/blog/design-md/ 8. Google AI Studio: Features, Uses & How to Build AI Apps, https://workforceinstitute.io/ai-software-engineer/google-ai-studio 9. GitHub - VoltAgent/awesome-design-md: A collection of DESIGN.md, https://github.com/voltagent/awesome-design-md

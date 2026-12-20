@@ -108,43 +108,43 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold text-slate-900 dark:text-slate-100">Spreadsheet Studio</h1>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          <h1 className="font-display text-3xl font-semibold text-[var(--text-ink)]">Spreadsheet Studio</h1>
+          <p className="mt-1 text-xs text-[var(--text-body)]">
             Zero-<code className="font-mono-tabular">eval</code> recursive-descent formula engine: SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, IF, AND, OR, NOT, SUMIF, COUNTIF, VLOOKUP, CONCAT, LEFT, RIGHT, MID, LEN, ROUND, ABS, TODAY.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => fileRef.current?.click()} className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700"><Upload className="h-3.5 w-3.5" /> Import CSV</button>
+          <button type="button" onClick={() => fileRef.current?.click()} className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs"><Upload className="h-3.5 w-3.5" /> Import CSV</button>
           <input ref={fileRef} type="file" accept=".csv,.tsv" className="hidden" onChange={(e) => e.target.files?.[0] && void importCsvFile(e.target.files[0])} />
-          <button type="button" onClick={exportCsv} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700">Export CSV</button>
-          <button type="button" onClick={() => void exportPdf()} className="btn-press flex items-center gap-1.5 rounded-lg bg-[#0A84FF] px-3 py-1.5 text-xs font-medium text-white"><Download className="h-3.5 w-3.5" /> PDF</button>
+          <button type="button" onClick={exportCsv} className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs">Export CSV</button>
+          <button type="button" onClick={() => void exportPdf()} className="btn-press flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)]"><Download className="h-3.5 w-3.5" /> PDF</button>
         </div>
       </div>
 
       {/* Formula Bar & Workbook Controls */}
-      <div className="workspace-surface flex flex-wrap items-center gap-2 rounded-xl p-2.5 text-xs">
-        <span className="font-mono-tabular rounded-md bg-slate-100 px-2.5 py-1.5 font-semibold text-slate-900 dark:bg-slate-800 dark:text-slate-100">{selected}</span>
-        <span className="font-mono-tabular text-slate-400">fx</span>
+      <div className="workspace-surface flex flex-wrap items-center gap-2 rounded-[10px] p-2.5 text-xs">
+        <span className="font-mono-tabular rounded-md bg-[var(--bg-sunken)] px-2.5 py-1.5 font-semibold text-[var(--text-ink)]">{selected}</span>
+        <span className="font-mono-tabular text-[var(--text-muted)]">fx</span>
         <input
           value={sheet.cells[selected] ?? ""}
           onChange={(e) => updateCell(selected, e.target.value)}
           placeholder="Enter value or formula like =SUM(B2:B5)"
           aria-label="Formula bar"
-          className="font-mono-tabular min-w-[200px] flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#0A84FF] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="font-mono-tabular min-w-[200px] flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--text-ink)] focus:border-[var(--primary)] focus:outline-none"
         />
-        <button type="button" onClick={addRow} className="rounded-md border border-slate-200 px-2.5 py-1.5 dark:border-slate-700">+ Row</button>
-        <button type="button" onClick={addCol} className="rounded-md border border-slate-200 px-2.5 py-1.5 dark:border-slate-700">+ Col</button>
-        <button type="button" onClick={() => updateCell(selected, "")} aria-label="Clear selected cell" className="rounded-md border border-slate-200 p-1.5 text-red-600 dark:border-slate-700"><Trash2 className="h-3.5 w-3.5" /></button>
+        <button type="button" onClick={addRow} className="rounded-md border border-[var(--border-hairline)] px-2.5 py-1.5">+ Row</button>
+        <button type="button" onClick={addCol} className="rounded-md border border-[var(--border-hairline)] px-2.5 py-1.5">+ Col</button>
+        <button type="button" onClick={() => updateCell(selected, "")} aria-label="Clear selected cell" className="rounded-md border border-[var(--border-hairline)] p-1.5 text-[var(--status-error)]"><Trash2 className="h-3.5 w-3.5" /></button>
       </div>
 
       {/* Grid */}
-      <div className="workspace-surface overflow-auto rounded-xl">
+      <div className="workspace-surface overflow-auto rounded-[10px]">
         <table className="w-full border-collapse text-xs">
           <thead>
-            <tr className="bg-slate-100/90 text-slate-600 dark:bg-slate-800/80 dark:text-slate-300">
-              <th className="w-10 border-b border-r border-slate-200 px-2 py-1.5 dark:border-slate-700" />
+            <tr className="bg-[var(--bg-sunken)]/90 text-[var(--text-muted)]/80">
+              <th className="w-10 border-b border-r border-[var(--border-hairline)] px-2 py-1.5" />
               {Array.from({ length: sheet.cols }, (_, c) => (
-                <th key={c} className="font-mono-tabular min-w-[110px] border-b border-r border-slate-200 px-2 py-1.5 font-semibold dark:border-slate-700">
+                <th key={c} className="font-mono-tabular min-w-[110px] border-b border-r border-[var(--border-hairline)] px-2 py-1.5 font-semibold">
                   {colIndexToLetter(c)}
                 </th>
               ))}
@@ -153,7 +153,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
           <tbody>
             {Array.from({ length: sheet.rows }, (_, r) => (
               <tr key={r}>
-                <td className="font-mono-tabular border-b border-r border-slate-200 bg-slate-50 px-2 py-1 text-center text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+                <td className="font-mono-tabular border-b border-r border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-2 py-1 text-center text-[var(--text-muted)] dark:bg-[var(--bg-card)]/60">
                   {r + 1}
                 </td>
                 {Array.from({ length: sheet.cols }, (_, c) => {
@@ -165,7 +165,7 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                     <td
                       key={ref}
                       onClick={() => setSelected(ref)}
-                      className={`border-b border-r border-slate-200 p-0 dark:border-slate-800 ${isSel ? "ring-2 ring-inset ring-[#0A84FF]" : ""}`}
+                      className={`border-b border-r border-[var(--border-hairline)] p-0 ${isSel ? "ring-2 ring-inset ring-[var(--primary)]" : ""}`}
                     >
                       <input
                         value={isSel ? (sheet.cells[ref] ?? "") : String(evaluated)}
@@ -174,10 +174,10 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
                         aria-label={`Cell ${ref}`}
                         className={`font-mono-tabular w-full bg-transparent px-2 py-1.5 text-xs focus:outline-none ${
                           isErr
-                            ? "font-semibold text-red-600 dark:text-red-400"
+                            ? "font-semibold text-[var(--status-error)]"
                             : typeof evaluated === "number" && !isSel
-                            ? "text-right text-slate-900 dark:text-slate-100"
-                            : "text-slate-900 dark:text-slate-100"
+                            ? "text-right text-[var(--text-ink)]"
+                            : "text-[var(--text-ink)]"
                         }`}
                       />
                     </td>
@@ -199,18 +199,18 @@ export const SpreadsheetView: React.FC<SpreadsheetViewProps> = ({
               onClick={() => onChangeWorkbook({ ...workbook, activeSheetId: s.id })}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
                 s.id === sheet.id
-                  ? "border-[#0A84FF] bg-sky-50 text-[#0A84FF] dark:bg-sky-950/40"
-                  : "border-slate-200 text-slate-600 dark:border-slate-800 dark:text-slate-400"
+                  ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]"
+                  : "border-[var(--border-hairline)] text-[var(--text-muted)]"
               }`}
             >
               {s.name}
             </button>
           ))}
-          <button type="button" onClick={addSheet} className="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2.5 py-1.5 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400">
+          <button type="button" onClick={addSheet} className="flex items-center gap-1 rounded-lg border border-dashed border-[var(--border-strong)] px-2.5 py-1.5 text-xs text-[var(--text-muted)]">
             <Plus className="h-3 w-3" /> Sheet
           </button>
         </div>
-        {status && <span className="text-xs text-[#0A84FF]">{status}</span>}
+        {status && <span className="text-xs text-[var(--primary)]">{status}</span>}
       </div>
     </div>
   );

@@ -155,85 +155,85 @@ export const ScannerOcrView: React.FC<ScannerOcrViewProps> = ({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-3xl font-semibold text-slate-900 dark:text-slate-100">Scanner &amp; OCR</h1>
-        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+        <h1 className="font-display text-3xl font-semibold text-[var(--text-ink)]">Scanner &amp; OCR</h1>
+        <p className="mt-1 text-xs text-[var(--text-body)]">
           Capture or upload document pages, enhance contrast/B&amp;W, export multi-page PDFs, or run client-side WASM OCR via <code className="font-mono-tabular">tesseract.js</code> (Apache-2.0). First use per language downloads the model once and caches it locally; images never leave your device.
         </p>
       </div>
 
       {/* Controls */}
-      <div className="workspace-surface flex flex-wrap items-center gap-3 rounded-xl p-4 text-xs">
-        <button type="button" onClick={() => (cameraActive ? stopCamera() : void startCamera())} className="btn-press flex items-center gap-1.5 rounded-lg bg-[#0A84FF] px-3.5 py-2 font-medium text-white">
+      <div className="workspace-surface flex flex-wrap items-center gap-3 rounded-[10px] p-4 text-xs">
+        <button type="button" onClick={() => (cameraActive ? stopCamera() : void startCamera())} className="btn-press flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 font-medium text-[var(--on-primary)]">
           <Camera className="h-3.5 w-3.5" /> {cameraActive ? "Stop Camera" : "Start Camera"}
         </button>
         {cameraActive && (
-          <button type="button" onClick={() => void captureFrame()} className="rounded-lg bg-[#0D9488] px-3.5 py-2 font-medium text-white">
+          <button type="button" onClick={() => void captureFrame()} className="rounded-lg bg-[var(--status-grounded)] px-3.5 py-2 font-medium text-white">
             Capture Page
           </button>
         )}
-        <button type="button" onClick={() => fileRef.current?.click()} className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 font-medium dark:border-slate-700">
+        <button type="button" onClick={() => fileRef.current?.click()} className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3.5 py-2 font-medium">
           <Upload className="h-3.5 w-3.5" /> Upload Photos
         </button>
         <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => e.target.files && void handleUploadImages(e.target.files)} />
 
         <label className="flex items-center gap-1.5"><input type="checkbox" checked={filterGray} onChange={(e) => setFilterGray(e.target.checked)} /> Grayscale</label>
         <label className="flex items-center gap-1.5"><input type="checkbox" checked={filterBw} onChange={(e) => setFilterBw(e.target.checked)} /> B&amp;W Scan</label>
-        <label className="flex items-center gap-1.5">Bright <input type="range" min={-50} max={50} value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} className="w-20 accent-[#0A84FF]" /></label>
-        <label className="flex items-center gap-1.5">Contrast <input type="range" min={-30} max={70} value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="w-20 accent-[#0A84FF]" /></label>
+        <label className="flex items-center gap-1.5">Bright <input type="range" min={-50} max={50} value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} className="w-20 accent-[var(--primary)]" /></label>
+        <label className="flex items-center gap-1.5">Contrast <input type="range" min={-30} max={70} value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="w-20 accent-[var(--primary)]" /></label>
       </div>
 
       {cameraActive && (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-black dark:border-slate-800">
+        <div className="overflow-hidden rounded-[14px] border border-[var(--border-hairline)] bg-black">
           <video ref={videoRef} autoPlay playsInline className="mx-auto max-h-80 w-full object-contain" />
         </div>
       )}
 
-      {errorMsg && <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{errorMsg}</div>}
+      {errorMsg && <div className="rounded-lg border border-[var(--status-error)]/30 bg-[var(--status-error-soft)] px-3 py-2 text-xs text-[var(--status-error)]">{errorMsg}</div>}
 
       {/* Scan Queue */}
       {pages.length > 0 && (
         <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {pages.map((p, i) => (
-              <div key={p.id} className="workspace-surface rounded-xl p-2.5">
-                <img src={p.dataUrl} alt={p.name} className="h-44 w-full rounded-lg bg-white object-contain" />
+              <div key={p.id} className="workspace-surface rounded-[10px] p-2.5">
+                <img src={p.dataUrl} alt={p.name} className="h-44 w-full rounded-lg bg-[var(--bg-card)] object-contain" />
                 <div className="mt-2 flex items-center justify-between text-xs">
-                  <span className="font-mono-tabular truncate text-slate-600 dark:text-slate-300">Page {i + 1}</span>
+                  <span className="font-mono-tabular truncate text-[var(--text-body)]">Page {i + 1}</span>
                   <div className="flex gap-1">
-                    <button type="button" onClick={() => void rotatePage(p.id)} aria-label="Rotate scan" className="rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800"><RotateCw className="h-3.5 w-3.5" /></button>
-                    <button type="button" onClick={() => setPages((prev) => prev.filter((x) => x.id !== p.id))} aria-label="Delete scan" className="rounded p-1 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"><Trash2 className="h-3.5 w-3.5" /></button>
+                    <button type="button" onClick={() => void rotatePage(p.id)} aria-label="Rotate scan" className="rounded p-1 hover:bg-[var(--bg-hover)]"><RotateCw className="h-3.5 w-3.5" /></button>
+                    <button type="button" onClick={() => setPages((prev) => prev.filter((x) => x.id !== p.id))} aria-label="Delete scan" className="rounded p-1 text-[var(--status-error)] hover:bg-[var(--status-error-soft)]"><Trash2 className="h-3.5 w-3.5" /></button>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="workspace-surface flex flex-wrap items-center gap-3 rounded-xl p-4 text-xs">
-            <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="OCR Language" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+          <div className="workspace-surface flex flex-wrap items-center gap-3 rounded-[10px] p-4 text-xs">
+            <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="OCR Language" className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-[var(--text-ink)]">
               {OCR_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>{l.label} — {l.script}</option>
               ))}
             </select>
-            <button type="button" disabled={ocrBusy} onClick={() => void runOcrOnPages()} className="btn-press flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-4 py-2 font-medium text-white disabled:opacity-50">
+            <button type="button" disabled={ocrBusy} onClick={() => void runOcrOnPages()} className="btn-press flex items-center gap-1.5 rounded-lg bg-[var(--status-grounded)] px-4 py-2 font-medium text-white disabled:opacity-50">
               <ScanText className="h-3.5 w-3.5" /> {ocrBusy ? "Running OCR…" : "Run OCR"}
             </button>
-            <button type="button" onClick={() => void exportScanPdf()} className="btn-press flex items-center gap-1.5 rounded-lg bg-[#0A84FF] px-4 py-2 font-medium text-white">
+            <button type="button" onClick={() => void exportScanPdf()} className="btn-press flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2 font-medium text-[var(--on-primary)]">
               <Download className="h-3.5 w-3.5" /> Export Scanned PDF
             </button>
-            {ocrProgress && <span className="font-mono-tabular text-[#0A84FF]">{ocrProgress}</span>}
+            {ocrProgress && <span className="font-mono-tabular text-[var(--primary)]">{ocrProgress}</span>}
           </div>
         </div>
       )}
 
       {/* OCR Output */}
       {ocrResult && (
-        <div className="workspace-surface space-y-3 rounded-2xl p-5">
+        <div className="workspace-surface space-y-3 rounded-[14px] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              Extracted Text {ocrConfidence !== null && <span className="font-mono-tabular ml-2 text-xs font-normal text-slate-500">Confidence: {ocrConfidence}%</span>}
+            <div className="text-sm font-semibold text-[var(--text-ink)]">
+              Extracted Text {ocrConfidence !== null && <span className="font-mono-tabular ml-2 text-xs font-normal text-[var(--text-muted)]">Confidence: {ocrConfidence}%</span>}
             </div>
             <div className="flex gap-2 text-xs">
-              <button type="button" onClick={() => onSendToNotes("OCR Scan Note", ocrResult)} className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 dark:border-slate-700">
+              <button type="button" onClick={() => onSendToNotes("OCR Scan Note", ocrResult)} className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5">
                 <NotebookPen className="h-3.5 w-3.5" /> Save to Notes
               </button>
               <button
@@ -243,13 +243,13 @@ export const ScannerOcrView: React.FC<ScannerOcrViewProps> = ({
                   await onSavePdfToLibrary("OCR Text PDF", bytes, "OCR Export");
                   downloadBlob(bytesToBlob(bytes, "application/pdf"), "ocr_text.pdf");
                 }}
-                className="flex items-center gap-1 rounded-lg bg-[#0A84FF] px-3 py-1.5 font-medium text-white"
+                className="flex items-center gap-1 rounded-lg bg-[var(--primary)] px-3 py-1.5 font-medium text-[var(--on-primary)]"
               >
                 <FileText className="h-3.5 w-3.5" /> Export Text PDF
               </button>
             </div>
           </div>
-          <textarea value={ocrResult} onChange={(e) => setOcrResult(e.target.value)} rows={8} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+          <textarea value={ocrResult} onChange={(e) => setOcrResult(e.target.value)} rows={8} className="w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-3 text-xs leading-relaxed text-[var(--text-ink)]" />
         </div>
       )}
     </div>

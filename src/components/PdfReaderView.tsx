@@ -526,15 +526,15 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-semibold text-slate-900 dark:text-slate-100">PDF Reader</h1>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <h1 className="font-display text-3xl font-semibold text-[var(--text-ink)]">PDF Reader</h1>
+            <p className="mt-1 text-sm text-[var(--text-body)]">
               High-resolution offline reader powered by pdf.js with local worker, search, thumbnails, outline, and persistent annotations.
             </p>
           </div>
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="btn-press flex min-h-[40px] items-center gap-2 rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#0070E0]"
+            className="btn-press flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)] hover:bg-[var(--primary-hover)]"
           >
             <Upload className="h-4 w-4" />
             Open PDF File
@@ -549,28 +549,28 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                 key={p.id}
                 type="button"
                 onClick={() => onSelectDoc(p)}
-                className="workspace-surface btn-press rounded-xl p-4 text-left hover:border-[#0A84FF]/40"
+                className="workspace-surface btn-press rounded-[10px] p-4 text-left hover:border-[var(--primary)]/40"
               >
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                   <FileText className="h-3.5 w-3.5" />
                   <span className="font-mono-tabular">{p.pageCount} pages</span>
                 </div>
-                <div className="mt-2 truncate font-medium text-slate-900 dark:text-slate-100">{p.title}</div>
-                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Resume page {p.lastPage + 1}</div>
+                <div className="mt-2 truncate font-medium text-[var(--text-ink)]">{p.title}</div>
+                <div className="mt-1 text-xs text-[var(--text-muted)]">Resume page {p.lastPage + 1}</div>
               </button>
             ))}
           </div>
         ) : (
-          <div className="workspace-surface rounded-2xl p-12 text-center">
-            <FileText className="mx-auto h-10 w-10 text-slate-400" />
-            <h2 className="mt-3 font-display text-2xl font-semibold text-slate-900 dark:text-slate-100">No PDFs in Library Yet</h2>
-            <p className="mx-auto mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">
+          <div className="workspace-surface rounded-[14px] p-12 text-center">
+            <FileText className="mx-auto h-10 w-10 text-[var(--text-muted)]" />
+            <h2 className="mt-3 font-display text-2xl font-semibold text-[var(--text-ink)]">No PDFs in Library Yet</h2>
+            <p className="mx-auto mt-1 max-w-md text-sm text-[var(--text-body)]">
               Upload any local PDF to read offline, search text, add bookmarks, draw highlights, and export an annotated copy. Your files never leave this browser.
             </p>
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="btn-press mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#0A84FF] px-5 py-2 text-xs font-medium text-white hover:bg-[#0070E0]"
+              className="btn-press mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--primary)] px-5 py-2 text-xs font-medium text-[var(--on-primary)] hover:bg-[var(--primary-hover)]"
             >
               <Upload className="h-4 w-4" />
               Select PDF
@@ -585,21 +585,21 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
   if (doc.format !== "PDF") {
     return (
       <div className="space-y-4">
-        <div className="workspace-surface flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3">
+        <div className="workspace-surface flex flex-wrap items-center justify-between gap-3 rounded-[10px] px-4 py-3">
           <div>
-            <div className="font-display text-2xl font-semibold text-slate-900 dark:text-slate-100">{doc.title}</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">{doc.format} · {doc.author}</div>
+            <div className="font-display text-2xl font-semibold text-[var(--text-ink)]">{doc.title}</div>
+            <div className="text-xs text-[var(--text-muted)]">{doc.format} · {doc.author}</div>
           </div>
           <button
             type="button"
             onClick={() => onSendToNotes(doc.title, doc.textContent ?? "", doc.id)}
-            className="btn-press flex min-h-[38px] items-center gap-2 rounded-lg bg-[#0D9488] px-3.5 py-2 text-xs font-medium text-white"
+            className="btn-press flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--status-grounded)] px-3.5 py-2 text-xs font-medium text-white"
           >
             <NotebookPen className="h-3.5 w-3.5" />
             Save to Notes
           </button>
         </div>
-        <article className="workspace-surface mx-auto max-w-3xl whitespace-pre-wrap rounded-2xl p-8 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+        <article className="workspace-surface mx-auto max-w-3xl whitespace-pre-wrap rounded-[14px] p-8 text-sm leading-relaxed text-[var(--text-body)]">
           {doc.textContent || "No preview text available. Download or convert this file in File Manager."}
         </article>
       </div>
@@ -607,9 +607,9 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
   }
 
   return (
-    <div ref={containerRef} className={`flex flex-col gap-3 ${fullscreen ? "fixed inset-0 z-50 bg-slate-100 p-3 dark:bg-[#0B0E14]" : ""}`}>
+    <div ref={containerRef} className={`flex flex-col gap-3 ${fullscreen ? "fixed inset-0 z-50 bg-[var(--bg-sunken)] p-3 dark:bg-[#0B0E14]" : ""}`}>
       {/* Primary Reader Toolbar */}
-      <div className="workspace-surface flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2">
+      <div className="workspace-surface flex flex-wrap items-center justify-between gap-2 rounded-[10px] px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <select
             value={doc.id}
@@ -618,13 +618,13 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
               if (found) onSelectDoc(found);
             }}
             aria-label="Select PDF document"
-            className="max-w-[200px] truncate rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="max-w-[200px] truncate rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-ink)]"
           >
             {allPdfs.map((p) => (
               <option key={p.id} value={p.id}>{p.title}</option>
             ))}
           </select>
-          <button type="button" onClick={() => fileRef.current?.click()} className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" onClick={() => fileRef.current?.click()} className="rounded-lg border border-[var(--border-hairline)] px-2.5 py-1.5 text-xs text-[var(--text-body)] hover:bg-[var(--bg-sunken)]">
             Open
           </button>
           <input ref={fileRef} type="file" accept=".pdf" multiple className="hidden" onChange={(e) => e.target.files && onUploadFile(e.target.files)} />
@@ -632,7 +632,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
 
         {/* Page navigation */}
         <div className="flex items-center gap-1.5">
-          <button type="button" disabled={pageIdx <= 0} onClick={() => setPageIdx((p) => Math.max(0, p - 1))} aria-label="Previous page" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-35 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" disabled={pageIdx <= 0} onClick={() => setPageIdx((p) => Math.max(0, p - 1))} aria-label="Previous page" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)] disabled:opacity-35">
             <ChevronLeft className="h-4 w-4" />
           </button>
           <input
@@ -645,46 +645,46 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
               if (n >= 1 && n <= numPages) setPageIdx(n - 1);
             }}
             aria-label="Current page number"
-            className="font-mono-tabular w-12 rounded-md border border-slate-200 bg-white px-1.5 py-1 text-center text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="font-mono-tabular w-12 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-1.5 py-1 text-center text-xs text-[var(--text-ink)]"
           />
-          <span className="font-mono-tabular text-xs text-slate-500 dark:text-slate-400">/ {numPages}</span>
-          <button type="button" disabled={pageIdx >= numPages - 1} onClick={() => setPageIdx((p) => Math.min(numPages - 1, p + 1))} aria-label="Next page" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-35 dark:text-slate-200 dark:hover:bg-slate-800">
+          <span className="font-mono-tabular text-xs text-[var(--text-muted)]">/ {numPages}</span>
+          <button type="button" disabled={pageIdx >= numPages - 1} onClick={() => setPageIdx((p) => Math.min(numPages - 1, p + 1))} aria-label="Next page" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)] disabled:opacity-35">
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
 
         {/* Zoom / Layout / Theme */}
         <div className="flex flex-wrap items-center gap-1">
-          <button type="button" onClick={() => setZoom((z) => Math.max(0.5, Math.round((z - 0.15) * 100) / 100))} aria-label="Zoom out" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" onClick={() => setZoom((z) => Math.max(0.5, Math.round((z - 0.15) * 100) / 100))} aria-label="Zoom out" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)]">
             <ZoomOut className="h-4 w-4" />
           </button>
-          <span className="font-mono-tabular w-11 text-center text-xs text-slate-700 dark:text-slate-200">{Math.round(zoom * 100)}%</span>
-          <button type="button" onClick={() => setZoom((z) => Math.min(3, Math.round((z + 0.15) * 100) / 100))} aria-label="Zoom in" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+          <span className="font-mono-tabular w-11 text-center text-xs text-[var(--text-body)]">{Math.round(zoom * 100)}%</span>
+          <button type="button" onClick={() => setZoom((z) => Math.min(3, Math.round((z + 0.15) * 100) / 100))} aria-label="Zoom in" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)]">
             <ZoomIn className="h-4 w-4" />
           </button>
-          <button type="button" onClick={() => setRotation((r) => (r + 90) % 360)} aria-label="Rotate view" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" onClick={() => setRotation((r) => (r + 90) % 360)} aria-label="Rotate view" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)]">
             <RotateCw className="h-4 w-4" />
           </button>
-          <select value={viewMode} onChange={(e) => setViewMode(e.target.value as ReaderViewMode)} aria-label="View mode" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+          <select value={viewMode} onChange={(e) => setViewMode(e.target.value as ReaderViewMode)} aria-label="View mode" className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 text-xs text-[var(--text-body)]">
             <option value="single">Single</option>
             <option value="two-page">Two-page</option>
           </select>
-          <select value={theme} onChange={(e) => setTheme(e.target.value as ReadingTheme)} aria-label="Reading theme" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+          <select value={theme} onChange={(e) => setTheme(e.target.value as ReadingTheme)} aria-label="Reading theme" className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 text-xs text-[var(--text-body)]">
             <option value="day">Day</option>
             <option value="sepia">Sepia</option>
             <option value="night">Night</option>
           </select>
-          <button type="button" onClick={() => onToggleBookmark(doc.id, pageIdx, `Page ${pageIdx + 1}`)} aria-label="Toggle bookmark" className={`rounded-lg p-1.5 ${isBookmarked ? "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200" : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"}`}>
+          <button type="button" onClick={() => onToggleBookmark(doc.id, pageIdx, `Page ${pageIdx + 1}`)} aria-label="Toggle bookmark" className={`rounded-lg p-1.5 ${isBookmarked ? "bg-[var(--status-warning-soft)] text-[var(--status-warning)]" : "text-[var(--text-body)] hover:bg-[var(--bg-sunken)]"}`}>
             <Bookmark className="h-4 w-4" />
           </button>
-          <button type="button" onClick={() => setFullscreen((v) => !v)} aria-label="Toggle fullscreen" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" onClick={() => setFullscreen((v) => !v)} aria-label="Toggle fullscreen" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)]">
             {fullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {/* Annotation & Export Toolbar */}
-      <div className="workspace-surface flex flex-wrap items-center gap-1.5 rounded-xl px-3 py-2 text-xs">
+      <div className="workspace-surface flex flex-wrap items-center gap-1.5 rounded-[10px] px-3 py-2 text-xs">
         {(
           [
             { id: "none", label: "Select", Icon: MousePointer2 },
@@ -703,8 +703,8 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
             onClick={() => setTool(id)}
             className={`btn-press flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 font-medium ${
               tool === id
-                ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
-                : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "bg-[var(--text-ink)] text-white"
+                : "text-[var(--text-body)] hover:bg-[var(--bg-sunken)]"
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -712,32 +712,32 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
           </button>
         ))}
 
-        <input type="color" value={drawColor} onChange={(e) => setDrawColor(e.target.value)} aria-label="Annotation color" className="h-7 w-7 cursor-pointer rounded border border-slate-300 bg-transparent p-0.5 dark:border-slate-600" />
-        <input type="range" min={1} max={10} value={strokeWidth} onChange={(e) => setStrokeWidth(Number(e.target.value))} aria-label="Stroke width" className="w-16 accent-[#0A84FF]" />
+        <input type="color" value={drawColor} onChange={(e) => setDrawColor(e.target.value)} aria-label="Annotation color" className="h-7 w-7 cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0.5 dark:border-[var(--border-strong)]" />
+        <input type="range" min={1} max={10} value={strokeWidth} onChange={(e) => setStrokeWidth(Number(e.target.value))} aria-label="Stroke width" className="w-16 accent-[var(--primary)]" />
         {tool === "note" && (
-          <input value={noteInput} onChange={(e) => setNoteInput(e.target.value)} placeholder="Sticky note text..." className="w-36 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+          <input value={noteInput} onChange={(e) => setNoteInput(e.target.value)} placeholder="Sticky note text..." className="w-36 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 text-xs text-[var(--text-ink)]" />
         )}
         {tool === "signature" && (
-          <button type="button" onClick={() => setShowSigModal(true)} className="rounded-md border border-slate-200 px-2 py-1 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200">
+          <button type="button" onClick={() => setShowSigModal(true)} className="rounded-md border border-[var(--border-hairline)] px-2 py-1 text-[var(--text-body)] hover:bg-[var(--bg-sunken)]">
             Manage Signature
           </button>
         )}
 
         <div className="ml-auto flex items-center gap-1">
-          <button type="button" disabled={undoStack.length === 0} onClick={handleUndo} aria-label="Undo annotation" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-35 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" disabled={undoStack.length === 0} onClick={handleUndo} aria-label="Undo annotation" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)] disabled:opacity-35">
             <Undo2 className="h-3.5 w-3.5" />
           </button>
-          <button type="button" disabled={redoStack.length === 0} onClick={handleRedo} aria-label="Redo annotation" className="rounded-lg p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-35 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" disabled={redoStack.length === 0} onClick={handleRedo} aria-label="Redo annotation" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--bg-sunken)] disabled:opacity-35">
             <Redo2 className="h-3.5 w-3.5" />
           </button>
-          <button type="button" disabled={pageAnns.length === 0} onClick={() => commitAnnotations([])} aria-label="Clear page annotations" className="rounded-lg p-1.5 text-slate-700 hover:bg-red-50 hover:text-red-600 disabled:opacity-35 dark:text-slate-200 dark:hover:bg-red-950/40">
+          <button type="button" disabled={pageAnns.length === 0} onClick={() => commitAnnotations([])} aria-label="Clear page annotations" className="rounded-lg p-1.5 text-[var(--text-body)] hover:bg-[var(--status-error-soft)] hover:text-[var(--status-error)] disabled:opacity-35">
             <Eraser className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             disabled={savingPdf || !pdfBytes}
             onClick={() => void handleExportAnnotated()}
-            className="btn-press flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0A84FF] px-3 py-1.5 font-medium text-white hover:bg-[#0070E0] disabled:opacity-50"
+            className="btn-press flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--primary)] px-3 py-1.5 font-medium text-[var(--on-primary)] hover:bg-[var(--primary-hover)] disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
             {savingPdf ? "Saving…" : "Save Annotated Copy"}
@@ -746,7 +746,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       </div>
 
       {saveMessage && (
-        <div className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs text-sky-900 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200">
+        <div className="rounded-lg border border-[var(--primary)]/30 bg-[var(--primary-soft)] px-3 py-2 text-xs text-[var(--text-ink)]">
           {saveMessage}
         </div>
       )}
@@ -754,14 +754,14 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       {/* Main Split: Sidebar + Canvas Viewport */}
       <div className="grid min-h-[68vh] gap-3 lg:grid-cols-[240px_1fr]">
         {/* Left Sidebar */}
-        <aside className="workspace-surface flex flex-col overflow-hidden rounded-xl">
-          <div className="grid grid-cols-4 border-b border-slate-200 text-[11px] font-medium dark:border-slate-800">
+        <aside className="workspace-surface flex flex-col overflow-hidden rounded-[10px]">
+          <div className="grid grid-cols-4 border-b border-[var(--border-hairline)] text-[11px] font-medium">
             {(["thumbs", "search", "outline", "bookmarks"] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setSideTab(tab)}
-                className={`py-2 capitalize ${sideTab === tab ? "border-b-2 border-[#0A84FF] text-[#0A84FF]" : "text-slate-500 dark:text-slate-400"}`}
+                className={`py-2 capitalize ${sideTab === tab ? "border-b-2 border-[var(--primary)] text-[var(--primary)]" : "text-[var(--text-muted)]"}`}
               >
                 {tab === "thumbs" ? "Pages" : tab === "bookmarks" ? "Marks" : tab}
               </button>
@@ -776,15 +776,15 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                     type="button"
                     onClick={() => setPageIdx(i)}
                     className={`overflow-hidden rounded-lg border p-1 text-center ${
-                      i === pageIdx ? "border-[#0A84FF] bg-sky-50 dark:bg-sky-950/40" : "border-slate-200 dark:border-slate-800"
+                      i === pageIdx ? "border-[var(--primary)] bg-[var(--primary-soft)]" : "border-[var(--border-hairline)]"
                     }`}
                   >
                     {thumbs[i] ? (
-                      <img src={thumbs[i]} alt={`Page ${i + 1}`} className="mx-auto w-full rounded bg-white" />
+                      <img src={thumbs[i]} alt={`Page ${i + 1}`} className="mx-auto w-full rounded bg-[var(--bg-card)]" />
                     ) : (
-                      <div className="flex h-20 items-center justify-center bg-slate-100 text-xs text-slate-400 dark:bg-slate-800">{i + 1}</div>
+                      <div className="flex h-20 items-center justify-center bg-[var(--bg-sunken)] text-xs text-[var(--text-muted)]">{i + 1}</div>
                     )}
-                    <div className="font-mono-tabular mt-1 text-[10px] text-slate-600 dark:text-slate-400">{i + 1}</div>
+                    <div className="font-mono-tabular mt-1 text-[10px] text-[var(--text-body)]">{i + 1}</div>
                   </button>
                 ))}
               </div>
@@ -792,8 +792,8 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
 
             {sideTab === "search" && (
               <div className="space-y-2.5">
-                <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 dark:border-slate-700 dark:bg-slate-900">
-                  <Search className="h-3.5 w-3.5 text-slate-400" />
+                <div className="flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1.5">
+                  <Search className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   <input
                     value={searchQuery}
                     onChange={(e) => {
@@ -801,16 +801,16 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                       setMatchCursor(0);
                     }}
                     placeholder="Find in PDF…"
-                    className="w-full bg-transparent text-xs text-slate-900 focus:outline-none dark:text-slate-100"
+                    className="w-full bg-transparent text-xs text-[var(--text-ink)] focus:outline-none"
                   />
                 </div>
-                <label className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+                <label className="flex items-center gap-1.5 text-[11px] text-[var(--text-body)]">
                   <input type="checkbox" checked={caseSensitive} onChange={(e) => setCaseSensitive(e.target.checked)} />
                   Case sensitive
                 </label>
-                {extractingText && <div className="text-xs text-slate-500">Indexing document text…</div>}
+                {extractingText && <div className="text-xs text-[var(--text-muted)]">Indexing document text…</div>}
                 {isLikelyScanned && (
-                  <div className="rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+                  <div className="rounded-lg border border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] p-2.5 text-[11px] text-[var(--status-warning)]">
                     This PDF looks scanned (very little selectable text).
                     <button type="button" onClick={onOpenOcr} className="mt-1.5 block font-semibold underline">
                       Run OCR in Scanner &amp; OCR →
@@ -818,7 +818,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                   </div>
                 )}
                 {searchQuery.trim() && (
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                     <span className="font-mono-tabular">{matches.length} matching page(s)</span>
                     {matches.length > 0 && (
                       <div className="flex gap-1">
@@ -829,7 +829,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                             setMatchCursor(next);
                             setPageIdx(matches[next].pageIndex);
                           }}
-                          className="rounded border px-1.5 py-0.5 dark:border-slate-700"
+                          className="rounded border px-1.5 py-0.5"
                         >
                           Prev
                         </button>
@@ -840,7 +840,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                             setMatchCursor(next);
                             setPageIdx(matches[next].pageIndex);
                           }}
-                          className="rounded border px-1.5 py-0.5 dark:border-slate-700"
+                          className="rounded border px-1.5 py-0.5"
                         >
                           Next
                         </button>
@@ -857,10 +857,10 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                         setMatchCursor(idx);
                         setPageIdx(m.pageIndex);
                       }}
-                      className="w-full rounded-lg border border-slate-200 p-2 text-left text-[11px] hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60"
+                      className="w-full rounded-lg border border-[var(--border-hairline)] p-2 text-left text-[11px] hover:bg-[var(--bg-sunken)]/60"
                     >
-                      <div className="font-mono-tabular font-semibold text-[#0A84FF]">Page {m.pageIndex + 1} · {m.countOnPage} hits</div>
-                      <div className="mt-0.5 line-clamp-3 text-slate-600 dark:text-slate-300">{m.snippet}</div>
+                      <div className="font-mono-tabular font-semibold text-[var(--primary)]">Page {m.pageIndex + 1} · {m.countOnPage} hits</div>
+                      <div className="mt-0.5 line-clamp-3 text-[var(--text-body)]">{m.snippet}</div>
                     </button>
                   ))}
                 </div>
@@ -868,7 +868,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onSendToNotes(`${doc.title} — p.${pageIdx + 1}`, extractedPages[pageIdx], doc.id)}
-                    className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                    className="w-full rounded-lg border border-[var(--border-hairline)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-body)] hover:bg-[var(--bg-sunken)]"
                   >
                     Copy Current Page Text to Note
                   </button>
@@ -879,7 +879,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
             {sideTab === "outline" && (
               <div className="space-y-1 text-xs">
                 {outline.length === 0 ? (
-                  <div className="p-2 text-slate-500 dark:text-slate-400">No embedded outline / TOC in this PDF.</div>
+                  <div className="p-2 text-[var(--text-muted)]">No embedded outline / TOC in this PDF.</div>
                 ) : (
                   outline.map((o, i) => (
                     <button
@@ -887,10 +887,10 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                       type="button"
                       disabled={o.pageIndex === null}
                       onClick={() => o.pageIndex !== null && setPageIdx(o.pageIndex)}
-                      className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-slate-800"
+                      className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left hover:bg-[var(--bg-sunken)] disabled:opacity-50"
                     >
-                      <span className="truncate text-slate-800 dark:text-slate-200">{o.title}</span>
-                      {o.pageIndex !== null && <span className="font-mono-tabular text-[10px] text-slate-500">{o.pageIndex + 1}</span>}
+                      <span className="truncate text-[var(--text-body)]">{o.title}</span>
+                      {o.pageIndex !== null && <span className="font-mono-tabular text-[10px] text-[var(--text-muted)]">{o.pageIndex + 1}</span>}
                     </button>
                   ))
                 )}
@@ -900,17 +900,17 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
             {sideTab === "bookmarks" && (
               <div className="space-y-1.5 text-xs">
                 {docBookmarks.length === 0 ? (
-                  <div className="p-2 text-slate-500 dark:text-slate-400">No bookmarks yet. Click the bookmark icon in the toolbar to save this page.</div>
+                  <div className="p-2 text-[var(--text-muted)]">No bookmarks yet. Click the bookmark icon in the toolbar to save this page.</div>
                 ) : (
                   docBookmarks.map((b) => (
                     <button
                       key={b.id}
                       type="button"
                       onClick={() => setPageIdx(b.pageIndex)}
-                      className="flex w-full items-center justify-between rounded-md border border-slate-200 px-2.5 py-1.5 text-left hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60"
+                      className="flex w-full items-center justify-between rounded-md border border-[var(--border-hairline)] px-2.5 py-1.5 text-left hover:bg-[var(--bg-sunken)]/60"
                     >
-                      <span className="text-slate-800 dark:text-slate-200">{b.label}</span>
-                      <span className="font-mono-tabular text-[10px] text-slate-500">p.{b.pageIndex + 1}</span>
+                      <span className="text-[var(--text-body)]">{b.label}</span>
+                      <span className="font-mono-tabular text-[10px] text-[var(--text-muted)]">p.{b.pageIndex + 1}</span>
                     </button>
                   ))
                 )}
@@ -921,16 +921,16 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
 
         {/* Canvas Viewport */}
         <div
-          className={`flex items-start justify-center overflow-auto rounded-xl border border-slate-200 p-4 dark:border-slate-800 ${
-            theme === "night" ? "bg-[#0F131A]" : theme === "sepia" ? "bg-[#EFE5D0]" : "bg-slate-200/60 dark:bg-[#0E1218]"
+          className={`flex items-start justify-center overflow-auto rounded-[10px] border border-[var(--border-hairline)] p-4 ${
+            theme === "night" ? "bg-[#0F131A]" : theme === "sepia" ? "bg-[#EFE5D0]" : "bg-[var(--bg-sunken)]/60 dark:bg-[#0E1218]"
           }`}
         >
-          {loading && <div className="py-16 text-sm text-slate-500">Rendering PDF locally…</div>}
-          {error && <div className="max-w-md rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">{error}</div>}
+          {loading && <div className="py-16 text-sm text-[var(--text-muted)]">Rendering PDF locally…</div>}
+          {error && <div className="max-w-md rounded-[10px] border border-[var(--status-error)]/30 bg-[var(--status-error-soft)] p-5 text-sm text-[var(--status-error)]">{error}</div>}
           {!loading && !error && (
             <div className={`flex items-start gap-4 ${theme === "night" ? "invert hue-rotate-180" : ""}`}>
               <div className="relative shadow-lg">
-                <canvas ref={canvasRef} className="block bg-white" />
+                <canvas ref={canvasRef} className="block bg-[var(--bg-card)]" />
                 <canvas
                   ref={overlayRef}
                   onPointerDown={handlePointerDown}
@@ -942,7 +942,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
               </div>
               {viewMode === "two-page" && pageIdx + 1 < numPages && (
                 <div className="relative shadow-lg">
-                  <canvas ref={canvas2Ref} className="block bg-white" />
+                  <canvas ref={canvas2Ref} className="block bg-[var(--bg-card)]" />
                 </div>
               )}
             </div>
@@ -951,23 +951,23 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       </div>
 
       {/* Note on vector vs burned-in annotations */}
-      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+      <div className="text-[11px] text-[var(--text-muted)]">
         Annotations auto-save locally per page as vector overlays. Click <strong>Save Annotated Copy</strong> to burn drawings, notes, and visual signature stamps into a real new PDF file without overwriting the original. Visual signature stamps are <strong>not</strong> cryptographically verified PKCS#7 digital signatures.
       </div>
 
       {/* Signature Pad Modal */}
       {showSigModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
-            <h3 className="font-display text-2xl font-semibold text-slate-900 dark:text-slate-100">Visual Signature Pad</h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--text-ink)]/40 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 shadow-xl">
+            <h3 className="font-display text-2xl font-semibold text-[var(--text-ink)]">Visual Signature Pad</h3>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
               Draws a transparent PNG stamp. Not a cryptographic X.509/PKCS#7 certificate signature.
             </p>
             <input
               value={sigName}
               onChange={(e) => setSigName(e.target.value)}
               placeholder="Signature label"
-              className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="mt-3 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]"
             />
             <canvas
               ref={sigCanvasRef}
@@ -994,7 +994,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
               }}
               onPointerUp={() => { sigDrawing.current = false; }}
               onPointerLeave={() => { sigDrawing.current = false; }}
-              className="mt-3 w-full cursor-crosshair rounded-lg border border-slate-300 bg-white touch-none"
+              className="mt-3 w-full cursor-crosshair rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] touch-none"
             />
             <div className="mt-3 flex justify-between gap-2">
               <button
@@ -1003,12 +1003,12 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                   const ctx = sigCanvasRef.current?.getContext("2d");
                   if (ctx && sigCanvasRef.current) ctx.clearRect(0, 0, sigCanvasRef.current.width, sigCanvasRef.current.height);
                 }}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs dark:border-slate-700"
+                className="rounded-lg border border-[var(--border-hairline)] px-3 py-1.5 text-xs"
               >
                 Clear
               </button>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setShowSigModal(false)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs dark:border-slate-700">
+                <button type="button" onClick={() => setShowSigModal(false)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-1.5 text-xs">
                   Close
                 </button>
                 <button
@@ -1020,15 +1020,15 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                     setSigName("");
                     setShowSigModal(false);
                   }}
-                  className="rounded-lg bg-[#0A84FF] px-3 py-1.5 text-xs font-medium text-white"
+                  className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)]"
                 >
                   Save Signature
                 </button>
               </div>
             </div>
             {signatures.length > 0 && (
-              <div className="mt-4 space-y-1.5 border-t border-slate-200 pt-3 dark:border-slate-800">
-                <div className="text-[11px] font-medium text-slate-500">Saved stamps (click to select):</div>
+              <div className="mt-4 space-y-1.5 border-t border-[var(--border-hairline)] pt-3">
+                <div className="text-[11px] font-medium text-[var(--text-muted)]">Saved stamps (click to select):</div>
                 {signatures.map((s) => (
                   <button
                     key={s.id}
@@ -1038,10 +1038,10 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
                       setTool("signature");
                       setShowSigModal(false);
                     }}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 p-2 text-xs hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                    className="flex w-full items-center justify-between rounded-lg border border-[var(--border-hairline)] p-2 text-xs hover:bg-[var(--bg-sunken)]"
                   >
                     <span>{s.name}</span>
-                    <img src={s.dataUrl} alt={s.name} className="h-7 rounded bg-white px-1" />
+                    <img src={s.dataUrl} alt={s.name} className="h-7 rounded bg-[var(--bg-card)] px-1" />
                   </button>
                 ))}
               </div>

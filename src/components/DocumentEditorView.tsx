@@ -90,18 +90,18 @@ export const DocumentEditorView: React.FC<DocumentEditorViewProps> = ({
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold text-slate-900 dark:text-slate-100">Document Studio</h1>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          <h1 className="font-display text-3xl font-semibold text-[var(--text-ink)]">Document Studio</h1>
+          <p className="mt-1 text-xs text-[var(--text-body)]">
             Unicode-safe rich text editor (English, বাংলা, সংস্কৃতम्, RTL Arabic). Supports TXT/MD/HTML/DOCX import and TXT/MD/HTML/PDF export.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => fileRef.current?.click()} className="btn-press flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium dark:border-slate-700">
+          <button type="button" onClick={() => fileRef.current?.click()} className="btn-press flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium">
             <Upload className="h-3.5 w-3.5" /> Import
           </button>
           <input ref={fileRef} type="file" accept=".txt,.md,.html,.htm,.docx" className="hidden" onChange={(e) => e.target.files?.[0] && void handleImport(e.target.files[0])} />
-          <button type="button" onClick={() => downloadBlob(new Blob([plainText], { type: "text/plain;charset=utf-8" }), `${doc.title || "document"}.txt`)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700">TXT</button>
-          <button type="button" onClick={() => downloadBlob(new Blob([`<!doctype html><html><head><meta charset="utf-8"><title>${doc.title}</title></head><body dir="${doc.rtl ? "rtl" : "ltr"}">${sanitizeHtmlPreview(doc.html)}</body></html>`], { type: "text/html;charset=utf-8" }), `${doc.title || "document"}.html`)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700">HTML</button>
+          <button type="button" onClick={() => downloadBlob(new Blob([plainText], { type: "text/plain;charset=utf-8" }), `${doc.title || "document"}.txt`)} className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs">TXT</button>
+          <button type="button" onClick={() => downloadBlob(new Blob([`<!doctype html><html><head><meta charset="utf-8"><title>${doc.title}</title></head><body dir="${doc.rtl ? "rtl" : "ltr"}">${sanitizeHtmlPreview(doc.html)}</body></html>`], { type: "text/html;charset=utf-8" }), `${doc.title || "document"}.html`)} className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs">HTML</button>
           <button
             type="button"
             onClick={async () => {
@@ -110,7 +110,7 @@ export const DocumentEditorView: React.FC<DocumentEditorViewProps> = ({
               downloadBlob(bytesToBlob(bytes, "application/pdf"), `${doc.title || "document"}.pdf`);
               setStatus("Exported Unicode-safe PDF to library and downloaded.");
             }}
-            className="btn-press flex items-center gap-1.5 rounded-lg bg-[#0A84FF] px-3 py-1.5 text-xs font-medium text-white"
+            className="btn-press flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)]"
           >
             <Download className="h-3.5 w-3.5" /> Export PDF
           </button>
@@ -118,19 +118,19 @@ export const DocumentEditorView: React.FC<DocumentEditorViewProps> = ({
       </div>
 
       {/* Document Meta + Toolbar */}
-      <div className="workspace-surface space-y-2 rounded-xl p-3">
+      <div className="workspace-surface space-y-2 rounded-[10px] p-3">
         <div className="flex flex-wrap items-center gap-2">
           <input
             value={doc.title}
             onChange={(e) => onChangeDoc({ ...doc, title: e.target.value, updatedAt: Date.now() })}
             placeholder="Document title"
-            className="min-w-[200px] flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="min-w-[200px] flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-sm font-medium text-[var(--text-ink)]"
           />
           <select
             value={doc.fontFamily}
             onChange={(e) => onChangeDoc({ ...doc, fontFamily: e.target.value })}
             aria-label="Font family"
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-ink)]"
           >
             <option value="Lora, 'Hind Siliguri', serif">Lora / Hind Siliguri</option>
             <option value="'Cormorant Garamond', 'Hind Siliguri', serif">Cormorant Garamond</option>
@@ -139,38 +139,38 @@ export const DocumentEditorView: React.FC<DocumentEditorViewProps> = ({
           <button
             type="button"
             onClick={() => onChangeDoc({ ...doc, rtl: !doc.rtl })}
-            className={`rounded-lg border px-2.5 py-1.5 text-xs ${doc.rtl ? "border-[#0A84FF] bg-sky-50 text-[#0A84FF] dark:bg-sky-950/40" : "border-slate-200 dark:border-slate-700"}`}
+            className={`rounded-lg border px-2.5 py-1.5 text-xs ${doc.rtl ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]" : "border-[var(--border-hairline)]"}`}
           >
             {doc.rtl ? "RTL" : "LTR"}
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 border-t border-slate-200 pt-2 dark:border-slate-800">
-          <button type="button" onClick={() => exec("undo")} aria-label="Undo" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Undo2 className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("redo")} aria-label="Redo" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Redo2 className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("bold")} aria-label="Bold" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Bold className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("italic")} aria-label="Italic" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Italic className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("underline")} aria-label="Underline" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Underline className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("strikeThrough")} aria-label="Strikethrough" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Strikethrough className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("formatBlock", "H2")} className="rounded px-2 py-1 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">H2</button>
-          <button type="button" onClick={() => exec("formatBlock", "P")} className="rounded px-2 py-1 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">P</button>
-          <button type="button" onClick={() => exec("justifyLeft")} aria-label="Align left" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><AlignLeft className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("justifyCenter")} aria-label="Align center" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><AlignCenter className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("justifyRight")} aria-label="Align right" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><AlignRight className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("insertUnorderedList")} aria-label="Bullet list" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><List className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("insertOrderedList")} aria-label="Numbered list" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><ListOrdered className="h-3.5 w-3.5" /></button>
-          <button type="button" onClick={() => exec("insertHTML", '<table border="1" style="border-collapse:collapse;width:100%;margin:8px 0"><tr><td style="padding:6px">Col 1</td><td style="padding:6px">Col 2</td></tr><tr><td style="padding:6px">Value 1</td><td style="padding:6px">Value 2</td></tr></table>')} aria-label="Insert table" className="rounded p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"><Table className="h-3.5 w-3.5" /></button>
-          <input type="color" aria-label="Text color" onChange={(e) => exec("foreColor", e.target.value)} className="h-6 w-6 cursor-pointer rounded border border-slate-300 bg-transparent p-0.5 dark:border-slate-700" />
+        <div className="flex flex-wrap items-center gap-1 border-t border-[var(--border-hairline)] pt-2">
+          <button type="button" onClick={() => exec("undo")} aria-label="Undo" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Undo2 className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("redo")} aria-label="Redo" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Redo2 className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("bold")} aria-label="Bold" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Bold className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("italic")} aria-label="Italic" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Italic className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("underline")} aria-label="Underline" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Underline className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("strikeThrough")} aria-label="Strikethrough" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Strikethrough className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("formatBlock", "H2")} className="rounded px-2 py-1 text-xs font-semibold hover:bg-[var(--bg-hover)]">H2</button>
+          <button type="button" onClick={() => exec("formatBlock", "P")} className="rounded px-2 py-1 text-xs hover:bg-[var(--bg-hover)]">P</button>
+          <button type="button" onClick={() => exec("justifyLeft")} aria-label="Align left" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><AlignLeft className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("justifyCenter")} aria-label="Align center" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><AlignCenter className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("justifyRight")} aria-label="Align right" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><AlignRight className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("insertUnorderedList")} aria-label="Bullet list" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><List className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("insertOrderedList")} aria-label="Numbered list" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><ListOrdered className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => exec("insertHTML", '<table border="1" style="border-collapse:collapse;width:100%;margin:8px 0"><tr><td style="padding:6px">Col 1</td><td style="padding:6px">Col 2</td></tr><tr><td style="padding:6px">Value 1</td><td style="padding:6px">Value 2</td></tr></table>')} aria-label="Insert table" className="rounded p-1.5 hover:bg-[var(--bg-hover)]"><Table className="h-3.5 w-3.5" /></button>
+          <input type="color" aria-label="Text color" onChange={(e) => exec("foreColor", e.target.value)} className="h-6 w-6 cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0.5" />
           <div className="ml-auto flex items-center gap-1.5">
-            <input value={findText} onChange={(e) => setFindText(e.target.value)} placeholder="Find" className="w-24 rounded border border-slate-200 bg-white px-2 py-1 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-            <input value={replaceText} onChange={(e) => setReplaceText(e.target.value)} placeholder="Replace" className="w-24 rounded border border-slate-200 bg-white px-2 py-1 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-            <button type="button" onClick={handleReplaceAll} className="rounded border border-slate-300 px-2 py-1 text-xs dark:border-slate-700">Replace</button>
+            <input value={findText} onChange={(e) => setFindText(e.target.value)} placeholder="Find" className="w-24 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 text-xs text-[var(--text-ink)]" />
+            <input value={replaceText} onChange={(e) => setReplaceText(e.target.value)} placeholder="Replace" className="w-24 rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 text-xs text-[var(--text-ink)]" />
+            <button type="button" onClick={handleReplaceAll} className="rounded border border-[var(--border-strong)] px-2 py-1 text-xs">Replace</button>
           </div>
         </div>
       </div>
 
       {/* Editable Page Canvas */}
-      <div className="flex justify-center rounded-2xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-800 dark:bg-[#0D1117] sm:p-8">
+      <div className="flex justify-center rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-4 dark:bg-[#0D1117] sm:p-8">
         <div
           ref={editorRef}
           contentEditable
@@ -178,16 +178,16 @@ export const DocumentEditorView: React.FC<DocumentEditorViewProps> = ({
           dir={doc.rtl ? "rtl" : "ltr"}
           onInput={(e) => onChangeDoc({ ...doc, html: e.currentTarget.innerHTML, updatedAt: Date.now() })}
           dangerouslySetInnerHTML={{ __html: sanitizeHtmlPreview(doc.html) }}
-          className="min-h-[54vh] w-full max-w-[820px] rounded-xl border border-slate-200 bg-white p-8 text-[15px] leading-relaxed text-slate-900 shadow-sm focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="min-h-[54vh] w-full max-w-[820px] rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 text-[15px] leading-relaxed text-[var(--text-ink)] shadow-sm focus:outline-none"
           style={{ fontFamily: doc.fontFamily }}
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
         <span className="font-mono-tabular">
           {counts.words.toLocaleString()} words · {counts.chars.toLocaleString()} characters · {counts.charsNoSpaces.toLocaleString()} without spaces
         </span>
-        {status && <span className="text-[#0A84FF]">{status}</span>}
+        {status && <span className="text-[var(--primary)]">{status}</span>}
       </div>
     </div>
   );

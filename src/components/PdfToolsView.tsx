@@ -217,8 +217,8 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-semibold text-slate-900 dark:text-slate-100">PDF Toolkit</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <h1 className="font-display text-3xl font-semibold text-[var(--text-ink)]">PDF Toolkit</h1>
+        <p className="mt-1 text-sm text-[var(--text-body)]">
           All processing runs locally in your browser using pdf-lib (MIT), pdf.js (Apache-2.0), and JSZip (MIT). Originals are never overwritten.
         </p>
       </div>
@@ -226,14 +226,14 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
       <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
         {/* Tool Catalog */}
         <aside className="space-y-3">
-          <div className="workspace-surface flex items-center gap-2 rounded-xl px-3 py-2">
-            <Search className="h-4 w-4 text-slate-400" />
+          <div className="workspace-surface flex items-center gap-2 rounded-[10px] px-3 py-2">
+            <Search className="h-4 w-4 text-[var(--text-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search PDF tools…"
-              className="w-full bg-transparent text-xs text-slate-900 focus:outline-none dark:text-slate-100"
+              className="w-full bg-transparent text-xs text-[var(--text-ink)] focus:outline-none"
             />
           </div>
           <div className="max-h-[70vh] space-y-1.5 overflow-y-auto pr-1">
@@ -245,16 +245,16 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                   setActiveTool(t.id);
                   resetMessages();
                 }}
-                className={`btn-press flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left ${
+                className={`btn-press flex w-full items-start gap-3 rounded-[10px] border px-3 py-2.5 text-left ${
                   activeTool === t.id
-                    ? "border-[#0A84FF] bg-sky-50 text-slate-900 dark:bg-sky-950/40 dark:text-slate-100"
-                    : "border-transparent bg-white/70 text-slate-700 hover:border-slate-200 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-slate-700"
+                    ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--text-ink)]"
+                    : "border-transparent bg-[var(--bg-card)]/80 text-[var(--text-body)] hover:border-[var(--border-hairline)] dark:bg-[var(--bg-card)]/60"
                 }`}
               >
-                <t.Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#0A84FF]" />
+                <t.Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" />
                 <div className="min-w-0">
                   <div className="truncate text-xs font-semibold">{t.title}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">{t.category} · {t.desc}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{t.category} · {t.desc}</div>
                 </div>
               </button>
             ))}
@@ -262,12 +262,12 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
         </aside>
 
         {/* Active Tool Panel */}
-        <div className="workspace-surface rounded-2xl p-6 space-y-4">
-          <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
-            <h2 className="font-display text-2xl font-semibold text-slate-900 dark:text-slate-100">
+        <div className="workspace-surface rounded-[14px] p-6 space-y-4">
+          <div className="border-b border-[var(--border-hairline)] pb-3">
+            <h2 className="font-display text-2xl font-semibold text-[var(--text-ink)]">
               {TOOL_ITEMS.find((t) => t.id === activeTool)?.title}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               {TOOL_ITEMS.find((t) => t.id === activeTool)?.desc}
             </p>
           </div>
@@ -275,21 +275,21 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {/* Multi-file PDF selector for Merge / Mix */}
           {(activeTool === "merge" || activeTool === "mix") && (
             <div className="space-y-3">
-              <div className="text-xs font-medium text-slate-700 dark:text-slate-300">Upload PDFs or select 2+ from library (order preserved):</div>
+              <div className="text-xs font-medium text-[var(--text-body)]">Upload PDFs or select 2+ from library (order preserved):</div>
               <input
                 type="file"
                 accept=".pdf"
                 multiple
                 onChange={(e) => setLocalFiles(Array.from(e.target.files ?? []))}
-                className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white dark:text-slate-300 dark:file:bg-slate-100 dark:file:text-slate-900"
+                className="block w-full text-xs text-[var(--text-muted)] file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--primary)] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[var(--on-primary)] dark:file:bg-[var(--bg-sunken)] dark:file:text-[var(--text-ink)]"
               />
               {allPdfs.length > 0 && localFiles.length === 0 && (
                 <div className="space-y-1.5">
                   {allPdfs.map((d) => (
-                    <label key={d.id} className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2 text-xs dark:border-slate-800">
-                      <input type="checkbox" checked={selectedIds.includes(d.id)} onChange={() => toggleMultiId(d.id)} className="accent-[#0A84FF]" />
-                      <span className="flex-1 truncate font-medium text-slate-900 dark:text-slate-100">{d.title}</span>
-                      <span className="font-mono-tabular text-slate-500">{d.pageCount}p · {formatBytes(d.sizeBytes)}</span>
+                    <label key={d.id} className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-xs">
+                      <input type="checkbox" checked={selectedIds.includes(d.id)} onChange={() => toggleMultiId(d.id)} className="accent-[var(--primary)]" />
+                      <span className="flex-1 truncate font-medium text-[var(--text-ink)]">{d.title}</span>
+                      <span className="font-mono-tabular text-[var(--text-muted)]">{d.pageCount}p · {formatBytes(d.sizeBytes)}</span>
                     </label>
                   ))}
                 </div>
@@ -310,7 +310,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`${title} created (${formatBytes(out.byteLength)}). Saved to library and downloaded.`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white disabled:opacity-50"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)] disabled:opacity-50"
               >
                 {busy ? "Processing…" : activeTool === "merge" ? "Merge PDFs" : "Alternate Mix PDFs"}
               </button>
@@ -320,7 +320,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {/* Single-PDF selector shared by most tools */}
           {["split", "splitN", "organize", "crop", "nup", "pdf2img", "pdf2txt", "compress", "watermark", "numbers", "metadata", "sanitize"].includes(activeTool) && (
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block text-xs text-slate-600 dark:text-slate-400">
+              <label className="block text-xs text-[var(--text-body)]">
                 Library PDF
                 <select
                   value={singleId || allPdfs[0]?.id || ""}
@@ -328,7 +328,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setSingleId(e.target.value);
                     setLocalFiles([]);
                   }}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  className="mt-1 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]"
                 >
                   {allPdfs.length === 0 && <option value="">No PDFs saved — upload a file →</option>}
                   {allPdfs.map((d) => (
@@ -336,13 +336,13 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                   ))}
                 </select>
               </label>
-              <label className="block text-xs text-slate-600 dark:text-slate-400">
+              <label className="block text-xs text-[var(--text-body)]">
                 Or Upload Local PDF
                 <input
                   type="file"
                   accept=".pdf"
                   onChange={(e) => setLocalFiles(e.target.files ? [e.target.files[0]] : [])}
-                  className="mt-1 block w-full text-xs text-slate-600 file:mr-2 file:rounded-md file:border-0 file:bg-slate-200 file:px-2.5 file:py-1.5 file:text-xs file:text-slate-800 dark:text-slate-300 dark:file:bg-slate-800 dark:file:text-slate-200"
+                  className="mt-1 block w-full text-xs text-[var(--text-muted)] file:mr-2 file:rounded-md file:border-0 file:bg-[var(--bg-sunken)] file:px-2.5 file:py-1.5 file:text-xs file:text-[var(--text-body)] dark:file:bg-[var(--bg-sunken)] dark:file:text-[var(--text-ink)]"
                 />
               </label>
             </div>
@@ -351,9 +351,9 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {/* Tool-specific controls */}
           {activeTool === "split" && (
             <div className="space-y-3">
-              <label className="block text-xs text-slate-600 dark:text-slate-400">
+              <label className="block text-xs text-[var(--text-body)]">
                 Page range (supports 1-5, 2,4,6, 5-, -3)
-                <input value={rangeSpec} onChange={(e) => setRangeSpec(e.target.value)} className="font-mono-tabular mt-1 w-full max-w-xs rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+                <input value={rangeSpec} onChange={(e) => setRangeSpec(e.target.value)} className="font-mono-tabular mt-1 w-full max-w-xs rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
               </label>
               <button
                 type="button"
@@ -371,7 +371,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Extracted ${check.indices.length} page(s) (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Extract Pages
               </button>
@@ -380,9 +380,9 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
 
           {activeTool === "splitN" && (
             <div className="space-y-3">
-              <label className="block text-xs text-slate-600 dark:text-slate-400">
+              <label className="block text-xs text-[var(--text-body)]">
                 Pages per split PDF (set 1 for individual pages)
-                <input type="number" min={1} max={100} value={splitN} onChange={(e) => setSplitN(Math.max(1, Number(e.target.value)))} className="font-mono-tabular mt-1 block w-28 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+                <input type="number" min={1} max={100} value={splitN} onChange={(e) => setSplitN(Math.max(1, Number(e.target.value)))} className="font-mono-tabular mt-1 block w-28 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
               </label>
               <button
                 type="button"
@@ -396,7 +396,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Split into ZIP archive (${formatBytes(zipBytes.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Split &amp; Download ZIP
               </button>
@@ -416,15 +416,15 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                       setResultMsg(`Loaded ${count} pages for organizing.`);
                     })
                   }
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium dark:border-slate-700"
+                  className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium"
                 >
                   Load Pages
                 </button>
                 {ops.length > 0 && (
                   <>
-                    <button type="button" onClick={() => setOps((p) => [...p].reverse())} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700">Reverse All</button>
-                    <button type="button" onClick={() => setOps((p) => p.map((x) => ({ ...x, rotationDeg: (x.rotationDeg + 90) % 360 })))} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700">Rotate All +90°</button>
-                    <button type="button" onClick={() => setOps((p) => [...p, { sourceIndex: -1, rotationDeg: 0 }])} className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-700"><Plus className="h-3 w-3" />Blank Page</button>
+                    <button type="button" onClick={() => setOps((p) => [...p].reverse())} className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs">Reverse All</button>
+                    <button type="button" onClick={() => setOps((p) => p.map((x) => ({ ...x, rotationDeg: (x.rotationDeg + 90) % 360 })))} className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs">Rotate All +90°</button>
+                    <button type="button" onClick={() => setOps((p) => [...p, { sourceIndex: -1, rotationDeg: 0 }])} className="flex items-center gap-1 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs"><Plus className="h-3 w-3" />Blank Page</button>
                   </>
                 )}
               </div>
@@ -432,16 +432,16 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                 <>
                   <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1">
                     {ops.map((op, i) => (
-                      <div key={i} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs dark:border-slate-800">
+                      <div key={i} className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] px-3 py-1.5 text-xs">
                         <span className="font-mono-tabular">
                           #{i + 1} — {op.sourceIndex === -1 ? "Blank A4" : `Source Page ${op.sourceIndex + 1}`} ({op.rotationDeg}°)
                         </span>
                         <div className="flex items-center gap-1">
-                          <button type="button" onClick={() => setOps((p) => p.map((x, k) => (k === i ? { ...x, rotationDeg: (x.rotationDeg + 90) % 360 } : x)))} aria-label="Rotate page" className="rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800"><RotateCw className="h-3.5 w-3.5" /></button>
-                          <button type="button" onClick={() => setOps((p) => [...p.slice(0, i + 1), { ...op }, ...p.slice(i + 1)])} aria-label="Duplicate page" className="rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800"><Copy className="h-3.5 w-3.5" /></button>
-                          <button type="button" disabled={i === 0} onClick={() => setOps((p) => { const c = [...p]; [c[i - 1], c[i]] = [c[i], c[i - 1]]; return c; })} aria-label="Move up" className="rounded p-1 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800"><ArrowUp className="h-3.5 w-3.5" /></button>
-                          <button type="button" disabled={i === ops.length - 1} onClick={() => setOps((p) => { const c = [...p]; [c[i + 1], c[i]] = [c[i], c[i + 1]]; return c; })} aria-label="Move down" className="rounded p-1 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800"><ArrowDown className="h-3.5 w-3.5" /></button>
-                          <button type="button" disabled={ops.length <= 1} onClick={() => setOps((p) => p.filter((_, k) => k !== i))} aria-label="Delete page" className="rounded p-1 text-red-600 hover:bg-red-50 disabled:opacity-30 dark:hover:bg-red-950/40"><Trash2 className="h-3.5 w-3.5" /></button>
+                          <button type="button" onClick={() => setOps((p) => p.map((x, k) => (k === i ? { ...x, rotationDeg: (x.rotationDeg + 90) % 360 } : x)))} aria-label="Rotate page" className="rounded p-1 hover:bg-[var(--bg-hover)]"><RotateCw className="h-3.5 w-3.5" /></button>
+                          <button type="button" onClick={() => setOps((p) => [...p.slice(0, i + 1), { ...op }, ...p.slice(i + 1)])} aria-label="Duplicate page" className="rounded p-1 hover:bg-[var(--bg-hover)]"><Copy className="h-3.5 w-3.5" /></button>
+                          <button type="button" disabled={i === 0} onClick={() => setOps((p) => { const c = [...p]; [c[i - 1], c[i]] = [c[i], c[i - 1]]; return c; })} aria-label="Move up" className="rounded p-1 hover:bg-[var(--bg-sunken)] disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
+                          <button type="button" disabled={i === ops.length - 1} onClick={() => setOps((p) => { const c = [...p]; [c[i + 1], c[i]] = [c[i], c[i + 1]]; return c; })} aria-label="Move down" className="rounded p-1 hover:bg-[var(--bg-sunken)] disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
+                          <button type="button" disabled={ops.length <= 1} onClick={() => setOps((p) => p.filter((_, k) => k !== i))} aria-label="Delete page" className="rounded p-1 text-[var(--status-error)] hover:bg-[var(--status-error-soft)] disabled:opacity-30"><Trash2 className="h-3.5 w-3.5" /></button>
                         </div>
                       </div>
                     ))}
@@ -459,7 +459,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                         setResultMsg(`Saved organized PDF with ${ops.length} page(s) (${formatBytes(out.byteLength)}).`);
                       })
                     }
-                    className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                    className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
                   >
                     Build Organized PDF
                   </button>
@@ -472,9 +472,9 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {(["top", "right", "bottom", "left"] as const).map((side) => (
-                  <label key={side} className="block text-xs capitalize text-slate-600 dark:text-slate-400">
+                  <label key={side} className="block text-xs capitalize text-[var(--text-body)]">
                     {side} (pt)
-                    <input type="number" min={0} max={250} value={cropMargin[side]} onChange={(e) => setCropMargin((m) => ({ ...m, [side]: Number(e.target.value) }))} className="font-mono-tabular mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+                    <input type="number" min={0} max={250} value={cropMargin[side]} onChange={(e) => setCropMargin((m) => ({ ...m, [side]: Number(e.target.value) }))} className="font-mono-tabular mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-ink)]" />
                   </label>
                 ))}
               </div>
@@ -491,7 +491,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Cropped PDF saved (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Apply Crop
               </button>
@@ -502,7 +502,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
             <div className="space-y-3">
               <div className="flex gap-2">
                 {([2, 4] as const).map((n) => (
-                  <button key={n} type="button" onClick={() => setPerSheet(n)} className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${perSheet === n ? "border-[#0A84FF] bg-sky-50 text-[#0A84FF] dark:bg-sky-950/40" : "border-slate-300 dark:border-slate-700"}`}>
+                  <button key={n} type="button" onClick={() => setPerSheet(n)} className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${perSheet === n ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]" : "border-[var(--border-hairline)]"}`}>
                     {n}-Up per A4
                   </button>
                 ))}
@@ -520,7 +520,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Created ${perSheet}-up PDF (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Create {perSheet}-Up PDF
               </button>
@@ -530,7 +530,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {activeTool === "img2pdf" && (
             <div className="space-y-3">
               <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple onChange={(e) => setLocalFiles(Array.from(e.target.files ?? []))} className="block w-full text-xs" />
-              <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <label className="flex items-center gap-2 text-xs text-[var(--text-body)]">
                 <input type="checkbox" checked={imgGrayscale} onChange={(e) => setImgGrayscale(e.target.checked)} />
                 Convert to grayscale document scan style
               </label>
@@ -553,7 +553,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Built ${items.length}-page PDF (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white disabled:opacity-50"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)] disabled:opacity-50"
               >
                 Convert Images to PDF
               </button>
@@ -562,8 +562,8 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
 
           {activeTool === "txt2pdf" && (
             <div className="space-y-3">
-              <input value={txtTitle} onChange={(e) => setTxtTitle(e.target.value)} placeholder="Document title" className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-              <textarea value={txtBody} onChange={(e) => setTxtBody(e.target.value)} rows={6} placeholder="Paste English, Bengali (বাংলা), Sanskrit (संस्कृतम्), or Markdown text…" className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+              <input value={txtTitle} onChange={(e) => setTxtTitle(e.target.value)} placeholder="Document title" className="w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
+              <textarea value={txtBody} onChange={(e) => setTxtBody(e.target.value)} rows={6} placeholder="Paste English, Bengali (বাংলা), Sanskrit (संस्कृतम्), or Markdown text…" className="w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
               <button
                 type="button"
                 disabled={busy || !txtBody.trim()}
@@ -576,7 +576,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Created Unicode-safe PDF (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white disabled:opacity-50"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)] disabled:opacity-50"
               >
                 Generate PDF
               </button>
@@ -601,7 +601,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Extracted text from DOCX and exported PDF (${formatBytes(pdfBytes.byteLength)}). Note: complex tables/shapes may simplify.`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white disabled:opacity-50"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)] disabled:opacity-50"
               >
                 Extract &amp; Convert DOCX → PDF
               </button>
@@ -612,7 +612,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
             <div className="space-y-3">
               <div className="flex gap-2">
                 {(["png", "jpeg"] as const).map((f) => (
-                  <button key={f} type="button" onClick={() => setImgFmt(f)} className={`rounded-lg border px-3 py-1.5 text-xs uppercase ${imgFmt === f ? "border-[#0A84FF] bg-sky-50 text-[#0A84FF] dark:bg-sky-950/40" : "border-slate-300 dark:border-slate-700"}`}>
+                  <button key={f} type="button" onClick={() => setImgFmt(f)} className={`rounded-lg border px-3 py-1.5 text-xs uppercase ${imgFmt === f ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]" : "border-[var(--border-hairline)]"}`}>
                     {f}
                   </button>
                 ))}
@@ -629,7 +629,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Exported pages to ${imgFmt.toUpperCase()} ZIP (${formatBytes(zip.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Export Images ZIP
               </button>
@@ -655,7 +655,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     );
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Extract Text / Markdown
               </button>
@@ -665,20 +665,20 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {activeTool === "compress" && (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block text-xs text-slate-600 dark:text-slate-400">
+                <label className="block text-xs text-[var(--text-body)]">
                   JPEG Quality ({Math.round(compQuality * 100)}%)
-                  <input type="range" min={0.25} max={0.9} step={0.05} value={compQuality} onChange={(e) => setCompQuality(Number(e.target.value))} className="mt-1 w-full accent-[#0A84FF]" />
+                  <input type="range" min={0.25} max={0.9} step={0.05} value={compQuality} onChange={(e) => setCompQuality(Number(e.target.value))} className="mt-1 w-full accent-[var(--primary)]" />
                 </label>
-                <label className="block text-xs text-slate-600 dark:text-slate-400">
+                <label className="block text-xs text-[var(--text-body)]">
                   Render Scale ({compScale.toFixed(2)}×)
-                  <input type="range" min={0.75} max={2} step={0.05} value={compScale} onChange={(e) => setCompScale(Number(e.target.value))} className="mt-1 w-full accent-[#0A84FF]" />
+                  <input type="range" min={0.75} max={2} step={0.05} value={compScale} onChange={(e) => setCompScale(Number(e.target.value))} className="mt-1 w-full accent-[var(--primary)]" />
                 </label>
               </div>
-              <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <label className="flex items-center gap-2 text-xs text-[var(--text-body)]">
                 <input type="checkbox" checked={compGray} onChange={(e) => setCompGray(e.target.checked)} />
                 Convert to grayscale (reduces scanned PDF size further)
               </label>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[var(--text-muted)]">
                 Note: Compression rasterizes pages to JPEG. Text selection will be removed in the compressed copy; the original PDF is untouched, and if output is larger, original bytes are returned honestly.
               </p>
               <button
@@ -698,7 +698,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Compressed ${formatBytes(res.originalBytes)} → ${formatBytes(res.compressedBytes)} (saved ${formatBytes(res.savedBytes)}, ${res.savedPercent}%).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Compress PDF
               </button>
@@ -708,11 +708,11 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {activeTool === "watermark" && (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-3">
-                <input value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="Watermark text (Latin)" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-                <input value={wmRange} onChange={(e) => setWmRange(e.target.value)} placeholder="Pages (blank = all)" className="font-mono-tabular rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-                <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <input value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="Watermark text (Latin)" className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
+                <input value={wmRange} onChange={(e) => setWmRange(e.target.value)} placeholder="Pages (blank = all)" className="font-mono-tabular rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
+                <label className="flex items-center gap-2 text-xs text-[var(--text-body)]">
                   Opacity {Math.round(wmOpacity * 100)}%
-                  <input type="range" min={0.05} max={0.8} step={0.05} value={wmOpacity} onChange={(e) => setWmOpacity(Number(e.target.value))} className="flex-1 accent-[#0A84FF]" />
+                  <input type="range" min={0.05} max={0.8} step={0.05} value={wmOpacity} onChange={(e) => setWmOpacity(Number(e.target.value))} className="flex-1 accent-[var(--primary)]" />
                 </label>
               </div>
               <button
@@ -728,7 +728,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Watermark added (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Apply Watermark
               </button>
@@ -738,14 +738,14 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {activeTool === "numbers" && (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
-                <input value={numPrefix} onChange={(e) => setNumPrefix(e.target.value)} placeholder="Prefix (e.g. Page )" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-                <select value={numPos} onChange={(e) => setNumPos(e.target.value as typeof numPos)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                <input value={numPrefix} onChange={(e) => setNumPrefix(e.target.value)} placeholder="Prefix (e.g. Page )" className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
+                <select value={numPos} onChange={(e) => setNumPos(e.target.value as typeof numPos)} className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]">
                   <option value="bottom-center">Bottom Center</option>
                   <option value="bottom-right">Bottom Right</option>
                   <option value="top-right">Top Right</option>
                 </select>
-                <input value={hdrText} onChange={(e) => setHdrText(e.target.value)} placeholder="Optional header text" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
-                <input value={ftrText} onChange={(e) => setFtrText(e.target.value)} placeholder="Optional footer text" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+                <input value={hdrText} onChange={(e) => setHdrText(e.target.value)} placeholder="Optional header text" className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
+                <input value={ftrText} onChange={(e) => setFtrText(e.target.value)} placeholder="Optional footer text" className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]" />
               </div>
               <button
                 type="button"
@@ -760,7 +760,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Numbered PDF created (${formatBytes(out.byteLength)}).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Add Page Numbers
               </button>
@@ -779,7 +779,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                       setMetaInfo(await readPdfMetadata(bytes));
                     })
                   }
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium dark:border-slate-700"
+                  className="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium"
                 >
                   Inspect Metadata
                 </button>
@@ -797,7 +797,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                       setResultMsg("All document metadata fields stripped.");
                     })
                   }
-                  className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-medium text-red-700 dark:border-red-800 dark:text-red-300"
+                  className="rounded-lg border border-[var(--status-error)]/40 px-3 py-1.5 text-xs font-medium text-[var(--status-error)]"
                 >
                   Strip All Metadata
                 </button>
@@ -806,12 +806,12 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                 <div className="space-y-2.5">
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     {(["title", "author", "subject", "keywords", "creator", "producer"] as const).map((k) => (
-                      <label key={k} className="block text-xs capitalize text-slate-600 dark:text-slate-400">
+                      <label key={k} className="block text-xs capitalize text-[var(--text-body)]">
                         {k}
                         <input
                           value={metaInfo[k]}
                           onChange={(e) => setMetaInfo((m) => (m ? { ...m, [k]: e.target.value } : m))}
-                          className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                          className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-ink)]"
                         />
                       </label>
                     ))}
@@ -829,7 +829,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                         setResultMsg("Updated metadata saved to new PDF copy.");
                       })
                     }
-                    className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                    className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
                   >
                     Save Updated Metadata
                   </button>
@@ -854,16 +854,16 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setResultMsg(`Rebuilt clean PDF (${res.beforeFindings.length} token type(s) before → ${res.afterFindings.length} after).`);
                   })
                 }
-                className="btn-press rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--status-grounded)] px-4 py-2 text-xs font-medium text-white"
               >
                 Scan &amp; Sanitize PDF
               </button>
               {scanFindings && (
                 <div className="grid gap-3 sm:grid-cols-2 text-xs">
-                  <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
-                    <div className="font-semibold text-slate-900 dark:text-slate-100">Before Sanitize</div>
+                  <div className="rounded-lg border border-[var(--border-hairline)] p-3">
+                    <div className="font-semibold text-[var(--text-ink)]">Before Sanitize</div>
                     {scanFindings.before.length === 0 ? (
-                      <div className="mt-1 text-emerald-700 dark:text-emerald-400">No suspicious action tokens found.</div>
+                      <div className="mt-1 text-[var(--status-grounded)]">No suspicious action tokens found.</div>
                     ) : (
                       <ul className="mt-1 space-y-1">
                         {scanFindings.before.map((f) => (
@@ -874,10 +874,10 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                       </ul>
                     )}
                   </div>
-                  <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
-                    <div className="font-semibold text-slate-900 dark:text-slate-100">After Rebuild</div>
+                  <div className="rounded-lg border border-[var(--border-hairline)] p-3">
+                    <div className="font-semibold text-[var(--text-ink)]">After Rebuild</div>
                     {!scanFindings.after || scanFindings.after.length === 0 ? (
-                      <div className="mt-1 text-emerald-700 dark:text-emerald-400">Clean rebuilt output.</div>
+                      <div className="mt-1 text-[var(--status-grounded)]">Clean rebuilt output.</div>
                     ) : (
                       <ul className="mt-1 space-y-1">
                         {scanFindings.after.map((f) => (
@@ -896,15 +896,15 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           {activeTool === "compare" && (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block text-xs text-slate-600 dark:text-slate-400">
+                <label className="block text-xs text-[var(--text-body)]">
                   PDF A
-                  <select value={singleId || allPdfs[0]?.id || ""} onChange={(e) => setSingleId(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                  <select value={singleId || allPdfs[0]?.id || ""} onChange={(e) => setSingleId(e.target.value)} className="mt-1 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]">
                     {allPdfs.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
                   </select>
                 </label>
-                <label className="block text-xs text-slate-600 dark:text-slate-400">
+                <label className="block text-xs text-[var(--text-body)]">
                   PDF B
-                  <select value={secondId || allPdfs[1]?.id || allPdfs[0]?.id || ""} onChange={(e) => setSecondId(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                  <select value={secondId || allPdfs[1]?.id || allPdfs[0]?.id || ""} onChange={(e) => setSecondId(e.target.value)} className="mt-1 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base sm:text-xs text-[var(--text-ink)]">
                     {allPdfs.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
                   </select>
                 </label>
@@ -922,12 +922,12 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
                     setCompareResult(await compareTwoPdfs(new Uint8Array(await ab.arrayBuffer()), new Uint8Array(await bb.arrayBuffer())));
                   })
                 }
-                className="btn-press rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
+                className="btn-press rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--on-primary)]"
               >
                 Compare PDFs
               </button>
               {compareResult && (
-                <div className="font-mono-tabular rounded-lg border border-slate-200 p-4 text-xs space-y-1 dark:border-slate-800">
+                <div className="font-mono-tabular rounded-lg border border-[var(--border-hairline)] p-4 text-xs space-y-1">
                   <div>Pages: {compareResult.pagesA} vs {compareResult.pagesB}</div>
                   <div>Size: {formatBytes(compareResult.sizeA)} vs {formatBytes(compareResult.sizeB)}</div>
                   <div>First Page Dimensions: {compareResult.firstPageSizeA} vs {compareResult.firstPageSizeB}</div>
@@ -941,8 +941,8 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           )}
 
           {activeTool === "limitations" && (
-            <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
-              <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            <div className="space-y-3 text-xs text-[var(--text-body)]">
+              <div className="flex items-start gap-2.5 rounded-[10px] border border-[var(--status-warning)]/30 bg-[var(--status-warning-soft)] p-4 text-[var(--status-warning)]">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <div>
                   <strong>Honest Capability Boundaries (No Fake Features)</strong>
@@ -961,11 +961,11 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ allPdfs, onSaveGener
           )}
 
           {/* Shared feedback */}
-          {progress && <div className="text-xs text-[#0A84FF]">{progress}</div>}
-          {errorMsg && <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{errorMsg}</div>}
-          {resultMsg && <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">{resultMsg}</div>}
+          {progress && <div className="text-xs text-[var(--primary)]">{progress}</div>}
+          {errorMsg && <div className="rounded-lg border border-[var(--status-error)]/30 bg-[var(--status-error-soft)] px-3 py-2 text-xs text-[var(--status-error)]">{errorMsg}</div>}
+          {resultMsg && <div className="rounded-lg border border-[var(--status-grounded)]/30 bg-[var(--status-grounded-soft)] px-3 py-2 text-xs text-[var(--status-grounded)]">{resultMsg}</div>}
           {extractedText && (
-            <pre className="font-mono-tabular max-h-60 overflow-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
+            <pre className="font-mono-tabular max-h-60 overflow-auto whitespace-pre-wrap rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-3 text-xs text-[var(--text-body)]">
               {extractedText}
             </pre>
           )}

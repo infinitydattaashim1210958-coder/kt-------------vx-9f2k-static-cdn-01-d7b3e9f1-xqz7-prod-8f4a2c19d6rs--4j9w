@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive,
+  ArrowRight,
   BookOpen,
   FileBarChart2,
   FileEdit,
@@ -21,6 +22,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import heroManuscriptImg from "./assets/images/swadhyay_hero_manuscript_1797771244997.jpg";
 import type {
   AppLang,
   AppSection,
@@ -92,9 +94,9 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_SHELVES: WorkspaceShelf[] = [
-  { id: "shelf-study", name: "Scripture & Study", color: "#0a84ff", createdAt: 1700000000000 },
-  { id: "shelf-pdfs", name: "Generated PDFs", color: "#0d9488", createdAt: 1700000000001 },
-  { id: "shelf-books", name: "World Books", color: "#b8760a", createdAt: 1700000000002 },
+  { id: "shelf-study", name: "Scripture & Study", color: "#b44c1e", createdAt: 1700000000000 },
+  { id: "shelf-pdfs", name: "Generated PDFs", color: "#1f6e4a", createdAt: 1700000000001 },
+  { id: "shelf-books", name: "World Books", color: "#9a6b1a", createdAt: 1700000000002 },
 ];
 
 const STARTER_DOCS: WorkspaceDoc[] = [
@@ -222,7 +224,7 @@ const STARTER_NOTES: DeskNote[] = [
     id: "note-welcome",
     docId: "starter-gita",
     title: "Welcome to Swadhyay Desk",
-    body: "Use this desk for study commentary, linked PDF notes, and reading checklists.\n\nTry opening PDF Tools to merge/split/watermark real PDFs, or inspect the 13 audit & architecture reports in the Reports tab.",
+    body: "Use this desk for study commentary, linked PDF notes, and reading checklists.\n\nTry opening PDF Tools to merge, split, or watermark real PDFs, or inspect the 13 audit & architecture reports in the Reports section.",
     category: "Study",
     tags: ["guide", "swadhyay"],
     pinned: true,
@@ -249,18 +251,14 @@ type NavGroup = {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    labelEn: "Workspace",
-    labelBn: "ওয়ার্কস্পেস",
+    labelEn: "Study",
+    labelBn: "স্বাধ্যায়",
     items: [
-      { id: "home", en: "Home", bn: "হোম", Icon: Home },
-      { id: "files", en: "File Manager", bn: "ফাইল ম্যানেজার", Icon: FolderOpen },
+      { id: "home", en: "Overview", bn: "পরিচিতি", Icon: Home },
+      { id: "religious", en: "Scriptures & Agent", bn: "শাস্ত্র ও সহায়ক", Icon: BookOpen },
+      { id: "files", en: "Library & Files", bn: "ফাইল ও গ্রন্থাগার", Icon: FolderOpen },
       { id: "notes", en: "Notes & Desk", bn: "নোট ও ডেস্ক", Icon: NotebookPen },
     ],
-  },
-  {
-    labelEn: "Studies",
-    labelBn: "স্বাধ্যায়",
-    items: [{ id: "religious", en: "Religious Studies", bn: "শাস্ত্র ও গবেষণা", Icon: BookOpen }],
   },
   {
     labelEn: "PDF & Scan",
@@ -284,8 +282,8 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    labelEn: "System",
-    labelBn: "সিস্টেম",
+    labelEn: "Archive",
+    labelBn: "আর্কাইভ ও ব্যবস্থা",
     items: [
       { id: "reports", en: "Audit Reports", bn: "রিপোর্টসমূহ", Icon: FileBarChart2 },
       { id: "settings", en: "Settings", bn: "সেটিংস", Icon: Settings },
@@ -296,8 +294,11 @@ const NAV_GROUPS: NavGroup[] = [
 export function App() {
   const [section, setSection] = useState<AppSection>("home");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [notice, setNotice] = useState<{ kind: "info" | "error"; text: string } | null>(null);
   const uploadInputRef = useRef<HTMLInputElement | null>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   // Persisted Workspace State
   const [theme, setTheme] = useState<AppTheme>(() => loadJson<AppTheme>(STORAGE_KEYS.theme, "light"));
@@ -326,15 +327,31 @@ export function App() {
     return initial.find((d) => d.format === "PDF")?.id ?? null;
   });
 
-  // Sync theme & glass preset to <html>
+  // Sync theme, glass preset, language, and native color-scheme
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
+    root.style.colorScheme = theme;
     root.setAttribute("data-glass", glassPreset);
+    root.lang = lang;
     saveJson(STORAGE_KEYS.theme, theme);
     saveJson(STORAGE_KEYS.glass, glassPreset);
     saveJson(STORAGE_KEYS.lang, lang);
   }, [theme, glassPreset, lang]);
+
+  // Manage mobile drawer keyboard Escape & focus return
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    drawerCloseRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileNavOpen(false);
+        menuTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileNavOpen]);
 
   // Persist JSON slices cleanly
   useEffect(() => { saveJson(STORAGE_KEYS.docs, docs); }, [docs]);
@@ -553,7 +570,7 @@ export function App() {
         ...prev,
       ]);
       setSection("notes");
-      showNotice("info", `Created note "${title}".`);
+      showNotice("info", `Created note “${title}”.`);
     },
     [showNotice]
   );
@@ -604,28 +621,41 @@ export function App() {
   );
 
   const renderSidebarContent = () => (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-slate-200/80 px-4 py-4 dark:border-slate-800/80">
-        <div>
-          <div className="font-display text-2xl font-semibold leading-none tracking-tight text-slate-900 dark:text-slate-100">
-            Swadhyay
-          </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">স্বাধ্যায় · Artefact Suite</div>
-        </div>
+    <div className="flex h-full flex-col bg-[var(--bg-surface-solid)]">
+      <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-5">
         <button
           type="button"
-          onClick={() => setMobileNavOpen(false)}
-          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200/60 lg:hidden dark:hover:bg-slate-800"
-          aria-label="Close navigation"
+          onClick={() => {
+            setSection("home");
+            setMobileNavOpen(false);
+          }}
+          className="text-left transition-opacity hover:opacity-80"
         >
-          <X className="h-4 w-4" />
+          <span className="font-display block text-[26px] font-semibold leading-none tracking-tight text-[var(--text-ink)]">
+            Swadhyay
+          </span>
+          <span className="mt-1.5 block text-xs text-[var(--text-muted)]" translate="no">
+            স্বাধ্যায়
+          </span>
+        </button>
+        <button
+          ref={drawerCloseRef}
+          type="button"
+          onClick={() => {
+            setMobileNavOpen(false);
+            menuTriggerRef.current?.focus();
+          }}
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-ink)] lg:hidden"
+          aria-label="Close navigation menu"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
+      <nav aria-label="Primary workspace navigation" className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
         {NAV_GROUPS.map((group) => (
-          <div key={group.labelEn} className="space-y-0.5">
-            <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <div key={group.labelEn} className="space-y-1">
+            <div className="px-3 pb-1 text-xs font-medium text-[var(--text-muted)]">
               {lang === "bn" ? group.labelBn : group.labelEn}
             </div>
             {group.items.map(({ id, en, bn, Icon }) => {
@@ -634,17 +664,21 @@ export function App() {
                 <button
                   key={id}
                   type="button"
+                  aria-current={active ? "page" : undefined}
                   onClick={() => {
                     setSection(id);
                     setMobileNavOpen(false);
                   }}
-                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition ${
+                  className={`flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors lg:min-h-[38px] lg:text-[13px] ${
                     active
-                      ? "bg-[#0A84FF] text-white shadow-sm"
-                      : "text-slate-700 hover:bg-slate-200/60 dark:text-slate-300 dark:hover:bg-slate-800/70"
+                      ? "bg-[var(--primary-soft)] text-[var(--primary)]"
+                      : "text-[var(--text-body)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-ink)]"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${active ? "text-[var(--primary)]" : "text-[var(--text-muted)]"}`}
+                    aria-hidden="true"
+                  />
                   <span className="truncate">{lang === "bn" ? bn : en}</span>
                 </button>
               );
@@ -653,43 +687,53 @@ export function App() {
         ))}
       </nav>
 
-      <div className="border-t border-slate-200/80 px-4 py-3 text-[11px] text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-        <div className="font-mono-tabular">Local-First · Zero Cloud Keys</div>
+      <div className="border-t border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-muted)]">
+        <div className="leading-relaxed">
+          {lang === "bn" ? "অফলাইন-ফার্স্ট · নিজস্ব সংরক্ষণ" : "Offline-first · Local storage"}
+        </div>
       </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)]">
+      <a href="#main-content" className="skip-link">
+        {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
+      </a>
+
       {/* Desktop Sidebar */}
-      <aside className="hidden w-[240px] shrink-0 border-r border-slate-200/80 bg-[var(--bg-surface-solid)] lg:block dark:border-slate-800/80">
+      <aside className="hidden w-[252px] shrink-0 border-r border-[var(--border-hairline)] lg:block">
         <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
       </aside>
 
       {/* Mobile Drawer */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-slate-950/40" onClick={() => setMobileNavOpen(false)} />
-          <aside className="relative z-10 w-[260px] bg-[var(--bg-surface-solid)] shadow-xl">
+        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div
+            className="fixed inset-0 bg-[#121110]/45 backdrop-blur-[2px] transition-opacity"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <aside className="relative z-10 flex w-[280px] max-w-[85vw] flex-col border-r border-[var(--border-hairline)] shadow-2xl">
             {renderSidebarContent()}
           </aside>
         </div>
       )}
 
-      {/* Main Content */}
+      {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-[var(--bg-surface)] px-4 py-3 backdrop-blur-md lg:px-6 dark:border-slate-800/80">
-          <div className="flex min-w-0 items-center gap-2.5">
+        {/* Restrained Liquid-Glass Sticky Header (single row, compact height) */}
+        <header className="glass-chrome safe-top sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 pb-3 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
             <button
+              ref={menuTriggerRef}
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 lg:hidden dark:border-slate-700 dark:text-slate-300"
-              aria-label="Open menu"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)] transition-colors hover:bg-[var(--bg-hover)] lg:hidden"
+              aria-label="Open navigation menu"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
-            <div className="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <div className="min-w-0 truncate font-display text-lg font-semibold text-[var(--text-ink)] sm:text-xl">
               {lang === "bn" ? activeNavMeta.bn : activeNavMeta.en}
             </div>
           </div>
@@ -709,155 +753,322 @@ export function App() {
             <button
               type="button"
               onClick={() => uploadInputRef.current?.click()}
-              className="btn-press inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#0A84FF] px-3 py-1.5 text-xs font-medium text-white"
+              className="btn-primary btn-press"
+              aria-label={lang === "bn" ? "ফাইল আপলোড করুন" : "Upload files"}
             >
-              <Upload className="h-3.5 w-3.5" />
+              <Upload className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{lang === "bn" ? "ফাইল আপলোড" : "Upload"}</span>
             </button>
             <button
               type="button"
               onClick={() => setLang((l) => (l === "en" ? "bn" : "en"))}
-              className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-              title="Switch UI language"
+              className="btn-secondary btn-press min-w-[44px] px-3"
+              aria-label={lang === "en" ? "Switch interface language to Bengali" : "Switch interface language to English"}
             >
               {lang === "en" ? "বাংলা" : "EN"}
             </button>
             <button
               type="button"
               onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-              aria-label="Toggle light or dark theme"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)] transition-colors hover:bg-[var(--bg-hover)] sm:min-h-[38px] sm:min-w-[38px]"
+              aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
             >
-              {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              {theme === "light" ? (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              )}
             </button>
           </div>
         </header>
 
-        {/* Inline Notice Banner */}
-        {notice && (
-          <div className="px-4 pt-3 lg:px-6">
+        {/* Polite live region for notices */}
+        <div aria-live="polite" aria-atomic="true" className="px-4 lg:px-8">
+          {notice && (
             <div
-              className={`rounded-lg border px-3 py-2 text-xs ${
+              role="status"
+              className={`mt-4 flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm ${
                 notice.kind === "error"
-                  ? "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
-                  : "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+                  ? "border-[var(--status-error)]/30 bg-[var(--status-error-soft)] text-[var(--status-error)]"
+                  : "border-[var(--status-grounded)]/30 bg-[var(--status-grounded-soft)] text-[var(--status-grounded)]"
               }`}
             >
-              {notice.text}
+              <span>{notice.text}</span>
+              <button
+                type="button"
+                onClick={() => setNotice(null)}
+                className="inline-flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center rounded-md opacity-80 transition-opacity hover:opacity-100"
+                aria-label="Dismiss notification"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Active View */}
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 lg:p-6">
+        <main id="main-content" className="safe-bottom mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 lg:px-8 lg:py-10">
           {section === "home" && (
-            <div className="space-y-6">
-              <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-12">
+              {/* Editorial Asymmetric Hero Split */}
+              <section className="grid items-stretch gap-8 lg:grid-cols-12">
+                <div className="flex flex-col justify-between gap-8 lg:col-span-6">
+                  <div className="space-y-5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
+                      <span>Archival Edition</span>
+                      <span aria-hidden="true">·</span>
+                      <span translate="no">স্বাধ্যায়</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Local-First</span>
+                    </div>
+                    <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--text-ink)]">
+                      {lang === "bn"
+                        ? "শান্ত পাঠে শাস্ত্র ও নথির সংগৃহীত কর্মশালা"
+                        : "A calm reading desk for scripture and documents"}
+                    </h1>
+                    <p className="max-w-[54ch] text-base leading-[1.75] text-[var(--text-body)]">
+                      {lang === "bn"
+                        ? "বেদ, বাল্মীকি রামায়ণ ও ভগবদ্গীতার যাচাইকৃত উৎস কাঠামোর সাথে অফলাইন পিডিএফ টুলকিট, বাংলা ও সংস্কৃত ওসিআর, ডকুমেন্ট এডিটর এবং সুরক্ষিত আর্কাইভ।"
+                        : "Study classical Vedic, Ramayana, and Gita passages with deterministic claim verification alongside a private, browser-native PDF reader, OCR scanner, office editors, and hardened archive tools."}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSection("religious")}
+                      className="btn-primary btn-press"
+                    >
+                      <span>{lang === "bn" ? "শাস্ত্র ও সহায়ক খুলুন" : "Open Scriptures & Agent"}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSection("pdf-tools")}
+                      className="btn-secondary btn-press"
+                    >
+                      <span>{lang === "bn" ? "পিডিএফ টুলকিট" : "PDF Toolkit"}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <figure className="relative overflow-hidden rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-sunken)] lg:col-span-6">
+                  {!heroImgFailed ? (
+                    <img
+                      src={heroManuscriptImg}
+                      alt="Open Sanskrit manuscript pages with a dark bronze bookmark on warm sunlit travertine paper"
+                      referrerPolicy="no-referrer"
+                      onError={() => setHeroImgFailed(true)}
+                      className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto lg:min-h-[360px]"
+                    />
+                  ) : (
+                    <div className="flex aspect-[16/10] h-full w-full flex-col items-center justify-center bg-[var(--bg-sunken)] p-8 text-center lg:min-h-[360px]">
+                      <BookOpen className="h-10 w-10 text-[var(--accent-gold)]" aria-hidden="true" />
+                      <p className="font-scripture mt-4 text-xl text-[var(--text-ink)]" translate="no">
+                        स्वाध्यायान्मा प्रमदः
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--text-muted)]">Taittiriya Upanishad 1.11</p>
+                    </div>
+                  )}
+                </figure>
+              </section>
+
+              {/* Editorial Summary Strip (Hairline-divided, Zero Cards-in-Cards) */}
+              <section
+                aria-label="Workspace metrics"
+                className="grid grid-cols-2 gap-6 border-y border-[var(--border-hairline)] py-7 lg:grid-cols-4"
+              >
                 <div>
-                  <h1 className="font-display text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-                    Swadhyay · স্বাধ্যায়
-                  </h1>
-                  <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-                    Unified offline-first workspace combining scripture study safeguards with a real browser PDF toolkit, OCR scanner, document/sheet/slide editors, image tools, and hardened ZIP archive utilities.
+                  <div className="text-xs text-[var(--text-muted)]">
+                    {lang === "bn" ? "সংরক্ষিত নথি" : "Library Documents"}
+                  </div>
+                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--text-ink)]">
+                    {docs.length}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {allPdfs.length} PDF {allPdfs.length === 1 ? "file" : "files"} stored
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-[var(--text-muted)]">
+                    {lang === "bn" ? "নোট ও তালিকা" : "Study Notes"}
+                  </div>
+                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--text-ink)]">
+                    {notes.length}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {todos.filter((t) => !t.done).length} open tasks
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-[var(--text-muted)]">
+                    {lang === "bn" ? "পিডিএফ ওয়ার্কফ্লো" : "PDF Workflows"}
+                  </div>
+                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--text-ink)]">
+                    {workflows.length}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {wfHistory.length} recorded runs
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-[var(--text-muted)]">
+                    {lang === "bn" ? "সুরক্ষিত কর্পাস সারি" : "Verified Corpus Rows"}
+                  </div>
+                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--status-grounded)]">
+                    {totalDbRows.toLocaleString()}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    Release v1 gate intact
+                  </div>
+                </div>
+              </section>
+
+              {/* Editorial Directory of Tools (Clean hairline list-grid, single elevation) */}
+              <section className="space-y-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-2xl font-semibold text-[var(--text-ink)] sm:text-3xl">
+                    {lang === "bn" ? "প্রধান বিভাগসমূহ" : "Workspace Directory"}
+                  </h2>
+                  <p className="text-sm text-[var(--text-muted)]">
+                    {lang === "bn" ? "সব প্রক্রিয়া ব্রাউজারে সম্পন্ন হয়" : "All document processing executes locally in your browser"}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSection("pdf-tools")}
-                    className="btn-press whitespace-nowrap shrink-0 rounded-lg bg-[#0A84FF] px-4 py-2 text-xs font-medium text-white"
-                  >
-                    Open PDF Toolkit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSection("religious")}
-                    className="btn-press whitespace-nowrap shrink-0 rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                  >
-                    Religious Studies
-                  </button>
-                </div>
-              </div>
 
-              {/* Metrics Grid */}
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="workspace-surface rounded-2xl p-4">
-                  <div className="text-[11px] font-medium text-slate-500">Library Documents</div>
-                  <div className="font-mono-tabular mt-1 text-3xl font-semibold text-slate-900 dark:text-slate-100">{docs.length}</div>
-                  <div className="mt-1 text-[11px] text-slate-500">{allPdfs.length} PDF file(s) stored</div>
-                </div>
-                <div className="workspace-surface rounded-2xl p-4">
-                  <div className="text-[11px] font-medium text-slate-500">Notes &amp; Checklists</div>
-                  <div className="font-mono-tabular mt-1 text-3xl font-semibold text-slate-900 dark:text-slate-100">{notes.length}</div>
-                  <div className="mt-1 text-[11px] text-slate-500">{todos.filter((t) => !t.done).length} open study task(s)</div>
-                </div>
-                <div className="workspace-surface rounded-2xl p-4">
-                  <div className="text-[11px] font-medium text-slate-500">PDF Workflows</div>
-                  <div className="font-mono-tabular mt-1 text-3xl font-semibold text-slate-900 dark:text-slate-100">{workflows.length}</div>
-                  <div className="mt-1 text-[11px] text-slate-500">{wfHistory.length} recorded run(s)</div>
-                </div>
-                <div className="workspace-surface rounded-2xl p-4">
-                  <div className="text-[11px] font-medium text-slate-500">Protected Corpus Rows</div>
-                  <div className="font-mono-tabular mt-1 text-3xl font-semibold text-[#0D9488]">{totalDbRows.toLocaleString()}</div>
-                  <div className="mt-1 text-[11px] text-slate-500">Release v1 DB gates untouched</div>
-                </div>
-              </div>
-
-              {/* Quick Launch */}
-              <div className="grid gap-4 md:grid-cols-3">
-                {[
-                  { id: "reader" as AppSection, title: "PDF Reader & Annotator", desc: "Zoom, rotate, bookmarks, search, pen/highlighter, shapes, notes & visual signatures.", Icon: FileText },
-                  { id: "scanner" as AppSection, title: "Scanner & WASM OCR", desc: "Camera/image scan filters and client-side Tesseract OCR (EN, BN, SA, HI, AR).", Icon: ScanText },
-                  { id: "spreadsheet" as AppSection, title: "Spreadsheet & Formulas", desc: "Zero-eval formula engine with SUM, AVERAGE, IF, VLOOKUP, SUMIF, CSV round-trip.", Icon: Table2 },
-                  { id: "document" as AppSection, title: "Document Studio", desc: "Rich-text editing, RTL toggle, DOCX import via mammoth, and Unicode PDF export.", Icon: FileEdit },
-                  { id: "archive-tools" as AppSection, title: "Safe ZIP Archive Tools", desc: "Create and inspect ZIPs with ZIP-Slip traversal & decompression bomb guards.", Icon: Archive },
-                  { id: "reports" as AppSection, title: "Audit & Engineering Reports", desc: "Read all 7 governance deliverables plus the 6 original repository audit files.", Icon: FileBarChart2 },
-                ].map(({ id, title, desc, Icon }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => setSection(id)}
-                    className="workspace-surface btn-press flex flex-col items-start rounded-2xl p-5 text-left transition hover:border-[#0A84FF]/50"
-                  >
-                    <Icon className="h-5 w-5 text-[#0A84FF]" />
-                    <div className="mt-3 font-display text-xl font-semibold text-slate-900 dark:text-slate-100">{title}</div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{desc}</p>
-                  </button>
-                ))}
-              </div>
-
-              {/* Recent Library Items */}
-              <div className="workspace-surface rounded-2xl p-5">
-                <div className="mb-3 flex items-center justify-between">
-                  <h2 className="font-display text-2xl font-semibold text-slate-900 dark:text-slate-100">Recent Files</h2>
-                  <button
-                    type="button"
-                    onClick={() => setSection("files")}
-                    className="text-xs font-medium text-[#0A84FF] hover:underline"
-                  >
-                    View all
-                  </button>
-                </div>
-                <div className="divide-y divide-slate-200/70 dark:divide-slate-800">
-                  {[...docs]
-                    .sort((a, b) => b.lastOpenedAt - a.lastOpenedAt)
-                    .slice(0, 5)
-                    .map((d) => (
-                      <div key={d.id} className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                        <button
-                          type="button"
-                          onClick={() => handleOpenDoc(d)}
-                          className="min-w-0 truncate text-left font-medium text-slate-900 hover:text-[#0A84FF] dark:text-slate-100"
-                        >
-                          {d.title}
-                        </button>
-                        <span className="font-mono-tabular shrink-0 text-[11px] text-slate-500">
-                          {d.format} · {formatBytes(d.sizeBytes)}
-                        </span>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {[
+                    {
+                      id: "religious" as AppSection,
+                      index: "01",
+                      title: "শাস্ত্র-সহায়ক & Verifier",
+                      desc: "Query Vedas and Ramayana samples with AgentBridge fallback, verbatim Sanskrit citations, and claim verification.",
+                    },
+                    {
+                      id: "reader" as AppSection,
+                      index: "02",
+                      title: "PDF Reader & Annotator",
+                      desc: "Zoom, rotate, bookmarks, full-text search, pen/highlighter marks, shapes, sticky notes, and signatures.",
+                    },
+                    {
+                      id: "scanner" as AppSection,
+                      index: "03",
+                      title: "Scanner & WASM OCR",
+                      desc: "Camera or image scan cleanup paired with client-side Tesseract OCR for Bengali, Sanskrit, Hindi, English, and Arabic.",
+                    },
+                    {
+                      id: "document" as AppSection,
+                      index: "04",
+                      title: "Document Studio",
+                      desc: "Rich-text editing with RTL support, DOCX import via mammoth, Markdown export, and Unicode PDF output.",
+                    },
+                    {
+                      id: "spreadsheet" as AppSection,
+                      index: "05",
+                      title: "Spreadsheet & Formulas",
+                      desc: "Zero-eval formula engine supporting SUM, AVERAGE, IF, VLOOKUP, and SUMIF with CSV round-tripping.",
+                    },
+                    {
+                      id: "reports" as AppSection,
+                      index: "06",
+                      title: "Audit & Archive Reports",
+                      desc: "Inspect all 13 bundled governance, Rust architecture, database integrity, and security verification documents.",
+                    },
+                  ].map(({ id, index, title, desc }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setSection(id)}
+                      className="workspace-surface btn-press group flex h-full flex-col justify-between rounded-[14px] p-6 text-left hover:border-[var(--border-strong)]"
+                    >
+                      <div>
+                        <div className="font-mono-tabular text-xs text-[var(--text-muted)]">
+                          {index}
+                        </div>
+                        <h3 className="font-display mt-2 text-xl font-semibold text-[var(--text-ink)] transition-colors group-hover:text-[var(--primary)]">
+                          {title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-[1.65] text-[var(--text-body)]">
+                          {desc}
+                        </p>
                       </div>
-                    ))}
+                      <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--primary)]">
+                        <span>{lang === "bn" ? "খুলুন" : "Open section"}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </div>
+                    </button>
+                  ))}
                 </div>
-              </div>
+              </section>
+
+              {/* Recent Library Items & Featured Excerpt */}
+              <section className="grid gap-8 lg:grid-cols-12">
+                <div className="workspace-surface rounded-[14px] p-6 lg:col-span-7">
+                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+                    <h2 className="font-display text-2xl font-semibold text-[var(--text-ink)]">
+                      {lang === "bn" ? "সাম্প্রতিক নথি" : "Recent Files"}
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => setSection("files")}
+                      className="min-h-[36px] text-xs font-medium text-[var(--primary)] hover:underline"
+                    >
+                      {lang === "bn" ? "সব দেখুন" : "View all"}
+                    </button>
+                  </div>
+                  <div className="divide-y divide-[var(--border-hairline)]">
+                    {[...docs]
+                      .sort((a, b) => b.lastOpenedAt - a.lastOpenedAt)
+                      .slice(0, 5)
+                      .map((d) => (
+                        <div key={d.id} className="flex items-center justify-between gap-4 py-3">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenDoc(d)}
+                            className="min-w-0 flex-1 text-left transition-colors hover:text-[var(--primary)]"
+                          >
+                            <div className="truncate text-sm font-medium text-[var(--text-ink)]">
+                              {d.title}
+                            </div>
+                            <div className="mt-0.5 text-xs text-[var(--text-muted)]">
+                              {d.author} · {d.sourceLabel}
+                            </div>
+                          </button>
+                          <span className="font-mono-tabular shrink-0 text-xs text-[var(--text-muted)]">
+                            {d.format} · {formatBytes(d.sizeBytes)}
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                <aside className="flex flex-col justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-6 lg:col-span-5">
+                  <div>
+                    <div className="text-xs font-medium text-[var(--text-muted)]">
+                      Featured Excerpt · <span translate="no">core.db</span>
+                    </div>
+                    <blockquote className="font-scripture mt-4 text-xl leading-[1.85] text-[var(--text-ink)]" translate="no">
+                      कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
+                      <br />
+                      मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
+                    </blockquote>
+                    <p className="mt-4 text-sm leading-[1.7] text-[var(--text-body)]">
+                      “You have a right to action alone, never to its fruits. Let not the fruit of action be your motive, nor let your attachment be to inaction.”
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--text-muted)]">
+                    <span className="font-mono-tabular" translate="no">
+                      Bhagavad Gita 2.47
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSection("religious")}
+                      className="font-medium text-[var(--primary)] hover:underline"
+                    >
+                      Verify citation
+                    </button>
+                  </div>
+                </aside>
+              </section>
             </div>
           )}
 
@@ -984,7 +1195,7 @@ export function App() {
               onCreateShelf={(name) =>
                 setShelves((prev) => [
                   ...prev,
-                  { id: `shelf_${Date.now()}`, name, color: "#0a84ff", createdAt: Date.now() },
+                  { id: `shelf_${Date.now()}`, name, color: "#b44c1e", createdAt: Date.now() },
                 ])
               }
               onSaveTextBookToLibrary={handleSaveTextBookToLibrary}
