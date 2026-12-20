@@ -19,6 +19,8 @@
     
     <!-- Needed to install the downloaded APK update -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12+ (API 31+): allows seamless self-updates without a confirmation tap -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application
         android:name=".SwadhyayApp"
@@ -144,6 +146,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Receives PackageInstaller session commit callbacks for in-app self-updates -->
+        <receiver
+            android:name=".data.update.UpdateInstallReceiver"
+            android:exported="false" />
 
         <!-- WorkManager uses RECEIVE_BOOT_COMPLETED to reschedule workers
              after device reboot — declared here so the manifest merger

@@ -61,10 +61,39 @@ jobs:
             cargo install cargo-ndk --version 3.5.4 --locked
           fi
 
-      # Cache the debug keystore so every build is signed with the SAME key
-      # (required for seamless in-app APK updates — without this each build
-      # gets a fresh key and the installer forces an uninstall/reinstall).
-      - name: Cache debug keystore
+      # Restore a persistent signing keystore so every build shares the exact
+      # same signature (required for seamless in-place & silent APK updates
+      # without uninstalling). Prefers permanent GitHub Secrets so cache
+      # eviction after 7 days can never break updates.
+      - name: Restore persistent signing keystore
+        id: keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          DEBUG_KEYSTORE: ${{ secrets.DEBUG_KEYSTORE }}
+          DEV_KEYSTORE_PASSWORD: ${{ secrets.DEV_KEYSTORE_PASSWORD }}
+          DEV_KEY_ALIAS: ${{ secrets.DEV_KEY_ALIAS }}
+          DEV_KEY_PASSWORD: ${{ secrets.DEV_KEY_PASSWORD }}
+        run: |
+          SECRET_VAL="${DEBUG_KEYSTORE_BASE64:-${DEBUG_KEYSTORE:-}}"
+          if [ -n "$SECRET_VAL" ]; then
+            if [ -n "${DEV_KEYSTORE_PASSWORD:-}" ] && [ -n "${DEV_KEY_ALIAS:-}" ]; then
+              KS_PATH="${RUNNER_TEMP}/dev-persistent.keystore"
+              printf '%s' "$SECRET_VAL" | tr -d '\r\n ' | base64 --decode > "$KS_PATH"
+              echo "DEV_KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"
+              echo "Restored persistent custom keystore to $KS_PATH"
+            else
+              mkdir -p "${HOME}/.android"
+              printf '%s' "$SECRET_VAL" | tr -d '\r\n ' | base64 --decode > "${HOME}/.android/debug.keystore"
+              echo "Restored persistent debug keystore to ~/.android/debug.keystore"
+            fi
+            echo "from_secret=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::DEBUG_KEYSTORE_BASE64 secret is not set. Falling back to actions/cache (~/.android/debug.keystore), which expires after 7 days of inactivity and can cause signature mismatch errors."
+            echo "from_secret=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache debug keystore (fallback when secret unset)
+        if: steps.keystore.outputs.from_secret != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
@@ -116,6 +145,9 @@ jobs:
         env:
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          DEV_KEYSTORE_PASSWORD: ${{ secrets.DEV_KEYSTORE_PASSWORD }}
+          DEV_KEY_ALIAS: ${{ secrets.DEV_KEY_ALIAS }}
+          DEV_KEY_PASSWORD: ${{ secrets.DEV_KEY_PASSWORD }}
         run: ./gradlew :app:assembleDevDebug --stacktrace
 
       - name: Verify packaged native .so libraries in APK
@@ -135,14 +167,15 @@ jobs:
           path: app/build/outputs/apk/dev/debug/*.apk
           retention-days: 3
 
-      # Create a version.json the app reads to detect updates
+      # Create a version.json (including SHA-256) the app reads to detect and verify updates
       - name: Create version.json
         run: |
-          echo '{
-            "buildNumber": ${{ github.run_number }},
-            "buildDate": "${{ github.event.head_commit.timestamp }}",
-            "apkName": "app-dev-debug.apk"
-          }' > version.json
+          APK="app/build/outputs/apk/dev/debug/app-dev-debug.apk"
+          SHA256=$(sha256sum "$APK" | awk '{print $1}')
+          printf '{\n  "buildNumber": %s,\n  "buildDate": "%s",\n  "apkName": "app-dev-debug.apk",\n  "sha256": "%s"\n}\n' \
+            "${{ github.run_number }}" \
+            "${{ github.event.head_commit.timestamp }}" \
+            "$SHA256" > version.json
           cat version.json
 
       # Publish / overwrite the dev-latest release so the app can always

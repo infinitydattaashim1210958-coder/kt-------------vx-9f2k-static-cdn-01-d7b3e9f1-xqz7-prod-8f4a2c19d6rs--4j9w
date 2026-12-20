@@ -881,11 +881,16 @@ class ShellActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                val apkFile = File(cacheDir, "updates/app-dev-debug.apk")
-                apkFile.parentFile?.mkdirs()
+                if (!UpdateChecker.isTrustedHttpsUrl(info.apkUrl)) {
+                    throw SecurityException("অবিশ্বস্ত আপডেট লিংক প্রত্যাখ্যাত হয়েছে")
+                }
+
+                val apkFile = com.kyronix.swadhyaa.data.update.SelfUpdateInstaller.getSafeApkFile(this@ShellActivity)
 
                 withContext(Dispatchers.IO) {
                     val client = okhttp3.OkHttpClient.Builder()
+                        .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+                        .readTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
                         .followRedirects(true)
                         .build()
                     val req = okhttp3.Request.Builder().url(info.apkUrl).build()
@@ -916,7 +921,7 @@ class ShellActivity : AppCompatActivity() {
                 }
 
                 // Android 8+: the user must allow "install unknown apps" for
-                // this app first; otherwise the installer silently refuses.
+                // this app first; otherwise the installer refuses the update.
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
                     !packageManager.canRequestPackageInstalls()
                 ) {
@@ -933,21 +938,20 @@ class ShellActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Fire the system installer
-                val uri = FileProvider.getUriForFile(
-                    this@ShellActivity,
-                    "${packageName}.fileprovider",
-                    apkFile
-                )
-                val install = android.content.Intent(
-                    android.content.Intent.ACTION_VIEW
-                ).apply {
-                    setDataAndType(uri, "application/vnd.android.package-archive")
-                    addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                // Verify SHA-256 (when provided by version.json) and commit a
+                // PackageInstaller self-update session (silent on Android 12+
+                // when permitted, with STATUS_PENDING_USER_ACTION fallback).
+                label.text = "যাচাই ও ইনস্টল হচ্ছে…"
+                withContext(Dispatchers.IO) {
+                    com.kyronix.swadhyaa.data.update.SelfUpdateInstaller.installApk(
+                        this@ShellActivity,
+                        apkFile,
+                        info.sha256
+                    )
                 }
-                startActivity(install)
-                UpdateChecker.clearSaved(this@ShellActivity)
+                bar.visibility = View.GONE
+                label.text = "ইনস্টলেশন শুরু হয়েছে…"
+                btn.text = "আপডেট প্রসেস হচ্ছে…"
 
             } catch (e: Exception) {
                 bar.visibility = View.GONE

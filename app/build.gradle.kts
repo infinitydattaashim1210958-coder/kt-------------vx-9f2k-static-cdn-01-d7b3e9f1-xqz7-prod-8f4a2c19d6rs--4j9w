@@ -35,6 +35,15 @@ android {
     }
 
     signingConfigs {
+        val devKsPath = System.getenv("DEV_KEYSTORE_PATH")
+        if (!devKsPath.isNullOrBlank()) {
+            create("devPersistent") {
+                storeFile = file(devKsPath)
+                storePassword = System.getenv("DEV_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("DEV_KEY_ALIAS")
+                keyPassword = System.getenv("DEV_KEY_PASSWORD")
+            }
+        }
         val ksPath = System.getenv("PROD_KEYSTORE_PATH")
         if (!ksPath.isNullOrBlank()) {
             create("prod") {
@@ -51,6 +60,7 @@ android {
         create("dev") {
             dimension = "env"
             applicationIdSuffix = ".dev"
+            signingConfigs.findByName("devPersistent")?.let { signingConfig = it }
         }
         create("prod") {
             dimension = "env"
