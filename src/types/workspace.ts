@@ -1,5 +1,6 @@
 export type AppSection =
   | "home"
+  | "dockyard"
   | "religious"
   | "reader"
   | "pdf-tools"

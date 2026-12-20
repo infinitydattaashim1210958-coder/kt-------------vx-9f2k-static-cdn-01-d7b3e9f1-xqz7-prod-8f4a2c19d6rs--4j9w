@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  Anchor,
   Archive,
   ArrowRight,
   BookOpen,
@@ -61,6 +62,7 @@ import { DEFAULT_WORKFLOWS } from "./engines/workflowEngine";
 import { DATABASE_GATE_ROWS } from "./data/religiousCatalog";
 import { PdfReaderView } from "./components/PdfReaderView";
 import { PdfToolsView } from "./components/PdfToolsView";
+import { DockyardView } from "./components/DockyardView";
 import { ReligiousView } from "./components/ReligiousView";
 import { DocumentEditorView } from "./components/DocumentEditorView";
 import { SpreadsheetView } from "./components/SpreadsheetView";
@@ -255,6 +257,7 @@ const NAV_GROUPS: NavGroup[] = [
     labelBn: "স্বাধ্যায়",
     items: [
       { id: "home", en: "Overview", bn: "পরিচিতি", Icon: Home },
+      { id: "dockyard", en: "Dockyard", bn: "ডকইয়ার্ড", Icon: Anchor },
       { id: "religious", en: "Scriptures & Agent", bn: "শাস্ত্র ও সহায়ক", Icon: BookOpen },
       { id: "files", en: "Library & Files", bn: "ফাইল ও গ্রন্থাগার", Icon: FolderOpen },
       { id: "notes", en: "Notes & Desk", bn: "নোট ও ডেস্ক", Icon: NotebookPen },
@@ -294,6 +297,7 @@ const NAV_GROUPS: NavGroup[] = [
 export function App() {
   const [section, setSection] = useState<AppSection>("home");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [desktopNavOpen, setDesktopNavOpen] = useState(true);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [notice, setNotice] = useState<{ kind: "info" | "error"; text: string } | null>(null);
   const uploadInputRef = useRef<HTMLInputElement | null>(null);
@@ -642,11 +646,15 @@ export function App() {
           ref={drawerCloseRef}
           type="button"
           onClick={() => {
-            setMobileNavOpen(false);
+            if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+              setDesktopNavOpen(false);
+            } else {
+              setMobileNavOpen(false);
+            }
             menuTriggerRef.current?.focus();
           }}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-ink)] lg:hidden"
-          aria-label="Close navigation menu"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-ink)] lg:min-h-[36px] lg:min-w-[36px]"
+          aria-label="Collapse navigation menu"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -701,10 +709,12 @@ export function App() {
         {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
       </a>
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-[252px] shrink-0 border-r border-[var(--border-hairline)] lg:block">
-        <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
-      </aside>
+      {/* Desktop Collapsible Sidebar */}
+      {desktopNavOpen && (
+        <aside className="hidden w-[252px] shrink-0 border-r border-[var(--border-hairline)] lg:block">
+          <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
+        </aside>
+      )}
 
       {/* Mobile Drawer */}
       {mobileNavOpen && (
@@ -727,9 +737,16 @@ export function App() {
             <button
               ref={menuTriggerRef}
               type="button"
-              onClick={() => setMobileNavOpen(true)}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)] transition-colors hover:bg-[var(--bg-hover)] lg:hidden"
-              aria-label="Open navigation menu"
+              onClick={() => {
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                  setDesktopNavOpen((open) => !open);
+                } else {
+                  setMobileNavOpen((open) => !open);
+                }
+              }}
+              aria-expanded={mobileNavOpen || desktopNavOpen}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)] transition-colors hover:bg-[var(--bg-hover)] sm:min-h-[38px] sm:min-w-[38px]"
+              aria-label={lang === "bn" ? "মেনু টগল করুন" : "Toggle navigation menu"}
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -841,6 +858,14 @@ export function App() {
                     >
                       <span>{lang === "bn" ? "শাস্ত্র ও সহায়ক খুলুন" : "Open Scriptures & Agent"}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSection("dockyard")}
+                      className="btn-secondary btn-press"
+                    >
+                      <Anchor className="h-4 w-4" aria-hidden="true" />
+                      <span>{lang === "bn" ? "ডকইয়ার্ড খুলুন" : "Open Dockyard"}</span>
                     </button>
                     <button
                       type="button"
@@ -1070,6 +1095,15 @@ export function App() {
                 </aside>
               </section>
             </div>
+          )}
+
+          {section === "dockyard" && (
+            <DockyardView
+              lang={lang}
+              allPdfs={allPdfs}
+              onSaveGeneratedPdf={handleSaveGeneratedPdf}
+              onNavigateSection={setSection}
+            />
           )}
 
           {section === "religious" && <ReligiousView />}

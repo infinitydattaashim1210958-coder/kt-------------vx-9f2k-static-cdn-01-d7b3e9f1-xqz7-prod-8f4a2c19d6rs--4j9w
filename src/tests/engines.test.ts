@@ -21,6 +21,40 @@ import {
   serializeCsv,
 } from "../engines/officeEngine.ts";
 import { digitsToAscii, parseGitaRefs, verifyClaims } from "../engines/scriptureVerifier.ts";
+import {
+  PAGE_SIZE_PRESETS,
+  addBackgroundTintToPdf,
+  addBatesNumbersToPdf,
+  addEmbeddedAttachment,
+  addTextOverlayBox,
+  analyzePdfAccessibility,
+  buildPdfHtmlExport,
+  buildPdfJsonExport,
+  createBookletPdf,
+  createJobRecord,
+  createSampleAcroFormPdf,
+  csvToPdf,
+  extractPdfHeaderVersion,
+  extractTablesToCsv,
+  fillAcroFormFields,
+  finalizeJobRecord,
+  flattenAcroForms,
+  insertPdfPagesIntoPdf,
+  inspectAcroForms,
+  inspectEmbeddedAttachments,
+  inspectPdfSecurityAndSignatures,
+  removeAllAnnotationsFromPdf,
+  repairRebuildPdf,
+  resizeStandardizePages,
+  splitOddEvenPdf,
+  validatePdfStructure,
+} from "../engines/pdfPlatformCore.ts";
+import {
+  DOCKYARD_CAPABILITIES,
+  DOCKYARD_CATEGORIES,
+  UPSTREAM_LICENSE_MATRIX,
+  getDockyardStats,
+} from "../data/dockyardCatalog.ts";
 
 /* 1. Security Guards */
 test("isSafeZipEntryPath blocks ZIP-Slip traversal, absolute, drive, and null-byte paths", () => {
@@ -232,4 +266,186 @@ test("scriptureVerifier parses Bengali/English Gita refs and verifies grounded c
   );
   assert.equal(hallucinatedNum.verified.length, 0);
   assert.equal(hallucinatedNum.dropped.length, 1);
+});
+
+/* 6. Dockyard Unified PDF Platform Core */
+test("pdfPlatformCore validate, repair, odd/even split, booklet, Bates, resize, insert, overlays & annots", async () => {
+  const buildPdf = async (pages: number, title = "Sample") => {
+    const d = await PDFDocument.create();
+    d.setTitle(title);
+    const font = await d.embedFont(StandardFonts.Helvetica);
+    for (let i = 0; i < pages; i++) {
+      const p = d.addPage([400, 600]);
+      p.drawText(`${title} p${i + 1}`, { x: 40, y: 540, size: 14, font });
+    }
+    return d.save();
+  };
+
+  // Validate invalid bytes
+  const badVal = await validatePdfStructure(new TextEncoder().encode("not a pdf"));
+  assert.equal(badVal.valid, false);
+  assert.equal(extractPdfHeaderVersion(new TextEncoder().encode("%PDF-1.7\n")), "1.7");
+
+  // Validate & repair valid 5-page PDF
+  const fivePage = await buildPdf(5, "FivePages");
+  const goodVal = await validatePdfStructure(fivePage);
+  assert.equal(goodVal.valid, true);
+  assert.equal(goodVal.pageCount, 5);
+
+  const repaired = await repairRebuildPdf(fivePage);
+  assert.equal(repaired.recoveredPages, 5);
+  assert.equal(repaired.skippedPages, 0);
+  assert.equal((await PDFDocument.load(repaired.bytes)).getPageCount(), 5);
+
+  // Odd / Even split
+  const odds = await splitOddEvenPdf(fivePage, "odd");
+  const evens = await splitOddEvenPdf(fivePage, "even");
+  assert.equal((await PDFDocument.load(odds)).getPageCount(), 3);
+  assert.equal((await PDFDocument.load(evens)).getPageCount(), 2);
+
+  // Booklet saddle-stitch imposition (5 -> padded to 8 -> 4 sheet sides)
+  const booklet = await createBookletPdf(fivePage);
+  assert.equal(booklet.originalPages, 5);
+  assert.equal(booklet.paddedPages, 8);
+  assert.equal(booklet.sheetSides, 4);
+  assert.equal((await PDFDocument.load(booklet.bytes)).getPageCount(), 4);
+
+  // Bates numbering
+  const bates = await addBatesNumbersToPdf(fivePage, { prefix: "SWD-", startNumber: 10, digits: 5 });
+  assert.equal(bates.firstLabel, "SWD-00010");
+  assert.equal(bates.lastLabel, "SWD-00014");
+
+  // Resize standardize (Letter landscape)
+  const resized = await resizeStandardizePages(fivePage, "Letter", "landscape");
+  const resizedDoc = await PDFDocument.load(resized);
+  const sz = resizedDoc.getPage(0).getSize();
+  assert.equal(Math.round(sz.width), Math.round(PAGE_SIZE_PRESETS.Letter[1]));
+  assert.equal(Math.round(sz.height), Math.round(PAGE_SIZE_PRESETS.Letter[0]));
+
+  // Insert pages
+  const extra = await buildPdf(2, "Extra");
+  const inserted = await insertPdfPagesIntoPdf(fivePage, extra, 1);
+  assert.equal((await PDFDocument.load(inserted)).getPageCount(), 7);
+
+  // Background tint & text overlay
+  const tinted = await addBackgroundTintToPdf(fivePage, "#FAF8F3", 0.4);
+  assert.equal((await PDFDocument.load(tinted)).getPageCount(), 5);
+  const boxed = await addTextOverlayBox(fivePage, 0, "Verified Excerpt", { withBox: true });
+  assert.equal((await PDFDocument.load(boxed)).getPageCount(), 5);
+  await assert.rejects(() => addTextOverlayBox(fivePage, 0, "স্বাধ্যায়"), /Latin characters only/);
+
+  // Remove annotations
+  const formPdf = await createSampleAcroFormPdf();
+  const strippedAnnots = await removeAllAnnotationsFromPdf(formPdf);
+  assert.equal(strippedAnnots.removedCount >= 1, true);
+
+  // Job record lifecycle
+  const job = createJobRecord("op-test", "Test Op", "pdf-lib", ["../a.pdf"]);
+  assert.equal(job.status, "running");
+  assert.equal(job.inputNames[0].includes(".."), false);
+  const done = finalizeJobRecord(job, { status: "completed", outputName: "out.pdf", outputBytes: 1234 });
+  assert.equal(done.status, "completed");
+  assert.equal(typeof done.durationMs, "number");
+});
+
+test("pdfPlatformCore AcroForm lifecycle, embedded attachments, security/accessibility & exports", async () => {
+  // AcroForm create -> inspect -> fill -> flatten
+  const formPdf = await createSampleAcroFormPdf();
+  const inspected = await inspectAcroForms(formPdf);
+  assert.equal(inspected.hasAcroForm, true);
+  assert.equal(inspected.hasXfa, false);
+  assert.equal(inspected.fields.length, 4);
+
+  const filled = await fillAcroFormFields(formPdf, {
+    reader_name: "Arjuna",
+    primary_corpus: "Rigveda",
+    include_sanskrit: false,
+  });
+  assert.equal(filled.updatedCount, 3);
+  const reInspected = await inspectAcroForms(filled.bytes);
+  assert.equal(reInspected.fields.find((f) => f.name === "reader_name")?.value, "Arjuna");
+  assert.equal(reInspected.fields.find((f) => f.name === "primary_corpus")?.value, "Rigveda");
+  assert.equal(reInspected.fields.find((f) => f.name === "include_sanskrit")?.checked, false);
+
+  const flattened = await flattenAcroForms(filled.bytes);
+  const afterFlatten = await inspectAcroForms(flattened);
+  assert.equal(afterFlatten.fields.length, 0);
+
+  // Embedded attachments add -> extract round-trip
+  const attachmentText = "Swadhyay embedded note payload";
+  const withAttachment = await addEmbeddedAttachment(
+    flattened,
+    "../study_note.txt",
+    new TextEncoder().encode(attachmentText),
+    { mimeType: "text/plain", description: "QA note" }
+  );
+  const attachments = await inspectEmbeddedAttachments(withAttachment);
+  assert.equal(attachments.length, 1);
+  assert.equal(attachments[0].name.includes(".."), false);
+  assert.equal(new TextDecoder().decode(attachments[0].data), attachmentText);
+
+  // Security & signature inspection
+  const sec = await inspectPdfSecurityAndSignatures(withAttachment);
+  assert.equal(sec.signatureSummary.cryptographicVerificationStatus, "not_signed");
+  assert.equal(sec.securityTokens.some((t) => t.token === "/EmbeddedFile"), true);
+
+  // Accessibility inspection
+  const a11y = await analyzePdfAccessibility(formPdf);
+  assert.equal(a11y.hasTitle, true);
+  assert.equal(a11y.isTagged, false);
+  assert.equal(a11y.scorePercent, 25);
+
+  // CSV -> PDF, JSON export, HTML export, table extraction
+  const csvInput = "Verse,Topic,Count\nGita 2.47,Karma Yoga,1\nRigveda 1.1,Agni,9";
+  const csvPdf = await csvToPdf(csvInput, "Scripture Table");
+  assert.equal((await PDFDocument.load(csvPdf)).getPageCount(), 1);
+
+  const jsonStr = buildPdfJsonExport("Demo", ["Hello world", "ColA\tColB\n1\t2"], { author: "QA" });
+  const parsedJson = JSON.parse(jsonStr);
+  assert.equal(parsedJson.schema, "swadhyay.pdf.extract.v1");
+  assert.equal(parsedJson.pageCount, 2);
+
+  const html = buildPdfHtmlExport("<Script>Safe</Script>", ["Line 1 <tag>"]);
+  assert.equal(html.includes("<Script>"), false);
+  assert.equal(html.includes("&lt;tag&gt;"), true);
+
+  const extractedCsv = extractTablesToCsv(["Heading\tValue\nRows\t20380"]);
+  const csvRows = parseCsv(extractedCsv);
+  assert.equal(csvRows.length, 3);
+  assert.equal(csvRows[1][1], "Heading");
+  assert.equal(csvRows[2][2], "20380");
+});
+
+/* 7. Dockyard Canonical Registry Integrity */
+test("dockyardCatalog has unique IDs, valid categories, truthful statuses, and clean-room license matrix", () => {
+  assert.equal(DOCKYARD_CATEGORIES.length, 12);
+  const categoryIds = new Set(DOCKYARD_CATEGORIES.map((c) => c.id));
+  const seenIds = new Set<string>();
+  const validStatuses = new Set([
+    "verified",
+    "tested",
+    "implemented",
+    "experimental",
+    "requires_optional_dependency",
+    "blocked_by_license",
+    "platform_unavailable",
+    "planned",
+  ]);
+
+  for (const cap of DOCKYARD_CAPABILITIES) {
+    assert.equal(seenIds.has(cap.id), false, `Duplicate capability ID: ${cap.id}`);
+    seenIds.add(cap.id);
+    assert.equal(categoryIds.has(cap.category), true, `Unknown category: ${cap.category}`);
+    assert.equal(
+      validStatuses.has(cap.implementationStatus),
+      true,
+      `Invalid status for ${cap.id}: ${cap.implementationStatus}`
+    );
+    assert.equal(cap.name.trim().length > 0, true);
+    assert.equal(cap.description.trim().length > 0, true);
+  }
+
+  const stats = getDockyardStats();
+  assert.equal(stats.total, DOCKYARD_CAPABILITIES.length);
+  assert.equal(UPSTREAM_LICENSE_MATRIX.length >= 6, true);
 });
