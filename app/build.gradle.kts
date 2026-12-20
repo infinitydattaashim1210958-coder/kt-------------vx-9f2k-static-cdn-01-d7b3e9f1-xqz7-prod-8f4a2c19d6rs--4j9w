@@ -91,9 +91,13 @@ android {
                 "META-INF/DEPENDENCIES",
                 "META-INF/LICENSE",
                 "META-INF/LICENSE.txt",
+                "META-INF/license.txt",
                 "META-INF/NOTICE",
                 "META-INF/NOTICE.txt",
-                "META-INF/INDEX.LIST"
+                "META-INF/notice.txt",
+                "META-INF/INDEX.LIST",
+                "META-INF/ASL2.0",
+                "META-INF/LGPL2.1"
             )
         }
     }
@@ -136,6 +140,13 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.google.apis:google-api-services-drive:v3-rev20240914-2.0.0")
+
+    // Dockyard Hybrid Native Engines (Apache-2.0 / License-safe):
+    // 1. Apache PDFBox-Android: true lossless vector PDF merge/split/imposition/encrypt/forms/attachments/text-extract
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    // 2. Google ML Kit bundled offline OCR (Latin/English + Devanagari/Sanskrit/Hindi)
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")

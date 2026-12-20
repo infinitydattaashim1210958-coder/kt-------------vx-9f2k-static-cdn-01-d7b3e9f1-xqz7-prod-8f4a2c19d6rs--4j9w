@@ -9,6 +9,7 @@ import android.app.NotificationManager
 import android.os.Build
 import com.kyronix.swadhyaa.data.update.AppUpdateWorker
 import com.kyronix.swadhyaa.ui.theme.FontEnforcer
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
@@ -53,6 +54,10 @@ class SwadhyayApp : Application() {
 
         // Hind Siliguri / Noto Serif Devanagari everywhere — never the system font.
         FontEnforcer.install(this)
+
+        // Initialize Apache PDFBox-Android font/cmap resources for Dockyard vector engine.
+        runCatching { PDFBoxResourceLoader.init(applicationContext) }
+            .onFailure { Log.e(TAG, "PDFBoxResourceLoader init failed", it) }
 
         // Notification channel for in-app update alerts (required API 26+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
