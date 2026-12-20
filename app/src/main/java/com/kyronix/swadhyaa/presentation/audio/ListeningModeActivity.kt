@@ -49,16 +49,16 @@ import kotlinx.coroutines.launch
  */
 class ListeningModeActivity : AppCompatActivity() {
 
-    // ── Palette (Pure White Artefact Liquid Glass) ─────────────────────────────
-    private val cBg        = Color.parseColor("#F5F7FB")
+    // ── Palette (Swadhyay Liquid Glass Editorial) ─────────────────────────────
+    private val cBg        = Color.parseColor("#FAF8F3")
     private val cBgMid     = Color.parseColor("#FFFFFF")
-    private val cSaffron   = Color.parseColor("#0A84FF")
-    private val cGold      = Color.parseColor("#B8760A")
-    private val cAmber     = Color.parseColor("#0A84FF")
-    private val cGoldDim   = Color.parseColor("#DCE3EE")
-    private val cWhite     = Color.parseColor("#111827")
-    private val cMuted     = Color.parseColor("#526071")
-    private val cSurface   = Color.argb(226, 255, 255, 255)
+    private val cSaffron   = Color.parseColor("#B44C1E")
+    private val cGold      = Color.parseColor("#9A6B1A")
+    private val cAmber     = Color.parseColor("#B44C1E")
+    private val cGoldDim   = Color.parseColor("#E2DACB")
+    private val cWhite     = Color.parseColor("#1C1A16")
+    private val cMuted     = Color.parseColor("#635D52")
+    private val cSurface   = Color.argb(232, 255, 253, 248)
 
     private lateinit var audioVm: AudioPlayerViewModel
     private lateinit var omView: OmSymbolView
@@ -157,11 +157,11 @@ class ListeningModeActivity : AppCompatActivity() {
         root.addView(mantraView, mantraParams)
 
         // ── Layer 4: floating glass close button top-left ────────────────────
-        val btnClose = LiquidGlass.iconButton(this, "✕", AppColors.gold, filled = false, sizeDp = 40) {
+        val btnClose = LiquidGlass.iconButton(this, "✕", AppColors.gold, filled = false, sizeDp = 44) {
             exitListeningMode()
         }
         root.addView(btnClose, FrameLayout.LayoutParams(
-            dp(40), dp(40),
+            dp(44), dp(44),
             Gravity.START or Gravity.TOP
         ).apply {
             setMargins(dp(16), dp(44), dp(16), dp(16))
@@ -175,7 +175,7 @@ class ListeningModeActivity : AppCompatActivity() {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(28), dp(24), dp(36))
-            background = LiquidGlass.dock(this@ListeningModeActivity, cornerRadiusDp = 28f)
+            background = LiquidGlass.dock(this@ListeningModeActivity, cornerRadiusDp = 16f)
         }
 
         // Drag handle indicator (like a bottom sheet)

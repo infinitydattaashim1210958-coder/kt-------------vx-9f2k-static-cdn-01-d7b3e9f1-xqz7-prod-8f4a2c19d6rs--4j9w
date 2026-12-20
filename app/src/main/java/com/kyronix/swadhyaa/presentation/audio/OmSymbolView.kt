@@ -42,12 +42,12 @@ class OmSymbolView @JvmOverloads constructor(
 ) : View(context, attrs) {
 
     // ── Palette ─────────────────────────────────────────────────────────────
-    private val cVoid    = Color.parseColor("#F5F7FB")
-    private val cGold    = Color.parseColor("#B8760A")
-    private val cSaffron = Color.parseColor("#0A84FF")
-    private val cAmber   = Color.parseColor("#D69624")
-    private val cCrimson = Color.parseColor("#0D9488")
-    private val cPink    = Color.parseColor("#38BDF8")
+    private val cVoid    = Color.parseColor("#FAF8F3")
+    private val cGold    = Color.parseColor("#9A6B1A")
+    private val cSaffron = Color.parseColor("#B44C1E")
+    private val cAmber   = Color.parseColor("#9A6B1A")
+    private val cCrimson = Color.parseColor("#1F6E4A")
+    private val cPink    = Color.parseColor("#E8DDD0")
     private val cWhite   = Color.parseColor("#FFFFFF")
 
     // ── Animators ────────────────────────────────────────────────────────────
@@ -112,8 +112,8 @@ class OmSymbolView @JvmOverloads constructor(
         bgShader = RadialGradient(
             cx, cy * 0.85f, r * 1.3f,
             intArrayOf(
-                Color.parseColor("#FFFFFF"),
-                Color.parseColor("#F6F9FD"),
+                Color.parseColor("#FDFBF7"),
+                Color.parseColor("#F1ECE1"),
                 cVoid
             ),
             floatArrayOf(0f, .55f, 1f),

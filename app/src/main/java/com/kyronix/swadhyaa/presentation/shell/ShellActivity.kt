@@ -836,7 +836,7 @@ class ShellActivity : AppCompatActivity() {
         // Action button
         val btn = TextView(this).apply {
             text = if (saved != null) "ডাউনলোড ও ইন্সটল করুন" else "এখনই চেক করুন"
-            setTextColor(android.graphics.Color.BLACK)
+            setTextColor(android.graphics.Color.WHITE)
             gravity = android.view.Gravity.CENTER
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             typeface = android.graphics.Typeface.DEFAULT_BOLD
@@ -1356,7 +1356,7 @@ class ShellActivity : AppCompatActivity() {
         })
 
         val savePrefsBtn = TextView(this).apply {
-            text = "💾 Save Preferences"; setTextColor(Color.BLACK)
+            text = "💾 Save Preferences"; setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(14))
         }
@@ -1400,7 +1400,7 @@ class ShellActivity : AppCompatActivity() {
             addView(clearHistoryBtn)
         })
         val saveSettingsBtn = TextView(this).apply {
-            text = "💾 Save Settings"; setTextColor(Color.BLACK)
+            text = "💾 Save Settings"; setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f); typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(14))
         }

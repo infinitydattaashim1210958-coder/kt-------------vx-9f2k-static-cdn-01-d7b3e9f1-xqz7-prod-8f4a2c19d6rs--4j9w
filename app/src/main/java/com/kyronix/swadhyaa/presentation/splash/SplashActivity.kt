@@ -79,7 +79,7 @@ class SplashActivity : AppCompatActivity() {
 
     private fun buildUi(): FrameLayout {
         LiquidGlass.applySystemChrome(this)
-        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#F5F7FB")) }
+        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#FAF8F3")) }
         root.addView(GlassAmbientBackdrop(this), FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
@@ -95,7 +95,7 @@ class SplashActivity : AppCompatActivity() {
                 setShape(GradientDrawable.RECTANGLE)
                 setGradientType(GradientDrawable.RADIAL_GRADIENT)
                 setGradientRadius(dp(190).toFloat())
-                setColors(intArrayOf(Color.argb(46, 245, 183, 73), Color.argb(0, 245, 183, 73)))
+                setColors(intArrayOf(Color.argb(44, 180, 76, 30), Color.argb(0, 154, 107, 26)))
             }
         }
         root.addView(halo, FrameLayout.LayoutParams(dp(380), dp(380), Gravity.CENTER))
@@ -119,13 +119,13 @@ class SplashActivity : AppCompatActivity() {
             includeFontPadding = false
             typeface = FontManager.devanagariTypeface(this@SplashActivity, FontManager.DEVANAGARI_ID)
             setLayerType(View.LAYER_TYPE_SOFTWARE, null)
-            setShadowLayer(dp(10).toFloat(), 0f, 0f, Color.argb(90, 214, 150, 36))
-            setTextColor(Color.parseColor("#B8760A"))
+            setShadowLayer(dp(10).toFloat(), 0f, 0f, Color.argb(64, 180, 76, 30))
+            setTextColor(Color.parseColor("#9A6B1A"))
             post {
                 if (height > 0) {
                     paint.shader = LinearGradient(
                         0f, 0f, 0f, height.toFloat(),
-                        Color.parseColor("#D9961E"), Color.parseColor("#8F5A06"),
+                        Color.parseColor("#B44C1E"), Color.parseColor("#9A6B1A"),
                         Shader.TileMode.CLAMP
                     )
                     invalidate()
@@ -136,12 +136,12 @@ class SplashActivity : AppCompatActivity() {
 
         val subtitle = TextView(this).apply {
             text = "নমস্কার, ডাটাবেস লোড হচ্ছে…"
-            setTextColor(Color.parseColor("#111827"))
+            setTextColor(Color.parseColor("#1C1A16"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
             gravity = Gravity.CENTER
             typeface = FontManager.banglaTypeface(this@SplashActivity, FontManager.BANGLA_ID)
             setPadding(dp(18), dp(8), dp(18), dp(8))
-            background = LiquidGlass.pill(this@SplashActivity, Color.parseColor("#0A84FF"), filled = false, cornerRadiusDp = 20f)
+            background = LiquidGlass.pill(this@SplashActivity, Color.parseColor("#B44C1E"), filled = false, cornerRadiusDp = 10f)
         }
         subtitle.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
@@ -179,7 +179,7 @@ class SplashActivity : AppCompatActivity() {
             val dot = View(this).apply {
                 background = GradientDrawable().apply {
                     setShape(GradientDrawable.OVAL)
-                    setColor(Color.argb(110, 240, 194, 106))
+                    setColor(Color.argb(85, 180, 76, 30))
                 }
                 layoutParams = FrameLayout.LayoutParams(size, size).apply {
                     leftMargin = Random.nextInt(0, (w - size).coerceAtLeast(1))

@@ -19,30 +19,30 @@ import android.widget.Toast
  *  - Persistent `GlassSettings` + `MotionSettings` backed by `SharedPreferences("artefact_glass")`
  */
 object Candy {
-    val Tomato: Int = Color.parseColor("#E5484D")
-    val Tangerine: Int = Color.parseColor("#EA8215")
-    val Lemon: Int = Color.parseColor("#F5B749")
-    val Lime: Int = Color.parseColor("#16A34A")
-    val Mint: Int = Color.parseColor("#0D9488")
-    val Sky: Int = Color.parseColor("#0A84FF")
-    val Grape: Int = Color.parseColor("#475569")      // mapped to cool slate (no purple)
-    val Bubblegum: Int = Color.parseColor("#D93E58")
-    val Chip: Int = Color.parseColor("#FDE68A")
-    val InkBlue: Int = Color.parseColor("#0070E0")
+    val Tomato: Int = Color.parseColor("#B42318")
+    val Tangerine: Int = Color.parseColor("#943C16")
+    val Lemon: Int = Color.parseColor("#9A6B1A")
+    val Lime: Int = Color.parseColor("#1F6E4A")
+    val Mint: Int = Color.parseColor("#1F6E4A")
+    val Sky: Int = Color.parseColor("#B44C1E")
+    val Grape: Int = Color.parseColor("#635D52")
+    val Bubblegum: Int = Color.parseColor("#B42318")
+    val Chip: Int = Color.parseColor("#F1ECE1")
+    val InkBlue: Int = Color.parseColor("#B44C1E")
 
     val All = listOf(Tomato, Tangerine, Lemon, Lime, Mint, Sky, Grape, Bubblegum)
 }
 
-/** Airy pastel white-glass card palette matching Artefact's light Liquid Glass aesthetic. */
+/** Calm archival parchment tones matching Swadhyay DESIGN.md. */
 enum class Tone(val topHex: String, val bottomHex: String, val inkHex: String, val accentHex: String) {
-    Paper("#FFFFFF", "#F4F6FA", "#0F172A", "#475569"),
-    Sage("#EAFAF6", "#D6F3EC", "#0E3B33", "#0F766E"),
-    Lavender("#F1F5F9", "#E6ECF4", "#0F172A", "#475569"),   // crisp silver-slate (no purple)
-    Butter("#FFF8E6", "#FDEFC9", "#4A3408", "#9A6008"),
-    Orchid("#ECFDF5", "#D8F6E8", "#0D3B2A", "#15803D"),   // fresh mist-mint (no purple)
-    Blush("#FFF1F3", "#FCE2E7", "#4F1824", "#C82849"),
-    Sky("#EEF6FF", "#DCECFF", "#0B2E59", "#0070E0"),
-    Peach("#FFF3EA", "#FDE5D4", "#4E2311", "#B44B1A");
+    Paper("#FFFFFF", "#FAF8F3", "#1C1A16", "#635D52"),
+    Sage("#F4F7F4", "#EAF1EC", "#1C1A16", "#1F6E4A"),
+    Lavender("#FAF8F3", "#F1ECE1", "#1C1A16", "#635D52"),
+    Butter("#FCF8EE", "#F5ECD8", "#1C1A16", "#9A6B1A"),
+    Orchid("#F4F7F4", "#E9F1EB", "#1C1A16", "#1F6E4A"),
+    Blush("#FCF3F2", "#F7E6E4", "#1C1A16", "#B42318"),
+    Sky("#FDF6F1", "#F7EAE0", "#1C1A16", "#B44C1E"),
+    Peach("#FDF5EE", "#F6E7D9", "#1C1A16", "#943C16");
 
     val topColor: Int
         get() = Color.argb(
@@ -154,7 +154,7 @@ object ArtefactGlassSettings {
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(14), dp(18), dp(10))
-            setBackgroundColor(Color.parseColor("#F8FAFD"))
+            setBackgroundColor(Color.parseColor("#FAF8F3"))
         }
 
         root.addView(TextView(context).apply {
@@ -171,20 +171,20 @@ object ArtefactGlassSettings {
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), dp(10), dp(12), dp(10))
-                background = LiquidGlass.pill(context, Candy.Sky, filled = selected, cornerRadiusDp = 14f)
+                background = LiquidGlass.pill(context, Candy.Sky, filled = selected, cornerRadiusDp = 10f)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = dp(6) }
                 addView(TextView(context).apply {
                     text = "${if (selected) "✓ " else ""}${preset.displayName}"
-                    setTextColor(if (selected) Color.WHITE else Color.parseColor("#0F172A"))
+                    setTextColor(if (selected) Color.WHITE else Color.parseColor("#1C1A16"))
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(context).apply {
                     text = preset.subtitle
-                    setTextColor(if (selected) Color.parseColor("#E6F2FF") else Color.parseColor("#526071"))
+                    setTextColor(if (selected) Color.parseColor("#FBEAE1") else Color.parseColor("#635D52"))
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 })
                 setOnClickListener {
@@ -216,9 +216,9 @@ object ArtefactGlassSettings {
                 gravity = Gravity.CENTER
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 typeface = Typeface.DEFAULT_BOLD
-                setTextColor(if (selected) Color.WHITE else Color.parseColor("#0F172A"))
+                setTextColor(if (selected) Color.WHITE else Color.parseColor("#1C1A16"))
                 setPadding(dp(8), dp(8), dp(8), dp(8))
-                background = LiquidGlass.pill(context, Candy.Mint, filled = selected, cornerRadiusDp = 12f)
+                background = LiquidGlass.pill(context, Candy.Mint, filled = selected, cornerRadiusDp = 10f)
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                     marginEnd = dp(4)
                 }

@@ -3,96 +3,112 @@ package com.kyronix.swadhyaa.ui.theme
 import android.graphics.Color
 
 /**
- * Unified Design Tokens — Pure White Artefact Liquid Glass.
+ * Unified Design Tokens — Swadhyay (স্বাধ্যায়) Liquid Glass Editorial.
  *
- * Preserves every existing token (`bg`, `ivory`, `muted`, `mutedDim`, `vermilion`,
- * `black`, `gold`, `goldBright`, `saffron`, `border`, `surface`, `elevated`)
- * mapped to a luminous ice-white canvas, deep charcoal ink, frosted translucent
- * white glass surfaces, and crisp Apple/Artefact accents (zero dark/purple tones).
+ * Matches the right-side web preview & root DESIGN.md token-for-token:
+ *   • Light canvas: warm sunlit ivory paper (#FAF8F3)
+ *   • Elevated card: crisp white (#FFFFFF) with warm hairline (#E2DACB)
+ *   • Sunken band: soft parchment (#F1ECE1)
+ *   • Primary ink: deep archival charcoal (#1C1A16)
+ *   • Body text: warm ink (#343028) & muted metadata (#635D52)
+ *   • Primary accent: earthy terracotta-saffron (#B44C1E / hover #943C16)
+ *   • Grounded status: forest ink (#1F6E4A), warning amber (#9A5B0C), error (#B42318)
  */
 object AppColors {
 
-    // ── Base tokens ──────────────────────────────────────────────────────────
-    var bg = Color.parseColor("#F5F7FB"); private set            // luminous pearl-white canvas
-    var ivory = Color.parseColor("#111827"); private set         // deep crisp charcoal ink
-    var muted = Color.parseColor("#526071"); private set         // balanced slate secondary text
-    var mutedDim = Color.parseColor("#7A8699"); private set      // subtle metadata text
-    var vermilion = Color.parseColor("#D93E46"); private set     // destructive / coral accent
-    val black = Color.BLACK
+    // ── Base tokens (Paper / Editorial Light) ────────────────────────────────
+    var bg = Color.parseColor("#FAF8F3"); private set            // warm sunlit ivory paper canvas
+    var ivory = Color.parseColor("#1C1A16"); private set         // deep archival charcoal ink
+    var body = Color.parseColor("#343028"); private set          // readable prose ink
+    var muted = Color.parseColor("#635D52"); private set         // warm muted secondary text (AA+)
+    var mutedDim = Color.parseColor("#787166"); private set      // subtle caption text
+    var vermilion = Color.parseColor("#B42318"); private set     // semantic error / destructive
+    val black = Color.parseColor("#1C1A16")
+
+    // ── Semantic Editorial Palette ───────────────────────────────────────────
+    val primaryTerracotta = Color.parseColor("#B44C1E")
+    val primaryTerracottaHover = Color.parseColor("#943C16")
+    val groundedGreen = Color.parseColor("#1F6E4A")
+    val warningAmber = Color.parseColor("#9A5B0C")
+    val accentGold = Color.parseColor("#9A6B1A")
+    val sunkenSurface = Color.parseColor("#F1ECE1")
+    val hairlineBorder = Color.parseColor("#E2DACB")
+    val strongBorder = Color.parseColor("#CFC4B0")
 
     // ── Accent-dependent tokens — recomputed by applyAccent() ────────────────
-    var gold = Color.parseColor("#B8760A"); private set          // refined warm amber accent (AA legible on white & with black ink)
-    var goldBright = Color.parseColor("#D69624"); private set    // warm honey highlight
+    var gold = Color.parseColor("#B44C1E"); private set          // primary terracotta-saffron accent
+    var goldBright = Color.parseColor("#9A6B1A"); private set    // muted archival gold highlight
     var saffron = gold; private set
 
-    // Crisp hairline glass border rim (subtle cool-slate edge against white canvas)
-    var border = Color.argb(30, 15, 23, 42); private set
-    var accentGlow = Color.argb(52, 10, 132, 255); private set
+    // Crisp warm hairline border (zero cool-slate clash)
+    var border = Color.parseColor("#E2DACB"); private set
+    var accentGlow = Color.argb(38, 180, 76, 30); private set
 
-    // Luminous translucent frosted WHITE glass layers
-    var glassFill = Color.argb(202, 255, 255, 255); private set
-    var glassFillStrong = Color.argb(232, 255, 255, 255); private set
-    var glassFillSoft = Color.argb(148, 255, 255, 255); private set
-    var glassRim = Color.argb(235, 255, 255, 255); private set
-    var glassRimSoft = Color.argb(22, 15, 23, 42); private set
-    var glassSpecular = Color.argb(180, 255, 255, 255); private set
-    var glassDivider = Color.argb(20, 15, 23, 42); private set
+    // Calm editorial card & restrained translucent glass chrome
+    var glassFill = Color.argb(248, 255, 255, 255); private set         // crisp reading card (#FFFFFF)
+    var glassFillStrong = Color.argb(214, 255, 253, 248); private set   // frosted sticky chrome
+    var glassFillSoft = Color.argb(240, 241, 236, 225); private set     // sunken parchment (#F1ECE1)
+    var glassRim = Color.parseColor("#CFC4B0"); private set
+    var glassRimSoft = Color.parseColor("#E2DACB"); private set
+    var glassSpecular = Color.argb(90, 255, 253, 248); private set
+    var glassDivider = Color.parseColor("#E2DACB"); private set
 
-    // Legacy surface aliases — frosted white glass everywhere
+    // Legacy surface aliases — clean editorial surfaces everywhere
     val surface: Int get() = glassFill
     val elevated: Int get() = glassFillStrong
 
-    // ── Artefact Candy action palette (crisp on white glass) ─────────────────
-    val candySky = Color.parseColor("#0A84FF")
-    val candyMint = Color.parseColor("#0D9488")
-    val candyLemon = Color.parseColor("#F5B749")
-    val candyTomato = Color.parseColor("#E5484D")
-    val candyLavender = Color.parseColor("#475569")   // cool slate instead of purple
-    val candyPeach = Color.parseColor("#D97706")
+    // ── Action palette mapped to cohesive Swadhyay editorial tokens ──────────
+    val candySky = Color.parseColor("#B44C1E")        // primary terracotta-saffron
+    val candyMint = Color.parseColor("#1F6E4A")       // grounded forest ink
+    val candyLemon = Color.parseColor("#9A6B1A")      // archival gold
+    val candyTomato = Color.parseColor("#B42318")     // vermilion error
+    val candyLavender = Color.parseColor("#635D52")   // warm neutral muted
+    val candyPeach = Color.parseColor("#943C16")      // deep terracotta hover
 
-    // Soft airy ambient orb colors for GlassAmbientBackdrop (zero purple!)
-    var ambientOrbPrimary = Color.parseColor("#0A84FF"); private set
-    var ambientOrbSecondary = Color.parseColor("#0D9488"); private set
-    var ambientOrbWarm = Color.parseColor("#F5B749"); private set
+    // Subtle warm parchment light pools for GlassAmbientBackdrop (zero neon/blue/purple)
+    var ambientOrbPrimary = Color.parseColor("#E8DDD0"); private set
+    var ambientOrbSecondary = Color.parseColor("#EFE7DA"); private set
+    var ambientOrbWarm = Color.parseColor("#E6D3C3"); private set
 
     fun applyAccent(accent: String) {
         when (accent) {
             "emerald" -> {
-                gold = Color.parseColor("#0D9488")
-                goldBright = Color.parseColor("#14B8A6")
-                border = Color.argb(46, 13, 148, 136)
-                accentGlow = Color.argb(48, 13, 148, 136)
-                ambientOrbPrimary = Color.parseColor("#14B8A6")
-                ambientOrbSecondary = Color.parseColor("#38BDF8")
-                ambientOrbWarm = Color.parseColor("#34D399")
+                gold = Color.parseColor("#1F6E4A")
+                goldBright = Color.parseColor("#2A835B")
+                border = Color.parseColor("#D5E1DA")
+                accentGlow = Color.argb(36, 31, 110, 74)
+                ambientOrbPrimary = Color.parseColor("#DFE8E2")
+                ambientOrbSecondary = Color.parseColor("#EDE7DC")
+                ambientOrbWarm = Color.parseColor("#E5DDD0")
             }
             "indigo", "sky" -> {
-                gold = Color.parseColor("#0070E0")
-                goldBright = Color.parseColor("#0A84FF")
-                border = Color.argb(46, 10, 132, 255)
-                accentGlow = Color.argb(48, 10, 132, 255)
-                ambientOrbPrimary = Color.parseColor("#0A84FF")
-                ambientOrbSecondary = Color.parseColor("#38BDF8")
-                ambientOrbWarm = Color.parseColor("#0D9488")
+                // Kept warm archival terracotta instead of Apple blue to stay true to DESIGN.md
+                gold = Color.parseColor("#943C16")
+                goldBright = Color.parseColor("#B44C1E")
+                border = Color.parseColor("#E2DACB")
+                accentGlow = Color.argb(38, 180, 76, 30)
+                ambientOrbPrimary = Color.parseColor("#E8DDD0")
+                ambientOrbSecondary = Color.parseColor("#EFE7DA")
+                ambientOrbWarm = Color.parseColor("#E6D3C3")
             }
             "violet" -> {
-                // Mapped to crisp Artefact Slate-Blue instead of purple
-                gold = Color.parseColor("#334155")
-                goldBright = Color.parseColor("#475569")
-                border = Color.argb(40, 15, 23, 42)
-                accentGlow = Color.argb(38, 100, 116, 139)
-                ambientOrbPrimary = Color.parseColor("#94A3B8")
-                ambientOrbSecondary = Color.parseColor("#38BDF8")
-                ambientOrbWarm = Color.parseColor("#CBD5E1")
+                // Mapped to calm archival charcoal ink
+                gold = Color.parseColor("#343028")
+                goldBright = Color.parseColor("#635D52")
+                border = Color.parseColor("#DDD6C8")
+                accentGlow = Color.argb(28, 52, 48, 40)
+                ambientOrbPrimary = Color.parseColor("#E7E2D9")
+                ambientOrbSecondary = Color.parseColor("#EFEAE0")
+                ambientOrbWarm = Color.parseColor("#E2DBD0")
             }
-            else -> { // "gold" default — bright warm amber on pure white glass
-                gold = Color.parseColor("#B8760A")
-                goldBright = Color.parseColor("#D69624")
-                border = Color.argb(34, 15, 23, 42)
-                accentGlow = Color.argb(46, 245, 183, 73)
-                ambientOrbPrimary = Color.parseColor("#0A84FF")
-                ambientOrbSecondary = Color.parseColor("#0D9488")
-                ambientOrbWarm = Color.parseColor("#F5B749")
+            else -> { // "gold" / default — Swadhyay terracotta-saffron editorial accent
+                gold = Color.parseColor("#B44C1E")
+                goldBright = Color.parseColor("#9A6B1A")
+                border = Color.parseColor("#E2DACB")
+                accentGlow = Color.argb(38, 180, 76, 30)
+                ambientOrbPrimary = Color.parseColor("#E8DDD0")
+                ambientOrbSecondary = Color.parseColor("#EFE7DA")
+                ambientOrbWarm = Color.parseColor("#E6D3C3")
             }
         }
         saffron = gold

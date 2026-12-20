@@ -22,12 +22,12 @@ class MantraAudioPlayerView @JvmOverloads constructor(
     defStyle: Int = 0
 ) : LinearLayout(context, attrs, defStyle) {
 
-    private val cGold    = Color.parseColor("#B8760A")
-    private val cIvory   = Color.parseColor("#111827")
-    private val cMuted   = Color.parseColor("#526071")
-    private val cSurface = Color.argb(228, 255, 255, 255)
-    private val cTrack   = Color.parseColor("#DCE3EE")
-    private val cError   = Color.parseColor("#D93E46")
+    private val cGold    = Color.parseColor("#B44C1E")
+    private val cIvory   = Color.parseColor("#1C1A16")
+    private val cMuted   = Color.parseColor("#635D52")
+    private val cSurface = Color.argb(236, 255, 253, 248)
+    private val cTrack   = Color.parseColor("#E2DACB")
+    private val cError   = Color.parseColor("#B42318")
 
     private val dm = context.resources.displayMetrics
     private fun dp(v: Number) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), dm).toInt()
@@ -147,8 +147,8 @@ class MantraAudioPlayerView @JvmOverloads constructor(
             setPadding(dp(6), dp(2), dp(4), dp(2))
             background = GradientDrawable().apply {
                 shape        = GradientDrawable.RECTANGLE
-                cornerRadius = dp(8f).toFloat()
-                setColor(Color.argb(40, 255, 154, 60))  // subtle saffron tint
+                cornerRadius = dp(10f).toFloat()
+                setColor(Color.argb(28, 180, 76, 30))  // subtle terracotta tint
             }
             setOnClickListener {
                 // Enable listening mode in service first, then open the UI

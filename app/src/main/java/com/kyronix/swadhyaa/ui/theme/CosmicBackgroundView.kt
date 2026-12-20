@@ -49,9 +49,9 @@ class CosmicBackgroundView(context: Context) : View(context) {
         // Mix of white, lavender and pale pink stars
         val tint = Random.nextInt(3)
         val (r, g, b) = when (tint) {
-            0 -> Triple(14, 165, 233)             // airy sky mist
-            1 -> Triple(20, 184, 166)             // soft mint
-            else -> Triple(245, 183, 73)          // warm champagne
+            0 -> Triple(180, 76, 30)              // subtle terracotta mote
+            1 -> Triple(154, 107, 26)             // archival gold mote
+            else -> Triple(207, 196, 176)         // warm stone mote
         }
         Star(
             xFrac  = Random.nextFloat(),
@@ -76,14 +76,14 @@ class CosmicBackgroundView(context: Context) : View(context) {
     )
 
     private val nebulas = listOf(
-        Nebula(.15f, .20f, .50f, .05f, .04f, .28f, .00f, Color.parseColor("#0A84FF"), 18),
-        Nebula(.78f, .12f, .42f, .04f, .05f, .21f, .20f, Color.parseColor("#38BDF8"), 16),
-        Nebula(.50f, .50f, .60f, .04f, .03f, .17f, .45f, Color.parseColor("#FFFFFF"), 24),
-        Nebula(.88f, .65f, .38f, .03f, .05f, .25f, .10f, Color.parseColor("#0D9488"), 14),
-        Nebula(.10f, .75f, .44f, .05f, .04f, .33f, .65f, Color.parseColor("#BAE6FD"), 18),
-        Nebula(.55f, .85f, .36f, .04f, .03f, .19f, .30f, Color.parseColor("#F5B749"), 14),
-        Nebula(.30f, .08f, .34f, .03f, .04f, .23f, .80f, Color.parseColor("#E0F2FE"), 16),
-        Nebula(.92f, .38f, .34f, .03f, .05f, .29f, .55f, Color.parseColor("#CCFBF1"), 16),
+        Nebula(.15f, .20f, .50f, .05f, .04f, .28f, .00f, Color.parseColor("#E6D3C3"), 18),
+        Nebula(.78f, .12f, .42f, .04f, .05f, .21f, .20f, Color.parseColor("#EFE7DA"), 16),
+        Nebula(.50f, .50f, .60f, .04f, .03f, .17f, .45f, Color.parseColor("#FDFBF7"), 22),
+        Nebula(.88f, .65f, .38f, .03f, .05f, .25f, .10f, Color.parseColor("#DFE8E2"), 14),
+        Nebula(.10f, .75f, .44f, .05f, .04f, .33f, .65f, Color.parseColor("#E8DDD0"), 18),
+        Nebula(.55f, .85f, .36f, .04f, .03f, .19f, .30f, Color.parseColor("#E7DCC6"), 14),
+        Nebula(.30f, .08f, .34f, .03f, .04f, .23f, .80f, Color.parseColor("#F1ECE1"), 16),
+        Nebula(.92f, .38f, .34f, .03f, .05f, .29f, .55f, Color.parseColor("#EBE3D5"), 16),
     )
 
     private val nebulaPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -129,9 +129,9 @@ class CosmicBackgroundView(context: Context) : View(context) {
             shader = RadialGradient(
                 w * 0.45f, h * 0.35f, maxOf(w, h).toFloat(),
                 intArrayOf(
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#F5F7FB"),
-                    Color.parseColor("#ECF0F7")
+                    Color.parseColor("#FDFBF7"),
+                    Color.parseColor("#FAF8F3"),
+                    Color.parseColor("#F1ECE1")
                 ),
                 floatArrayOf(0f, .50f, 1f),
                 Shader.TileMode.CLAMP
@@ -190,7 +190,7 @@ class CosmicBackgroundView(context: Context) : View(context) {
                 val sx        = ss.startXFrac * w + progress * len * cos(angleRad)
                 val sy        = ss.startYFrac * h + progress * len * sin(angleRad)
                 val tail      = 0.18f * len
-                shootPaint.color = Color.argb(alpha, 255, 220, 255)  // pink-white streak
+                shootPaint.color = Color.argb(alpha, 180, 76, 30)  // subtle terracotta streak
                 canvas.drawLine(
                     sx - tail * cos(angleRad), sy - tail * sin(angleRad),
                     sx, sy, shootPaint
@@ -203,15 +203,15 @@ class CosmicBackgroundView(context: Context) : View(context) {
         val arc1Alpha = (20 + 12 * aT).toInt().coerceIn(0, 40)
         val arc2Alpha = (14 -  8 * aT).toInt().coerceIn(0, 30)
 
-        // Magenta arc
-        auroraPaint.color = Color.argb(arc1Alpha, 200, 0, 150)
+        // Warm terracotta wash arc
+        auroraPaint.color = Color.argb(arc1Alpha, 180, 76, 30)
         canvas.drawArc(
             -w * .25f, h * (.28f + .06f * aT),
             w * 1.25f, h * (1.15f + .06f * aT),
             195f, 150f, false, auroraPaint
         )
-        // Deep violet arc
-        auroraPaint.color = Color.argb(arc2Alpha, 90, 0, 180)
+        // Archival gold wash arc
+        auroraPaint.color = Color.argb(arc2Alpha, 154, 107, 26)
         canvas.drawArc(
             -w * .15f, -h * (.08f - .05f * aT),
             w * 1.15f,  h * (.92f - .05f * aT),

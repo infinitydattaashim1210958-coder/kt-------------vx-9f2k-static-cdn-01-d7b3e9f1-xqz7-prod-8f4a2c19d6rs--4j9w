@@ -304,7 +304,7 @@ class GitaActivity : AppCompatActivity() {
         } else {
             val btn = TextView(this).apply {
                 text = "ডাউনলোড করুন"
-                setTextColor(Color.BLACK)
+                setTextColor(Color.WHITE)
                 setPadding(dp(20), dp(10), dp(20), dp(10))
                 gravity = Gravity.CENTER
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
@@ -389,7 +389,7 @@ class GitaActivity : AppCompatActivity() {
                 text = ReaderActivity.langDisplayName(lang)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                 setPadding(dp(16), dp(8), dp(16), dp(8))
-                setTextColor(if (selected) Color.BLACK else IVORY)
+                setTextColor(if (selected) Color.WHITE else IVORY)
                 typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
                 setOnClickListener { vm.selectLanguage(lang) }
             }
@@ -417,7 +417,7 @@ class GitaActivity : AppCompatActivity() {
                 text = "${scholar.name}$suffix"
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                 setPadding(dp(14), dp(12), dp(14), dp(12))
-                setTextColor(if (isSelected) Color.BLACK else IVORY)
+                setTextColor(if (isSelected) Color.WHITE else IVORY)
                 setOnClickListener { vm.selectScholar(scholar) }
             }
             GlowBox.applyTo(
@@ -468,7 +468,7 @@ class GitaActivity : AppCompatActivity() {
             } else {
                 val btn = TextView(this).apply {
                     text = "ডাউনলোড করুন"
-                    setTextColor(Color.BLACK)
+                    setTextColor(Color.WHITE)
                     setPadding(dp(20), dp(10), dp(20), dp(10))
                     gravity = Gravity.CENTER
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)

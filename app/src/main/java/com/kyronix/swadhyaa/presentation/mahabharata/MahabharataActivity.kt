@@ -49,7 +49,7 @@ class MahabharataActivity : AppCompatActivity() {
         private val SURFACE get() = AppColors.surface
         private val IVORY get() = AppColors.ivory
         private val GOLD get() = AppColors.gold
-        private val STEEL = Color.parseColor("#7C93A8") // Mahabharata accent — distinct from Veda/Ramayana
+        private val STEEL = Color.parseColor("#7A5230") // Mahabharata warm archival bronze accent
         private val MUTED get() = AppColors.muted
     }
 
@@ -217,7 +217,7 @@ class MahabharataActivity : AppCompatActivity() {
                 text = parba.name
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setPadding(dp(12), dp(7), dp(12), dp(7))
-                setTextColor(if (selected) Color.BLACK else IVORY)
+                setTextColor(if (selected) Color.WHITE else IVORY)
                 setOnClickListener { vm.selectParba(parba) }
             }
             GlowBox.applyTo(
@@ -240,12 +240,12 @@ class MahabharataActivity : AppCompatActivity() {
         GlowBox.applyTo(bhashyaBox, GlowBox.chip(this, color = GOLD, cornerRadiusDp = 12f, filled = true))
         bhashyaBox.addView(TextView(this).apply {
             text = "ভাষ্য"
-            setTextColor(Color.BLACK)
+            setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f)
         })
         bhashyaBox.addView(TextView(this).apply {
             text = MahabharataRepository.TRANSLATOR_LABEL
-            setTextColor(Color.BLACK)
+            setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             typeface = Typeface.DEFAULT_BOLD
         })
@@ -269,7 +269,7 @@ class MahabharataActivity : AppCompatActivity() {
             val downloadBtn = Button(this).apply {
                 text = if (s.downloading) "ডাউনলোড হচ্ছে…" else "ডাউনলোড করুন"
                 isEnabled = !s.downloading
-                setTextColor(Color.BLACK)
+                setTextColor(Color.WHITE)
                 stateListAnimator = null
                 elevation = 0f
                 setOnClickListener { vm.download() }

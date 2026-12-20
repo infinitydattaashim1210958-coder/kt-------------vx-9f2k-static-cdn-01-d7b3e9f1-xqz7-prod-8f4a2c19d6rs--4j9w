@@ -104,11 +104,11 @@ object LiquidGlass {
             )
         }
 
-        // Crisp hairline edge border (subtle cool slate against white, or tinted rim)
+        // Warm hairline edge border (subtle parchment edge matching DESIGN.md)
         val edgeColor = if (rimColor == Color.WHITE || rimColor == AppColors.glassRim) {
-            Color.argb(scaledRimAlpha, 15, 23, 42)
+            Color.argb(scaledRimAlpha.coerceAtLeast(180), 226, 218, 203)
         } else {
-            withAlpha(rimColor, scaledRimAlpha)
+            withAlpha(rimColor, scaledRimAlpha.coerceAtLeast(110))
         }
         layers.add(GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
@@ -162,55 +162,55 @@ object LiquidGlass {
         return LayerDrawable(arrayOf(body, spec, rim))
     }
 
-    /** Floating frosted WHITE dock / toolbar capsule with soft depth. */
-    fun dock(context: Context, cornerRadiusDp: Float = 26f, accentColor: Int = AppColors.gold): LayerDrawable =
+    /** Floating frosted ivory dock / toolbar bar with warm hairline rim. */
+    fun dock(context: Context, cornerRadiusDp: Float = 16f, accentColor: Int = AppColors.gold): LayerDrawable =
         surface(
             context = context,
-            tintColor = Color.argb(232, 255, 255, 255),
-            rimColor = Color.argb(26, 15, 23, 42),
+            tintColor = Color.argb(222, 255, 253, 248),
+            rimColor = Color.parseColor("#E2DACB"),
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 140,
+            specularAlpha = 60,
             withAmbientHalo = true
         )
 
-    /** Pill/chip button drawable (filled Candy/accent glass or clear white frosted glass). */
+    /** Action button drawable (filled terracotta-saffron or crisp ivory hairline). */
     fun pill(
         context: Context,
         accentColor: Int = Candy.Sky,
         filled: Boolean = false,
-        cornerRadiusDp: Float = 18f
+        cornerRadiusDp: Float = 10f
     ): LayerDrawable = if (filled) {
         surface(
             context = context,
-            tintColor = withAlpha(accentColor, 238),
-            rimColor = withAlpha(accentColor, 64),
+            tintColor = withAlpha(accentColor, 248),
+            rimColor = withAlpha(accentColor, 120),
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 64,
+            specularAlpha = 28,
             withAmbientHalo = false
         )
     } else {
         surface(
             context = context,
-            tintColor = Color.argb(215, 255, 255, 255),
-            rimColor = Color.argb(28, 15, 23, 42),
+            tintColor = Color.argb(245, 255, 255, 255),
+            rimColor = Color.parseColor("#E2DACB"),
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 110,
+            specularAlpha = 36,
             withAmbientHalo = false
         )
     }
 
-    /** Frosted white search / text input capsule. */
-    fun input(context: Context, cornerRadiusDp: Float = 18f): LayerDrawable =
+    /** Crisp editorial search / text input field with warm hairline border. */
+    fun input(context: Context, cornerRadiusDp: Float = 10f): LayerDrawable =
         surface(
             context = context,
-            tintColor = Color.argb(226, 255, 255, 255),
-            rimColor = Color.argb(30, 15, 23, 42),
+            tintColor = Color.argb(252, 255, 255, 255),
+            rimColor = Color.parseColor("#E2DACB"),
             cornerRadiusDp = cornerRadiusDp,
             strokeWidthDp = 1f,
-            specularAlpha = 90,
+            specularAlpha = 0,
             withAmbientHalo = false
         )
 
@@ -245,8 +245,8 @@ object LiquidGlass {
             val w = activity.window
             w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
             w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            w.statusBarColor = Color.parseColor("#F5F7FB")
-            w.navigationBarColor = Color.parseColor("#F5F7FB")
+            w.statusBarColor = Color.parseColor("#FAF8F3")
+            w.navigationBarColor = Color.parseColor("#FAF8F3")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 @Suppress("DEPRECATION")
                 var flags = w.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
@@ -367,31 +367,31 @@ object LiquidGlass {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp)
         typeface = Typeface.DEFAULT_BOLD
         gravity = Gravity.CENTER
-        val darkInk = accentColor == Candy.Lemon || accentColor == Candy.Chip
-        setTextColor(if (filled && darkInk) Color.parseColor("#111827") else if (filled) Color.WHITE else AppColors.ivory)
+        val darkInk = accentColor == Candy.Chip
+        setTextColor(if (filled && darkInk) Color.parseColor("#1C1A16") else if (filled) Color.WHITE else AppColors.ivory)
         setPadding(dp(context, 14f), dp(context, 9f), dp(context, 14f), dp(context, 9f))
-        background = pill(context, accentColor, filled, cornerRadiusDp = 18f)
+        background = pill(context, accentColor, filled, cornerRadiusDp = 10f)
         isClickable = true
         isFocusable = true
         attachPressFeedback(this)
         setOnClickListener { onClick() }
     }
 
-    /** Ready-to-use circular white glass icon button. */
+    /** Ready-to-use circular editorial icon button. */
     fun iconButton(
         context: Context,
         symbol: String,
         accentColor: Int = AppColors.gold,
         filled: Boolean = false,
-        sizeDp: Int = 40,
+        sizeDp: Int = 44,
         onClick: () -> Unit
     ): TextView = TextView(context).apply {
         text = symbol
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         gravity = Gravity.CENTER
-        val darkInk = accentColor == Candy.Lemon || accentColor == Candy.Chip
-        setTextColor(if (filled && darkInk) Color.parseColor("#111827") else if (filled) Color.WHITE else AppColors.ivory)
-        background = pill(context, accentColor, filled, cornerRadiusDp = (sizeDp / 2f))
+        val darkInk = accentColor == Candy.Chip
+        setTextColor(if (filled && darkInk) Color.parseColor("#1C1A16") else if (filled) Color.WHITE else AppColors.ivory)
+        background = pill(context, accentColor, filled, cornerRadiusDp = 10f)
         layoutParams = LinearLayout.LayoutParams(dp(context, sizeDp.toFloat()), dp(context, sizeDp.toFloat()))
         isClickable = true
         isFocusable = true

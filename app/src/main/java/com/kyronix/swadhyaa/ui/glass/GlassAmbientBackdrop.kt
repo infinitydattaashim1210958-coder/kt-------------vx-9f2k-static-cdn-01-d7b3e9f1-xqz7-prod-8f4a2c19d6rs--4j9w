@@ -62,11 +62,11 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
             shader = RadialGradient(
                 w * 0.35f, h * 0.18f, maxOf(w, h) * 1.15f,
                 intArrayOf(
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#F5F7FB"),
-                    Color.parseColor("#ECEFF6")
+                    Color.parseColor("#FDFBF7"),
+                    Color.parseColor("#FAF8F3"),
+                    Color.parseColor("#F1ECE1")
                 ),
-                floatArrayOf(0f, 0.56f, 1f),
+                floatArrayOf(0f, 0.58f, 1f),
                 Shader.TileMode.CLAMP
             )
         }

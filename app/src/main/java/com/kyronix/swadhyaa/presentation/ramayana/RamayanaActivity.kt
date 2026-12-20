@@ -52,7 +52,7 @@ class RamayanaActivity : AppCompatActivity() {
         private val SURFACE get() = AppColors.surface
         private val IVORY get() = AppColors.ivory
         private val GOLD get() = AppColors.gold
-        private val COPPER = Color.parseColor("#C1652B") // Ramayana accent — distinct from Veda's saffron
+        private val COPPER = Color.parseColor("#9E441A") // Ramayana deep terracotta-copper accent
         private val MUTED get() = AppColors.muted
     }
 
@@ -311,7 +311,7 @@ class RamayanaActivity : AppCompatActivity() {
             }
             val downloadBtn = Button(this).apply {
                 text = "ডাউনলোড করুন"
-                setTextColor(Color.BLACK)
+                setTextColor(Color.WHITE)
                 stateListAnimator = null
                 elevation = 0f
                 setOnClickListener {

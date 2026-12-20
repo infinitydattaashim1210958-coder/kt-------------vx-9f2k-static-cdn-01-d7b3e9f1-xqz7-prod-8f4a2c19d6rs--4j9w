@@ -440,7 +440,7 @@ class ReaderActivity : AppCompatActivity() {
                 text = v.name
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                 setPadding(dp(12), dp(6), dp(12), dp(6))
-                setTextColor(if (selected) Color.BLACK else IVORY)
+                setTextColor(if (selected) Color.WHITE else IVORY)
                 setOnClickListener { vm.openVeda(v.id) }
             }
             GlowBox.applyTo(
@@ -508,7 +508,7 @@ class ReaderActivity : AppCompatActivity() {
                 text = langDisplayName(lang)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                 setPadding(dp(12), dp(6), dp(12), dp(6))
-                setTextColor(if (selected) Color.BLACK else IVORY)
+                setTextColor(if (selected) Color.WHITE else IVORY)
                 typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
                 setOnClickListener { vm.selectLanguage(lang) }
             }
@@ -537,7 +537,7 @@ class ReaderActivity : AppCompatActivity() {
                 text = "${scholar.name}$suffix"
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                 setPadding(dp(12), dp(8), dp(12), dp(8))
-                setTextColor(if (isSelected) Color.BLACK else IVORY)
+                setTextColor(if (isSelected) Color.WHITE else IVORY)
                 setOnClickListener { vm.selectScholar(scholar) }
             }
             GlowBox.applyTo(
@@ -592,7 +592,7 @@ class ReaderActivity : AppCompatActivity() {
             } else {
                 val btn = TextView(this).apply {
                     text = "ডাউনলোড করুন"
-                    setTextColor(Color.BLACK)
+                    setTextColor(Color.WHITE)
                     setPadding(dp(16), dp(8), dp(16), dp(8))
                     gravity = Gravity.CENTER
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)

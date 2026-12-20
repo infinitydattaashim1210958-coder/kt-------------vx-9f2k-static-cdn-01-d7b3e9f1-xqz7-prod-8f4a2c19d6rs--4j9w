@@ -55,10 +55,10 @@ class MantraTextAnimView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : FrameLayout(context, attrs) {
 
-    // ── Colours (Pure White Liquid Glass) ────────────────────────────────────
-    private val cBg      = Color.argb(215, 255, 255, 255)
-    private val cGold    = Color.parseColor("#9A6008")
-    private val cMuted   = Color.parseColor("#526071")
+    // ── Colours (Swadhyay Liquid Glass Editorial) ────────────────────────────
+    private val cBg      = Color.argb(228, 255, 253, 248)
+    private val cGold    = Color.parseColor("#9A6B1A")
+    private val cMuted   = Color.parseColor("#635D52")
 
     // ── Text views ────────────────────────────────────────────────────────────
     private val tvMantra: GlowTextView
@@ -186,7 +186,7 @@ class MantraTextAnimView @JvmOverloads constructor(
         attrs: AttributeSet? = null
     ) : androidx.appcompat.widget.AppCompatTextView(context, attrs) {
 
-        var glowColor:  Int   = Color.parseColor("#FFD700"); set(v) { field = v; applyGlow() }
+        var glowColor:  Int   = Color.parseColor("#9A6B1A"); set(v) { field = v; applyGlow() }
         var glowRadius: Float = 12f;                         set(v) { field = v; applyGlow() }
 
         var mantraText: String = ""
