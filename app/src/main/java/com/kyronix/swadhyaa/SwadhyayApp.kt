@@ -11,6 +11,7 @@ import com.kyronix.swadhyaa.data.update.AppUpdateWorker
 import com.kyronix.swadhyaa.ui.theme.FontEnforcer
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 /**
@@ -58,6 +59,12 @@ class SwadhyayApp : Application() {
         // Initialize Apache PDFBox-Android font/cmap resources for Dockyard vector engine.
         runCatching { PDFBoxResourceLoader.init(applicationContext) }
             .onFailure { Log.e(TAG, "PDFBoxResourceLoader init failed", it) }
+
+        // Pre-copy bundled Bengali/English Tesseract LSTM models in background (idempotent, non-blocking).
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            com.kyronix.swadhyaa.data.artefact.DockyardOcrEngine.ensureTessDataCopied(applicationContext)
+                .onFailure { Log.i(TAG, "tessdata preload skipped: ${it.message}") }
+        }
 
         // Notification channel for in-app update alerts (required API 26+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

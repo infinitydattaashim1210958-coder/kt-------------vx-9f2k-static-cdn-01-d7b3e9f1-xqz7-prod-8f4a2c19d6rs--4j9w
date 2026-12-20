@@ -138,6 +138,28 @@ jobs:
           SWADHYAY_ANDROID_ABIS: "arm64-v8a armeabi-v7a x86_64"
         run: ./rust/build_android.sh
 
+      - name: Bundle offline Bengali/English tessdata_best & sRGB ICC profile into APK assets
+        run: |
+          mkdir -p app/src/main/assets/tessdata app/src/main/assets/icc
+          echo "=== Downloading tessdata_best (Apache-2.0) ==="
+          curl -fSL --retry 3 --retry-delay 2 \
+            "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/ben.traineddata" \
+            -o app/src/main/assets/tessdata/ben.traineddata
+          curl -fSL --retry 3 --retry-delay 2 \
+            "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/eng.traineddata" \
+            -o app/src/main/assets/tessdata/eng.traineddata
+          echo "=== Downloading sRGB ICC profile for PDF/A-1b OutputIntent ==="
+          curl -fSL --retry 3 --retry-delay 2 \
+            "https://raw.githubusercontent.com/CreunaFI/color-space-fixer/master/icc/sRGB2014.icc" \
+            -o app/src/main/assets/icc/sRGB.icc \
+          || curl -fSL --retry 3 --retry-delay 2 \
+            "https://raw.githubusercontent.com/sibrus/tcpdf/master/sRGB.icc" \
+            -o app/src/main/assets/icc/sRGB.icc
+          ls -lh app/src/main/assets/tessdata/ app/src/main/assets/icc/
+          test -s app/src/main/assets/tessdata/ben.traineddata
+          test -s app/src/main/assets/tessdata/eng.traineddata
+          test -s app/src/main/assets/icc/sRGB.icc
+
       - name: Run unit tests (includes real DB count verification & Kotlin fallbacks)
         run: ./gradlew :app:testDevDebugUnitTest --stacktrace
 

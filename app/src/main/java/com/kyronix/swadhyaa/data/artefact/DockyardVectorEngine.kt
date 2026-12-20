@@ -136,7 +136,7 @@ object DockyardVectorEngine {
         val verifiedNoLeakOnBoxedText: Boolean
     )
 
-    private fun safeWinAnsi(input: String): String {
+    fun safeWinAnsi(input: String): String {
         val sb = StringBuilder(input.length)
         for (ch in input) {
             val c = ch.code

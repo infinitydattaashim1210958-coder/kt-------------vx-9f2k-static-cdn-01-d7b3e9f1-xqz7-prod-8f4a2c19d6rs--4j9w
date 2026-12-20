@@ -97,7 +97,11 @@ android {
                 "META-INF/notice.txt",
                 "META-INF/INDEX.LIST",
                 "META-INF/ASL2.0",
-                "META-INF/LGPL2.1"
+                "META-INF/LGPL2.1",
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "META-INF/LICENSE.md",
+                "META-INF/NOTICE.md",
+                "META-INF/*.kotlin_module"
             )
         }
     }
@@ -152,6 +156,8 @@ dependencies {
     implementation("org.bouncycastle:bcpkix-jdk15to18:1.72")
     // 4. Apache ZXing offline vector QR & Barcode encoder/decoder
     implementation("com.google.zxing:core:3.5.4")
+    // 5. Tesseract4Android (Apache-2.0): embedded offline Bengali + English LSTM OCR (ben+eng)
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")

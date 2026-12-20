@@ -3,14 +3,18 @@ package com.kyronix.swadhyaa.presentation.artefact
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.EditText
@@ -28,6 +32,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
+import com.kyronix.swadhyaa.data.artefact.DockyardPdfTextEditorEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
 import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
 import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
@@ -73,13 +78,16 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
     private lateinit var bookmarkBtn: TextView
     private lateinit var themeBtn: TextView
     private lateinit var annotateBtn: TextView
+    private lateinit var editTextBtn: TextView
     private lateinit var pageFrame: FrameLayout
     private lateinit var pageImage: ImageView
     private lateinit var annotationView: ArtefactAnnotationView
+    private lateinit var textEditOverlay: EditableBlockOverlayView
     private lateinit var annotateToolbar: LinearLayout
     private lateinit var pageNotesStrip: LinearLayout
     private lateinit var rootBg: LinearLayout
     private lateinit var scaleDetector: ScaleGestureDetector
+    private var editTextMode = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,6 +112,12 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             titleText.text = loaded.title
             refreshBookmarks()
             loadPage(currentPage)
+            if (intent.getBooleanExtra(EXTRA_EDIT_TEXT_MODE, false)) {
+                editTextMode = true
+                editTextBtn.text = "Exit Edit"
+                textEditOverlay.visibility = View.VISIBLE
+                refreshEditableBlocksForCurrentPage()
+            }
         }
     }
 
@@ -226,12 +240,20 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
                 }
             }
         }
+        textEditOverlay = EditableBlockOverlayView(this).apply {
+            visibility = View.GONE
+            onBlockTapped = { block -> openInPlaceBlockEditor(block) }
+        }
         pageFrame.addView(
             pageImage,
             FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
         )
         pageFrame.addView(
             annotationView,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+        )
+        pageFrame.addView(
+            textEditOverlay,
             FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         )
         centerBox.addView(pageFrame, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
@@ -268,6 +290,8 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         bottomBar.addView(chipBtn("থাম্ব") { showThumbnailsDialog() })
         annotateBtn = chipBtn("দাগান") { toggleAnnotateMode() }
         bottomBar.addView(annotateBtn)
+        editTextBtn = chipBtn("Edit") { toggleEditTextMode() }
+        bottomBar.addView(editTextBtn)
         bottomBar.addView(chipBtn("নোট") { showAddPageNoteDialog() })
         bottomBar.addView(chipBtn("গ্লাস") { ArtefactGlassSettings.showSettingsDialog(this) { recreate() } })
         bottomBar.addView(chipBtn("−") {
@@ -387,6 +411,148 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             annotationView.setPageStrokes(currentPage, strokes)
             store.updateReadingProgress(d.id, currentPage, pageCount)
             renderPageNotes()
+            if (editTextMode) refreshEditableBlocksForCurrentPage()
+        }
+    }
+
+    private fun toggleEditTextMode() {
+        editTextMode = !editTextMode
+        if (editTextMode) {
+            if (annotationView.drawEnabled) toggleAnnotateMode()
+            textEditOverlay.visibility = View.VISIBLE
+            editTextBtn.text = "Exit Edit"
+            refreshEditableBlocksForCurrentPage()
+        } else {
+            textEditOverlay.visibility = View.GONE
+            textEditOverlay.setBlocks(emptyList())
+            editTextBtn.text = "Edit"
+        }
+    }
+
+    private fun refreshEditableBlocksForCurrentPage() {
+        val file = pdfFile ?: return
+        Toast.makeText(this, "Detecting editable paragraphs…", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            DockyardPdfTextEditorEngine.extractTextBlocks(this@ArtefactPdfReaderActivity, file, currentPage)
+                .onSuccess { blocks ->
+                    textEditOverlay.setBlocks(blocks)
+                    if (blocks.isEmpty()) {
+                        Toast.makeText(this@ArtefactPdfReaderActivity, "No selectable text blocks found on this page (try OCR first).", Toast.LENGTH_LONG).show()
+                    } else {
+                        Toast.makeText(this@ArtefactPdfReaderActivity, "Tap any highlighted box to edit (${blocks.size} blocks).", Toast.LENGTH_SHORT).show()
+                    }
+                }.onFailure { err ->
+                    Toast.makeText(this@ArtefactPdfReaderActivity, "Failed: ${err.message}", Toast.LENGTH_LONG).show()
+                }
+        }
+    }
+
+    private fun openInPlaceBlockEditor(block: DockyardPdfTextEditorEngine.TextBlock) {
+        val d = doc ?: return
+        val file = pdfFile ?: return
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(14), dp(10), dp(14), dp(8))
+        }
+        container.addView(TextView(this).apply {
+            text = "Page ${block.pageIndex + 1} • ~${block.fontSizePt.toInt()}pt • Reflows Unicode text (Bengali / Devanagari / Latin)"
+            setTextColor(AppColors.muted)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+            setPadding(0, 0, 0, dp(8))
+        })
+        val editor = EditText(this).apply {
+            setText(block.text)
+            minLines = block.lineCount.coerceIn(2, 8)
+            gravity = Gravity.TOP or Gravity.START
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setSelection(text.length)
+        }
+        container.addView(editor)
+
+        AlertDialog.Builder(this)
+            .setTitle("Edit Paragraph In-Place")
+            .setView(container)
+            .setPositiveButton("Apply & Save") { _, _ ->
+                val updated = editor.text.toString()
+                if (updated == block.text) return@setPositiveButton
+                lifecycleScope.launch {
+                    val out = File(store.docsDir, "edited_${UUID.randomUUID().toString().take(8)}.pdf")
+                    val edit = DockyardPdfTextEditorEngine.ParagraphEdit(
+                        block = block,
+                        newText = updated
+                    )
+                    DockyardPdfTextEditorEngine.applyParagraphEdits(
+                        this@ArtefactPdfReaderActivity, file, listOf(edit), out
+                    ).onSuccess {
+                        val saved = store.registerGeneratedFile(
+                            file = out,
+                            title = "${d.title} (Edited)",
+                            author = d.author,
+                            shelfId = d.shelfId,
+                            format = ArtefactDocFormat.PDF,
+                            sourceLabel = "In-Place Edit"
+                        )
+                        doc = saved
+                        pdfFile = File(saved.filePath)
+                        titleText.text = saved.title
+                        Toast.makeText(this@ArtefactPdfReaderActivity, "Saved edited copy to shelf!", Toast.LENGTH_SHORT).show()
+                        loadPage(currentPage)
+                    }.onFailure { err ->
+                        Toast.makeText(this@ArtefactPdfReaderActivity, "Edit save failed: ${err.message}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private class EditableBlockOverlayView(context: android.content.Context) : View(context) {
+        private var blocks: List<DockyardPdfTextEditorEngine.TextBlock> = emptyList()
+        var onBlockTapped: ((DockyardPdfTextEditorEngine.TextBlock) -> Unit)? = null
+
+        private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = Color.argb(34, 37, 99, 235)
+        }
+        private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 2.5f
+            color = Color.argb(185, 37, 99, 235)
+        }
+
+        fun setBlocks(list: List<DockyardPdfTextEditorEngine.TextBlock>) {
+            blocks = list
+            invalidate()
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+            val w = width.toFloat()
+            val h = height.toFloat()
+            if (w <= 0f || h <= 0f) return
+            for (b in blocks) {
+                val r = RectF(b.normLeft * w - 4f, b.normTop * h - 3f, b.normRight * w + 4f, b.normBottom * h + 3f)
+                canvas.drawRoundRect(r, 6f, 6f, fillPaint)
+                canvas.drawRoundRect(r, 6f, 6f, strokePaint)
+            }
+        }
+
+        override fun onTouchEvent(event: MotionEvent): Boolean {
+            if (event.action == MotionEvent.ACTION_UP && blocks.isNotEmpty()) {
+                val w = width.toFloat().coerceAtLeast(1f)
+                val h = height.toFloat().coerceAtLeast(1f)
+                val nx = event.x / w
+                val ny = event.y / h
+                val hit = blocks.firstOrNull {
+                    nx in (it.normLeft - 0.015f)..(it.normRight + 0.015f) &&
+                        ny in (it.normTop - 0.015f)..(it.normBottom + 0.015f)
+                }
+                if (hit != null) {
+                    onBlockTapped?.invoke(hit)
+                    return true
+                }
+            }
+            return true
         }
     }
 
@@ -656,5 +822,6 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_DOC_ID = "extra_artefact_doc_id"
+        const val EXTRA_EDIT_TEXT_MODE = "extra_edit_text_mode"
     }
 }

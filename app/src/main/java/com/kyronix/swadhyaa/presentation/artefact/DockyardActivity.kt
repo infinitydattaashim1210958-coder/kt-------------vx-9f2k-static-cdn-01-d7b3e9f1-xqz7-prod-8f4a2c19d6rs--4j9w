@@ -28,6 +28,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.DockyardCryptoAndQrEngine
 import com.kyronix.swadhyaa.data.artefact.DockyardOcrEngine
+import com.kyronix.swadhyaa.data.artefact.DockyardOfficeCadPdfAEngine
 import com.kyronix.swadhyaa.data.artefact.DockyardVectorEngine
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
@@ -115,14 +116,15 @@ class DockyardActivity : AppCompatActivity() {
         Capability("PDF-CONV-002", "conversion", "Scan B&W", "Create a crisp grayscale scan PDF.", "Android PdfDocument", CapStatus.RASTER, "Offline.", "scan2pdf", IconKind.SCAN, Hue.Teal),
         Capability("PDF-CONV-003", "conversion", "Text to PDF", "Convert text or Markdown into PDF.", "StaticLayout + PdfDocument", CapStatus.RASTER, "Unicode fonts.", "txt2pdf", IconKind.FILE_TEXT, Hue.Blue),
         Capability("PDF-CONV-004", "conversion", "CSV to PDF", "Render CSV data as vector table PDF.", "PDFBox-Android", CapStatus.VECTOR, "Selectable text.", "csv2pdf", IconKind.TABLE, Hue.Emerald),
-        Capability("PDF-CONV-005", "conversion", "DOCX to PDF", "Extract DOCX text and export PDF.", "Zip + XmlPullParser", CapStatus.RASTER, "Paragraphs & tables.", "docx2pdf", IconKind.DOC_WORD, Hue.Blue),
+        Capability("PDF-CONV-005", "conversion", "Office to PDF", "DOCX, XLSX, PPTX to vector PDF.", "OOXML + WebView Fonts", CapStatus.VECTOR, "Offline.", "office2pdf", IconKind.DOC_WORD, Hue.Blue),
         Capability("PDF-CONV-006", "conversion", "PDF to Text", "Extract original Unicode text layer.", "PDFBox TextStripper", CapStatus.VECTOR, "Lossless extract.", "pdf2txt", IconKind.FILE_TEXT, Hue.Cyan),
         Capability("PDF-CONV-007", "conversion", "PDF to HTML", "Export clean, sanitized page HTML.", "PDFBox TextStripper", CapStatus.VECTOR, "Script-free.", "pdf2html", IconKind.HTML, Hue.Terracotta),
         Capability("PDF-CONV-008", "conversion", "PDF to JSON", "Structured metadata and page text.", "PDFBox + JSONObject", CapStatus.VECTOR, "Offline.", "pdf2json", IconKind.CODE_JSON, Hue.Indigo),
         Capability("PDF-CONV-009", "conversion", "To CSV", "Extract tabular lines into CSV.", "PDFBox TextStripper", CapStatus.VECTOR, "Offline.", "pdf2csv", IconKind.TABLE, Hue.Emerald),
         Capability("PDF-CONV-010", "conversion", "To Images", "Export color PNG pages as a ZIP.", "PdfRenderer + ZIP", CapStatus.RASTER, "Offline.", "pdf2imgZip", IconKind.IMAGE, Hue.Teal),
         Capability("PDF-CONV-011", "conversion", "Gray ZIP", "Export grayscale PNG pages as ZIP.", "PdfRenderer + ColorMatrix", CapStatus.RASTER, "Offline.", "pdf2grayZip", IconKind.INVERT_COLOR, Hue.Slate),
-        Capability("PDF-CONV-012", "conversion", "Office / CAD", "Full Office/PDF-A needs LibreOffice.", "External Optional", CapStatus.EXTERNAL, "Not bundled.", "info", IconKind.GLOBE, Hue.Amber),
+        Capability("PDF-CONV-012", "conversion", "CAD DXF->PDF", "ASCII DXF layers & paths to A3 PDF.", "Native Vector DXF", CapStatus.VECTOR, "Offline.", "dxf2pdf", IconKind.LAYOUT, Hue.Amber),
+        Capability("PDF-CONV-013", "conversion", "PDF/A-1b", "Archival XMP + sRGB OutputIntent.", "PDFBox-Android", CapStatus.VECTOR, "ISO 19005-1.", "pdf2pdfa", IconKind.SHIELD, Hue.Emerald),
 
         // 2. Organize
         Capability("PDF-ORG-001", "organization", "Merge PDF", "Lossless vector merge preserving text.", "PDFBox MergerUtility", CapStatus.VECTOR, "Lossless.", "merge", IconKind.MERGE, Hue.Blue),
@@ -140,7 +142,7 @@ class DockyardActivity : AppCompatActivity() {
         // 3. Edit
         Capability("PDF-EDIT-001", "editing", "Watermark", "Diagonal transparent vector stamp.", "PDFBox GraphicsState", CapStatus.VECTOR, "Latin text.", "watermark", IconKind.WATERMARK, Hue.Cyan),
         Capability("PDF-EDIT-002", "editing", "Paper Tint", "Soft cream/sepia tint behind text.", "PDFBox PREPEND", CapStatus.VECTOR, "Selectable text.", "bgTint", IconKind.DROPLET, Hue.Amber),
-        Capability("PDF-EDIT-003", "editing", "In-Place Edit", "Direct WYSIWYG paragraph edit.", "Unavailable Natively", CapStatus.UNAVAILABLE, "Not in PDFBox.", "info", IconKind.FILE_TEXT, Hue.Slate),
+        Capability("PDF-EDIT-003", "editing", "In-Place Edit", "Tap any paragraph to edit & reflow.", "PDFBox TextEditor", CapStatus.VECTOR, "Unicode TTF.", "inPlaceEdit", IconKind.FILE_TEXT, Hue.Blue),
 
         // 4. Annotations
         Capability("PDF-ANNO-001", "annotations", "Annotate", "Pen, highlighter, and sticky notes.", "ArtefactPdfReader", CapStatus.DELEGATED, "Exportable.", "openReader", IconKind.PEN_SIGN, Hue.Teal),
@@ -175,8 +177,8 @@ class DockyardActivity : AppCompatActivity() {
         // 9. On-Device Offline OCR (ML Kit Bundled!)
         Capability("PDF-OCR-001", "ocr", "OCR Latin", "Offline English / Latin image OCR.", "ML Kit OCR", CapStatus.OCR, "Bundled.", "ocrImgLatin", IconKind.OCR, Hue.Blue),
         Capability("PDF-OCR-002", "ocr", "OCR Sanskrit", "Offline Devanagari / Hindi OCR.", "ML Kit Devanagari", CapStatus.OCR, "Bundled.", "ocrImgDeva", IconKind.OCR_DEVANAGARI, Hue.Terracotta),
-        Capability("PDF-OCR-003", "ocr", "PDF OCR", "Batch OCR scanned PDF to TXT.", "PdfRenderer + ML Kit", CapStatus.OCR, "Latin / Deva.", "ocrPdf", IconKind.FILE_TEXT, Hue.Indigo),
-        Capability("PDF-OCR-004", "ocr", "Bengali OCR", "Needs Tesseract4Android + ben data.", "External Optional", CapStatus.EXTERNAL, "Not in ML Kit.", "info", IconKind.GLOBE, Hue.Amber),
+        Capability("PDF-OCR-003", "ocr", "PDF OCR", "Batch OCR scanned PDF to TXT.", "Tesseract + ML Kit", CapStatus.OCR, "Bn / En / Sa.", "ocrPdf", IconKind.FILE_TEXT, Hue.Indigo),
+        Capability("PDF-OCR-004", "ocr", "Bengali OCR", "Offline ben+eng LSTM (300 DPI).", "Tesseract4Android", CapStatus.OCR, "tessdata_best.", "ocrImgBengali", IconKind.GLOBE, Hue.Emerald),
 
         // 10. Optimize
         Capability("PDF-OPT-001", "optimization", "Repair PDF", "Rewrite xref table & object tree.", "PDFBox-Android", CapStatus.VECTOR, "Lossless.", "repair", IconKind.WRENCH, Hue.Emerald),
@@ -244,6 +246,16 @@ class DockyardActivity : AppCompatActivity() {
     private val pickOcrImageLauncher =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) runOcrOnImageUri(uri, pendingOcrScript)
+        }
+
+    private val pickOfficeLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) runOfficeToPdfUri(uri)
+        }
+
+    private val pickDxfLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) runDxfToPdfUri(uri)
         }
 
     private val pickAttachmentLauncher =
@@ -624,6 +636,16 @@ class DockyardActivity : AppCompatActivity() {
             "scan2pdf" -> { pendingScanGray = true; pickImagesLauncher.launch(arrayOf("image/*")) }
             "txt2pdf" -> runWriteToPdf()
             "csv2pdf" -> runCsvToPdf()
+            "office2pdf" -> pickOfficeLauncher.launch(
+                arrayOf(
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    "*/*"
+                )
+            )
+            "dxf2pdf" -> pickDxfLauncher.launch(arrayOf("*/*"))
+            "pdf2pdfa" -> pickPdf("Select PDF to convert to PDF/A-1b") { runConvertToPdfA(it) }
             "docx2pdf" -> pickFormatDoc(ArtefactDocFormat.DOCX, "DOCX → PDF নির্বাচন") { runDocxToPdf(it) }
             "pdf2txt" -> pickPdf("টেক্সট এক্সট্রাক্ট করতে PDF বাছুন") { runExtractText(it) }
             "pdf2html" -> pickPdf("HTML এক্সপোর্ট করতে PDF বাছুন") { runExportHtml(it) }
@@ -643,6 +665,13 @@ class DockyardActivity : AppCompatActivity() {
             "pageNumbers" -> pickPdf("ভেক্টর Page Numbers") { runPageNumbers(it) }
             "watermark" -> pickPdf("ভেক্টর Watermark") { runWatermark(it) }
             "bgTint" -> pickPdf("Background Tint (Behind Text)") { runBgTint(it) }
+            "inPlaceEdit" -> pickPdf("Select PDF to edit paragraphs in-place") { doc ->
+                startActivity(
+                    Intent(this, ArtefactPdfReaderActivity::class.java)
+                        .putExtra(ArtefactPdfReaderActivity.EXTRA_DOC_ID, doc.id)
+                        .putExtra(ArtefactPdfReaderActivity.EXTRA_EDIT_TEXT_MODE, true)
+                )
+            }
             "stripAnnots" -> pickPdf("সব অ্যানোটেশন মুছুন") { runStripAnnots(it) }
             "sampleForm" -> runCreateSampleForm()
             "inspectForms" -> pickPdf("AcroForm পরিদর্শন") { runInspectForms(it) }
@@ -655,7 +684,8 @@ class DockyardActivity : AppCompatActivity() {
             "sanitize" -> pickPdf("Sanitize & Rebuild Clean Copy") { runSanitize(it) }
             "ocrImgLatin" -> { pendingOcrScript = DockyardOcrEngine.OcrScript.LATIN; pickOcrImageLauncher.launch(arrayOf("image/*")) }
             "ocrImgDeva" -> { pendingOcrScript = DockyardOcrEngine.OcrScript.DEVANAGARI; pickOcrImageLauncher.launch(arrayOf("image/*")) }
-            "ocrPdf" -> pickPdf("অফলাইন OCR (Latin / Sanskrit)") { runOcrOnPdf(it) }
+            "ocrImgBengali" -> { pendingOcrScript = DockyardOcrEngine.OcrScript.BENGALI; pickOcrImageLauncher.launch(arrayOf("image/*")) }
+            "ocrPdf" -> pickPdf("Offline OCR (Bengali / Latin / Sanskrit)") { runOcrOnPdf(it) }
             "repair" -> pickPdf("Repair & Rewrite PDF") { runRepair(it) }
             "removeBlank" -> pickPdf("ফাঁকা পৃষ্ঠা বাদ") { runRemoveBlank(it) }
             "invertColors" -> pickPdf("নাইট কপি (Invert Colors)") { runInvertColors(it) }
@@ -1242,16 +1272,16 @@ class DockyardActivity : AppCompatActivity() {
             withContext(Dispatchers.IO) {
                 contentResolver.openInputStream(uri)?.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
             }
-            DockyardOcrEngine.recognizeImageFile(tmp, script)
+            DockyardOcrEngine.recognizeImageFile(tmp, script, context = this@DockyardActivity)
                 .onSuccess { text ->
                     val out = File(store.docsDir, "ocr_${UUID.randomUUID().toString().take(8)}.txt")
-                    out.writeText(text.ifBlank { "[কোনো লেখা শনাক্ত হয়নি]" }, Charsets.UTF_8)
+                    out.writeText(text.ifBlank { "[No text recognized]" }, Charsets.UTF_8)
                     recordJob("Offline OCR (${script.name})", "${text.length} chars", "completed", out.length())
                     AlertDialog.Builder(this@DockyardActivity)
-                        .setTitle("OCR ফলাফল (${text.length} অক্ষর)")
-                        .setMessage(text.take(1500).ifBlank { "[কোনো লেখা শনাক্ত হয়নি]" })
-                        .setPositiveButton("শেয়ার / সেভ") { _, _ -> shareFileDialog("OCR টেক্সট", out, "text/plain") }
-                        .setNegativeButton("বন্ধ", null)
+                        .setTitle("OCR Result (${text.length} chars)")
+                        .setMessage(text.take(1500).ifBlank { "[No text recognized]" })
+                        .setPositiveButton("Share / Save") { _, _ -> shareFileDialog("OCR Text", out, "text/plain") }
+                        .setNegativeButton("Close", null)
                         .show()
                 }.onFailure { toastFail(it.message) }
             tmp.delete()
@@ -1260,20 +1290,107 @@ class DockyardActivity : AppCompatActivity() {
 
     private fun runOcrOnPdf(doc: ArtefactDocument) {
         val opts = DockyardOcrEngine.OcrScript.entries.toTypedArray()
-        AlertDialog.Builder(this).setTitle("OCR ভাষা বাছুন (Offline)")
+        AlertDialog.Builder(this).setTitle("Select Offline OCR Language")
             .setItems(opts.map { it.label }.toTypedArray()) { _, i ->
                 val script = opts[i]
                 lifecycleScope.launch {
-                    Toast.makeText(this@DockyardActivity, "PDF OCR চলছে (${script.label})…", Toast.LENGTH_LONG).show()
-                    DockyardOcrEngine.recognizePdfPages(File(doc.filePath), script)
+                    Toast.makeText(this@DockyardActivity, "Running PDF OCR (${script.label})…", Toast.LENGTH_LONG).show()
+                    DockyardOcrEngine.recognizePdfPages(File(doc.filePath), script, context = this@DockyardActivity)
                         .onSuccess { txt ->
                             val out = File(store.docsDir, "pdf_ocr_${UUID.randomUUID().toString().take(8)}.txt")
                             out.writeText(txt, Charsets.UTF_8)
                             recordJob("PDF OCR (${script.name})", "${doc.title} · ${txt.length} chars", "completed", out.length())
-                            shareFileDialog("PDF OCR সম্পন্ন (${txt.length} অক্ষর)", out, "text/plain")
+                            shareFileDialog("PDF OCR Complete (${txt.length} chars)", out, "text/plain")
                         }.onFailure { toastFail(it.message) }
                 }
             }.show()
+    }
+
+    // ── Offline Office (DOCX/XLSX/PPTX) / CAD (DXF) / PDF/A-1b Runners ────────
+
+    private fun resolveDisplayName(uri: Uri, fallback: String): String {
+        return runCatching {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) c.getString(0) else null
+            }
+        }.getOrNull()?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
+    private fun runOfficeToPdfUri(uri: Uri) {
+        lifecycleScope.launch {
+            val displayName = resolveDisplayName(uri, "office_doc.docx")
+            val ext = displayName.substringAfterLast('.', "docx").lowercase()
+            val tmp = File(cacheDir, "office_${System.currentTimeMillis()}.$ext")
+            withContext(Dispatchers.IO) {
+                contentResolver.openInputStream(uri)?.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
+            }
+            Toast.makeText(this@DockyardActivity, "Converting $displayName to PDF…", Toast.LENGTH_SHORT).show()
+            val out = File(store.docsDir, "office_${UUID.randomUUID().toString().take(8)}.pdf")
+            DockyardOfficeCadPdfAEngine.officeToPdf(this@DockyardActivity, tmp, out)
+                .onSuccess { pages ->
+                    val saved = store.registerGeneratedFile(
+                        file = out,
+                        title = "${displayName.substringBeforeLast('.')} (PDF)",
+                        format = ArtefactDocFormat.PDF,
+                        sourceLabel = "Office→PDF"
+                    )
+                    recordJob("Office→PDF", "$displayName ($pages p)", "completed", out.length())
+                    Toast.makeText(this@DockyardActivity, "Converted ($pages pages) & saved to shelf!", Toast.LENGTH_SHORT).show()
+                    openPdfReader(saved)
+                }.onFailure { toastFail(it.message) }
+            tmp.delete()
+        }
+    }
+
+    private fun runDxfToPdfUri(uri: Uri) {
+        lifecycleScope.launch {
+            val displayName = resolveDisplayName(uri, "drawing.dxf")
+            val ext = displayName.substringAfterLast('.', "dxf").lowercase()
+            val tmp = File(cacheDir, "cad_${System.currentTimeMillis()}.$ext")
+            withContext(Dispatchers.IO) {
+                contentResolver.openInputStream(uri)?.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
+            }
+            val out = File(store.docsDir, "dxf_${UUID.randomUUID().toString().take(8)}.pdf")
+            DockyardOfficeCadPdfAEngine.dxfToPdf(tmp, out)
+                .onSuccess { summary ->
+                    val saved = store.registerGeneratedFile(
+                        file = out,
+                        title = "${displayName.substringBeforeLast('.')} (CAD PDF)",
+                        format = ArtefactDocFormat.PDF,
+                        sourceLabel = "DXF Vector"
+                    )
+                    recordJob("DXF→PDF", displayName, "completed", out.length())
+                    AlertDialog.Builder(this@DockyardActivity)
+                        .setTitle("CAD Vector PDF Created")
+                        .setMessage(summary)
+                        .setPositiveButton("Open") { _, _ -> openPdfReader(saved) }
+                        .setNegativeButton("Close", null)
+                        .show()
+                }.onFailure { toastFail(it.message) }
+            tmp.delete()
+        }
+    }
+
+    private fun runConvertToPdfA(doc: ArtefactDocument) {
+        lifecycleScope.launch {
+            val out = File(store.docsDir, "pdfa_${UUID.randomUUID().toString().take(8)}.pdf")
+            DockyardOfficeCadPdfAEngine.convertToPdfA1b(this@DockyardActivity, File(doc.filePath), out)
+                .onSuccess { report ->
+                    val saved = store.registerGeneratedFile(
+                        file = out,
+                        title = "${doc.title} (PDF/A-1b)",
+                        format = ArtefactDocFormat.PDF,
+                        sourceLabel = "PDF/A-1b"
+                    )
+                    recordJob("PDF/A-1b", doc.title, "completed", out.length())
+                    AlertDialog.Builder(this@DockyardActivity)
+                        .setTitle("PDF/A-1b Conversion Complete")
+                        .setMessage(report)
+                        .setPositiveButton("Open") { _, _ -> openPdfReader(saved) }
+                        .setNegativeButton("Close", null)
+                        .show()
+                }.onFailure { toastFail(it.message) }
+        }
     }
 
     // ── Raster / Scan / ZIP Runners ────────────────────────────────────────────
