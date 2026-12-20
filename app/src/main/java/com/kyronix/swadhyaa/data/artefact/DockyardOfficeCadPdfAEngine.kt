@@ -2,9 +2,12 @@ package com.kyronix.swadhyaa.data.artefact
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.pdf.PdfDocument
 import android.os.Handler
@@ -496,7 +499,7 @@ object DockyardOfficeCadPdfAEngine {
         runCatching {
             val ext = sourceDxf.extension.lowercase(Locale.ROOT)
             if (ext == "dwg") {
-                error("Binary .dwg requires LibreDWG (GPL-3.0 C++ NDK). Please export the drawing as ASCII .dxf for clean-room offline vector PDF conversion.")
+                return@runCatching dwgToPdf(sourceDxf, outputPdf).getOrThrow()
             }
             val lines = sourceDxf.readLines(Charsets.UTF_8)
             val pairs = mutableListOf<Pair<Int, String>>()
@@ -692,6 +695,361 @@ object DockyardOfficeCadPdfAEngine {
                 doc.close()
             }
             "Converted ${entities.size} vector entities across ${layerColors.size.coerceAtLeast(1)} layers to A3 vector PDF."
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════════════
+    // 2B. CLEAN-ROOM BINARY .DWG (R13–R2018) FALLBACK EXTRACTOR (Apache-2.0)
+    //     Extracts:
+    //     • AutoCAD version header (AC1012..AC1032) & R13–R2000 section table
+    //     • Embedded AutoCAD DIB/BMP/PNG preview thumbnail (if stored in file)
+    //     • Clean printable ASCII & UTF-16LE text annotations / layer names
+    //     Renders a clean A3 engineering sheet PDF without GPL LibreDWG.
+    // ══════════════════════════════════════════════════════════════════════════
+
+    private data class DwgMetadata(
+        val magic: String,
+        val releaseName: String,
+        val codePage: Int,
+        val sectionCount: Int,
+        val previewBitmap: Bitmap?,
+        val extractedTexts: List<String>,
+        val layerHints: List<String>
+    )
+
+    private fun dwgReleaseLabel(magic: String): String = when (magic) {
+        "AC1012" -> "AutoCAD R13"
+        "AC1014" -> "AutoCAD R14"
+        "AC1015" -> "AutoCAD 2000 / 2000i / 2002"
+        "AC1018" -> "AutoCAD 2004 / 2005 / 2006"
+        "AC1021" -> "AutoCAD 2007 / 2008 / 2009"
+        "AC1024" -> "AutoCAD 2010 / 2011 / 2012"
+        "AC1027" -> "AutoCAD 2013 / 2014 / 2015 / 2016 / 2017"
+        "AC1032" -> "AutoCAD 2018 / 2019 / 2020+"
+        else -> "Unknown / Legacy DWG ($magic)"
+    }
+
+    private fun readU32Le(buf: ByteArray, off: Int): Long {
+        if (off < 0 || off + 4 > buf.size) return 0L
+        return (buf[off].toLong() and 0xFFL) or
+            ((buf[off + 1].toLong() and 0xFFL) shl 8) or
+            ((buf[off + 2].toLong() and 0xFFL) shl 16) or
+            ((buf[off + 3].toLong() and 0xFFL) shl 24)
+    }
+
+    private fun readU16Le(buf: ByteArray, off: Int): Int {
+        if (off < 0 || off + 2 > buf.size) return 0
+        return (buf[off].toInt() and 0xFF) or ((buf[off + 1].toInt() and 0xFF) shl 8)
+    }
+
+    /**
+     * Locates an embedded BMP (`BM` header) or PNG (`89 50 4E 47`) preview image inside the
+     * AutoCAD DWG thumbnail section. Strictly bounds-checked so malformed files never crash.
+     */
+    private fun extractDwgPreviewBitmap(bytes: ByteArray): Bitmap? {
+        // 1. Check documented DWG Preview sentinel (R13–R2018): 16-byte signature starting 0x1F 0x25 0x6D 0x07
+        val sentinel = byteArrayOf(
+            0x1F, 0x25, 0x6D, 0x07, 0xD4.toByte(), 0x36, 0x28, 0x28,
+            0x9D.toByte(), 0x57, 0xCA.toByte(), 0x3F, 0x9D.toByte(), 0x44, 0x10, 0x2B
+        )
+        val scanLimit = minOf(bytes.size - 16, 256 * 1024)
+        var previewStart = -1
+        for (i in 0..scanLimit) {
+            var matched = true
+            for (j in sentinel.indices) {
+                if (bytes[i + j] != sentinel[j]) { matched = false; break }
+            }
+            if (matched) { previewStart = i + sentinel.size; break }
+        }
+
+        // Helper: scan a range for valid PNG or BMP signature
+        fun tryDecodeEmbedded(fromIdx: Int, toIdx: Int): Bitmap? {
+            val end = minOf(toIdx, bytes.size - 8)
+            var i = maxOf(0, fromIdx)
+            while (i < end) {
+                // PNG magic
+                if (bytes[i] == 0x89.toByte() && bytes[i + 1] == 0x50.toByte() &&
+                    bytes[i + 2] == 0x4E.toByte() && bytes[i + 3] == 0x47.toByte()
+                ) {
+                    val maxLen = minOf(bytes.size - i, 2 * 1024 * 1024)
+                    val bmp = runCatching { BitmapFactory.decodeByteArray(bytes, i, maxLen) }.getOrNull()
+                    if (bmp != null && bmp.width >= 32 && bmp.height >= 24) return bmp
+                }
+                // BMP magic (`BM`) with sensible fileSize field
+                if (bytes[i] == 'B'.code.toByte() && bytes[i + 1] == 'M'.code.toByte() && i + 54 < bytes.size) {
+                    val declaredSize = readU32Le(bytes, i + 2).toInt()
+                    if (declaredSize in 100..(2 * 1024 * 1024) && i + declaredSize <= bytes.size) {
+                        val bmp = runCatching { BitmapFactory.decodeByteArray(bytes, i, declaredSize) }.getOrNull()
+                        if (bmp != null && bmp.width >= 32 && bmp.height >= 24) return bmp
+                    }
+                }
+                // Raw BITMAPINFOHEADER (DIB, size == 40) inside DWG preview block: wrap with 14-byte BMP header
+                if (previewStart >= 0 && i >= previewStart && i + 40 < bytes.size && readU32Le(bytes, i) == 40L) {
+                    val dibW = readU32Le(bytes, i + 4).toInt()
+                    val dibH = readU32Le(bytes, i + 8).toInt()
+                    val bpp = readU16Le(bytes, i + 14)
+                    if (dibW in 32..2048 && dibH in 24..2048 && bpp in setOf(8, 16, 24, 32)) {
+                        val paletteBytes = if (bpp == 8) {
+                            val used = readU32Le(bytes, i + 32).toInt().let { if (it in 1..256) it else 256 }
+                            used * 4
+                        } else 0
+                        val rowStride = ((dibW * bpp + 31) / 32) * 4
+                        val imgDataBytes = rowStride * dibH
+                        val totalDib = 40 + paletteBytes + imgDataBytes
+                        if (totalDib in 200..(2 * 1024 * 1024) && i + totalDib <= bytes.size) {
+                            val bmpBytes = ByteArray(14 + totalDib)
+                            bmpBytes[0] = 'B'.code.toByte()
+                            bmpBytes[1] = 'M'.code.toByte()
+                            val totalSize = bmpBytes.size
+                            val dataOffset = 14 + 40 + paletteBytes
+                            for (k in 0..3) {
+                                bmpBytes[2 + k] = ((totalSize shr (k * 8)) and 0xFF).toByte()
+                                bmpBytes[10 + k] = ((dataOffset shr (k * 8)) and 0xFF).toByte()
+                            }
+                            System.arraycopy(bytes, i, bmpBytes, 14, totalDib)
+                            val bmp = runCatching { BitmapFactory.decodeByteArray(bmpBytes, 0, bmpBytes.size) }.getOrNull()
+                            if (bmp != null) return bmp
+                        }
+                    }
+                }
+                i++
+            }
+            return null
+        }
+
+        if (previewStart >= 0) {
+            tryDecodeEmbedded(previewStart, previewStart + 512 * 1024)?.let { return it }
+        }
+        return tryDecodeEmbedded(0, minOf(bytes.size, 256 * 1024))
+    }
+
+    /** Clean-room printable ASCII & UTF-16LE annotation/layer string extractor for binary DWG. */
+    private fun extractDwgReadableStrings(bytes: ByteArray): Pair<List<String>, List<String>> {
+        val noiseTokens = setOf(
+            "AC1012", "AC1014", "AC1015", "AC1018", "AC1021", "AC1024", "AC1027", "AC1032",
+            "AcDb", "AutoCAD", "ANSI_", "ACAD_", "BYLAYER", "BYBLOCK"
+        )
+        val texts = LinkedHashSet<String>()
+        val layers = LinkedHashSet<String>()
+        val cap = minOf(bytes.size, 4 * 1024 * 1024)
+
+        // 1. Printable ASCII runs (skip first 64 header bytes)
+        val asciiBuf = StringBuilder()
+        fun flushAscii() {
+            val s = asciiBuf.toString().trim()
+            asciiBuf.setLength(0)
+            if (s.length !in 4..120) return
+            val alphaNumCount = s.count { it.isLetterOrDigit() }
+            if (alphaNumCount < s.length * 0.65f) return
+            if (noiseTokens.any { s.equals(it, ignoreCase = true) }) return
+            if (s.startsWith("AcDb") || s.startsWith("ACAD_")) return
+            val looksLayer = s.length in 3..32 && s.all { it.isLetterOrDigit() || it == '_' || it == '-' || it == '$' }
+                && (s.contains('_') || s.contains("LAYER", true) || s.contains("WALL", true) ||
+                s.contains("DIM", true) || s.contains("TEXT", true) || s.contains("DOOR", true) ||
+                s.contains("WINDOW", true) || s.contains("GRID", true) || s.contains("PLAN", true) ||
+                s.contains("SECTION", true) || s.contains("HATCH", true) || s.contains("DEFPOINTS", true))
+            if (looksLayer && layers.size < 40) {
+                layers += s
+            } else if (s.any { it.isLetter() } && texts.size < 90) {
+                texts += s
+            }
+        }
+        for (i in 64 until cap) {
+            val b = bytes[i].toInt() and 0xFF
+            if (b in 32..126) {
+                asciiBuf.append(b.toChar())
+            } else {
+                flushAscii()
+            }
+        }
+        flushAscii()
+
+        // 2. UTF-16LE runs (common in R2007+ AC1021..AC1032 drawings for Unicode / Bengali / Devanagari labels)
+        val u16Buf = StringBuilder()
+        fun flushU16() {
+            val s = u16Buf.toString().trim()
+            u16Buf.setLength(0)
+            if (s.length in 3..100 && s.any { it.isLetter() } && texts.size < 120) {
+                if (noiseTokens.none { s.equals(it, ignoreCase = true) } && !s.startsWith("AcDb")) {
+                    texts += s
+                }
+            }
+        }
+        var j = 64
+        while (j + 1 < cap) {
+            val code = readU16Le(bytes, j)
+            val isReadable = code in 0x0020..0x007E || code in 0x0900..0x09FF
+            if (isReadable) {
+                u16Buf.append(code.toChar())
+                j += 2
+            } else {
+                flushU16()
+                j += 2
+            }
+        }
+        flushU16()
+
+        return texts.toList() to layers.toList()
+    }
+
+    /** Clean-room R13–R2018 binary `.dwg` fallback renderer to landscape A3 PDF. */
+    suspend fun dwgToPdf(
+        sourceDwg: File,
+        outputPdf: File
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val bytes = sourceDwg.readBytes()
+            require(bytes.size >= 32) { "Invalid DWG file (too small)." }
+            val magic = String(bytes, 0, 6, Charsets.US_ASCII)
+            require(magic.startsWith("AC10")) {
+                "Unrecognized DWG signature '$magic'. Expected AutoCAD R13–R2018 (AC1012–AC1032)."
+            }
+            val codePage = if (bytes.size > 20) readU16Le(bytes, 19) else 0
+            val sectionCount = if (magic in setOf("AC1012", "AC1014", "AC1015") && bytes.size > 25) {
+                readU32Le(bytes, 21).toInt().coerceIn(0, 32)
+            } else 0
+            val preview = extractDwgPreviewBitmap(bytes)
+            val (texts, layers) = extractDwgReadableStrings(bytes)
+            val meta = DwgMetadata(
+                magic = magic,
+                releaseName = dwgReleaseLabel(magic),
+                codePage = codePage,
+                sectionCount = sectionCount,
+                previewBitmap = preview,
+                extractedTexts = texts,
+                layerHints = layers
+            )
+
+            // Landscape A3 CAD sheet
+            val pageW = 1191
+            val pageH = 842
+            val doc = PdfDocument()
+            try {
+                val page = doc.startPage(PdfDocument.PageInfo.Builder(pageW, pageH, 1).create())
+                val canvas = page.canvas
+                canvas.drawColor(Color.WHITE)
+
+                // Outer blueprint border & subtle grid
+                val gridPaint = Paint().apply { color = Color.rgb(241, 245, 249); strokeWidth = 0.6f }
+                var gx = 48f
+                while (gx < pageW - 24f) {
+                    canvas.drawLine(gx, 24f, gx, pageH - 24f, gridPaint)
+                    gx += 36f
+                }
+                var gy = 48f
+                while (gy < pageH - 24f) {
+                    canvas.drawLine(24f, gy, pageW - 24f, gy, gridPaint)
+                    gy += 36f
+                }
+                val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE; color = Color.rgb(51, 65, 85); strokeWidth = 1.4f
+                }
+                canvas.drawRect(24f, 24f, pageW - 24f, pageH - 24f, borderPaint)
+
+                val headingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.rgb(15, 23, 42); textSize = 16f; isFakeBoldText = true
+                }
+                val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.rgb(71, 85, 105); textSize = 10.5f
+                }
+                val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.rgb(30, 41, 59); textSize = 9.5f
+                }
+                val accentPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.rgb(15, 118, 110); textSize = 11f; isFakeBoldText = true
+                }
+
+                // Header bar
+                canvas.drawText(sourceDwg.name, 40f, 52f, headingPaint)
+                canvas.drawText(
+                    "${meta.releaseName} (${meta.magic})  |  ${ArtefactPdfEngine.formatBytes(bytes.length.toLong())}  |  CodePage: ${meta.codePage}  |  Sections: ${if (meta.sectionCount > 0) meta.sectionCount else "R2004+ Packed"}",
+                    40f, 70f, subPaint
+                )
+                val divPaint = Paint().apply { color = Color.rgb(203, 213, 225); strokeWidth = 1f }
+                canvas.drawLine(36f, 80f, pageW - 36f, 80f, divPaint)
+
+                // Left pane: Embedded AutoCAD Drawing Preview (if found)
+                val leftPane = RectF(40f, 96f, 760f, pageH - 76f)
+                val paneBg = Paint().apply { color = Color.rgb(248, 250, 252) }
+                canvas.drawRect(leftPane, paneBg)
+                canvas.drawRect(leftPane, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE; color = Color.rgb(148, 163, 184); strokeWidth = 1f
+                })
+
+                val bmp = meta.previewBitmap
+                if (bmp != null) {
+                    val scale = minOf((leftPane.width() - 24f) / bmp.width, (leftPane.height() - 40f) / bmp.height)
+                    val dw = bmp.width * scale
+                    val dh = bmp.height * scale
+                    val dx = leftPane.left + (leftPane.width() - dw) / 2f
+                    val dy = leftPane.top + (leftPane.height() - dh - 16f) / 2f
+                    canvas.drawBitmap(bmp, null, Rect(dx.toInt(), dy.toInt(), (dx + dw).toInt(), (dy + dh).toInt()), null)
+                    canvas.drawText(
+                        "Embedded AutoCAD Preview (${bmp.width}x${bmp.height}px)",
+                        leftPane.left + 12f, leftPane.bottom - 10f, subPaint
+                    )
+                } else {
+                    canvas.drawText(
+                        "No embedded preview thumbnail stored in this DWG binary.",
+                        leftPane.left + 28f, leftPane.centerY() - 8f, subPaint
+                    )
+                    canvas.drawText(
+                        "Extracted layers & text annotations are listed on the right panel.",
+                        leftPane.left + 28f, leftPane.centerY() + 12f, subPaint
+                    )
+                }
+
+                // Right pane: Layer hints + Extracted Text Annotations
+                val rx = 784f
+                var ry = 112f
+                canvas.drawText("Detected Layers (${meta.layerHints.size})", rx, ry, accentPaint)
+                ry += 18f
+                if (meta.layerHints.isEmpty()) {
+                    canvas.drawText("— (packed / encrypted in binary R2004+ stream)", rx, ry, bodyPaint)
+                    ry += 16f
+                } else {
+                    for (layer in meta.layerHints.take(18)) {
+                        if (ry > 360f) break
+                        canvas.drawText("• $layer", rx, ry, bodyPaint)
+                        ry += 13.5f
+                    }
+                }
+
+                ry += 14f
+                canvas.drawText("Extracted Text & Annotations (${meta.extractedTexts.size})", rx, ry, accentPaint)
+                ry += 18f
+                if (meta.extractedTexts.isEmpty()) {
+                    canvas.drawText("— (no uncompressed text strings found)", rx, ry, bodyPaint)
+                } else {
+                    for (t in meta.extractedTexts.take(40)) {
+                        if (ry > pageH - 86f) break
+                        val trimmed = if (t.length > 56) t.take(54) + "…" else t
+                        canvas.drawText(trimmed, rx, ry, bodyPaint)
+                        ry += 13.5f
+                    }
+                }
+
+                // Title block footer
+                canvas.drawLine(36f, pageH - 56f, pageW - 36f, pageH - 56f, divPaint)
+                canvas.drawText(
+                    "Clean-room Apache-2.0 DWG Fallback (R13–R2018)  |  Preview + Text/Layer Extraction  |  Export as ASCII .dxf for full lossless vector CAD paths",
+                    40f, pageH - 36f, subPaint
+                )
+
+                doc.finishPage(page)
+                outputPdf.parentFile?.mkdirs()
+                outputPdf.outputStream().use { doc.writeTo(it) }
+            } finally {
+                doc.close()
+                meta.previewBitmap?.recycle()
+            }
+
+            buildString {
+                append("${meta.releaseName} (${meta.magic}) rendered to A3 PDF ")
+                append(if (preview != null) "with embedded preview image, " else "without preview image, ")
+                append("${layers.size} layer hints, and ${texts.size} extracted text annotations. ")
+                append("For full vector line/arc paths, export as ASCII .dxf.")
+            }
         }
     }
 

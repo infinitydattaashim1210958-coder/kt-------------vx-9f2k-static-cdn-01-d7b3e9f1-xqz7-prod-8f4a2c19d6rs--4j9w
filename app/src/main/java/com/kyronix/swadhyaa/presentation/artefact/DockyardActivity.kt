@@ -123,7 +123,7 @@ class DockyardActivity : AppCompatActivity() {
         Capability("PDF-CONV-009", "conversion", "To CSV", "Extract tabular lines into CSV.", "PDFBox TextStripper", CapStatus.VECTOR, "Offline.", "pdf2csv", IconKind.TABLE, Hue.Emerald),
         Capability("PDF-CONV-010", "conversion", "To Images", "Export color PNG pages as a ZIP.", "PdfRenderer + ZIP", CapStatus.RASTER, "Offline.", "pdf2imgZip", IconKind.IMAGE, Hue.Teal),
         Capability("PDF-CONV-011", "conversion", "Gray ZIP", "Export grayscale PNG pages as ZIP.", "PdfRenderer + ColorMatrix", CapStatus.RASTER, "Offline.", "pdf2grayZip", IconKind.INVERT_COLOR, Hue.Slate),
-        Capability("PDF-CONV-012", "conversion", "CAD DXF->PDF", "ASCII DXF layers & paths to A3 PDF.", "Native Vector DXF", CapStatus.VECTOR, "Offline.", "dxf2pdf", IconKind.LAYOUT, Hue.Amber),
+        Capability("PDF-CONV-012", "conversion", "CAD DXF/DWG", "DXF vector & DWG R13-R2018 fallback.", "Clean-room CAD Engine", CapStatus.VECTOR, "Offline.", "dxf2pdf", IconKind.LAYOUT, Hue.Amber),
         Capability("PDF-CONV-013", "conversion", "PDF/A-1b", "Archival XMP + sRGB OutputIntent.", "PDFBox-Android", CapStatus.VECTOR, "ISO 19005-1.", "pdf2pdfa", IconKind.SHIELD, Hue.Emerald),
 
         // 2. Organize
