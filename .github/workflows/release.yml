@@ -92,7 +92,7 @@ jobs:
             echo "::error::PROD_KEYSTORE_BASE64 secret is not set. See this workflow's header comment before running it." >&2
             exit 1
           fi
-          echo "$PROD_KEYSTORE_BASE64" | base64 --decode > "${RUNNER_TEMP}/prod-release.keystore"
+          printf '%s' "$PROD_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "${RUNNER_TEMP}/prod-release.keystore"
           echo "PROD_KEYSTORE_PATH=${RUNNER_TEMP}/prod-release.keystore" >> "$GITHUB_ENV"
 
       - name: Assemble prod release APK
@@ -108,6 +108,16 @@ jobs:
           test -f "$APK"
           unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
           unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
+
+      - name: Verify release APK alignment, signature & manifest
+        run: |
+          APK="app/build/outputs/apk/prod/release/app-prod-release.apk"
+          BUILD_TOOLS=$(ls -1d "${ANDROID_HOME}/build-tools/"* | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS"
+          "$BUILD_TOOLS/zipalign" -c 4 "$APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          BADGING=$("$BUILD_TOOLS/aapt2" dump badging "$APK")
+          printf '%s\n' "$BADGING" | head -n 30
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4

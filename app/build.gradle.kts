@@ -21,7 +21,7 @@ android {
         applicationId = "com.kyronix.swadhyaa"
         minSdk = 24
         targetSdk = 34
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1).coerceAtLeast(1)
         versionName = "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
         buildConfigField("String", "GITHUB_REPO",
             "\"${System.getenv("GITHUB_REPOSITORY") ?: ""}\""
@@ -50,6 +50,11 @@ android {
     }
 
     signingConfigs {
+        getByName("debug") {
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
         val devKsPath = System.getenv("DEV_KEYSTORE_PATH")
         if (!devKsPath.isNullOrBlank()) {
             create("devPersistent") {
@@ -57,6 +62,9 @@ android {
                 storePassword = System.getenv("DEV_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("DEV_KEY_ALIAS")
                 keyPassword = System.getenv("DEV_KEY_PASSWORD")
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
         }
         val ksPath = System.getenv("PROD_KEYSTORE_PATH")
@@ -66,6 +74,9 @@ android {
                 storePassword = System.getenv("PROD_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("PROD_KEY_ALIAS")
                 keyPassword = System.getenv("PROD_KEY_PASSWORD")
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
         }
     }
@@ -101,6 +112,11 @@ android {
         }
     }
     packaging {
+        jniLibs {
+            // Extracts native .so libs on install so Android 15/16 16KB page-size
+            // devices never reject uncompressed 4KB-aligned native libraries.
+            useLegacyPackaging = true
+        }
         resources {
             excludes += setOf(
                 "META-INF/DEPENDENCIES",

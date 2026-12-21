@@ -201,6 +201,16 @@ jobs:
           unzip -l "$APK" | grep "lib/armeabi-v7a/libdwg_bridge.so"
           unzip -l "$APK" | grep "lib/x86_64/libdwg_bridge.so"
 
+      - name: Verify APK alignment, signature & manifest
+        run: |
+          APK="app/build/outputs/apk/dev/debug/app-dev-debug.apk"
+          BUILD_TOOLS=$(ls -1d "${ANDROID_HOME}/build-tools/"* | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS"
+          "$BUILD_TOOLS/zipalign" -c 4 "$APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          BADGING=$("$BUILD_TOOLS/aapt2" dump badging "$APK")
+          printf '%s\n' "$BADGING" | head -n 30
+
       # Keep the artifact upload for manual downloads (3-day retention)
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
