@@ -38,6 +38,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
 import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
 import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
+import com.kyronix.swadhyaa.data.artefact.DockyardPdfTextEditorEngine
 import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
@@ -115,6 +116,9 @@ class ArtefactPdfReaderActivity : AppCompatActivity(), TextToSpeech.OnInitListen
             ArtefactEnvironment.setLastDocId(this@ArtefactPdfReaderActivity, loaded.id)
             refreshBookmarks()
             loadPage(currentPage)
+            if (intent.getBooleanExtra(EXTRA_EDIT_TEXT_MODE, false)) {
+                showInPlaceTextEditor()
+            }
         }
     }
 
@@ -800,7 +804,10 @@ class ArtefactPdfReaderActivity : AppCompatActivity(), TextToSpeech.OnInitListen
             Toast.makeText(this, if (nextFav) "Starred" else "Removed star", Toast.LENGTH_SHORT).show()
         })
         sheet.addView(hdr)
-        sheet.addView(LiquidGlass.divider(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)).apply { bottomMargin = dp(6) })
+        sheet.addView(
+            View(this).apply { background = LiquidGlass.divider() },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)).apply { bottomMargin = dp(6) }
+        )
 
         val menuScroll = ScrollView(this)
         val menuList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -1000,7 +1007,75 @@ class ArtefactPdfReaderActivity : AppCompatActivity(), TextToSpeech.OnInitListen
         }
     }
 
+    private fun showInPlaceTextEditor() {
+        val d = doc ?: return
+        val file = pdfFile ?: return
+        lifecycleScope.launch {
+            Toast.makeText(this@ArtefactPdfReaderActivity, "পৃষ্ঠার অনুচ্ছেদ লোড হচ্ছে…", Toast.LENGTH_SHORT).show()
+            val extracted = DockyardPdfTextEditorEngine.extractTextBlocks(this@ArtefactPdfReaderActivity, file, currentPage)
+            extracted.onFailure { e ->
+                Toast.makeText(this@ArtefactPdfReaderActivity, "টেক্সট পড়া যায়নি: ${e.message}", Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            val blocks = extracted.getOrNull().orEmpty()
+            if (blocks.isEmpty()) {
+                Toast.makeText(this@ArtefactPdfReaderActivity, "এই পৃষ্ঠায় এডিটযোগ্য টেক্সট পাওয়া যায়নি", Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            val labels = blocks.mapIndexed { idx, b ->
+                val preview = b.text.replace('\n', ' ').take(60)
+                "${idx + 1}. $preview"
+            }.toTypedArray()
+            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                .setTitle("এডিট করার অনুচ্ছেদ বেছে নিন (পৃ. ${currentPage + 1})")
+                .setItems(labels) { _, which ->
+                    val target = blocks[which]
+                    val input = EditText(this@ArtefactPdfReaderActivity).apply {
+                        setText(target.text)
+                        minLines = 3
+                        setSelection(text.length)
+                    }
+                    AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                        .setTitle("অনুচ্ছেদ সম্পাদনা")
+                        .setView(input)
+                        .setNegativeButton("বাতিল", null)
+                        .setPositiveButton("সংরক্ষণ") { _, _ ->
+                            val newText = input.text.toString()
+                            if (newText.isBlank() || newText == target.text) return@setPositiveButton
+                            lifecycleScope.launch {
+                                val outFile = File(store.docsDir, "edited_${UUID.randomUUID().toString().take(8)}.pdf")
+                                val res = DockyardPdfTextEditorEngine.applyParagraphEdits(
+                                    context = this@ArtefactPdfReaderActivity,
+                                    sourcePdf = file,
+                                    edits = listOf(DockyardPdfTextEditorEngine.ParagraphEdit(block = target, newText = newText)),
+                                    outputPdf = outFile
+                                )
+                                res.onSuccess {
+                                    store.registerGeneratedFile(
+                                        file = outFile,
+                                        title = "${d.title} (Edited)",
+                                        author = d.author,
+                                        shelfId = d.shelfId,
+                                        format = ArtefactDocFormat.PDF,
+                                        sourceLabel = "In-Place Edit"
+                                    )
+                                    pdfFile = outFile
+                                    loadPage(currentPage)
+                                    Toast.makeText(this@ArtefactPdfReaderActivity, "সম্পাদিত PDF শেল্ফে সংরক্ষিত!", Toast.LENGTH_LONG).show()
+                                }.onFailure { err ->
+                                    Toast.makeText(this@ArtefactPdfReaderActivity, "সংরক্ষণ ব্যর্থ: ${err.message}", Toast.LENGTH_LONG).show()
+                                }
+                            }
+                        }
+                        .show()
+                }
+                .setNegativeButton("বন্ধ", null)
+                .show()
+        }
+    }
+
     companion object {
         const val EXTRA_DOC_ID = "extra_artefact_doc_id"
+        const val EXTRA_EDIT_TEXT_MODE = "extra_edit_text_mode"
     }
 }

@@ -1,0 +1,30 @@
+﻿2026-12-21T19:12:25.5202033Z ##[group]Run actions/setup-java@v4
+2026-12-21T19:12:25.5202248Z with:
+2026-12-21T19:12:25.5202402Z   distribution: temurin
+2026-12-21T19:12:25.5202567Z   java-version: 17
+2026-12-21T19:12:25.5202723Z   java-package: jdk
+2026-12-21T19:12:25.5202879Z   check-latest: false
+2026-12-21T19:12:25.5203033Z   server-id: github
+2026-12-21T19:12:25.5203395Z   server-username: GITHUB_ACTOR
+2026-12-21T19:12:25.5203585Z   server-password: GITHUB_TOKEN
+2026-12-21T19:12:25.5203769Z   overwrite-settings: true
+2026-12-21T19:12:25.5203946Z   job-status: success
+2026-12-21T19:12:25.5205359Z   token: ***
+2026-12-21T19:12:25.5205513Z ##[endgroup]
+2026-12-21T19:12:25.6272897Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-21T19:12:25.6278113Z ##[group]Installed distributions
+2026-12-21T19:12:25.6376605Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-21T19:12:25.6376962Z Setting Java 17.0.21+2 as the default
+2026-12-21T19:12:25.6383536Z (node:2131) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-21T19:12:25.6384328Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21T19:12:25.6385957Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-21T19:12:25.6428953Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-21T19:12:25.6429485Z 
+2026-12-21T19:12:25.6429595Z Java configuration:
+2026-12-21T19:12:25.6429820Z   Distribution: temurin
+2026-12-21T19:12:25.6429980Z   Version: 17.0.21+2
+2026-12-21T19:12:25.6430322Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T19:12:25.6430500Z 
+2026-12-21T19:12:25.6430901Z ##[endgroup]
+2026-12-21T19:12:25.6444831Z Creating settings.xml with server-id: github
+2026-12-21T19:12:25.6474760Z Writing to /home/runner/.m2/settings.xml

@@ -1,0 +1,65 @@
+﻿2026-12-21T19:13:25.6216585Z ##[group]Run mkdir -p app/src/main/assets/tessdata app/src/main/assets/icc
+2026-12-21T19:13:25.6217091Z [36;1mmkdir -p app/src/main/assets/tessdata app/src/main/assets/icc[0m
+2026-12-21T19:13:25.6217470Z [36;1mecho "=== Downloading tessdata_best (Apache-2.0) ==="[0m
+2026-12-21T19:13:25.6217800Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-21T19:13:25.6218270Z [36;1m  "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/ben.traineddata" \[0m
+2026-12-21T19:13:25.6218735Z [36;1m  -o app/src/main/assets/tessdata/ben.traineddata[0m
+2026-12-21T19:13:25.6219069Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-21T19:13:25.6219514Z [36;1m  "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/eng.traineddata" \[0m
+2026-12-21T19:13:25.6219962Z [36;1m  -o app/src/main/assets/tessdata/eng.traineddata[0m
+2026-12-21T19:13:25.6220352Z [36;1mecho "=== Downloading sRGB ICC profile for PDF/A-1b OutputIntent ==="[0m
+2026-12-21T19:13:25.6220729Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-21T19:13:25.6221212Z [36;1m  "https://raw.githubusercontent.com/CreunaFI/color-space-fixer/master/icc/sRGB2014.icc" \[0m
+2026-12-21T19:13:25.6221655Z [36;1m  -o app/src/main/assets/icc/sRGB.icc \[0m
+2026-12-21T19:13:25.6221966Z [36;1m|| curl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-21T19:13:25.6222342Z [36;1m  "https://raw.githubusercontent.com/sibrus/tcpdf/master/sRGB.icc" \[0m
+2026-12-21T19:13:25.6222725Z [36;1m  -o app/src/main/assets/icc/sRGB.icc[0m
+2026-12-21T19:13:25.6223068Z [36;1mls -lh app/src/main/assets/tessdata/ app/src/main/assets/icc/[0m
+2026-12-21T19:13:25.6223681Z [36;1mtest -s app/src/main/assets/tessdata/ben.traineddata[0m
+2026-12-21T19:13:25.6224037Z [36;1mtest -s app/src/main/assets/tessdata/eng.traineddata[0m
+2026-12-21T19:13:25.6224364Z [36;1mtest -s app/src/main/assets/icc/sRGB.icc[0m
+2026-12-21T19:13:25.6261862Z shell: /usr/bin/bash -e {0}
+2026-12-21T19:13:25.6262120Z env:
+2026-12-21T19:13:25.6262398Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T19:13:25.6262835Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T19:13:25.6263354Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-21T19:13:25.6263638Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-21T19:13:25.6263898Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-21T19:13:25.6264142Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-21T19:13:25.6264425Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-21T19:13:25.6264614Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-21T19:13:25.6264776Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T19:13:25.6264925Z   CARGO_INCREMENTAL: 0
+2026-12-21T19:13:25.6265062Z   CARGO_TERM_COLOR: always
+2026-12-21T19:13:25.6273810Z ##[endgroup]
+2026-12-21T19:13:25.6342166Z === Downloading tessdata_best (Apache-2.0) ===
+2026-12-21T19:13:25.6504883Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-21T19:13:25.6505370Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-21T19:13:25.6505624Z 
+2026-12-21T19:13:26.0209411Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T19:13:26.0209823Z 100 10.53M 100 10.53M   0      0 28.39M      0                              0
+2026-12-21T19:13:26.0210174Z 100 10.53M 100 10.53M   0      0 28.39M      0                              0
+2026-12-21T19:13:26.0210522Z 100 10.53M 100 10.53M   0      0 28.39M      0                              0
+2026-12-21T19:13:26.0275397Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-21T19:13:26.0276211Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-21T19:13:26.0276435Z 
+2026-12-21T19:13:26.1159747Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T19:13:26.1160399Z 100 14.68M 100 14.68M   0      0 165.8M      0                              0
+2026-12-21T19:13:26.1160848Z 100 14.68M 100 14.68M   0      0 165.8M      0                              0
+2026-12-21T19:13:26.1161178Z 100 14.68M 100 14.68M   0      0 165.7M      0                              0
+2026-12-21T19:13:26.1180558Z === Downloading sRGB ICC profile for PDF/A-1b OutputIntent ===
+2026-12-21T19:13:26.1229748Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-21T19:13:26.1230213Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-21T19:13:26.1230434Z 
+2026-12-21T19:13:26.2851667Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T19:13:26.2852047Z 100   3024 100   3024   0      0  18634      0                              0
+2026-12-21T19:13:26.2852384Z 100   3024 100   3024   0      0  18629      0                              0
+2026-12-21T19:13:26.2852725Z 100   3024 100   3024   0      0  18624      0                              0
+2026-12-21T19:13:26.2901857Z app/src/main/assets/icc/:
+2026-12-21T19:13:26.2902097Z total 4.0K
+2026-12-21T19:13:26.2902321Z -rw-r--r-- 1 runner runner 3.0K Dec 21 19:13 sRGB.icc
+2026-12-21T19:13:26.2902532Z 
+2026-12-21T19:13:26.2902630Z app/src/main/assets/tessdata/:
+2026-12-21T19:13:26.2902847Z total 26M
+2026-12-21T19:13:26.2903073Z -rw-r--r-- 1 runner runner 11M Dec 21 19:13 ben.traineddata
+2026-12-21T19:13:26.2903542Z -rw-r--r-- 1 runner runner 15M Dec 21 19:13 eng.traineddata
