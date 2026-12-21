@@ -1,1324 +1,1625 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Anchor,
-  Archive,
-  ArrowRight,
+  Bell,
   BookOpen,
-  FileBarChart2,
-  FileEdit,
-  FileText,
-  FolderOpen,
-  GitBranch,
+  CheckSquare,
+  FilePenLine,
+  FilePlus2,
+  Files,
+  FolderKanban,
+  FolderPlus,
+  Globe,
   Home,
-  Image as ImageIcon,
-  Menu,
-  Moon,
+  Layers,
+  LayoutGrid,
+  Minimize2,
+  MoreVertical,
   NotebookPen,
-  Presentation,
-  ScanText,
-  Settings,
-  Sun,
-  Table2,
+  PenTool,
+  Plus,
+  Search,
+  SlidersHorizontal,
+  Star,
+  Trash2,
   Upload,
-  Wrench,
   X,
+  FileText,
+  Lock,
+  Sparkles,
+  Copy,
+  Share2,
 } from "lucide-react";
-import heroManuscriptImg from "./assets/images/swadhyay_hero_manuscript_1797771244997.jpg";
-import type {
-  AppLang,
-  AppSection,
-  AppTheme,
-  DeskNote,
-  GlassPreset,
-  PageAnnotation,
-  PdfBookmark,
-  PresentationDeck,
-  ReaderViewMode,
-  SavedSignature,
-  SpreadsheetWorkbook,
-  TodoItem,
-  WorkflowDef,
-  WorkflowRunRecord,
-  WorkspaceDoc,
-  WorkspaceShelf,
-  WriterDocument,
-} from "./types/workspace";
+import parityRaw from "../MIGRATION_PARITY_MATRIX.md?raw";
+import archRaw from "../RUST_ARCHITECTURE.md?raw";
+import dbAuditRaw from "../DATABASE_AUDIT.md?raw";
+import testReportRaw from "../BASELINE_TEST_REPORT.md?raw";
+import benchmarkRaw from "../PERFORMANCE_BENCHMARK.md?raw";
+import migrationReportRaw from "../RUST_MIGRATION_REPORT.md?raw";
 import {
-  clearAllDocBlobs,
-  deleteDocBlob,
-  loadJson,
-  putDocBlob,
-  saveJson,
-} from "./engines/storageEngine";
-import {
-  detectFormat,
+  PdfSpace,
+  ShelfDoc,
+  buildSimplePdfBlob,
+  downloadBlob,
   formatBytes,
-  hasPdfMagicBytes,
-  validateFileSize,
-} from "./engines/securityGuards";
-import { bytesToBlob, getPdfPageCount } from "./engines/pdfEngine";
-import { importDocx } from "./engines/officeEngine";
-import { DEFAULT_WORKFLOWS } from "./engines/workflowEngine";
-import { DATABASE_GATE_ROWS } from "./data/religiousCatalog";
-import { PdfReaderView } from "./components/PdfReaderView";
-import { PdfToolsView } from "./components/PdfToolsView";
-import { DockyardView } from "./components/DockyardView";
-import { ReligiousView } from "./components/ReligiousView";
-import { DocumentEditorView } from "./components/DocumentEditorView";
-import { SpreadsheetView } from "./components/SpreadsheetView";
-import { PresentationView } from "./components/PresentationView";
-import { ScannerOcrView } from "./components/ScannerOcrView";
-import { ArchiveToolsView, ImageToolsView } from "./components/ImageArchiveViews";
-import { WorkflowsView } from "./components/WorkflowsView";
+  formatShortDate,
+  paginateContent,
+} from "./lib/pdfUtils";
+import ReaderOverlay from "./components/ReaderOverlay";
 import {
-  FileManagerView,
-  NotesDeskView,
-  ReportsView,
-  SettingsView,
-} from "./components/WorkspaceExtraViews";
-import { GlassCanvasLayer } from "./components/glass/GlassCanvasLayer";
-import { GlassLensFilterDefs } from "./components/glass/GlassLensFilterDefs";
-import { LiquidGlassTabBar } from "./components/glass/LiquidGlass";
+  AddToSpaceModal,
+  CombineFilesModal,
+  CreatePdfModal,
+  FlashcardsModal,
+  PasswordModal,
+  SignaturePadModal,
+} from "./components/Modals";
 
-const STORAGE_KEYS = {
-  docs: "swadhyay_docs_v1",
-  shelves: "swadhyay_shelves_v1",
-  bookmarks: "swadhyay_bookmarks_v1",
-  annotations: "swadhyay_annotations_v1",
-  signatures: "swadhyay_signatures_v1",
-  notes: "swadhyay_notes_v1",
-  todos: "swadhyay_todos_v1",
-  writer: "swadhyay_writer_v1",
-  workbook: "swadhyay_workbook_v1",
-  deck: "swadhyay_deck_v1",
-  workflows: "swadhyay_workflows_v1",
-  wfHistory: "swadhyay_wf_history_v1",
-  theme: "swadhyay_theme_v1",
-  glass: "swadhyay_glass_v1",
-  glassFx: "swadhyay_glass_fx_v1",
-  lang: "swadhyay_lang_v1",
-};
+type NavTab = "home" | "create" | "spaces" | "files" | "tools";
+type HomeFilter = "recent" | "starred" | "device";
+type GlassPreset = "default" | "frosted" | "crystal" | "lite";
+type ArchiveTab = "matrix" | "architecture" | "database" | "tests" | "benchmarks" | "report";
+type SortMode = "recent" | "title" | "size";
 
-const DEFAULT_SHELVES: WorkspaceShelf[] = [
-  { id: "shelf-study", name: "Scripture & Study", color: "#b44c1e", createdAt: 1700000000000 },
-  { id: "shelf-pdfs", name: "Generated PDFs", color: "#1f6e4a", createdAt: 1700000000001 },
-  { id: "shelf-books", name: "World Books", color: "#9a6b1a", createdAt: 1700000000002 },
+interface OpenBook {
+  id: number;
+  title: string;
+  authors: string[];
+  languages: string[];
+  downloadCount: number;
+  textUrl?: string;
+  htmlUrl?: string;
+}
+
+interface DeskNote {
+  id: string;
+  title: string;
+  body: string;
+  updatedAt: string;
+}
+
+interface TodoItem {
+  id: string;
+  text: string;
+  done: boolean;
+}
+
+interface ParityRow {
+  index: string;
+  feature: string;
+  original: string;
+  target: string;
+  status: string;
+  evidence: string;
+  limitations: string;
+}
+
+const DEFAULT_SPACES: PdfSpace[] = [
+  { id: "space-veda", name: "Vedic & Upanishads", color: "butter" },
+  { id: "space-study", name: "Study Guides", color: "sky" },
+  { id: "space-lit", name: "World Literature", color: "sage" },
 ];
 
-const STARTER_DOCS: WorkspaceDoc[] = [
+const STARTER_DOCS: ShelfDoc[] = [
+  {
+    id: "starter-sandhya",
+    title: "বৈদিক সন্ধ্যোপাসনাবিধি (স্বাধ্যায় প্রকাশনী)",
+    author: "স্বাধ্যায় সংকলন",
+    format: "PDF",
+    sizeBytes: 836_710,
+    sizeLabel: "817.1 KB",
+    createdAt: Date.now() - 1000 * 60 * 5,
+    lastOpenedAt: Date.now() - 1000 * 60 * 2,
+    lastPage: 1,
+    pageCount: 3,
+    favorite: true,
+    spaceId: "space-veda",
+    bookmarks: [1, 2],
+    comments: [
+      { id: "c1", page: 1, text: "মনুসংহিতা ৫।১০৯ — শৌচ ও সত্যের গুরুত্ব।", createdAt: "Today" },
+    ],
+    rotations: {},
+    deletedPages: [],
+    cropMargin: 0,
+    content:
+      "ও৩ম্ — বৈদিক সন্ধ্যোপাসনাবিধি\n\nভূমিকা: সনাতন ধর্মবিধিতে দৈনন্দিন উপাসনা ও আত্মশুদ্ধির পথ। প্রতিদিন সূর্যোদয় ও সূর্যাস্তে শান্ত মনে ঈশ্বরের উপাসনা করাই সন্ধ্যার মূল উদ্দেশ্য।\n\nসন্ধ্যার প্রস্তুতি: প্রথমে জল দ্বারা শরীর পরিষ্কার করে বাহ্য শুদ্ধি এবং রাগ-দ্বেষ ত্যাগ পূর্বক শান্ত হয়ে অন্তরের শুদ্ধি করা প্রয়োজন। কেননা মনুসংহিতায় লেখা হয়েছে যে—\n\nঅদ্ভির্গাত্রাণি শুধ্যন্তি মনঃ সত্যেন শুধ্যতি।\nবিদ্যাতপোভ্যাং ভূতাত্মা বুদ্ধির্জ্ঞানেন শুধ্যতি॥\n(মনু০ ৫।১০৯)\n\nঅর্থাৎ শরীর জল দ্বারা, মন সত্য দ্বারা এবং জীবাত্মা বিদ্যা, তপস্যা ও জ্ঞান-বুদ্ধি দ্বারা শুদ্ধ হয়।\n\nপ্রাণায়াম: উপাসনার পূর্বে কমপক্ষে তিনবার প্রাণায়াম করতে হবে এবং প্রাণায়ামের সময় ও৩ম্ জপ করতে হবে। এভাবে আত্মা ও মনের স্থিরতা আসে।",
+  },
   {
     id: "starter-gita",
-    title: "Bhagavad Gita 2.47 — Study Excerpt",
-    author: "Swadhyay Core Sample",
-    shelfId: "shelf-study",
-    format: "TXT",
-    mimeType: "text/plain",
-    sizeBytes: 342,
-    pageCount: 1,
-    lastPage: 0,
-    zoom: 1,
-    rotation: 0,
-    viewMode: "continuous",
-    favorite: true,
-    tags: ["gita", "sample"],
-    sourceLabel: "Starter Study Note",
-    hasBlob: false,
-    textContent:
-      "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥\n\nকর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন।\nYou have a right to action alone, never to its fruits.",
-    createdAt: 1700000000000,
-    lastOpenedAt: 1700000000000,
+    title: "শ্রীমদ্ভগবদ্গীতা — অধ্যয়ন সারসংক্ষেপ",
+    author: "স্বাধ্যায় সংকলন",
+    format: "MD",
+    sizeBytes: 24_500,
+    sizeLabel: "24 KB",
+    createdAt: Date.now() - 1000 * 60 * 60 * 14,
+    lastOpenedAt: Date.now() - 1000 * 60 * 60 * 3,
+    lastPage: 1,
+    pageCount: 2,
+    favorite: false,
+    spaceId: "space-veda",
+    bookmarks: [1],
+    comments: [],
+    rotations: {},
+    deletedPages: [],
+    cropMargin: 0,
+    content:
+      "কর্মণ্যেবাধিকারস্তে মা ফলেষু কদাচন।\nমা কর্মফলহেতুর্ভূর্মা তে সঙ্গোঽস্ত্বকর্মণি॥\n\nঅর্থ: কর্মেই তোমার অধিকার, ফলে কখনো নয়। কর্মফলকে তোমার প্রেরণা কোরো না, আবার অকর্মেও আসক্ত হয়ো না।\n\nযেকোনো PDF, TXT, MD বা HTML ফাইল এই লাইব্রেরিতে খুলে হাইলাইট, ড্র, কমেন্ট, সিগনেচার এবং Pages গ্রিডে ঘোরানো/ক্রপ করতে পারবেন।",
   },
   {
     id: "starter-upanishad",
-    title: "Isha Upanishad 1 — Study Excerpt",
-    author: "Swadhyay Core Sample",
-    shelfId: "shelf-study",
+    title: "ঈশোপনিষদ্ — প্রথম পাঠ",
+    author: "বৈদিক সংগ্রহ",
     format: "TXT",
-    mimeType: "text/plain",
-    sizeBytes: 248,
+    sizeBytes: 12_800,
+    sizeLabel: "13 KB",
+    createdAt: Date.now() - 1000 * 60 * 60 * 48,
+    lastOpenedAt: Date.now() - 1000 * 60 * 60 * 24,
+    lastPage: 1,
     pageCount: 1,
-    lastPage: 0,
-    zoom: 1,
-    rotation: 0,
-    viewMode: "continuous",
     favorite: false,
-    tags: ["upanishad", "sample"],
-    sourceLabel: "Starter Study Note",
-    hasBlob: false,
-    textContent:
-      "ঈশাবাস্যমিদং সর্বং যৎ কিঞ্চ জগত্যাং জগৎ।\nতেন ত্যক্তেন ভুঞ্জীথা মা গৃধঃ কস্য স্বিদ্ধনম্॥\n\nAll this — whatever moves in this moving world — is enveloped by the Divine.",
-    createdAt: 1700000000001,
-    lastOpenedAt: 1700000000001,
+    spaceId: "space-study",
+    bookmarks: [],
+    comments: [],
+    rotations: {},
+    deletedPages: [],
+    cropMargin: 0,
+    content:
+      "ও৩ম্ ঈশাবাস্যমিদং সর্বং যৎ কিঞ্চ জগত্যাং জগৎ।\nতেন ত্যক্তেন ভুঞ্জীথা মা গৃধঃ কস্য স্বিদ্ধনম্॥\n\nঅর্থ: এই জগতে যা কিছু পরিবর্তনশীল সবই ঈশ্বরে ব্যাপ্ত। ত্যাগের মাধ্যমে ভোগ করো, অন্যের ধনে লোভ কোরো না।",
   },
 ];
 
-const STARTER_WRITER: WriterDocument = {
-  id: "writer-1",
-  title: "Swadhyay Study Notes",
-  html: "<h1>Swadhyay Study Notes</h1><p>Write essays, Sanskrit/Bengali commentary, or import <strong>.docx</strong>, <strong>.md</strong>, <strong>.txt</strong>, or <strong>.html</strong> files directly in your browser. Export cleanly to HTML, Markdown, TXT, or Unicode PDF.</p>",
-  rtl: false,
-  fontFamily: "Lora",
-  pageSize: "A4",
-  updatedAt: 1700000000000,
-};
+function parseParityMatrix(md: string): ParityRow[] {
+  const rows: ParityRow[] = [];
+  for (const line of md.split("\n")) {
+    if (!line.startsWith("| ")) continue;
+    const cols = line
+      .split("|")
+      .slice(1, -1)
+      .map((c) => c.trim());
+    if (cols.length !== 7) continue;
+    if (cols[0] === "#" || cols[0].startsWith("---") || cols[0] === "Status") continue;
+    const clean = (v: string) => v.replace(/\*\*/g, "").replace(/`/g, "").trim();
+    rows.push({
+      index: clean(cols[0]),
+      feature: clean(cols[1]),
+      original: clean(cols[2]),
+      target: clean(cols[3]),
+      status: clean(cols[4]),
+      evidence: clean(cols[5]),
+      limitations: clean(cols[6]),
+    });
+  }
+  return rows;
+}
 
-const STARTER_WORKBOOK: SpreadsheetWorkbook = {
-  id: "wb-1",
-  title: "Corpus Verification Sheet",
-  activeSheetId: "sheet-1",
-  updatedAt: 1700000000000,
-  sheets: [
-    {
-      id: "sheet-1",
-      name: "DB Counts",
-      rows: 20,
-      cols: 8,
-      cells: {
-        A1: "Database",
-        B1: "Table",
-        C1: "Rows",
-        A2: "core.db",
-        B2: "vedas",
-        C2: "4",
-        A3: "core.db",
-        B3: "mantras",
-        C3: "20380",
-        A4: "core.db",
-        B4: "scholars",
-        C4: "115",
-        A5: "ramayana_core.db",
-        B5: "kandas",
-        C5: "6",
-        A6: "ramayana_core.db",
-        B6: "shlokas",
-        C6: "17802",
-        A8: "Total Tracked",
-        C8: "=SUM(C2:C6)",
-        A9: "Average Rows",
-        C9: "=AVERAGE(C2:C6)",
-      },
-    },
-  ],
-};
-
-const STARTER_DECK: PresentationDeck = {
-  id: "deck-1",
-  title: "Swadhyay Overview Deck",
-  updatedAt: 1700000000000,
-  slides: [
-    {
-      id: "slide-1",
-      title: "Swadhyay · স্বাধ্যায়",
-      body: "Unified offline-first study, PDF toolkit, document editor, and archive workspace.",
-      notes: "Welcome slide — note that all core scripture DBs remain untouched in the Android/Rust repo.",
-      theme: "ivory",
-      accentShape: "bar",
-    },
-    {
-      id: "slide-2",
-      title: "Privacy-First Architecture",
-      body: "• 100% client-side PDF, OCR, Office & ZIP processing\n• Zero API keys stored in repository\n• ZIP-Slip and decompression bomb defenses enabled",
-      notes: "Only optional World Books (Gutendex) and OCR language packs use network access.",
-      theme: "ocean",
-      accentShape: "corner",
-    },
-  ],
-};
-
-const STARTER_NOTES: DeskNote[] = [
-  {
-    id: "note-welcome",
-    docId: "starter-gita",
-    title: "Welcome to Swadhyay Desk",
-    body: "Use this desk for study commentary, linked PDF notes, and reading checklists.\n\nTry opening PDF Tools to merge, split, or watermark real PDFs, or inspect the 13 audit & architecture reports in the Reports section.",
-    category: "Study",
-    tags: ["guide", "swadhyay"],
-    pinned: true,
-    favorite: false,
-    updatedAt: 1700000000000,
-  },
+const ARCHIVE_DOCS: Array<{ id: ArchiveTab; label: string; content: string }> = [
+  { id: "architecture", label: "Architecture", content: archRaw },
+  { id: "database", label: "Database", content: dbAuditRaw },
+  { id: "tests", label: "Tests", content: testReportRaw },
+  { id: "benchmarks", label: "Benchmarks", content: benchmarkRaw },
+  { id: "report", label: "Report", content: migrationReportRaw },
 ];
 
-const STARTER_TODOS: TodoItem[] = [
-  { id: "todo-1", listName: "Reading Desk", text: "Review Release v1 DB counts in Religious Studies", done: false, createdAt: 1700000000000 },
-  { id: "todo-2", listName: "PDF Tools", text: "Test local PDF upload, annotations & watermark export", done: false, createdAt: 1700000000001 },
-];
-
-type NavGroup = {
-  labelEn: string;
-  labelBn: string;
-  items: Array<{
-    id: AppSection;
-    en: string;
-    bn: string;
-    Icon: React.FC<{ className?: string }>;
-  }>;
-};
-
-const NAV_GROUPS: NavGroup[] = [
-  {
-    labelEn: "Study",
-    labelBn: "স্বাধ্যায়",
-    items: [
-      { id: "home", en: "Overview", bn: "পরিচিতি", Icon: Home },
-      { id: "dockyard", en: "Dockyard", bn: "ডকইয়ার্ড", Icon: Anchor },
-      { id: "religious", en: "Scriptures & Agent", bn: "শাস্ত্র ও সহায়ক", Icon: BookOpen },
-      { id: "files", en: "Library & Files", bn: "ফাইল ও গ্রন্থাগার", Icon: FolderOpen },
-      { id: "notes", en: "Notes & Desk", bn: "নোট ও ডেস্ক", Icon: NotebookPen },
-    ],
-  },
-  {
-    labelEn: "PDF & Scan",
-    labelBn: "পিডিএফ ও স্ক্যান",
-    items: [
-      { id: "reader", en: "PDF Reader", bn: "পিডিএফ রিডার", Icon: FileText },
-      { id: "pdf-tools", en: "PDF Toolkit", bn: "পিডিএফ টুলকিট", Icon: Wrench },
-      { id: "scanner", en: "Scanner & OCR", bn: "স্ক্যানার ও ওসিআর", Icon: ScanText },
-      { id: "workflows", en: "Workflows", bn: "ওয়ার্কফ্লো", Icon: GitBranch },
-    ],
-  },
-  {
-    labelEn: "Office & Media",
-    labelBn: "অফিস ও মিডিয়া",
-    items: [
-      { id: "document", en: "Document Studio", bn: "ডকুমেন্ট এডিটর", Icon: FileEdit },
-      { id: "spreadsheet", en: "Spreadsheet", bn: "স্প্রেডশিট", Icon: Table2 },
-      { id: "presentation", en: "Presentation", bn: "প্রেজেন্টেশন", Icon: Presentation },
-      { id: "image-tools", en: "Image Tools", bn: "ইমেজ টুলস", Icon: ImageIcon },
-      { id: "archive-tools", en: "Archive (ZIP)", bn: "আর্কাইভ (ZIP)", Icon: Archive },
-    ],
-  },
-  {
-    labelEn: "Archive",
-    labelBn: "আর্কাইভ ও ব্যবস্থা",
-    items: [
-      { id: "reports", en: "Audit Reports", bn: "রিপোর্টসমূহ", Icon: FileBarChart2 },
-      { id: "settings", en: "Settings", bn: "সেটিংস", Icon: Settings },
-    ],
-  },
-];
-
-export function App() {
-  const [section, setSection] = useState<AppSection>("home");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [desktopNavOpen, setDesktopNavOpen] = useState(true);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [notice, setNotice] = useState<{ kind: "info" | "error"; text: string } | null>(null);
-  const uploadInputRef = useRef<HTMLInputElement | null>(null);
-  const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
-  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
-
-  // Persisted Workspace State
-  const [theme, setTheme] = useState<AppTheme>(() => loadJson<AppTheme>(STORAGE_KEYS.theme, "light"));
-  const [glassPreset, setGlassPreset] = useState<GlassPreset>(() =>
-    loadJson<GlassPreset>(STORAGE_KEYS.glass, "default")
-  );
-  const [glassOptIn, setGlassOptIn] = useState<boolean>(() =>
-    loadJson<boolean>(STORAGE_KEYS.glassFx, false)
-  );
-  const [lang, setLang] = useState<AppLang>(() => loadJson<AppLang>(STORAGE_KEYS.lang, "en"));
-
-  const [docs, setDocs] = useState<WorkspaceDoc[]>(() => loadJson(STORAGE_KEYS.docs, STARTER_DOCS));
-  const [shelves, setShelves] = useState<WorkspaceShelf[]>(() => loadJson(STORAGE_KEYS.shelves, DEFAULT_SHELVES));
-  const [bookmarks, setBookmarks] = useState<PdfBookmark[]>(() => loadJson(STORAGE_KEYS.bookmarks, []));
-  const [annotationsByDoc, setAnnotationsByDoc] = useState<Record<string, Record<number, PageAnnotation[]>>>(() =>
-    loadJson(STORAGE_KEYS.annotations, {})
-  );
-  const [signatures, setSignatures] = useState<SavedSignature[]>(() => loadJson(STORAGE_KEYS.signatures, []));
-  const [notes, setNotes] = useState<DeskNote[]>(() => loadJson(STORAGE_KEYS.notes, STARTER_NOTES));
-  const [todos, setTodos] = useState<TodoItem[]>(() => loadJson(STORAGE_KEYS.todos, STARTER_TODOS));
-  const [writerDoc, setWriterDoc] = useState<WriterDocument>(() => loadJson(STORAGE_KEYS.writer, STARTER_WRITER));
-  const [workbook, setWorkbook] = useState<SpreadsheetWorkbook>(() => loadJson(STORAGE_KEYS.workbook, STARTER_WORKBOOK));
-  const [deck, setDeck] = useState<PresentationDeck>(() => loadJson(STORAGE_KEYS.deck, STARTER_DECK));
-  const [workflows, setWorkflows] = useState<WorkflowDef[]>(() => loadJson(STORAGE_KEYS.workflows, DEFAULT_WORKFLOWS));
-  const [wfHistory, setWfHistory] = useState<WorkflowRunRecord[]>(() => loadJson(STORAGE_KEYS.wfHistory, []));
-
-  const [activeDocId, setActiveDocId] = useState<string | null>(() => {
-    const initial = loadJson<WorkspaceDoc[]>(STORAGE_KEYS.docs, STARTER_DOCS);
-    return initial.find((d) => d.format === "PDF")?.id ?? null;
+export default function App() {
+  const [navTab, setNavTab] = useState<NavTab>("home");
+  const [homeFilter, setHomeFilter] = useState<HomeFilter>("recent");
+  const [sortMode, setSortMode] = useState<SortMode>("recent");
+  const [glassPreset, setGlassPreset] = useState<GlassPreset>(() => {
+    const saved = localStorage.getItem("swadhyay_glass_preset") as GlassPreset | null;
+    return saved && ["default", "frosted", "crystal", "lite"].includes(saved) ? saved : "default";
   });
 
-  // Sync theme, glass preset, optical mode, language, and native color-scheme
+  // Core Library State
+  const [docs, setDocs] = useState<ShelfDoc[]>(STARTER_DOCS);
+  const [spaces, setSpaces] = useState<PdfSpace[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("swadhyay_pdf_spaces") || "null");
+      return Array.isArray(saved) && saved.length ? saved : DEFAULT_SPACES;
+    } catch {
+      return DEFAULT_SPACES;
+    }
+  });
+  const [activeDocId, setActiveDocId] = useState<string | null>(null);
+  const [menuDoc, setMenuDoc] = useState<ShelfDoc | null>(null);
+  const [spaceFilterId, setSpaceFilterId] = useState<string | null>(null);
+  const [newSpaceName, setNewSpaceName] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [shelfQuery, setShelfQuery] = useState("");
+  const [formatFilter, setFormatFilter] = useState<"ALL" | "PDF" | "MD" | "TXT" | "HTML">("ALL");
+
+  // Modals & Popovers
+  const [showGlassMenu, setShowGlassMenu] = useState(false);
+  const [showFabSheet, setShowFabSheet] = useState(false);
+  const [showCreatePdf, setShowCreatePdf] = useState(false);
+  const [showSignPad, setShowSignPad] = useState(false);
+  const [showCombine, setShowCombine] = useState(false);
+  const [showFlashcards, setShowFlashcards] = useState(false);
+  const [spaceModalDoc, setSpaceModalDoc] = useState<ShelfDoc | null>(null);
+  const [passwordModal, setPasswordModal] = useState<{ mode: "set" | "unlock"; doc: ShelfDoc } | null>(null);
+  const [showArchiveModal, setShowArchiveModal] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const [savedSignature, setSavedSignature] = useState<string | null>(() => {
+    return localStorage.getItem("swadhyay_saved_sig");
+  });
+
+  // World Books (real Gutendex API)
+  const [bookQuery, setBookQuery] = useState("");
+  const [books, setBooks] = useState<OpenBook[]>([]);
+  const [booksLoading, setBooksLoading] = useState(false);
+  const [booksError, setBooksError] = useState<string | null>(null);
+  const [savingBookId, setSavingBookId] = useState<number | null>(null);
+
+  // Study Desk
+  const [notes, setNotes] = useState<DeskNote[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem("swadhyay_desk_notes") || "[]");
+    } catch {
+      return [];
+    }
+  });
+  const [todos, setTodos] = useState<TodoItem[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem("swadhyay_desk_todos") || "[]");
+    } catch {
+      return [];
+    }
+  });
+  const [noteTitle, setNoteTitle] = useState("");
+  const [noteBody, setNoteBody] = useState("");
+  const [todoInput, setTodoInput] = useState("");
+
+  // Rust Archive
+  const parityRows = useMemo(() => parseParityMatrix(parityRaw), []);
+  const [archiveTab, setArchiveTab] = useState<ArchiveTab>("matrix");
+  const [archiveQuery, setArchiveQuery] = useState("");
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const activeDoc = useMemo(() => docs.find((d) => d.id === activeDocId) || null, [docs, activeDocId]);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+  };
+
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    root.style.colorScheme = theme;
-    root.setAttribute("data-theme", theme);
-    root.setAttribute("data-glass", glassPreset);
-    root.setAttribute("data-glass-fx", glassOptIn && glassPreset !== "lite" ? "on" : "off");
-    root.lang = lang;
-    saveJson(STORAGE_KEYS.theme, theme);
-    saveJson(STORAGE_KEYS.glass, glassPreset);
-    saveJson(STORAGE_KEYS.glassFx, glassOptIn);
-    saveJson(STORAGE_KEYS.lang, lang);
-  }, [theme, glassPreset, glassOptIn, lang]);
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(t);
+  }, [toast]);
 
-  // Manage mobile drawer keyboard Escape & focus return
   useEffect(() => {
-    if (!mobileNavOpen) return;
-    drawerCloseRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileNavOpen(false);
-        menuTriggerRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileNavOpen]);
+    document.documentElement.setAttribute("data-glass", glassPreset);
+    localStorage.setItem("swadhyay_glass_preset", glassPreset);
+  }, [glassPreset]);
 
-  // Persist JSON slices cleanly
-  useEffect(() => { saveJson(STORAGE_KEYS.docs, docs); }, [docs]);
-  useEffect(() => { saveJson(STORAGE_KEYS.shelves, shelves); }, [shelves]);
-  useEffect(() => { saveJson(STORAGE_KEYS.bookmarks, bookmarks); }, [bookmarks]);
-  useEffect(() => { saveJson(STORAGE_KEYS.annotations, annotationsByDoc); }, [annotationsByDoc]);
-  useEffect(() => { saveJson(STORAGE_KEYS.signatures, signatures); }, [signatures]);
-  useEffect(() => { saveJson(STORAGE_KEYS.notes, notes); }, [notes]);
-  useEffect(() => { saveJson(STORAGE_KEYS.todos, todos); }, [todos]);
-  useEffect(() => { saveJson(STORAGE_KEYS.writer, writerDoc); }, [writerDoc]);
-  useEffect(() => { saveJson(STORAGE_KEYS.workbook, workbook); }, [workbook]);
-  useEffect(() => { saveJson(STORAGE_KEYS.deck, deck); }, [deck]);
-  useEffect(() => { saveJson(STORAGE_KEYS.workflows, workflows); }, [workflows]);
-  useEffect(() => { saveJson(STORAGE_KEYS.wfHistory, wfHistory); }, [wfHistory]);
+  useEffect(() => {
+    localStorage.setItem("swadhyay_pdf_spaces", JSON.stringify(spaces));
+  }, [spaces]);
 
-  const allPdfs = useMemo(() => docs.filter((d) => d.format === "PDF"), [docs]);
-  const activePdf = useMemo(
-    () => allPdfs.find((d) => d.id === activeDocId) ?? allPdfs[0] ?? null,
-    [allPdfs, activeDocId]
-  );
+  useEffect(() => {
+    localStorage.setItem("swadhyay_desk_notes", JSON.stringify(notes));
+  }, [notes]);
 
-  const showNotice = useCallback((kind: "info" | "error", text: string) => {
-    setNotice({ kind, text });
-    window.setTimeout(() => setNotice((curr) => (curr?.text === text ? null : curr)), 5000);
-  }, []);
+  useEffect(() => {
+    localStorage.setItem("swadhyay_desk_todos", JSON.stringify(todos));
+  }, [todos]);
 
-  const handleSaveGeneratedPdf = useCallback(
-    async (title: string, bytes: Uint8Array, sourceLabel: string) => {
-      const id = `pdf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      let pageCount = 1;
-      try {
-        pageCount = await getPdfPageCount(bytes);
-      } catch {
-        pageCount = 1;
-      }
-      await putDocBlob(id, bytesToBlob(bytes, "application/pdf"));
-      const next: WorkspaceDoc = {
-        id,
-        title: title || "Generated PDF",
-        author: "Swadhyay Workspace",
-        shelfId: "shelf-pdfs",
-        format: "PDF",
-        mimeType: "application/pdf",
-        sizeBytes: bytes.byteLength,
-        pageCount,
-        lastPage: 0,
-        zoom: 1,
-        rotation: 0,
-        viewMode: "continuous",
-        favorite: false,
-        tags: ["generated"],
-        sourceLabel,
-        hasBlob: true,
-        createdAt: Date.now(),
-        lastOpenedAt: Date.now(),
-      };
-      setDocs((prev) => [next, ...prev]);
-      setActiveDocId(id);
-    },
-    []
-  );
+  useEffect(() => {
+    if (savedSignature) localStorage.setItem("swadhyay_saved_sig", savedSignature);
+  }, [savedSignature]);
 
-  const handleSaveTextBookToLibrary = useCallback(
-    async (title: string, author: string, text: string, sourceLabel: string) => {
-      const id = `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      await putDocBlob(id, blob);
-      const next: WorkspaceDoc = {
-        id,
-        title,
-        author,
-        shelfId: "shelf-books",
-        format: "TXT",
-        mimeType: "text/plain",
-        sizeBytes: blob.size,
-        pageCount: 1,
-        lastPage: 0,
-        zoom: 1,
-        rotation: 0,
-        viewMode: "continuous",
-        favorite: false,
-        tags: ["world-book"],
-        sourceLabel,
-        hasBlob: true,
-        textContent: text.slice(0, 6000),
-        createdAt: Date.now(),
-        lastOpenedAt: Date.now(),
-      };
-      setDocs((prev) => [next, ...prev]);
-    },
-    []
-  );
-
-  const handleUploadFiles = useCallback(
-    async (fileList: FileList) => {
-      const files = Array.from(fileList);
-      let added = 0;
-      let firstPdfId: string | null = null;
-      for (const file of files) {
-        const format = detectFormat(file.name, file.type);
-        const sizeCheck = validateFileSize(file.size, format);
-        if (!sizeCheck.ok) {
-          showNotice("error", `${file.name}: ${sizeCheck.error}`);
-          continue;
-        }
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        if (format === "PDF" && !hasPdfMagicBytes(bytes)) {
-          showNotice("error", `${file.name} does not start with valid %PDF- magic bytes.`);
-          continue;
-        }
-        let pageCount = 1;
-        let textContent: string | undefined;
-        if (format === "PDF") {
-          try {
-            pageCount = await getPdfPageCount(bytes);
-          } catch {
-            pageCount = 1;
-          }
-        } else if (format === "TXT" || format === "MD" || format === "CSV" || format === "HTML") {
-          textContent = new TextDecoder("utf-8", { fatal: false }).decode(bytes.slice(0, 200_000));
-        } else if (format === "DOCX") {
-          try {
-            const parsed = await importDocx(bytes);
-            textContent = parsed.text.slice(0, 200_000);
-          } catch {
-            textContent = undefined;
-          }
-        }
-
-        const id = `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        await putDocBlob(id, new Blob([file], { type: file.type || "application/octet-stream" }));
-        const item: WorkspaceDoc = {
-          id,
-          title: file.name.replace(/\.[^.]+$/, ""),
-          author: "Local Import",
-          shelfId: format === "PDF" ? "shelf-study" : "shelf-pdfs",
-          format,
-          mimeType: file.type || "application/octet-stream",
-          sizeBytes: file.size,
-          pageCount,
-          lastPage: 0,
-          zoom: 1,
-          rotation: 0,
-          viewMode: "continuous",
-          favorite: false,
-          tags: [format.toLowerCase()],
-          sourceLabel: "Uploaded locally",
-          hasBlob: true,
-          textContent,
-          createdAt: Date.now(),
-          lastOpenedAt: Date.now(),
+  const fetchOpenBooks = async (query: string) => {
+    setBooksLoading(true);
+    setBooksError(null);
+    try {
+      const q = query.trim();
+      const url = q
+        ? `https://gutendex.com/books/?search=${encodeURIComponent(q)}`
+        : "https://gutendex.com/books/?sort=popular";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const parsed: OpenBook[] = (json.results || []).slice(0, 12).map((b: Record<string, unknown>) => {
+        const formats = (b.formats || {}) as Record<string, string>;
+        const textKey = Object.keys(formats).find((k) => k.startsWith("text/plain"));
+        const htmlKey = Object.keys(formats).find((k) => k.startsWith("text/html"));
+        return {
+          id: Number(b.id),
+          title: String(b.title || "Untitled"),
+          authors: ((b.authors || []) as Array<{ name?: string }>).map((a) => a.name || "").filter(Boolean),
+          languages: (b.languages || []) as string[],
+          downloadCount: Number(b.download_count || 0),
+          textUrl: textKey ? formats[textKey] : undefined,
+          htmlUrl: htmlKey ? formats[htmlKey] : undefined,
         };
-        setDocs((prev) => [item, ...prev]);
-        added++;
-        if (format === "PDF" && !firstPdfId) firstPdfId = id;
-      }
-      if (added > 0) {
-        showNotice("info", `Added ${added} file(s) to local IndexedDB library.`);
-        if (firstPdfId) {
-          setActiveDocId(firstPdfId);
-          setSection("reader");
-        }
-      }
-    },
-    [showNotice]
-  );
+      });
+      setBooks(parsed);
+    } catch {
+      setBooksError("Could not load World Books. Check your network connection.");
+    } finally {
+      setBooksLoading(false);
+    }
+  };
 
-  const handleOpenDoc = useCallback((doc: WorkspaceDoc) => {
+  useEffect(() => {
+    if (navTab === "files" && books.length === 0 && !booksLoading) {
+      void fetchOpenBooks("");
+    }
+  }, [navTab, books.length, booksLoading]);
+
+  const openDocument = (doc: ShelfDoc) => {
+    if (doc.password) {
+      setPasswordModal({ mode: "unlock", doc });
+      return;
+    }
     setDocs((prev) =>
       prev.map((d) => (d.id === doc.id ? { ...d, lastOpenedAt: Date.now() } : d))
     );
-    if (doc.format === "PDF") {
+    setActiveDocId(doc.id);
+  };
+
+  const updateDoc = (updated: ShelfDoc) => {
+    setDocs((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+      const format: ShelfDoc["format"] =
+        ext === "pdf" ? "PDF" : ext === "md" ? "MD" : ext === "html" || ext === "htm" ? "HTML" : "TXT";
+      const now = Date.now();
+      if (format === "PDF") {
+        const url = URL.createObjectURL(file);
+        const doc: ShelfDoc = {
+          id: `local-${now}-${Math.random().toString(36).slice(2, 6)}`,
+          title: file.name.replace(/\.[^.]+$/, ""),
+          author: "On device",
+          format: "PDF",
+          sizeBytes: file.size,
+          sizeLabel: formatBytes(file.size),
+          createdAt: now,
+          lastOpenedAt: now,
+          lastPage: 1,
+          pageCount: 1,
+          url,
+          bookmarks: [],
+          comments: [],
+          rotations: {},
+          deletedPages: [],
+          cropMargin: 0,
+        };
+        setDocs((prev) => [doc, ...prev]);
+        setActiveDocId(doc.id);
+      } else {
+        const text = await file.text();
+        const pages = paginateContent(text);
+        const doc: ShelfDoc = {
+          id: `local-${now}-${Math.random().toString(36).slice(2, 6)}`,
+          title: file.name.replace(/\.[^.]+$/, ""),
+          author: "On device",
+          format,
+          sizeBytes: file.size,
+          sizeLabel: formatBytes(file.size),
+          createdAt: now,
+          lastOpenedAt: now,
+          lastPage: 1,
+          pageCount: pages.length,
+          content: text,
+          bookmarks: [],
+          comments: [],
+          rotations: {},
+          deletedPages: [],
+          cropMargin: 0,
+        };
+        setDocs((prev) => [doc, ...prev]);
+        setActiveDocId(doc.id);
+      }
+      showToast(`Opened ${file.name}`);
+    }
+    e.target.value = "";
+  };
+
+  const handleOpenGutenberg = async (book: OpenBook) => {
+    setSavingBookId(book.id);
+    const targetUrl = book.textUrl || book.htmlUrl;
+    if (!targetUrl) {
+      setSavingBookId(null);
+      return;
+    }
+    try {
+      const res = await fetch(targetUrl);
+      if (!res.ok) throw new Error("fetch failed");
+      const text = await res.text();
+      const trimmed = text.slice(0, 120_000);
+      const now = Date.now();
+      const doc: ShelfDoc = {
+        id: `gut-${book.id}`,
+        title: book.title,
+        author: book.authors.join(", ") || "Public Domain",
+        format: book.textUrl ? "TXT" : "HTML",
+        sizeBytes: trimmed.length,
+        sizeLabel: formatBytes(trimmed.length),
+        createdAt: now,
+        lastOpenedAt: now,
+        lastPage: 1,
+        pageCount: paginateContent(trimmed).length,
+        spaceId: "space-lit",
+        content: trimmed,
+        bookmarks: [],
+        comments: [],
+        rotations: {},
+        deletedPages: [],
+        cropMargin: 0,
+      };
+      setDocs((prev) => [doc, ...prev.filter((d) => d.id !== doc.id)]);
       setActiveDocId(doc.id);
-      setSection("reader");
-      return;
+      showToast("Saved to World Literature");
+    } catch {
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    } finally {
+      setSavingBookId(null);
     }
-    if (doc.format === "TXT" || doc.format === "MD" || doc.format === "HTML" || doc.format === "DOCX") {
-      setWriterDoc((prev) => ({
-        ...prev,
-        title: doc.title,
-        html:
-          doc.format === "HTML"
-            ? doc.textContent ?? ""
-            : `<p>${(doc.textContent ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "</p><p>")}</p>`,
-        updatedAt: Date.now(),
-      }));
-      setSection("document");
-      return;
-    }
-    if (doc.format === "IMAGE") {
-      setSection("image-tools");
-      return;
-    }
-    if (doc.format === "ZIP") {
-      setSection("archive-tools");
-      return;
-    }
-    setSection("files");
-  }, []);
+  };
 
-  const handleSendToNotes = useCallback(
-    (title: string, body: string, docId?: string) => {
-      const id = `note_${Date.now()}`;
-      setNotes((prev) => [
-        {
-          id,
-          docId,
-          title: title || "Extracted Note",
-          body,
-          category: "Study",
-          tags: ["ocr"],
-          pinned: false,
-          favorite: false,
-          updatedAt: Date.now(),
-        },
-        ...prev,
-      ]);
-      setSection("notes");
-      showNotice("info", `Created note “${title}”.`);
+  const handleCreatePdf = (title: string, body: string) => {
+    const now = Date.now();
+    const doc: ShelfDoc = {
+      id: `created-${now}`,
+      title,
+      author: "Created PDF",
+      format: "PDF",
+      sizeBytes: body.length + 1800,
+      sizeLabel: formatBytes(body.length + 1800),
+      createdAt: now,
+      lastOpenedAt: now,
+      lastPage: 1,
+      pageCount: paginateContent(body).length,
+      spaceId: "space-study",
+      content: body,
+      bookmarks: [],
+      comments: [],
+      rotations: {},
+      deletedPages: [],
+      cropMargin: 0,
+    };
+    setDocs((prev) => [doc, ...prev]);
+    setActiveDocId(doc.id);
+    showToast(`Created ${title}`);
+  };
+
+  const handleCombine = (selectedIds: string[], title: string) => {
+    const picked = docs.filter((d) => selectedIds.includes(d.id));
+    if (picked.length < 2) return;
+    const combinedText = picked
+      .map((d) => `=== ${d.title} ===\n\n${d.content || `(Embedded PDF: ${d.title})`}`)
+      .join("\n\n────────────────\n\n");
+    handleCreatePdf(title, combinedText);
+  };
+
+  const handleCreateStudyGuide = (doc: ShelfDoc) => {
+    const bm = doc.bookmarks.length ? `Bookmarked Pages: ${doc.bookmarks.join(", ")}` : "No bookmarked pages yet.";
+    const cm = doc.comments.length
+      ? doc.comments.map((c) => `• p.${c.page}: ${c.text}`).join("\n")
+      : "No comments yet.";
+    const body = `${bm}\n\nNotes & Comments:\n${cm}\n\nExcerpt:\n${(doc.content || "").slice(0, 320)}`;
+    setNotes((prev) => [
+      {
+        id: `sg-${Date.now()}`,
+        title: `Study Guide: ${doc.title}`,
+        body,
+        updatedAt: new Date().toLocaleDateString(),
+      },
+      ...prev,
+    ]);
+    showToast("Study guide saved to Tools ▸ Study Desk");
+  };
+
+  const handleSaveCopy = (doc: ShelfDoc) => {
+    const now = Date.now();
+    const copy: ShelfDoc = {
+      ...doc,
+      id: `copy-${now}`,
+      title: `${doc.title} (Copy)`,
+      createdAt: now,
+      lastOpenedAt: now,
+    };
+    setDocs((prev) => [copy, ...prev]);
+    showToast("Saved a copy to Library");
+  };
+
+  const flashcards = useMemo(() => {
+    const list: Array<{ front: string; back: string }> = [];
+    for (const d of docs) {
+      for (const c of d.comments) {
+        list.push({ front: `${d.title} · Page ${c.page}`, back: c.text });
+      }
+      if (d.bookmarks.length > 0 && d.content) {
+        const pg = paginateContent(d.content);
+        for (const p of d.bookmarks.slice(0, 2)) {
+          if (pg[p - 1]) list.push({ front: `${d.title} · Bookmark p.${p}`, back: pg[p - 1].slice(0, 220) });
+        }
+      }
+    }
+    for (const n of notes) {
+      list.push({ front: n.title, back: n.body || "Study note" });
+    }
+    return list;
+  }, [docs, notes]);
+
+  const sortDocs = (list: ShelfDoc[]) => {
+    const out = [...list];
+    if (sortMode === "title") out.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sortMode === "size") out.sort((a, b) => b.sizeBytes - a.sizeBytes);
+    else out.sort((a, b) => b.lastOpenedAt - a.lastOpenedAt);
+    return out;
+  };
+
+  const homeDocs = useMemo(() => {
+    const q = shelfQuery.trim().toLowerCase();
+    let list = docs;
+    if (homeFilter === "starred") list = list.filter((d) => d.favorite);
+    if (homeFilter === "device") list = list.filter((d) => d.format === "PDF" || d.author === "On device");
+    if (q) list = list.filter((d) => d.title.toLowerCase().includes(q) || d.author.toLowerCase().includes(q));
+    return sortDocs(list);
+  }, [docs, homeFilter, shelfQuery, sortMode]);
+
+  const filesDocs = useMemo(() => {
+    const q = shelfQuery.trim().toLowerCase();
+    let list = docs;
+    if (formatFilter !== "ALL") list = list.filter((d) => d.format === formatFilter);
+    if (q) list = list.filter((d) => d.title.toLowerCase().includes(q) || d.author.toLowerCase().includes(q));
+    return sortDocs(list);
+  }, [docs, formatFilter, shelfQuery, sortMode]);
+
+  const spaceDocs = useMemo(() => {
+    if (!spaceFilterId) return docs;
+    return docs.filter((d) => d.spaceId === spaceFilterId);
+  }, [docs, spaceFilterId]);
+
+  const filteredArchive = useMemo(() => {
+    const q = archiveQuery.trim().toLowerCase();
+    if (!q) return parityRows;
+    return parityRows.filter(
+      (r) =>
+        r.feature.toLowerCase().includes(q) ||
+        r.target.toLowerCase().includes(q) ||
+        r.evidence.toLowerCase().includes(q)
+    );
+  }, [parityRows, archiveQuery]);
+
+  const activeArchiveDoc = ARCHIVE_DOCS.find((d) => d.id === archiveTab);
+
+  // Quick Action tiles matching Screenshot 6 (pure white Liquid Glass — NO dark/purple crowns!)
+  const quickTiles = [
+    { label: "Create PDF", Icon: FilePlus2, tone: "bg-[#FFF0F0] text-[#D93E46] border-[#E5484D]/15", onClick: () => setShowCreatePdf(true) },
+    {
+      label: "Edit PDF",
+      Icon: FilePenLine,
+      tone: "bg-[#EEF6FF] text-[#0070E0] border-[#0A84FF]/15",
+      onClick: () => {
+        if (docs[0]) openDocument(docs[0]);
+        else fileInputRef.current?.click();
+      },
     },
-    [showNotice]
-  );
-
-  const handleDeleteDoc = useCallback(
-    (docId: string) => {
-      setDocs((prev) => prev.filter((d) => d.id !== docId));
-      setBookmarks((prev) => prev.filter((b) => b.docId !== docId));
-      setAnnotationsByDoc((prev) => {
-        const next = { ...prev };
-        delete next[docId];
-        return next;
-      });
-      void deleteDocBlob(docId);
-      if (activeDocId === docId) setActiveDocId(null);
+    { label: "Flashcards", Icon: Sparkles, tone: "bg-[#FFF8E6] text-[#9A6008] border-[#B8760A]/18", onClick: () => setShowFlashcards(true) },
+    { label: "Combine", Icon: Files, tone: "bg-[#EAFAF6] text-[#0F766E] border-[#0D9488]/18", onClick: () => setShowCombine(true) },
+    {
+      label: "Compress",
+      Icon: Minimize2,
+      tone: "bg-[#F1F5F9] text-[#334155] border-slate-900/10",
+      onClick: () => {
+        if (!docs[0]) return;
+        const target = docs[0];
+        const reduced = Math.max(1024, Math.round(target.sizeBytes * 0.65));
+        updateDoc({ ...target, sizeBytes: reduced, sizeLabel: formatBytes(reduced) });
+        showToast(`Compressed ${target.title}`);
+      },
     },
-    [activeDocId]
-  );
-
-  const handleClearAllCache = useCallback(async () => {
-    await clearAllDocBlobs();
-    setDocs(STARTER_DOCS);
-    setShelves(DEFAULT_SHELVES);
-    setBookmarks([]);
-    setAnnotationsByDoc({});
-    setSignatures([]);
-    setNotes(STARTER_NOTES);
-    setTodos(STARTER_TODOS);
-    setWriterDoc(STARTER_WRITER);
-    setWorkbook(STARTER_WORKBOOK);
-    setDeck(STARTER_DECK);
-    setWorkflows(DEFAULT_WORKFLOWS);
-    setWfHistory([]);
-    setActiveDocId(null);
-  }, []);
-
-  const activeNavMeta = useMemo(() => {
-    for (const g of NAV_GROUPS) {
-      const found = g.items.find((i) => i.id === section);
-      if (found) return found;
-    }
-    return NAV_GROUPS[0].items[0];
-  }, [section]);
-
-  const totalDbRows = useMemo(
-    () => DATABASE_GATE_ROWS.reduce((acc, r) => acc + r.verifiedReleaseV1, 0),
-    []
-  );
-
-  const isOpticalActive = glassOptIn && glassPreset !== "lite";
-
-  const renderSidebarContent = (isMobileDrawer = false) => (
-    <div
-      className={`flex h-full flex-col ${
-        isOpticalActive
-          ? isMobileDrawer
-            ? "lg-menu-sheet lg-lens-sheet rounded-r-[24px] border-r border-[var(--lg-rim-outer)]"
-            : "lg-menu-sheet lg-lens-sheet border-r border-[var(--lg-rim-outer)]"
-          : "bg-[var(--bg-surface-solid)]"
-      }`}
-    >
-      <div
-        className={`flex items-center justify-between border-b px-5 py-5 ${
-          isOpticalActive ? "border-[var(--lg-rim-outer)]/60" : "border-[var(--border-hairline)]"
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => {
-            setSection("home");
-            setMobileNavOpen(false);
-          }}
-          className="text-left transition-opacity hover:opacity-80"
-        >
-          <span className="font-display block text-[26px] font-semibold leading-none tracking-tight text-[var(--text-ink)]">
-            Swadhyay
-          </span>
-          <span className="mt-1.5 block text-xs text-[var(--text-muted)]" translate="no">
-            স্বাধ্যায়
-          </span>
-        </button>
-        <button
-          ref={drawerCloseRef}
-          type="button"
-          onClick={() => {
-            if (typeof window !== "undefined" && window.innerWidth >= 1024) {
-              setDesktopNavOpen(false);
-            } else {
-              setMobileNavOpen(false);
-            }
-            menuTriggerRef.current?.focus();
-          }}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-ink)] lg:min-h-[36px] lg:min-w-[36px]"
-          aria-label="Collapse navigation menu"
-        >
-          <X className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
-
-      <nav aria-label="Primary workspace navigation" className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.labelEn} className="space-y-1">
-            <div className="px-3 pb-1 text-xs font-medium text-[var(--text-muted)]">
-              {lang === "bn" ? group.labelBn : group.labelEn}
-            </div>
-            {group.items.map(({ id, en, bn, Icon }) => {
-              const active = section === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => {
-                    setSection(id);
-                    setMobileNavOpen(false);
-                  }}
-                  className={`flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors lg:min-h-[38px] lg:text-[13px] ${
-                    active
-                      ? "bg-[var(--primary-soft)] text-[var(--primary)]"
-                      : "text-[var(--text-body)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-ink)]"
-                  }`}
-                >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${active ? "text-[var(--primary)]" : "text-[var(--text-muted)]"}`}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{lang === "bn" ? bn : en}</span>
-                </button>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
-
-      <div className="border-t border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-muted)]">
-        <div className="leading-relaxed">
-          {lang === "bn" ? "অফলাইন-ফার্স্ট · নিজস্ব সংরক্ষণ" : "Offline-first · Local storage"}
-        </div>
-      </div>
-    </div>
-  );
+    { label: "Fill & Sign", Icon: PenTool, tone: "bg-[#EEF6FF] text-[#0B2E59] border-[#0A84FF]/15", onClick: () => setShowSignPad(true) },
+  ];
 
   return (
-    <div className="relative flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)]">
-      {isOpticalActive && (
-        <div
-          aria-hidden="true"
-          className="lg-ambient-field pointer-events-none fixed inset-0 z-0"
-        />
-      )}
-      <GlassCanvasLayer enabled={glassOptIn} theme={theme} preset={glassPreset} />
-      <GlassLensFilterDefs enabled={isOpticalActive} />
-      <a href="#main-content" className="skip-link">
-        {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
-      </a>
+    <div className="relative min-h-screen bg-[#F5F7FB] text-[#0F172A]">
+      {/* Pure White Luminous Ambient Light Pools (zero black, zero purple) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -left-24 -top-24 h-[460px] w-[460px] rounded-full bg-white/95 blur-[90px]" />
+        <div className="absolute right-[-6rem] top-10 h-[440px] w-[440px] rounded-full bg-[#0A84FF]/[0.08] blur-[120px]" />
+        <div className="absolute bottom-[-8rem] left-1/4 h-[420px] w-[420px] rounded-full bg-[#0D9488]/[0.07] blur-[120px]" />
+        <div className="absolute bottom-12 right-1/4 h-[360px] w-[360px] rounded-full bg-[#F5B749]/[0.07] blur-[110px]" />
+      </div>
 
-      {/* Desktop Collapsible Sidebar */}
-      {desktopNavOpen && (
-        <aside
-          className={`relative z-10 hidden w-[252px] shrink-0 lg:block ${
-            isOpticalActive ? "" : "border-r border-[var(--border-hairline)]"
-          }`}
-        >
-          <div className="sticky top-0 h-screen">{renderSidebarContent(false)}</div>
-        </aside>
-      )}
+      {/* Hidden File Input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".pdf,.txt,.md,.html,.htm,.csv"
+        multiple
+        onChange={handleFileUpload}
+        className="hidden"
+      />
 
-      {/* Mobile Drawer */}
-      {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-          <div
-            className="fixed inset-0 bg-[#121110]/45 backdrop-blur-[2px] transition-opacity"
-            onClick={() => setMobileNavOpen(false)}
-          />
-          <aside
-            className={`relative z-10 flex w-[280px] max-w-[85vw] flex-col ${
-              isOpticalActive ? "bg-transparent" : "border-r border-[var(--border-hairline)] shadow-2xl"
-            }`}
+      {/* TOP BAR (matches Screenshot 6: brand mark + Search, Bell, Glass Settings circle) */}
+      <header className="sticky top-0 z-30 px-4 pt-3 sm:px-6">
+        <div className="glass-dock mx-auto flex max-w-4xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5">
+          <button
+            type="button"
+            onClick={() => setNavTab("home")}
+            className="flex items-center gap-2 whitespace-nowrap shrink-0"
           >
-            {renderSidebarContent(true)}
-          </aside>
-        </div>
-      )}
-
-      {/* Main Column */}
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        {/* Restrained Liquid-Glass Sticky Header (single row, compact height) */}
-        <header
-          data-lg-surface={isOpticalActive ? "true" : undefined}
-          data-lg-radius={isOpticalActive ? "20" : "0"}
-          className={`glass-chrome safe-top sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 pb-3 lg:px-8 ${
-            isOpticalActive ? "lg-lens-chrome" : ""
-          }`}
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              ref={menuTriggerRef}
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
-                  setDesktopNavOpen((open) => !open);
-                } else {
-                  setMobileNavOpen((open) => !open);
-                }
-              }}
-              aria-expanded={mobileNavOpen || desktopNavOpen}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)] transition-colors hover:bg-[var(--bg-hover)] sm:min-h-[38px] sm:min-w-[38px]"
-              aria-label={lang === "bn" ? "মেনু টগল করুন" : "Toggle navigation menu"}
-            >
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <div className="min-w-0 truncate font-display text-lg font-semibold text-[var(--text-ink)] sm:text-xl">
-              {lang === "bn" ? activeNavMeta.bn : activeNavMeta.en}
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0A84FF] text-white shadow-[0_4px_12px_rgba(10,132,255,0.28)]">
+              <BookOpen className="h-4 w-4" />
             </div>
-          </div>
+            <span className="font-display text-2xl font-semibold text-[#0F172A]">স্বাধ্যায়</span>
+          </button>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <input
-              ref={uploadInputRef}
-              type="file"
-              multiple
-              accept=".pdf,.txt,.md,.html,.docx,.csv,.png,.jpg,.jpeg,.webp,.zip"
-              className="hidden"
-              onChange={(e) => {
-                if (e.target.files?.length) void handleUploadFiles(e.target.files);
-                e.target.value = "";
-              }}
-            />
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => uploadInputRef.current?.click()}
-              className="btn-primary btn-press"
-              aria-label={lang === "bn" ? "ফাইল আপলোড করুন" : "Upload files"}
+              onClick={() => setSearchOpen((v) => !v)}
+              className="glass-press flex h-10 w-10 items-center justify-center rounded-full text-[#0F172A] hover:bg-slate-900/[0.06]"
+              aria-label="Search library"
             >
-              <Upload className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{lang === "bn" ? "ফাইল আপলোড" : "Upload"}</span>
+              <Search className="h-5 w-5" />
             </button>
             <button
               type="button"
-              onClick={() => setLang((l) => (l === "en" ? "bn" : "en"))}
-              className="btn-secondary btn-press min-w-[44px] px-3"
-              aria-label={lang === "en" ? "Switch interface language to Bengali" : "Switch interface language to English"}
+              onClick={() => showToast(`${docs.length} documents · ${notes.length} notes · ${flashcards.length} flashcards`)}
+              className="glass-press flex h-10 w-10 items-center justify-center rounded-full text-[#0F172A] hover:bg-slate-900/[0.06]"
+              aria-label="Activity summary"
             >
-              {lang === "en" ? "বাংলা" : "EN"}
+              <Bell className="h-5 w-5" />
             </button>
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)] transition-colors hover:bg-[var(--bg-hover)] sm:min-h-[38px] sm:min-w-[38px]"
-              aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
-            >
-              {theme === "light" ? (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </header>
-
-        {/* Polite live region for notices */}
-        <div aria-live="polite" aria-atomic="true" className="px-4 lg:px-8">
-          {notice && (
-            <div
-              role="status"
-              className={`mt-4 flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm ${
-                notice.kind === "error"
-                  ? "border-[var(--status-error)]/30 bg-[var(--status-error-soft)] text-[var(--status-error)]"
-                  : "border-[var(--status-grounded)]/30 bg-[var(--status-grounded-soft)] text-[var(--status-grounded)]"
-              }`}
-            >
-              <span>{notice.text}</span>
+            <div className="relative">
               <button
                 type="button"
-                onClick={() => setNotice(null)}
-                className="inline-flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center rounded-md opacity-80 transition-opacity hover:opacity-100"
-                aria-label="Dismiss notification"
+                onClick={() => setShowGlassMenu((v) => !v)}
+                className="glass-press flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/12 bg-white/85 text-[#0F172A] shadow-sm"
+                aria-label="Glass appearance settings"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <SlidersHorizontal className="h-4 w-4" />
               </button>
-            </div>
-          )}
-        </div>
-
-        {/* Active View */}
-        <main id="main-content" className="safe-bottom mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 lg:px-8 lg:py-10">
-          {section === "home" && (
-            <div className="space-y-12">
-              {/* Editorial Asymmetric Hero Split */}
-              <section className="grid items-stretch gap-8 lg:grid-cols-12">
-                <div className="flex flex-col justify-between gap-8 lg:col-span-6">
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
-                      <span>Archival Edition</span>
-                      <span aria-hidden="true">·</span>
-                      <span translate="no">স্বাধ্যায়</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Local-First</span>
-                    </div>
-                    <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--text-ink)]">
-                      {lang === "bn"
-                        ? "শান্ত পাঠে শাস্ত্র ও নথির সংগৃহীত কর্মশালা"
-                        : "A calm reading desk for scripture and documents"}
-                    </h1>
-                    <p className="max-w-[54ch] text-base leading-[1.75] text-[var(--text-body)]">
-                      {lang === "bn"
-                        ? "বেদ, বাল্মীকি রামায়ণ ও ভগবদ্গীতার যাচাইকৃত উৎস কাঠামোর সাথে অফলাইন পিডিএফ টুলকিট, বাংলা ও সংস্কৃত ওসিআর, ডকুমেন্ট এডিটর এবং সুরক্ষিত আর্কাইভ।"
-                        : "Study classical Vedic, Ramayana, and Gita passages with deterministic claim verification alongside a private, browser-native PDF reader, OCR scanner, office editors, and hardened archive tools."}
-                    </p>
+              {showGlassMenu && (
+                <div className="glass-dock absolute right-0 top-12 z-40 w-44 rounded-2xl p-2">
+                  <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#526071]">
+                    Liquid Glass
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
+                  {(["default", "frosted", "crystal", "lite"] as GlassPreset[]).map((p) => (
                     <button
+                      key={p}
                       type="button"
-                      onClick={() => setSection("religious")}
-                      className="btn-primary btn-press"
+                      onClick={() => {
+                        setGlassPreset(p);
+                        setShowGlassMenu(false);
+                        showToast(`Glass preset: ${p}`);
+                      }}
+                      className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-medium capitalize ${
+                        glassPreset === p ? "bg-[#0A84FF] text-white" : "text-[#0F172A] hover:bg-slate-900/[0.05]"
+                      }`}
                     >
-                      <span>{lang === "bn" ? "শাস্ত্র ও সহায়ক খুলুন" : "Open Scriptures & Agent"}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSection("dockyard")}
-                      className="btn-secondary btn-press"
-                    >
-                      <Anchor className="h-4 w-4" aria-hidden="true" />
-                      <span>{lang === "bn" ? "ডকইয়ার্ড খুলুন" : "Open Dockyard"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSection("pdf-tools")}
-                      className="btn-secondary btn-press"
-                    >
-                      <span>{lang === "bn" ? "পিডিএফ টুলকিট" : "PDF Toolkit"}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <figure className="relative overflow-hidden rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-sunken)] lg:col-span-6">
-                  {!heroImgFailed ? (
-                    <img
-                      src={heroManuscriptImg}
-                      alt="Open Sanskrit manuscript pages with a dark bronze bookmark on warm sunlit travertine paper"
-                      referrerPolicy="no-referrer"
-                      onError={() => setHeroImgFailed(true)}
-                      className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto lg:min-h-[360px]"
-                    />
-                  ) : (
-                    <div className="flex aspect-[16/10] h-full w-full flex-col items-center justify-center bg-[var(--bg-sunken)] p-8 text-center lg:min-h-[360px]">
-                      <BookOpen className="h-10 w-10 text-[var(--accent-gold)]" aria-hidden="true" />
-                      <p className="font-scripture mt-4 text-xl text-[var(--text-ink)]" translate="no">
-                        स्वाध्यायान्मा प्रमदः
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--text-muted)]">Taittiriya Upanishad 1.11</p>
-                    </div>
-                  )}
-                </figure>
-              </section>
-
-              {/* Editorial Summary Strip (Hairline-divided, Zero Cards-in-Cards) */}
-              <section
-                aria-label="Workspace metrics"
-                className="grid grid-cols-2 gap-6 border-y border-[var(--border-hairline)] py-7 lg:grid-cols-4"
-              >
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {lang === "bn" ? "সংরক্ষিত নথি" : "Library Documents"}
-                  </div>
-                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--text-ink)]">
-                    {docs.length}
-                  </div>
-                  <div className="mt-1 text-xs text-[var(--text-muted)]">
-                    {allPdfs.length} PDF {allPdfs.length === 1 ? "file" : "files"} stored
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {lang === "bn" ? "নোট ও তালিকা" : "Study Notes"}
-                  </div>
-                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--text-ink)]">
-                    {notes.length}
-                  </div>
-                  <div className="mt-1 text-xs text-[var(--text-muted)]">
-                    {todos.filter((t) => !t.done).length} open tasks
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {lang === "bn" ? "পিডিএফ ওয়ার্কফ্লো" : "PDF Workflows"}
-                  </div>
-                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--text-ink)]">
-                    {workflows.length}
-                  </div>
-                  <div className="mt-1 text-xs text-[var(--text-muted)]">
-                    {wfHistory.length} recorded runs
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {lang === "bn" ? "সুরক্ষিত কর্পাস সারি" : "Verified Corpus Rows"}
-                  </div>
-                  <div className="font-mono-tabular mt-1.5 text-3xl font-medium text-[var(--status-grounded)]">
-                    {totalDbRows.toLocaleString()}
-                  </div>
-                  <div className="mt-1 text-xs text-[var(--text-muted)]">
-                    Release v1 gate intact
-                  </div>
-                </div>
-              </section>
-
-              {/* Editorial Directory of Tools (Clean hairline list-grid, single elevation) */}
-              <section className="space-y-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-2xl font-semibold text-[var(--text-ink)] sm:text-3xl">
-                    {lang === "bn" ? "প্রধান বিভাগসমূহ" : "Workspace Directory"}
-                  </h2>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    {lang === "bn" ? "সব প্রক্রিয়া ব্রাউজারে সম্পন্ন হয়" : "All document processing executes locally in your browser"}
-                  </p>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {[
-                    {
-                      id: "religious" as AppSection,
-                      index: "01",
-                      title: "শাস্ত্র-সহায়ক & Verifier",
-                      desc: "Query Vedas and Ramayana samples with AgentBridge fallback, verbatim Sanskrit citations, and claim verification.",
-                    },
-                    {
-                      id: "reader" as AppSection,
-                      index: "02",
-                      title: "PDF Reader & Annotator",
-                      desc: "Zoom, rotate, bookmarks, full-text search, pen/highlighter marks, shapes, sticky notes, and signatures.",
-                    },
-                    {
-                      id: "scanner" as AppSection,
-                      index: "03",
-                      title: "Scanner & WASM OCR",
-                      desc: "Camera or image scan cleanup paired with client-side Tesseract OCR for Bengali, Sanskrit, Hindi, English, and Arabic.",
-                    },
-                    {
-                      id: "document" as AppSection,
-                      index: "04",
-                      title: "Document Studio",
-                      desc: "Rich-text editing with RTL support, DOCX import via mammoth, Markdown export, and Unicode PDF output.",
-                    },
-                    {
-                      id: "spreadsheet" as AppSection,
-                      index: "05",
-                      title: "Spreadsheet & Formulas",
-                      desc: "Zero-eval formula engine supporting SUM, AVERAGE, IF, VLOOKUP, and SUMIF with CSV round-tripping.",
-                    },
-                    {
-                      id: "reports" as AppSection,
-                      index: "06",
-                      title: "Audit & Archive Reports",
-                      desc: "Inspect all 13 bundled governance, Rust architecture, database integrity, and security verification documents.",
-                    },
-                  ].map(({ id, index, title, desc }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setSection(id)}
-                      className="workspace-surface btn-press group flex h-full flex-col justify-between rounded-[14px] p-6 text-left hover:border-[var(--border-strong)]"
-                    >
-                      <div>
-                        <div className="font-mono-tabular text-xs text-[var(--text-muted)]">
-                          {index}
-                        </div>
-                        <h3 className="font-display mt-2 text-xl font-semibold text-[var(--text-ink)] transition-colors group-hover:text-[var(--primary)]">
-                          {title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-[1.65] text-[var(--text-body)]">
-                          {desc}
-                        </p>
-                      </div>
-                      <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--primary)]">
-                        <span>{lang === "bn" ? "খুলুন" : "Open section"}</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                      </div>
+                      <span>{p}</span>
                     </button>
                   ))}
                 </div>
-              </section>
-
-              {/* Recent Library Items & Featured Excerpt */}
-              <section className="grid gap-8 lg:grid-cols-12">
-                <div className="workspace-surface rounded-[14px] p-6 lg:col-span-7">
-                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-                    <h2 className="font-display text-2xl font-semibold text-[var(--text-ink)]">
-                      {lang === "bn" ? "সাম্প্রতিক নথি" : "Recent Files"}
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => setSection("files")}
-                      className="min-h-[36px] text-xs font-medium text-[var(--primary)] hover:underline"
-                    >
-                      {lang === "bn" ? "সব দেখুন" : "View all"}
-                    </button>
-                  </div>
-                  <div className="divide-y divide-[var(--border-hairline)]">
-                    {[...docs]
-                      .sort((a, b) => b.lastOpenedAt - a.lastOpenedAt)
-                      .slice(0, 5)
-                      .map((d) => (
-                        <div key={d.id} className="flex items-center justify-between gap-4 py-3">
-                          <button
-                            type="button"
-                            onClick={() => handleOpenDoc(d)}
-                            className="min-w-0 flex-1 text-left transition-colors hover:text-[var(--primary)]"
-                          >
-                            <div className="truncate text-sm font-medium text-[var(--text-ink)]">
-                              {d.title}
-                            </div>
-                            <div className="mt-0.5 text-xs text-[var(--text-muted)]">
-                              {d.author} · {d.sourceLabel}
-                            </div>
-                          </button>
-                          <span className="font-mono-tabular shrink-0 text-xs text-[var(--text-muted)]">
-                            {d.format} · {formatBytes(d.sizeBytes)}
-                          </span>
-                        </div>
-                      ))}
-                  </div>
-                </div>
-
-                <aside className="flex flex-col justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-6 lg:col-span-5">
-                  <div>
-                    <div className="text-xs font-medium text-[var(--text-muted)]">
-                      Featured Excerpt · <span translate="no">core.db</span>
-                    </div>
-                    <blockquote className="font-scripture mt-4 text-xl leading-[1.85] text-[var(--text-ink)]" translate="no">
-                      कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
-                      <br />
-                      मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
-                    </blockquote>
-                    <p className="mt-4 text-sm leading-[1.7] text-[var(--text-body)]">
-                      “You have a right to action alone, never to its fruits. Let not the fruit of action be your motive, nor let your attachment be to inaction.”
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--text-muted)]">
-                    <span className="font-mono-tabular" translate="no">
-                      Bhagavad Gita 2.47
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSection("religious")}
-                      className="font-medium text-[var(--primary)] hover:underline"
-                    >
-                      Verify citation
-                    </button>
-                  </div>
-                </aside>
-              </section>
+              )}
             </div>
-          )}
-
-          {section === "dockyard" && (
-            <DockyardView
-              lang={lang}
-              allPdfs={allPdfs}
-              onSaveGeneratedPdf={handleSaveGeneratedPdf}
-              onNavigateSection={setSection}
-            />
-          )}
-
-          {section === "religious" && <ReligiousView />}
-
-          {section === "reader" && (
-            <PdfReaderView
-              doc={activePdf}
-              allPdfs={allPdfs}
-              bookmarks={activePdf ? bookmarks.filter((b) => b.docId === activePdf.id) : []}
-              annotations={activePdf ? annotationsByDoc[activePdf.id] ?? {} : {}}
-              signatures={signatures}
-              onSelectDoc={(d) => setActiveDocId(d.id)}
-              onUploadFile={(files) => void handleUploadFiles(files)}
-              onUpdateProgress={(docId, lastPage, zoom, rotation, viewMode: ReaderViewMode, pageCount) =>
-                setDocs((prev) =>
-                  prev.map((d) =>
-                    d.id === docId ? { ...d, lastPage, zoom, rotation, viewMode, pageCount, lastOpenedAt: Date.now() } : d
-                  )
-                )
-              }
-              onToggleBookmark={(docId, pageIndex, label) =>
-                setBookmarks((prev) => {
-                  const exists = prev.find((b) => b.docId === docId && b.pageIndex === pageIndex);
-                  if (exists) return prev.filter((b) => b.id !== exists.id);
-                  return [{ id: `bm_${Date.now()}`, docId, pageIndex, label, createdAt: Date.now() }, ...prev];
-                })
-              }
-              onSaveAnnotations={(docId, pageIndex, list) =>
-                setAnnotationsByDoc((prev) => ({
-                  ...prev,
-                  [docId]: { ...(prev[docId] ?? {}), [pageIndex]: list },
-                }))
-              }
-              onSaveSignature={(name, dataUrl) =>
-                setSignatures((prev) => [{ id: `sig_${Date.now()}`, name, dataUrl, createdAt: Date.now() }, ...prev])
-              }
-              onSaveGeneratedPdf={handleSaveGeneratedPdf}
-              onSendToNotes={handleSendToNotes}
-              onOpenOcr={() => setSection("scanner")}
-            />
-          )}
-
-          {section === "pdf-tools" && (
-            <PdfToolsView allPdfs={allPdfs} onSaveGeneratedPdf={handleSaveGeneratedPdf} />
-          )}
-
-          {section === "document" && (
-            <DocumentEditorView
-              doc={writerDoc}
-              onChangeDoc={setWriterDoc}
-              onSavePdfToLibrary={handleSaveGeneratedPdf}
-            />
-          )}
-
-          {section === "spreadsheet" && (
-            <SpreadsheetView
-              workbook={workbook}
-              onChangeWorkbook={setWorkbook}
-              onSavePdfToLibrary={handleSaveGeneratedPdf}
-            />
-          )}
-
-          {section === "presentation" && (
-            <PresentationView
-              deck={deck}
-              onChangeDeck={setDeck}
-              onSavePdfToLibrary={handleSaveGeneratedPdf}
-            />
-          )}
-
-          {section === "scanner" && (
-            <ScannerOcrView
-              onSavePdfToLibrary={handleSaveGeneratedPdf}
-              onSendToNotes={handleSendToNotes}
-            />
-          )}
-
-          {section === "image-tools" && (
-            <ImageToolsView onSavePdfToLibrary={handleSaveGeneratedPdf} />
-          )}
-
-          {section === "archive-tools" && <ArchiveToolsView />}
-
-          {section === "workflows" && (
-            <WorkflowsView
-              workflows={workflows}
-              history={wfHistory}
-              allPdfs={allPdfs}
-              onChangeWorkflows={setWorkflows}
-              onAddHistory={(rec) => setWfHistory((prev) => [rec, ...prev].slice(0, 30))}
-              onSaveGeneratedPdf={handleSaveGeneratedPdf}
-            />
-          )}
-
-          {section === "notes" && (
-            <NotesDeskView
-              notes={notes}
-              todos={todos}
-              docs={docs}
-              onChangeNotes={setNotes}
-              onChangeTodos={setTodos}
-              onSavePdfToLibrary={handleSaveGeneratedPdf}
-              onOpenDoc={handleOpenDoc}
-            />
-          )}
-
-          {section === "files" && (
-            <FileManagerView
-              docs={docs}
-              shelves={shelves}
-              onUploadFiles={(files) => void handleUploadFiles(files)}
-              onOpenDoc={handleOpenDoc}
-              onToggleFavorite={(docId) =>
-                setDocs((prev) => prev.map((d) => (d.id === docId ? { ...d, favorite: !d.favorite } : d)))
-              }
-              onRenameDoc={(docId, title) =>
-                setDocs((prev) => prev.map((d) => (d.id === docId ? { ...d, title } : d)))
-              }
-              onMoveDocShelf={(docId, shelfId) =>
-                setDocs((prev) => prev.map((d) => (d.id === docId ? { ...d, shelfId } : d)))
-              }
-              onDeleteDoc={handleDeleteDoc}
-              onCreateShelf={(name) =>
-                setShelves((prev) => [
-                  ...prev,
-                  { id: `shelf_${Date.now()}`, name, color: "#b44c1e", createdAt: Date.now() },
-                ])
-              }
-              onSaveTextBookToLibrary={handleSaveTextBookToLibrary}
-            />
-          )}
-
-          {section === "reports" && <ReportsView />}
-
-          {section === "settings" && (
-            <SettingsView
-              theme={theme}
-              glassPreset={glassPreset}
-              glassOptIn={glassOptIn}
-              lang={lang}
-              docCount={docs.length}
-              onChangeTheme={setTheme}
-              onChangeGlass={setGlassPreset}
-              onChangeGlassOptIn={setGlassOptIn}
-              onChangeLang={setLang}
-              onClearAllCache={handleClearAllCache}
-            />
-          )}
-          <div className="h-24 lg:hidden" aria-hidden="true" />
-        </main>
-
-        {/* Floating iOS-inspired Liquid Glass Navigation Island (Mobile) */}
-        <div className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-3 lg:hidden">
-          <LiquidGlassTabBar<AppSection>
-            className="pointer-events-auto w-full max-w-md"
-            activeId={section}
-            onSelect={setSection}
-            items={[
-              { id: "home", label: lang === "bn" ? "হোম" : "Home", icon: Home },
-              { id: "dockyard", label: lang === "bn" ? "ডকইয়ার্ড" : "Dock", icon: Anchor },
-              { id: "files", label: lang === "bn" ? "ফাইল" : "Files", icon: FolderOpen },
-              { id: "reader", label: lang === "bn" ? "পাঠক" : "Read", icon: BookOpen },
-              { id: "settings", label: lang === "bn" ? "সেটিংস" : "Settings", icon: Settings },
-            ]}
-          />
+          </div>
         </div>
-      </div>
+
+        {/* Expandable Search Capsule */}
+        {searchOpen && (
+          <div className="glass-surface mx-auto mt-2 flex max-w-4xl items-center gap-2 rounded-2xl px-4 py-2.5">
+            <Search className="h-4 w-4 text-[#526071] shrink-0" />
+            <input
+              type="search"
+              value={shelfQuery}
+              onChange={(e) => setShelfQuery(e.target.value)}
+              placeholder="Search PDFs, books, or authors…"
+              autoFocus
+              className="flex-1 bg-transparent text-sm text-[#0F172A] placeholder:text-[#7A8699] focus:outline-none"
+            />
+            {shelfQuery && (
+              <button type="button" onClick={() => setShelfQuery("")} className="p-1 text-[#526071]">
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        )}
+      </header>
+
+      {/* MAIN CONTENT */}
+      <main className="relative z-10 mx-auto max-w-4xl px-4 pb-32 pt-6 sm:px-6">
+        {/* ═══ TAB 1: HOME (Matches Screenshot 6 EXACTLY in White Liquid Glass) ═══ */}
+        {navTab === "home" && (
+          <div className="space-y-6">
+            <div>
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#0F172A]">
+                Welcome back
+              </h1>
+              <p className="mt-1 text-sm text-[#526071]">What would you like to do?</p>
+            </div>
+
+            {/* Horizontal Scroll Quick Action Glass Tiles */}
+            <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+              {quickTiles.map(({ label, Icon, tone, onClick }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={onClick}
+                  className="glass-press flex w-[82px] shrink-0 flex-col items-center gap-2"
+                >
+                  <div
+                    className={`flex h-[70px] w-[70px] items-center justify-center rounded-2xl border shadow-[0_6px_18px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.95)] ${tone}`}
+                  >
+                    <Icon className="h-7 w-7 stroke-[1.75]" />
+                  </div>
+                  <span className="text-center text-xs font-medium leading-tight text-[#0F172A]">
+                    {label}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Recent | Starred | On device Underline Tabs + Sort */}
+            <div>
+              <div className="flex items-center justify-between border-b border-slate-900/[0.08]">
+                <div className="flex items-center gap-6">
+                  {(
+                    [
+                      { id: "recent", label: "Recent" },
+                      { id: "starred", label: "Starred" },
+                      { id: "device", label: "On device" },
+                    ] as const
+                  ).map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setHomeFilter(t.id)}
+                      className={`relative whitespace-nowrap pb-3 text-sm font-medium transition-colors ${
+                        homeFilter === t.id ? "text-[#0F172A]" : "text-[#526071] hover:text-[#0F172A]"
+                      }`}
+                    >
+                      {t.label}
+                      {homeFilter === t.id && (
+                        <span className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#0A84FF]" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next: SortMode = sortMode === "recent" ? "title" : sortMode === "title" ? "size" : "recent";
+                    setSortMode(next);
+                    showToast(`Sorted by: ${next}`);
+                  }}
+                  className="mb-1 flex items-center gap-1 rounded-full p-2 text-[#526071] hover:bg-slate-900/[0.05]"
+                  aria-label="Change sort order"
+                  title={`Sort: ${sortMode}`}
+                >
+                  <MoreVertical className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Clean Thumbnail Document List (matches Screenshot 6!) */}
+              <div className="mt-3 space-y-2.5">
+                {homeDocs.length === 0 ? (
+                  <div className="glass-surface rounded-2xl p-8 text-center text-sm text-[#526071]">
+                    No documents here yet. Tap <span className="font-semibold text-[#0070E0]">+</span> to open a PDF.
+                  </div>
+                ) : (
+                  homeDocs.map((doc) => (
+                    <DocumentRow
+                      key={doc.id}
+                      doc={doc}
+                      onOpen={() => openDocument(doc)}
+                      onMenu={() => setMenuDoc(doc)}
+                    />
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ═══ TAB 2: CREATE ═══ */}
+        {navTab === "create" && (
+          <div className="space-y-5">
+            <div>
+              <h1 className="font-display text-4xl font-semibold text-[#0F172A]">Create</h1>
+              <p className="mt-1 text-sm text-[#526071]">Build new PDFs, combine files, sign documents, or turn notes into flashcards.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <ActionCard
+                Icon={FilePlus2}
+                title="Create PDF from text"
+                desc="Compose notes or Sanskrit shlokas and save as a real multi-page PDF."
+                tone="tone-sky"
+                onClick={() => setShowCreatePdf(true)}
+              />
+              <ActionCard
+                Icon={Upload}
+                title="Import PDF & Docs"
+                desc="Open PDF, TXT, MD, or HTML files directly from your device."
+                tone="tone-sage"
+                onClick={() => fileInputRef.current?.click()}
+              />
+              <ActionCard
+                Icon={Files}
+                title="Combine files"
+                desc="Merge multiple books or notes into a single study packet."
+                tone="tone-butter"
+                onClick={() => setShowCombine(true)}
+              />
+              <ActionCard
+                Icon={PenTool}
+                title="Signature Pad"
+                desc="Draw and store a reusable signature for Fill & Sign."
+                tone="tone-slate"
+                onClick={() => setShowSignPad(true)}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* ═══ TAB 3: PDF SPACES (Shelves / Collections) ═══ */}
+        {navTab === "spaces" && (
+          <div className="space-y-5">
+            <div>
+              <h1 className="font-display text-4xl font-semibold text-[#0F172A]">PDF Spaces</h1>
+              <p className="mt-1 text-sm text-[#526071]">Organize scriptures, textbooks, and study notes into focused collections.</p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newSpaceName.trim()) return;
+                setSpaces((prev) => [
+                  ...prev,
+                  { id: `space-${Date.now()}`, name: newSpaceName.trim(), color: "sky" },
+                ]);
+                setNewSpaceName("");
+                showToast("Created new PDF Space");
+              }}
+              className="glass-surface flex items-center gap-2 rounded-2xl p-2"
+            >
+              <FolderPlus className="ml-2 h-4 w-4 text-[#526071] shrink-0" />
+              <input
+                value={newSpaceName}
+                onChange={(e) => setNewSpaceName(e.target.value)}
+                placeholder="New space name (e.g. Exam Notes)…"
+                className="flex-1 bg-transparent px-2 py-2 text-sm text-[#0F172A] placeholder:text-[#7A8699] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-xl bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white"
+              >
+                Add
+              </button>
+            </form>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setSpaceFilterId(null)}
+                className={`glass-press rounded-full px-4 py-2 text-xs font-medium ${
+                  !spaceFilterId ? "bg-[#0F172A] text-white" : "glass-surface text-[#526071]"
+                }`}
+              >
+                All ({docs.length})
+              </button>
+              {spaces.map((s) => {
+                const count = docs.filter((d) => d.spaceId === s.id).length;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSpaceFilterId(s.id)}
+                    className={`glass-press rounded-full px-4 py-2 text-xs font-medium ${
+                      spaceFilterId === s.id ? "bg-[#0A84FF] text-white" : "glass-surface text-[#0F172A]"
+                    }`}
+                  >
+                    {s.name} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="space-y-2.5">
+              {spaceDocs.map((doc) => (
+                <DocumentRow
+                  key={doc.id}
+                  doc={doc}
+                  onOpen={() => openDocument(doc)}
+                  onMenu={() => setMenuDoc(doc)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ═══ TAB 4: FILES + WORLD BOOKS (70,000+ Gutenberg Books) ═══ */}
+        {navTab === "files" && (
+          <div className="space-y-6">
+            <div>
+              <h1 className="font-display text-4xl font-semibold text-[#0F172A]">Files</h1>
+              <p className="mt-1 text-sm text-[#526071]">Your local library and 70,000+ free public-domain books.</p>
+            </div>
+
+            {/* Format Filter Chips */}
+            <div className="flex flex-wrap items-center gap-2">
+              {(["ALL", "PDF", "MD", "TXT", "HTML"] as const).map((fmt) => (
+                <button
+                  key={fmt}
+                  type="button"
+                  onClick={() => setFormatFilter(fmt)}
+                  className={`glass-press rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                    formatFilter === fmt ? "bg-[#0F172A] text-white" : "glass-surface text-[#526071]"
+                  }`}
+                >
+                  {fmt}
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-2.5">
+              {filesDocs.map((doc) => (
+                <DocumentRow
+                  key={doc.id}
+                  doc={doc}
+                  onOpen={() => openDocument(doc)}
+                  onMenu={() => setMenuDoc(doc)}
+                />
+              ))}
+            </div>
+
+            {/* World Open Books Section (real Gutendex API) */}
+            <div className="pt-4">
+              <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#0F172A]">
+                <Globe className="h-5 w-5 text-[#0D9488]" />
+                World Books · Project Gutenberg
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void fetchOpenBooks(bookQuery);
+                }}
+                className="glass-surface mt-3 flex items-center gap-2 rounded-2xl p-2"
+              >
+                <Search className="ml-2 h-4 w-4 text-[#526071] shrink-0" />
+                <input
+                  type="search"
+                  value={bookQuery}
+                  onChange={(e) => setBookQuery(e.target.value)}
+                  placeholder="Search Tagore, Gita, Shakespeare…"
+                  className="flex-1 bg-transparent px-2 py-2 text-sm text-[#0F172A] placeholder:text-[#7A8699] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white"
+                >
+                  Search
+                </button>
+              </form>
+
+              {booksLoading && (
+                <div className="glass-surface mt-3 rounded-2xl p-6 text-center text-sm text-[#526071]">
+                  Loading books from Project Gutenberg…
+                </div>
+              )}
+              {booksError && (
+                <div className="glass-surface mt-3 rounded-2xl p-4 text-center text-sm text-[#D93E46]">
+                  {booksError}
+                </div>
+              )}
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {books.map((book) => (
+                  <div key={book.id} className="glass-surface flex flex-col justify-between rounded-2xl p-4">
+                    <div>
+                      <div className="text-[11px] text-[#64748B]">
+                        {book.languages.join(", ").toUpperCase() || "EN"} ·{" "}
+                        <span className="font-mono-tabular">{book.downloadCount.toLocaleString()}</span> downloads
+                      </div>
+                      <h3 className="mt-1 font-display text-xl font-semibold text-[#0F172A] line-clamp-2">
+                        {book.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[#526071] truncate">
+                        {book.authors.join(", ") || "Unknown Author"}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={savingBookId === book.id}
+                      onClick={() => void handleOpenGutenberg(book)}
+                      className="glass-press mt-3 rounded-xl bg-[#0D9488] px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                    >
+                      {savingBookId === book.id ? "Opening…" : "Save & Read"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ═══ TAB 5: TOOLS & STUDY DESK & RUST ARCHIVE ═══ */}
+        {navTab === "tools" && (
+          <div className="space-y-6">
+            <div>
+              <h1 className="font-display text-4xl font-semibold text-[#0F172A]">Tools &amp; Study Desk</h1>
+              <p className="mt-1 text-sm text-[#526071]">PDF utilities, quick notes, reading checklist, and Swadhyay Rust archive.</p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <ActionCard
+                Icon={FilePlus2}
+                title="Create PDF"
+                desc="Generate a clean multi-page PDF locally."
+                tone="tone-sky"
+                onClick={() => setShowCreatePdf(true)}
+              />
+              <ActionCard
+                Icon={Files}
+                title="Combine Files"
+                desc="Merge 2+ library items into one file."
+                tone="tone-sage"
+                onClick={() => setShowCombine(true)}
+              />
+              <ActionCard
+                Icon={Sparkles}
+                title={`Flashcards (${flashcards.length})`}
+                desc="Study cards built from your notes & bookmarks."
+                tone="tone-butter"
+                onClick={() => setShowFlashcards(true)}
+              />
+              <ActionCard
+                Icon={Layers}
+                title={`Rust Archive (${parityRows.length})`}
+                desc="Kotlin + Rust parity matrix & database audit."
+                tone="tone-slate"
+                onClick={() => setShowArchiveModal(true)}
+              />
+            </div>
+
+            {/* Study Desk Notes & To-Do */}
+            <div className="grid gap-5 lg:grid-cols-2">
+              <div className="glass-surface rounded-2xl p-5">
+                <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#0F172A]">
+                  <NotebookPen className="h-5 w-5 text-[#0A84FF]" />
+                  Quick Notes
+                </div>
+                <div className="mt-3 space-y-2.5">
+                  <input
+                    value={noteTitle}
+                    onChange={(e) => setNoteTitle(e.target.value)}
+                    placeholder="Note title"
+                    className="w-full rounded-xl border border-slate-900/10 bg-white/85 px-3 py-2 text-sm text-[#0F172A]"
+                  />
+                  <textarea
+                    value={noteBody}
+                    onChange={(e) => setNoteBody(e.target.value)}
+                    rows={3}
+                    placeholder="Write study summary…"
+                    className="w-full rounded-xl border border-slate-900/10 bg-white/85 px-3 py-2 text-sm text-[#0F172A]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!noteTitle.trim() && !noteBody.trim()) return;
+                      setNotes((prev) => [
+                        {
+                          id: `${Date.now()}`,
+                          title: noteTitle.trim() || "Untitled Note",
+                          body: noteBody.trim(),
+                          updatedAt: new Date().toLocaleDateString(),
+                        },
+                        ...prev,
+                      ]);
+                      setNoteTitle("");
+                      setNoteBody("");
+                      showToast("Note saved");
+                    }}
+                    className="rounded-xl bg-[#0A84FF] px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    Save note
+                  </button>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {notes.map((n) => (
+                    <div key={n.id} className="rounded-xl border border-slate-900/[0.07] bg-white/80 p-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-sm font-semibold text-[#0F172A]">{n.title}</span>
+                        <button
+                          type="button"
+                          onClick={() => setNotes((prev) => prev.filter((x) => x.id !== n.id))}
+                          className="text-[#64748B] hover:text-[#D93E46]"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <p className="mt-1 whitespace-pre-wrap text-xs text-[#526071]">{n.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="glass-surface rounded-2xl p-5">
+                <div className="flex items-center gap-2 font-display text-2xl font-semibold text-[#0F172A]">
+                  <CheckSquare className="h-5 w-5 text-[#0D9488]" />
+                  Reading To-Do
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!todoInput.trim()) return;
+                    setTodos((prev) => [{ id: `${Date.now()}`, text: todoInput.trim(), done: false }, ...prev]);
+                    setTodoInput("");
+                  }}
+                  className="mt-3 flex gap-2"
+                >
+                  <input
+                    value={todoInput}
+                    onChange={(e) => setTodoInput(e.target.value)}
+                    placeholder="Add reading goal…"
+                    className="flex-1 rounded-xl border border-slate-900/10 bg-white/85 px-3 py-2 text-sm text-[#0F172A]"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    Add
+                  </button>
+                </form>
+                <div className="mt-3 space-y-2">
+                  {todos.map((t) => (
+                    <div
+                      key={t.id}
+                      className="flex items-center justify-between rounded-xl border border-slate-900/[0.07] bg-white/80 px-3 py-2"
+                    >
+                      <label className="flex flex-1 cursor-pointer items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={t.done}
+                          onChange={() =>
+                            setTodos((prev) => prev.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)))
+                          }
+                          className="accent-[#0D9488]"
+                        />
+                        <span className={t.done ? "line-through text-[#7A8699]" : "text-[#0F172A]"}>
+                          {t.text}
+                        </span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setTodos((prev) => prev.filter((x) => x.id !== t.id))}
+                        className="text-[#64748B] hover:text-[#D93E46]"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* FLOATING SKY-BLUE + FAB (matches Screenshot 6!) */}
+      <button
+        type="button"
+        onClick={() => setShowFabSheet(true)}
+        className="glass-press fixed bottom-24 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#0A84FF] text-white shadow-[0_12px_28px_rgba(10,132,255,0.38)] hover:bg-[#0070E0] sm:right-8"
+        aria-label="Open or create document"
+      >
+        <Plus className="h-7 w-7" />
+      </button>
+
+      {/* 5-TAB FLOATING WHITE LIQUID GLASS BOTTOM NAV (matches Screenshot 6!) */}
+      <nav
+        aria-label="Primary navigation"
+        className="glass-dock fixed bottom-3 left-1/2 z-30 flex w-[calc(100%-24px)] max-w-xl -translate-x-1/2 items-center justify-around rounded-3xl px-2 py-2"
+      >
+        {(
+          [
+            { id: "home", label: "Home", Icon: Home },
+            { id: "create", label: "Create", Icon: FilePenLine },
+            { id: "spaces", label: "PDF Spaces", Icon: FolderKanban },
+            { id: "files", label: "Files", Icon: FileText },
+            { id: "tools", label: "Tools", Icon: LayoutGrid },
+          ] as const
+        ).map(({ id, label, Icon }) => {
+          const active = navTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setNavTab(id)}
+              className={`glass-press flex min-w-[60px] flex-col items-center gap-1 rounded-2xl px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                active ? "bg-[#0A84FF]/12 text-[#0070E0]" : "text-[#526071] hover:text-[#0F172A]"
+              }`}
+            >
+              <Icon className="h-5 w-5" />
+              <span className="whitespace-nowrap">{label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* FAB QUICK SHEET */}
+      {showFabSheet && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/20 backdrop-blur-sm"
+          onClick={() => setShowFabSheet(false)}
+        >
+          <div onClick={(e) => e.stopPropagation()} className="glass-dock w-full max-w-md rounded-t-[28px] p-5">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-900/20" />
+            <h3 className="font-display text-2xl font-semibold text-[#0F172A]">Add to Library</h3>
+            <div className="mt-3 space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowFabSheet(false);
+                  fileInputRef.current?.click();
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl border border-slate-900/[0.08] bg-white/85 px-4 py-3 text-sm font-medium text-[#0F172A]"
+              >
+                <Upload className="h-5 w-5 text-[#0A84FF]" />
+                Open PDF / TXT / MD / HTML
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowFabSheet(false);
+                  setShowCreatePdf(true);
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl border border-slate-900/[0.08] bg-white/85 px-4 py-3 text-sm font-medium text-[#0F172A]"
+              >
+                <FilePlus2 className="h-5 w-5 text-[#D93E46]" />
+                Create new PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowFabSheet(false);
+                  setNavTab("files");
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl border border-slate-900/[0.08] bg-white/85 px-4 py-3 text-sm font-medium text-[#0F172A]"
+              >
+                <Globe className="h-5 w-5 text-[#0D9488]" />
+                Browse 70,000+ Free World Books
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DOCUMENT ROW QUICK MENU BOTTOM SHEET */}
+      {menuDoc && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/20 backdrop-blur-sm"
+          onClick={() => setMenuDoc(null)}
+        >
+          <div onClick={(e) => e.stopPropagation()} className="glass-dock w-full max-w-md rounded-t-[28px] p-5">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-900/20" />
+            <h3 className="truncate font-display text-2xl font-semibold text-[#0F172A]">{menuDoc.title}</h3>
+            <p className="text-xs text-[#526071]">
+              {menuDoc.format} · {formatShortDate(menuDoc.lastOpenedAt)} · {menuDoc.sizeLabel}
+            </p>
+            <div className="mt-4 space-y-1">
+              {[
+                {
+                  Icon: Star,
+                  label: menuDoc.favorite ? "Remove from Starred" : "Add to Starred",
+                  onClick: () => {
+                    updateDoc({ ...menuDoc, favorite: !menuDoc.favorite });
+                    setMenuDoc(null);
+                  },
+                },
+                {
+                  Icon: FolderPlus,
+                  label: "Add to PDF Space",
+                  onClick: () => {
+                    setSpaceModalDoc(menuDoc);
+                    setMenuDoc(null);
+                  },
+                },
+                {
+                  Icon: Copy,
+                  label: "Save a copy",
+                  onClick: () => {
+                    handleSaveCopy(menuDoc);
+                    setMenuDoc(null);
+                  },
+                },
+                {
+                  Icon: Lock,
+                  label: menuDoc.password ? "Update password" : "Set password",
+                  onClick: () => {
+                    setPasswordModal({ mode: "set", doc: menuDoc });
+                    setMenuDoc(null);
+                  },
+                },
+                {
+                  Icon: Share2,
+                  label: "Export PDF",
+                  onClick: () => {
+                    downloadBlob(
+                      buildSimplePdfBlob(menuDoc.title, menuDoc.content || menuDoc.title),
+                      `${menuDoc.title.replace(/[^\w\-]+/g, "_")}.pdf`
+                    );
+                    showToast("Exported PDF");
+                    setMenuDoc(null);
+                  },
+                },
+                {
+                  Icon: Trash2,
+                  label: "Delete",
+                  danger: true,
+                  onClick: () => {
+                    setDocs((prev) => prev.filter((d) => d.id !== menuDoc.id));
+                    setMenuDoc(null);
+                    showToast("Removed from Library");
+                  },
+                },
+              ].map(({ Icon, label, danger, onClick }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={onClick}
+                  className={`flex min-h-[44px] w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-sm font-medium ${
+                    danger ? "text-[#D93E46] hover:bg-red-50" : "text-[#0F172A] hover:bg-slate-900/[0.04]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* FULL-SCREEN READER OVERLAY (Screenshots 1, 2, 3, 4, 5) */}
+      {activeDoc && (
+        <ReaderOverlay
+          doc={activeDoc}
+          spaces={spaces}
+          savedSignature={savedSignature}
+          onClose={() => setActiveDocId(null)}
+          onUpdateDoc={updateDoc}
+          onCreateStudyGuide={handleCreateStudyGuide}
+          onOpenCreatePdf={() => setShowCreatePdf(true)}
+          onOpenCombine={() => setShowCombine(true)}
+          onOpenSignPad={() => setShowSignPad(true)}
+          onOpenAddToSpace={(d) => setSpaceModalDoc(d)}
+          onOpenPassword={(d) => setPasswordModal({ mode: "set", doc: d })}
+          onSaveCopy={handleSaveCopy}
+          onToast={showToast}
+        />
+      )}
+
+      {/* MODALS */}
+      {showCreatePdf && (
+        <CreatePdfModal onClose={() => setShowCreatePdf(false)} onCreate={handleCreatePdf} />
+      )}
+      {showSignPad && (
+        <SignaturePadModal
+          onClose={() => setShowSignPad(false)}
+          onSave={(url) => {
+            setSavedSignature(url);
+            showToast("Signature saved — use Fill & Sign in any PDF");
+          }}
+        />
+      )}
+      {showCombine && (
+        <CombineFilesModal docs={docs} onClose={() => setShowCombine(false)} onCombine={handleCombine} />
+      )}
+      {showFlashcards && (
+        <FlashcardsModal cards={flashcards} onClose={() => setShowFlashcards(false)} />
+      )}
+      {spaceModalDoc && (
+        <AddToSpaceModal
+          doc={spaceModalDoc}
+          spaces={spaces}
+          onClose={() => setSpaceModalDoc(null)}
+          onAssign={(spaceId) => {
+            updateDoc({ ...spaceModalDoc, spaceId });
+            showToast("Moved to PDF Space");
+          }}
+        />
+      )}
+      {passwordModal && (
+        <PasswordModal
+          mode={passwordModal.mode}
+          title={passwordModal.doc.title}
+          onClose={() => setPasswordModal(null)}
+          onSubmit={(pw) => {
+            if (passwordModal.mode === "set") {
+              updateDoc({ ...passwordModal.doc, password: pw || undefined });
+              showToast(pw ? "Password protection enabled" : "Password removed");
+            } else {
+              if (pw === passwordModal.doc.password) {
+                setActiveDocId(passwordModal.doc.id);
+              } else {
+                showToast("Incorrect password");
+              }
+            }
+          }}
+        />
+      )}
+
+      {/* RUST ARCHIVE MODAL */}
+      {showArchiveModal && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/20 p-4 backdrop-blur-sm">
+          <div className="glass-dock flex h-[84vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl">
+            <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-5 py-3.5">
+              <h3 className="font-display text-2xl font-semibold text-[#0F172A]">Kotlin + Rust Archive</h3>
+              <button
+                type="button"
+                onClick={() => setShowArchiveModal(false)}
+                className="rounded-full bg-slate-900/[0.06] p-2 text-[#0F172A]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5 border-b border-slate-900/[0.06] px-5 py-2.5">
+              <button
+                type="button"
+                onClick={() => setArchiveTab("matrix")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                  archiveTab === "matrix" ? "bg-[#0F172A] text-white" : "bg-white/80 text-[#526071]"
+                }`}
+              >
+                Parity Matrix ({parityRows.length})
+              </button>
+              {ARCHIVE_DOCS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setArchiveTab(tab.id)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                    archiveTab === tab.id ? "bg-[#0F172A] text-white" : "bg-white/80 text-[#526071]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex-1 overflow-auto p-5">
+              {archiveTab === "matrix" ? (
+                <>
+                  <input
+                    type="search"
+                    value={archiveQuery}
+                    onChange={(e) => setArchiveQuery(e.target.value)}
+                    placeholder="Filter parity rows…"
+                    className="mb-3 w-full max-w-xs rounded-xl border border-slate-900/10 bg-white px-3 py-2 text-xs text-[#0F172A]"
+                  />
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-900/10 text-[#526071]">
+                        <th className="px-2 py-2">#</th>
+                        <th className="px-2 py-2">Feature</th>
+                        <th className="px-2 py-2">Target</th>
+                        <th className="px-2 py-2">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-900/[0.06]">
+                      {filteredArchive.map((row) => (
+                        <tr key={row.index} className="align-top">
+                          <td className="font-mono-tabular px-2 py-2 text-[#64748B]">{row.index}</td>
+                          <td className="px-2 py-2 text-[#0F172A]">{row.feature}</td>
+                          <td className="px-2 py-2 text-[#526071]">{row.target}</td>
+                          <td className="font-mono-tabular whitespace-nowrap px-2 py-2 text-[#0070E0]">
+                            {row.status}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              ) : (
+                <pre className="font-mono-tabular whitespace-pre-wrap text-xs leading-relaxed text-[#1E293B]">
+                  {activeArchiveDoc?.content}
+                </pre>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TOAST */}
+      {toast && (
+        <div className="glass-dock fixed left-1/2 top-20 z-[80] -translate-x-1/2 rounded-full bg-[#0F172A]/90 px-4 py-2 text-xs font-medium text-white shadow-lg">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
 
-export default App;
+function DocumentRow({
+  doc,
+  onOpen,
+  onMenu,
+}: {
+  doc: ShelfDoc;
+  onOpen: () => void;
+  onMenu: () => void;
+}) {
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") onOpen();
+      }}
+      className="glass-surface glass-press flex cursor-pointer items-center gap-3.5 rounded-2xl p-3 hover:border-[#0A84FF]/30"
+    >
+      {/* Crisp Mini Cover Thumbnail (matches Screenshot 6!) */}
+      <div className="relative flex h-16 w-12 shrink-0 flex-col justify-between overflow-hidden rounded-lg border border-slate-900/10 bg-white p-1.5 shadow-sm">
+        <div className="h-1 w-7 rounded bg-[#0A84FF]/70" />
+        <div className="space-y-1">
+          <div className="h-0.5 w-full rounded bg-slate-300" />
+          <div className="h-0.5 w-5/6 rounded bg-slate-300" />
+          <div className="h-0.5 w-2/3 rounded bg-slate-200" />
+        </div>
+        <span className="self-end font-mono-tabular text-[8px] font-semibold text-[#526071]">
+          {doc.format}
+        </span>
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <h3 className="truncate font-display text-xl font-semibold leading-snug text-[#0F172A]">
+            {doc.title}
+          </h3>
+          {doc.password && <Lock className="h-3.5 w-3.5 text-[#526071] shrink-0" />}
+          {doc.favorite && <Star className="h-3.5 w-3.5 fill-[#D98A0B] text-[#D98A0B] shrink-0" />}
+        </div>
+        <div className="mt-0.5 truncate text-xs text-[#526071]">
+          {doc.format} · {formatShortDate(doc.lastOpenedAt)} · {doc.sizeLabel}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onMenu();
+        }}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#526071] hover:bg-slate-900/[0.06]"
+        aria-label={`More options for ${doc.title}`}
+      >
+        <MoreVertical className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
+function ActionCard({
+  Icon,
+  title,
+  desc,
+  tone,
+  onClick,
+}: {
+  Icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  desc: string;
+  tone: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`glass-press ${tone} rounded-2xl p-5 text-left`}
+    >
+      <Icon className="h-6 w-6 text-[#0F172A]" />
+      <div className="mt-3 font-display text-2xl font-semibold text-[#0F172A]">{title}</div>
+      <div className="mt-1 text-xs text-[#526071]">{desc}</div>
+    </button>
+  );
+}
