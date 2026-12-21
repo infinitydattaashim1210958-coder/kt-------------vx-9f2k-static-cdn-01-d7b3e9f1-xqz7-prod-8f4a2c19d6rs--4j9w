@@ -163,44 +163,152 @@
 
 [data-glass-fx="on"] .glass-chrome {
   background-color: rgb(var(--lg-tint-rgb) / var(--lg-tint-alpha));
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow-float);
+  border-color: var(--lg-rim-outer);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  box-shadow: var(--lg-inner-depth), var(--lg-shadow-float);
 }
 
+/* Primary floating glass surface (header, floating controls, dialogs) */
 .lg-surface {
+  position: relative;
   background-color: rgb(var(--lg-tint-rgb) / var(--lg-tint-alpha));
   border: 1px solid var(--lg-rim-outer);
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-inner), var(--lg-shadow-float);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  box-shadow: var(--lg-inner-depth), var(--lg-shadow-float);
+  isolation: isolate;
 }
 
+/* Clear Media Glass — PDF toolbars, scripture controls, media overlays */
 .lg-clear-media {
-  background-color: rgb(var(--lg-tint-rgb) / var(--lg-clear-media-alpha));
+  position: relative;
+  background-color: rgb(var(--lg-clear-tint-rgb) / var(--lg-clear-media-alpha));
   border: 1px solid var(--lg-rim-outer);
-  backdrop-filter: blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  -webkit-backdrop-filter: blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow-float);
+  backdrop-filter: blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  -webkit-backdrop-filter: blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  box-shadow: var(--lg-inner-depth), var(--lg-shadow-float);
+  isolation: isolate;
 }
 
+/* Menu / Drawer / Sheet Glass — translucent navigation drawer & bottom sheets */
+.lg-menu-sheet {
+  position: relative;
+  background-color: rgb(var(--lg-sheet-tint-rgb) / var(--lg-sheet-alpha));
+  border: 1px solid var(--lg-rim-outer);
+  backdrop-filter: blur(var(--lg-blur-sheet)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  -webkit-backdrop-filter: blur(var(--lg-blur-sheet)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  box-shadow: var(--lg-inner-depth), var(--lg-shadow-dock);
+  isolation: isolate;
+}
+
+/* Soft Glass — secondary library/dockyard/settings glass cards */
+.lg-soft-glass {
+  position: relative;
+  background-color: rgb(var(--lg-tint-rgb) / var(--lg-soft-alpha));
+  border: 1px solid var(--lg-rim-outer);
+  backdrop-filter: blur(var(--lg-blur-soft)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(var(--lg-blur-soft)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  box-shadow: var(--lg-inner-depth), var(--lg-shadow-float);
+  isolation: isolate;
+}
+
+/* Floating Navigation Island (mobile capsule dock) */
 .lg-floating-island {
-  background-color: rgb(var(--lg-tint-rgb) / calc(var(--lg-tint-alpha) + 0.08));
+  position: relative;
+  background-color: rgb(var(--lg-tint-rgb) / calc(var(--lg-tint-alpha) + 0.04));
   border: 1px solid var(--lg-rim-outer);
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
-  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-inner), var(--lg-shadow-dock);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+  box-shadow: var(--lg-inner-depth), var(--lg-shadow-dock);
+  isolation: isolate;
 }
 
+/* Crisp floating button / search capsule control */
 .lg-control {
-  background-color: rgb(var(--lg-tint-rgb) / calc(var(--lg-tint-alpha) + 0.14));
+  background-color: rgb(var(--lg-tint-rgb) / var(--lg-control-alpha));
   border: 1px solid var(--lg-rim-outer);
-  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+  backdrop-filter: blur(6px) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(6px) saturate(var(--lg-saturate));
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 1px var(--lg-rim-bottom), 0 2px 6px -2px rgba(0, 0, 0, 0.14);
+}
+
+/* Subtle diagonal prism rim & pointer-following specular glare overlay */
+.lg-specular-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      240px circle at var(--lg-mx, 28%) var(--lg-my, 10%),
+      var(--lg-glare-color) 0%,
+      var(--lg-glare-edge) 32%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      transparent 28%,
+      transparent 82%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  opacity: 0.72;
+  transition: opacity 220ms var(--ease-standard);
+  z-index: 0;
+}
+
+.lg-prism-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--lg-edge-prism);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+}
+
+/* Live curved-edge SDF meniscus refraction inside Chromium when Liquid Glass Optics is ON */
+[data-glass-fx="on"][data-lg-svg-lens="on"] .lg-lens-chrome,
+[data-lg-svg-lens="on"] .lg-lab-force-lens .lg-lens-chrome {
+  backdrop-filter: url(#sw-lg-lens-chrome) blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+}
+[data-glass-fx="on"][data-lg-svg-lens="on"] .lg-lens-clear,
+[data-lg-svg-lens="on"] .lg-lab-force-lens .lg-lens-clear {
+  backdrop-filter: url(#sw-lg-lens-clear) blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+}
+[data-glass-fx="on"][data-lg-svg-lens="on"] .lg-lens-sheet,
+[data-lg-svg-lens="on"] .lg-lab-force-lens .lg-lens-sheet {
+  backdrop-filter: url(#sw-lg-lens-sheet) blur(var(--lg-blur-sheet)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast)) brightness(var(--lg-brightness));
+}
+
+/* Subtle colorful ambient field rendered behind shell chrome ONLY when Liquid Glass is active */
+.lg-ambient-field {
+  background:
+    radial-gradient(46vw 46vw at 14% 12%, rgba(214, 118, 66, 0.24) 0%, transparent 62%),
+    radial-gradient(42vw 42vw at 86% 22%, rgba(196, 152, 64, 0.20) 0%, transparent 60%),
+    radial-gradient(48vw 42vw at 62% 84%, rgba(74, 118, 168, 0.20) 0%, transparent 64%),
+    radial-gradient(36vw 36vw at 22% 76%, rgba(56, 134, 108, 0.16) 0%, transparent 62%);
+}
+
+.dark .lg-ambient-field,
+[data-theme="dark"] .lg-ambient-field {
+  background:
+    radial-gradient(48vw 46vw at 14% 12%, rgba(224, 112, 54, 0.26) 0%, transparent 62%),
+    radial-gradient(44vw 42vw at 88% 20%, rgba(212, 162, 76, 0.20) 0%, transparent 60%),
+    radial-gradient(50vw 44vw at 60% 86%, rgba(78, 126, 206, 0.24) 0%, transparent 64%),
+    radial-gradient(38vw 36vw at 20% 78%, rgba(52, 146, 124, 0.18) 0%, transparent 62%);
 }
 
 [data-glass="lite"] .lg-surface,
 [data-glass="lite"] .lg-clear-media,
+[data-glass="lite"] .lg-menu-sheet,
+[data-glass="lite"] .lg-soft-glass,
 [data-glass="lite"] .lg-floating-island,
+[data-glass="lite"] .lg-control,
 [data-glass="lite"] .glass-chrome {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -212,6 +320,7 @@
     background-color 150ms var(--ease-standard),
     border-color 150ms var(--ease-standard),
     color 150ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard),
     opacity 150ms ease;
 }
 

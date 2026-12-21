@@ -391,7 +391,16 @@ class ShellActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(18), dp(22), dp(14), dp(16))
-            setBackgroundColor(AppColors.sunkenSurface)
+            if (!opticalMode) {
+                setBackgroundColor(AppColors.sunkenSurface)
+            } else {
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(
+                        if (AppColors.isDark) Color.argb(38, 255, 255, 255)
+                        else Color.argb(34, 42, 48, 60)
+                    )
+                }
+            }
             addView(LinearLayout(this@ShellActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)

@@ -55,11 +55,11 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
     )
 
     private val orbs = listOf(
-        Orb(0.18f, 0.14f, 0.62f, 0.08f, 0.06f, 1f, 0.00f, 28, 72) { AppColors.ambientOrbPrimary },
-        Orb(0.84f, 0.22f, 0.56f, 0.06f, 0.07f, 1f, 0.28f, 24, 56) { AppColors.ambientOrbSecondary },
-        Orb(0.52f, 0.78f, 0.66f, 0.07f, 0.05f, 1f, 0.56f, 26, 68) { AppColors.ambientOrbWarm },
-        Orb(0.16f, 0.86f, 0.48f, 0.06f, 0.06f, 1f, 0.82f, 18, 22) {
-            if (AppColors.isDark) Color.parseColor("#1D1D24") else Color.parseColor("#FFFFFF")
+        Orb(0.18f, 0.14f, 0.62f, 0.08f, 0.06f, 1f, 0.00f, 56, 86) { AppColors.ambientOrbPrimary },
+        Orb(0.84f, 0.22f, 0.56f, 0.06f, 0.07f, 1f, 0.28f, 48, 68) { AppColors.ambientOrbSecondary },
+        Orb(0.52f, 0.78f, 0.66f, 0.07f, 0.05f, 1f, 0.56f, 54, 78) { AppColors.ambientOrbWarm },
+        Orb(0.16f, 0.86f, 0.48f, 0.06f, 0.06f, 1f, 0.82f, 38, 34) {
+            if (AppColors.isDark) Color.parseColor("#2A2F42") else Color.parseColor("#E6DDD0")
         }
     )
 

@@ -12,6 +12,7 @@ import {
   Pin,
   Plus,
   Search,
+  Sparkles,
   Star,
   Trash2,
   Upload,
@@ -37,6 +38,7 @@ import {
   type GlassCapabilities,
 } from "../engines/glass/GlassCapabilities";
 import { LiquidGlassSwitch } from "./glass/LiquidGlass";
+import { GlassLabView } from "./glass/GlassLabView";
 
 // Raw markdown report imports (7 new governance reports + 6 original repo reports)
 import auditReportMd from "../../AUDIT_REPORT.md?raw";
@@ -1107,6 +1109,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [confirmClear, setConfirmClear] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [glassCaps, setGlassCaps] = useState<GlassCapabilities>(() => getGlassCapabilities());
+  const [labOpen, setLabOpen] = useState(false);
 
   useEffect(() => {
     void getStorageEstimate().then(setStorage);
@@ -1166,8 +1169,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 checked={glassOptIn}
                 onChange={onChangeGlassOptIn}
                 label="Liquid Glass Optics (GPU)"
-                description={`Enable WebGL2 / WebGPU refraction rims, meniscus lensing, and ambient light field on floating navigation bars. Keeps classic lightweight UI when off. Active capability: ${glassCaps.summary}${glassCaps.reducedMotion ? " · Reduced Motion" : ""}.`}
+                description={`Enable optical refraction rims, SDF meniscus lensing, and pointer-reactive specular glare on floating chrome. Keeps classic lightweight UI when off (default OFF). Active capability: ${glassCaps.summary}${glassCaps.reducedMotion ? " · Reduced Motion" : ""}.`}
               />
+              <button
+                type="button"
+                onClick={() => setLabOpen(true)}
+                className="btn-secondary w-full justify-center"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[var(--primary)]" />
+                <span>Open Optical Glass Verification Lab</span>
+              </button>
             </div>
           )}
 
@@ -1279,6 +1290,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           )}
         </div>
       </div>
+
+      {labOpen && <GlassLabView onClose={() => setLabOpen(false)} />}
     </div>
   );
 };

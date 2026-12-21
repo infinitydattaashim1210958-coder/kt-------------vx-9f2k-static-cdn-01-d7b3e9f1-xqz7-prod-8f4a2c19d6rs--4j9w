@@ -77,6 +77,7 @@ import {
   SettingsView,
 } from "./components/WorkspaceExtraViews";
 import { GlassCanvasLayer } from "./components/glass/GlassCanvasLayer";
+import { GlassLensFilterDefs } from "./components/glass/GlassLensFilterDefs";
 import { LiquidGlassTabBar } from "./components/glass/LiquidGlass";
 
 const STORAGE_KEYS = {
@@ -633,9 +634,23 @@ export function App() {
     []
   );
 
-  const renderSidebarContent = () => (
-    <div className="flex h-full flex-col bg-[var(--bg-surface-solid)]">
-      <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-5">
+  const isOpticalActive = glassOptIn && glassPreset !== "lite";
+
+  const renderSidebarContent = (isMobileDrawer = false) => (
+    <div
+      className={`flex h-full flex-col ${
+        isOpticalActive
+          ? isMobileDrawer
+            ? "lg-menu-sheet lg-lens-sheet rounded-r-[24px] border-r border-[var(--lg-rim-outer)]"
+            : "lg-menu-sheet lg-lens-sheet border-r border-[var(--lg-rim-outer)]"
+          : "bg-[var(--bg-surface-solid)]"
+      }`}
+    >
+      <div
+        className={`flex items-center justify-between border-b px-5 py-5 ${
+          isOpticalActive ? "border-[var(--lg-rim-outer)]/60" : "border-[var(--border-hairline)]"
+        }`}
+      >
         <button
           type="button"
           onClick={() => {
@@ -714,15 +729,26 @@ export function App() {
 
   return (
     <div className="relative flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)]">
+      {isOpticalActive && (
+        <div
+          aria-hidden="true"
+          className="lg-ambient-field pointer-events-none fixed inset-0 z-0"
+        />
+      )}
       <GlassCanvasLayer enabled={glassOptIn} theme={theme} preset={glassPreset} />
+      <GlassLensFilterDefs enabled={isOpticalActive} />
       <a href="#main-content" className="skip-link">
         {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
       </a>
 
       {/* Desktop Collapsible Sidebar */}
       {desktopNavOpen && (
-        <aside className="relative z-10 hidden w-[252px] shrink-0 border-r border-[var(--border-hairline)] lg:block">
-          <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
+        <aside
+          className={`relative z-10 hidden w-[252px] shrink-0 lg:block ${
+            isOpticalActive ? "" : "border-r border-[var(--border-hairline)]"
+          }`}
+        >
+          <div className="sticky top-0 h-screen">{renderSidebarContent(false)}</div>
         </aside>
       )}
 
@@ -733,8 +759,12 @@ export function App() {
             className="fixed inset-0 bg-[#121110]/45 backdrop-blur-[2px] transition-opacity"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 flex w-[280px] max-w-[85vw] flex-col border-r border-[var(--border-hairline)] shadow-2xl">
-            {renderSidebarContent()}
+          <aside
+            className={`relative z-10 flex w-[280px] max-w-[85vw] flex-col ${
+              isOpticalActive ? "bg-transparent" : "border-r border-[var(--border-hairline)] shadow-2xl"
+            }`}
+          >
+            {renderSidebarContent(true)}
           </aside>
         </div>
       )}
@@ -743,9 +773,11 @@ export function App() {
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Restrained Liquid-Glass Sticky Header (single row, compact height) */}
         <header
-          data-lg-surface={glassOptIn ? "true" : undefined}
-          data-lg-radius="0"
-          className="glass-chrome safe-top sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 pb-3 lg:px-8"
+          data-lg-surface={isOpticalActive ? "true" : undefined}
+          data-lg-radius={isOpticalActive ? "20" : "0"}
+          className={`glass-chrome safe-top sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 pb-3 lg:px-8 ${
+            isOpticalActive ? "lg-lens-chrome" : ""
+          }`}
         >
           <div className="flex min-w-0 items-center gap-3">
             <button

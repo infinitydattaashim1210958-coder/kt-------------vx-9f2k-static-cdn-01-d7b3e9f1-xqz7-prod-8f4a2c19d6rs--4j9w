@@ -1,4 +1,10 @@
-/* Swadhyay Unified Design Tokens — synced 1:1 with /docs/ui-ux/swadhyay-design-tokens.json */
+/* Swadhyay Unified Design Tokens v3 — synced 1:1 with /docs/ui-ux/swadhyay-design-tokens.json
+ * Optical Liquid Glass profiles are INDEPENDENTLY calibrated for Light and Dark modes:
+ * - Light Mode: low-alpha mineral-ivory wash + dark mineral-slate outer hairline + white inner specular lip
+ *   so glass never dissolves invisibly into #FAF8F3 / #FFFFFF backgrounds.
+ * - Dark Mode: low-alpha cool-obsidian wash + cool-silver Fresnel rim + deep inner bevel shading
+ *   so glass reads as transparent optical crystal rather than a muddy grey slab.
+ */
 
 :root {
   /* Spacing scale */
@@ -28,69 +34,134 @@
   --sw-touch-mobile: 44px;
   --sw-touch-desktop: 38px;
 
-  /* Light glass rim / tint defaults */
-  --lg-tint-rgb: 255 253 248;
-  --lg-tint-alpha: 0.62;
-  --lg-clear-media-alpha: 0.46;
-  --lg-rim-top: rgba(255, 255, 255, 0.86);
-  --lg-rim-outer: rgba(28, 26, 22, 0.09);
-  --lg-rim-inner: rgba(255, 255, 255, 0.56);
-  --lg-shadow-float: 0 12px 32px -12px rgba(28, 26, 22, 0.16), 0 2px 6px -2px rgba(28, 26, 22, 0.06);
-  --lg-shadow-dock: 0 18px 40px -16px rgba(28, 26, 22, 0.22), 0 2px 8px -2px rgba(28, 26, 22, 0.08);
-  --lg-saturate: 1.35;
-  --lg-contrast: 1.03;
-  --lg-blur: 16px;
-  --lg-blur-clear: 10px;
+  /* Light Mode Optical Liquid Glass v3 (Standard) */
+  --lg-tint-rgb: 246 246 244;
+  --lg-sheet-tint-rgb: 245 244 240;
+  --lg-clear-tint-rgb: 244 245 247;
+  --lg-tint-alpha: 0.28;
+  --lg-sheet-alpha: 0.42;
+  --lg-soft-alpha: 0.38;
+  --lg-clear-media-alpha: 0.18;
+  --lg-control-alpha: 0.34;
+  --lg-rim-top: rgba(255, 255, 255, 0.94);
+  --lg-rim-outer: rgba(42, 48, 60, 0.24);
+  --lg-rim-inner: rgba(255, 255, 255, 0.72);
+  --lg-rim-bottom: rgba(42, 48, 60, 0.14);
+  --lg-edge-prism: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(195, 214, 238, 0.26) 24%,
+    rgba(46, 52, 64, 0.08) 54%,
+    rgba(232, 204, 178, 0.28) 80%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  --lg-glare-color: rgba(255, 255, 255, 0.52);
+  --lg-glare-edge: rgba(182, 208, 240, 0.22);
+  --lg-inner-depth: inset 0 -1.5px 2px rgba(42, 48, 60, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 0 0 0.5px rgba(255, 255, 255, 0.52);
+  --lg-shadow-float: 0 14px 34px -12px rgba(28, 32, 42, 0.20), 0 4px 10px -3px rgba(28, 32, 42, 0.10), 0 0 0 0.5px rgba(42, 48, 60, 0.14);
+  --lg-shadow-dock: 0 20px 44px -14px rgba(24, 28, 38, 0.26), 0 5px 12px -4px rgba(24, 28, 38, 0.12), 0 0 0 0.5px rgba(42, 48, 60, 0.16);
+  --lg-saturate: 1.48;
+  --lg-contrast: 1.06;
+  --lg-brightness: 1.03;
+  --lg-blur: 8px;
+  --lg-blur-clear: 5px;
+  --lg-blur-sheet: 14px;
+  --lg-blur-soft: 11px;
 }
 
 .dark,
 [data-theme="dark"] {
-  --lg-tint-rgb: 28 28 33;
-  --lg-tint-alpha: 0.58;
-  --lg-clear-media-alpha: 0.46;
-  --lg-rim-top: rgba(255, 255, 255, 0.24);
-  --lg-rim-outer: rgba(255, 255, 255, 0.11);
-  --lg-rim-inner: rgba(255, 255, 255, 0.09);
-  --lg-shadow-float: 0 16px 40px -14px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
-  --lg-shadow-dock: 0 22px 48px -16px rgba(0, 0, 0, 0.68), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
-  --lg-saturate: 1.4;
-  --lg-contrast: 1.04;
+  /* Dark Mode Optical Liquid Glass v3 (Standard) */
+  --lg-tint-rgb: 22 25 32;
+  --lg-sheet-tint-rgb: 16 18 24;
+  --lg-clear-tint-rgb: 14 16 22;
+  --lg-tint-alpha: 0.26;
+  --lg-sheet-alpha: 0.40;
+  --lg-soft-alpha: 0.34;
+  --lg-clear-media-alpha: 0.18;
+  --lg-control-alpha: 0.32;
+  --lg-rim-top: rgba(255, 255, 255, 0.42);
+  --lg-rim-outer: rgba(220, 232, 255, 0.22);
+  --lg-rim-inner: rgba(208, 224, 255, 0.14);
+  --lg-rim-bottom: rgba(0, 0, 0, 0.52);
+  --lg-edge-prism: linear-gradient(
+    135deg,
+    rgba(244, 248, 255, 0.42) 0%,
+    rgba(160, 198, 255, 0.18) 26%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(244, 190, 146, 0.18) 82%,
+    rgba(220, 234, 255, 0.28) 100%
+  );
+  --lg-glare-color: rgba(226, 238, 255, 0.24);
+  --lg-glare-edge: rgba(130, 176, 242, 0.14);
+  --lg-inner-depth: inset 0 -1.5px 3px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 0 0 0.5px rgba(214, 228, 255, 0.12);
+  --lg-shadow-float: 0 18px 42px -12px rgba(0, 0, 0, 0.62), 0 4px 12px -3px rgba(0, 0, 0, 0.42), 0 0 0 0.5px rgba(220, 232, 255, 0.14);
+  --lg-shadow-dock: 0 24px 52px -14px rgba(0, 0, 0, 0.72), 0 6px 14px -4px rgba(0, 0, 0, 0.48), 0 0 0 0.5px rgba(220, 232, 255, 0.16);
+  --lg-saturate: 1.54;
+  --lg-contrast: 1.07;
+  --lg-brightness: 1.06;
 }
 
+/* Preset: Crystal (high optical clarity & strong meniscus lensing) */
 [data-glass="crystal"] {
-  --lg-blur: 9px;
-  --lg-blur-clear: 7px;
-  --lg-tint-alpha: 0.42;
-  --lg-clear-media-alpha: 0.34;
-  --lg-saturate: 1.5;
-  --lg-contrast: 1.05;
+  --lg-blur: 3.5px;
+  --lg-blur-clear: 2.5px;
+  --lg-blur-sheet: 7px;
+  --lg-blur-soft: 5px;
+  --lg-tint-alpha: 0.16;
+  --lg-sheet-alpha: 0.28;
+  --lg-soft-alpha: 0.24;
+  --lg-clear-media-alpha: 0.12;
+  --lg-control-alpha: 0.20;
+  --lg-saturate: 1.62;
+  --lg-contrast: 1.08;
 }
 
 .dark[data-glass="crystal"],
 [data-theme="dark"][data-glass="crystal"] {
-  --lg-tint-alpha: 0.36;
-  --lg-clear-media-alpha: 0.30;
+  --lg-tint-alpha: 0.15;
+  --lg-sheet-alpha: 0.26;
+  --lg-soft-alpha: 0.22;
+  --lg-clear-media-alpha: 0.11;
+  --lg-control-alpha: 0.18;
 }
 
+/* Preset: Frosted (calm privacy sheet with visible depth & soft lensing) */
 [data-glass="frosted"] {
-  --lg-blur: 24px;
-  --lg-blur-clear: 18px;
-  --lg-tint-alpha: 0.78;
-  --lg-clear-media-alpha: 0.64;
-  --lg-saturate: 1.2;
+  --lg-blur: 16px;
+  --lg-blur-clear: 11px;
+  --lg-blur-sheet: 22px;
+  --lg-blur-soft: 18px;
+  --lg-tint-alpha: 0.46;
+  --lg-sheet-alpha: 0.58;
+  --lg-soft-alpha: 0.54;
+  --lg-clear-media-alpha: 0.34;
+  --lg-control-alpha: 0.48;
+  --lg-saturate: 1.28;
+  --lg-contrast: 1.03;
 }
 
 .dark[data-glass="frosted"],
 [data-theme="dark"][data-glass="frosted"] {
-  --lg-tint-alpha: 0.72;
-  --lg-clear-media-alpha: 0.60;
+  --lg-tint-alpha: 0.42;
+  --lg-sheet-alpha: 0.54;
+  --lg-soft-alpha: 0.48;
+  --lg-clear-media-alpha: 0.30;
+  --lg-control-alpha: 0.44;
 }
 
+/* Preset: Ultra Lite (zero blur, crisp classic fallback) */
 [data-glass="lite"] {
   --lg-blur: 0px;
   --lg-blur-clear: 0px;
-  --lg-tint-alpha: 0.94;
-  --lg-clear-media-alpha: 0.90;
+  --lg-blur-sheet: 0px;
+  --lg-blur-soft: 0px;
+  --lg-tint-alpha: 0.90;
+  --lg-sheet-alpha: 0.95;
+  --lg-soft-alpha: 0.92;
+  --lg-clear-media-alpha: 0.86;
+  --lg-control-alpha: 0.92;
   --lg-saturate: 1;
   --lg-contrast: 1;
+  --lg-brightness: 1;
 }

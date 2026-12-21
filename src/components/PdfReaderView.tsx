@@ -612,7 +612,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       <div
         data-lg-surface="true"
         data-lg-radius="18"
-        className="lg-clear-media flex flex-wrap items-center justify-between gap-2 rounded-[18px] px-3.5 py-2"
+        className="lg-clear-media lg-lens-clear flex flex-wrap items-center justify-between gap-2 rounded-[18px] px-3.5 py-2"
       >
         <div className="flex min-w-0 items-center gap-2">
           <select
@@ -688,7 +688,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       </div>
 
       {/* Annotation & Export Toolbar */}
-      <div className="lg-clear-media flex flex-wrap items-center gap-1.5 rounded-[14px] px-3 py-2 text-xs">
+      <div className="lg-clear-media lg-lens-clear flex flex-wrap items-center gap-1.5 rounded-[14px] px-3 py-2 text-xs">
         {(
           [
             { id: "none", label: "Select", Icon: MousePointer2 },

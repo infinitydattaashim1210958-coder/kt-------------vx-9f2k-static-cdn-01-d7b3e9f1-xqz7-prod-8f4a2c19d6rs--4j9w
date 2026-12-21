@@ -1,49 +1,116 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { Search, X } from "lucide-react";
 
 /* ============================================================================
-   Swadhyay Unified Liquid Glass React Component Library
-   - Optical GPU chrome surfaces mark themselves with data-lg-surface="true"
-   - Automatic CSS backdrop-filter fallback when WebGL2/WebGPU is off/lite
-   - Zero static metadata pills; crisp reading surfaces; WCAG AA contrast
+   Swadhyay Unified Liquid Glass v3 React Component Library
+   - 6 optical materials: chrome / clearMedia / softGlass / menuSheet / island / control
+   - Pointer-following specular glare via CSS vars (zero re-renders on move)
+   - Chromium live SVG meniscus refraction via lg-lens-* with clean CSS fallback
+   - Zero blur on reading cards, PDF pages, or scripture body text
    ============================================================================ */
+
+export type GlassMaterialVariant =
+  | "chrome"
+  | "clearMedia"
+  | "softGlass"
+  | "menuSheet";
 
 export interface LiquidGlassSurfaceProps
   extends React.HTMLAttributes<HTMLDivElement> {
   radius?: number;
   clearMedia?: boolean;
+  variant?: GlassMaterialVariant;
   optical?: boolean;
+  glare?: boolean;
+}
+
+function updatePointerVars(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+  el.style.setProperty("--lg-mx", `${x.toFixed(1)}%`);
+  el.style.setProperty("--lg-my", `${y.toFixed(1)}%`);
+}
+
+function resetPointerVars(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  el.style.setProperty("--lg-mx", "28%");
+  el.style.setProperty("--lg-my", "10%");
 }
 
 export const LiquidGlassSurface: React.FC<LiquidGlassSurfaceProps> = ({
   radius = 22,
   clearMedia = false,
+  variant,
   optical = true,
+  glare = true,
   className = "",
   style,
+  onPointerMove,
+  onPointerLeave,
   children,
   ...rest
-}) => (
-  <div
-    data-lg-surface={optical ? "true" : undefined}
-    data-lg-radius={radius}
-    className={`${clearMedia ? "lg-clear-media" : "lg-surface"} ${className}`}
-    style={{ borderRadius: `${radius}px`, ...style }}
-    {...rest}
-  >
-    {children}
-  </div>
-);
+}) => {
+  const resolvedVariant: GlassMaterialVariant =
+    variant ?? (clearMedia ? "clearMedia" : "chrome");
 
-export const LiquidGlassCard: React.FC<LiquidGlassSurfaceProps> = ({
+  const surfaceCls =
+    resolvedVariant === "clearMedia"
+      ? "lg-clear-media lg-lens-clear"
+      : resolvedVariant === "menuSheet"
+        ? "lg-menu-sheet lg-lens-sheet"
+        : resolvedVariant === "softGlass"
+          ? "lg-soft-glass"
+          : "lg-surface lg-lens-chrome";
+
+  const handleMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (glare && optical) updatePointerVars(e);
+      onPointerMove?.(e);
+    },
+    [glare, optical, onPointerMove]
+  );
+
+  const handleLeave = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (glare && optical) resetPointerVars(e);
+      onPointerLeave?.(e);
+    },
+    [glare, optical, onPointerLeave]
+  );
+
+  return (
+    <div
+      data-lg-surface={optical ? "true" : undefined}
+      data-lg-radius={radius}
+      className={`${surfaceCls} ${className}`}
+      style={{ borderRadius: `${radius}px`, ...style }}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      {...rest}
+    >
+      {optical && glare && <span aria-hidden="true" className="lg-specular-layer" />}
+      {optical && <span aria-hidden="true" className="lg-prism-ring" />}
+      <div className="relative z-[2]">{children}</div>
+    </div>
+  );
+};
+
+export const LiquidGlassCard: React.FC<
+  LiquidGlassSurfaceProps & { softGlass?: boolean }
+> = ({
   radius = 18,
-  optical = false,
+  optical = true,
+  softGlass = true,
   className = "",
   children,
   ...rest
 }) => (
   <LiquidGlassSurface
     radius={radius}
+    variant={softGlass ? "softGlass" : "chrome"}
     optical={optical}
     className={`p-4 ${className}`}
     {...rest}
@@ -61,12 +128,12 @@ export const LiquidGlassToolbar: React.FC<LiquidGlassSurfaceProps> = ({
 }) => (
   <LiquidGlassSurface
     radius={radius}
-    clearMedia={clearMedia}
+    variant={clearMedia ? "clearMedia" : "chrome"}
     optical
-    className={`flex flex-wrap items-center gap-2 px-3 py-2 ${className}`}
+    className={`px-3 py-2 ${className}`}
     {...rest}
   >
-    {children}
+    <div className="flex flex-wrap items-center gap-2">{children}</div>
   </LiquidGlassSurface>
 );
 
@@ -87,7 +154,7 @@ export const LiquidGlassButton: React.FC<LiquidGlassButtonProps> = ({
       ? "bg-[var(--primary)] text-[var(--on-primary)] hover:bg-[var(--primary-hover)] shadow-sm"
       : variant === "subtle"
         ? "text-[var(--text-body)] hover:bg-[var(--bg-sunken)]/70"
-        : "lg-control text-[var(--text-ink)] hover:brightness-[1.03]";
+        : "lg-control text-[var(--text-ink)] hover:brightness-[1.04]";
   return (
     <button
       type={type}
@@ -107,7 +174,7 @@ export const LiquidGlassIconButton: React.FC<
     className={`lg-press inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] disabled:opacity-45 ${
       active
         ? "bg-[var(--primary)] text-[var(--on-primary)]"
-        : "lg-control text-[var(--text-ink)] hover:bg-[var(--bg-sunken)]/80"
+        : "lg-control text-[var(--text-ink)] hover:brightness-[1.05]"
     } ${className}`}
     {...rest}
   >
@@ -224,8 +291,12 @@ export function LiquidGlassTabBar<T extends string>({
       aria-label="Quick navigation"
       data-lg-surface="true"
       data-lg-radius="32"
-      className={`lg-floating-island flex items-center justify-around gap-1 rounded-full px-2 py-1.5 ${className}`}
+      onPointerMove={updatePointerVars}
+      onPointerLeave={resetPointerVars}
+      className={`lg-floating-island lg-lens-chrome flex items-center justify-around gap-1 rounded-full px-2 py-1.5 ${className}`}
     >
+      <span aria-hidden="true" className="lg-specular-layer" />
+      <span aria-hidden="true" className="lg-prism-ring" />
       {items.map((item) => {
         const Icon = item.icon;
         const active = item.id === activeId;
@@ -235,10 +306,10 @@ export function LiquidGlassTabBar<T extends string>({
             type="button"
             onClick={() => onSelect(item.id)}
             aria-current={active ? "page" : undefined}
-            className={`lg-press flex min-h-[44px] min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1 text-[10px] font-medium transition ${
+            className={`lg-press relative z-[2] flex min-h-[44px] min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1 text-[10px] font-medium transition ${
               active
-                ? "bg-[var(--primary-soft)] text-[var(--primary)]"
-                : "text-[var(--text-muted)] hover:text-[var(--text-ink)]"
+                ? "bg-[var(--primary-soft)] text-[var(--primary)] shadow-[inset_0_1px_0_var(--lg-rim-top)]"
+                : "text-[var(--text-ink)]/75 hover:text-[var(--text-ink)]"
             }`}
           >
             <Icon className="h-[18px] w-[18px] shrink-0" />
@@ -299,6 +370,7 @@ export const LiquidGlassDialog: React.FC<{
     >
       <LiquidGlassSurface
         radius={24}
+        variant="menuSheet"
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -330,6 +402,7 @@ export const LiquidGlassBottomSheet: React.FC<{
     >
       <LiquidGlassSurface
         radius={26}
+        variant="menuSheet"
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg rounded-b-none p-5 pb-8"
       >
@@ -348,21 +421,24 @@ export const LiquidGlassToast: React.FC<{
   return (
     <LiquidGlassSurface
       radius={999}
+      variant="chrome"
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 px-4 py-2 text-xs font-medium text-[var(--text-ink)] lg:bottom-6"
+      className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 px-4 py-2 text-xs font-medium text-[var(--text-ink)] lg:bottom-6"
     >
-      <span>{message}</span>
-      {onDismiss && (
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label="Dismiss"
-          className="text-[var(--text-muted)] hover:text-[var(--text-ink)]"
-        >
-          <X className="h-3.5 w-3.5" />
-        </button>
-      )}
+      <div className="flex items-center gap-2">
+        <span>{message}</span>
+        {onDismiss && (
+          <button
+            type="button"
+            onClick={onDismiss}
+            aria-label="Dismiss"
+            className="text-[var(--text-muted)] hover:text-[var(--text-ink)]"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
     </LiquidGlassSurface>
   );
 };

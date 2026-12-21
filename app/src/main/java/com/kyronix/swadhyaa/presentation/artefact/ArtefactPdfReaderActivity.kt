@@ -349,6 +349,7 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
                 role = GlassRole.CLEAR_MEDIA,
                 cornerRadiusDp = 24f
             ).apply {
+                elevation = dp(8).toFloat()
                 topBar.background = null
                 (topBar.layoutParams as? LinearLayout.LayoutParams)?.setMargins(0, 0, 0, 0)
                 addView(
@@ -383,6 +384,7 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
                 role = GlassRole.CLEAR_MEDIA,
                 cornerRadiusDp = 26f
             ).apply {
+                elevation = dp(10).toFloat()
                 addView(
                     bottomScroll,
                     FrameLayout.LayoutParams(
@@ -402,6 +404,9 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
                     Gravity.BOTTOM
                 ).apply { setMargins(dp(10), dp(4), dp(10), dp(10)) }
             )
+            vScroll.viewTreeObserver.addOnScrollChangedListener {
+                host.markBackdropDirty()
+            }
             setContentView(host)
         }
     }

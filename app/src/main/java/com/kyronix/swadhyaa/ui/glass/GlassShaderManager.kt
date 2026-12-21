@@ -73,7 +73,8 @@ object GlassShaderManager {
         density: Float,
         tintRgb: Int,
         lightX: Float,
-        lightY: Float
+        lightY: Float,
+        isDark: Boolean = com.kyronix.swadhyaa.ui.theme.AppColors.isDark
     ) {
         val safeW = widthPx.coerceAtLeast(2f)
         val safeH = heightPx.coerceAtLeast(2f)
@@ -87,9 +88,11 @@ object GlassShaderManager {
         shader.setFloatUniform("backdropSize", safeBackdropW, safeBackdropH)
         shader.setFloatUniform("cornerRadius", safeR)
 
+        shader.setFloatUniform("isDark", if (isDark) 1f else 0f)
         shader.setFloatUniform("clarity", spec.clarity.coerceIn(0f, 1f))
         shader.setFloatUniform("bezelWidth", (spec.bezelWidthDp * density).coerceAtLeast(1f))
         shader.setFloatUniform("refractionStrength", (spec.refractionStrengthDp * density).coerceAtLeast(0f))
+        shader.setFloatUniform("centerMagnify", spec.centerMagnify.coerceIn(0f, 0.06f))
         shader.setFloatUniform("chromaticAberration", (spec.chromaticAberrationDp * density).coerceAtLeast(0f))
         shader.setFloatUniform("superellipseExponent", spec.superellipseExponent.coerceIn(2f, 4.5f))
 
@@ -107,7 +110,10 @@ object GlassShaderManager {
         )
         shader.setFloatUniform("tintAlpha", spec.tintAlpha.coerceIn(0f, 1f))
         shader.setFloatUniform("rimIntensity", spec.rimIntensity.coerceIn(0f, 2f))
-        shader.setFloatUniform("rimWidth", (spec.rimWidthDp * density).coerceAtLeast(0.75f))
+        shader.setFloatUniform("rimWidth", (spec.rimWidthDp * density).coerceAtLeast(0.85f))
         shader.setFloatUniform("specularIntensity", spec.specularIntensity.coerceIn(0f, 2f))
+        shader.setFloatUniform("fresnelStrength", spec.fresnelStrength.coerceIn(0f, 2f))
+        shader.setFloatUniform("edgeContrast", spec.edgeContrast.coerceIn(0f, 1f))
+        shader.setFloatUniform("innerShadowStrength", spec.innerShadowStrength.coerceIn(0f, 1.5f))
     }
 }

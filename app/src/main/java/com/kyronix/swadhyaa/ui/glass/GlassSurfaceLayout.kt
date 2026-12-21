@@ -12,8 +12,11 @@ import android.graphics.RenderNode
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
+import android.graphics.Outline
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import androidx.annotation.RequiresApi
 import com.kyronix.swadhyaa.ui.theme.AppColors
@@ -64,11 +67,20 @@ class GlassSurfaceLayout @JvmOverloads constructor(
     private var classicApplied = false
 
     private var cachedShadowRimColor = Color.TRANSPARENT
+    private var touchLightBiasX = 0f
+    private var touchLightBiasY = 0f
 
     init {
         setWillNotDraw(false)
         clipChildren = false
         clipToPadding = false
+        outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: Outline) {
+                if (view.width <= 0 || view.height <= 0) return
+                val r = (cornerRadiusDp * density).coerceIn(1f, minOf(view.width, view.height) * 0.5f)
+                outline.setRoundRect(0, 0, view.width, view.height, r)
+            }
+        }
         applyClassicIfNeeded()
     }
 
@@ -86,11 +98,33 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         if (abs(cornerRadiusDp - dp) < 0.25f) return
         cornerRadiusDp = dp
         rebuildClipPath(width, height)
+        invalidateOutline()
         if (!ArtefactGlassSettings.liquidGlassEnabled) {
             classicApplied = false
             applyClassicIfNeeded()
         }
+        lastEffectSignature = 0L
         invalidate()
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ArtefactGlassSettings.liquidGlassEnabled && width > 0 && height > 0) {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                    val nx = ((ev.x / width) - 0.5f) * 1.4f
+                    val ny = ((ev.y / height) - 0.5f) * 1.4f
+                    touchLightBiasX = nx.coerceIn(-0.85f, 0.85f)
+                    touchLightBiasY = ny.coerceIn(-0.85f, 0.85f)
+                    invalidate()
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    touchLightBiasX = 0f
+                    touchLightBiasY = 0f
+                    invalidate()
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     fun onBackdropUpdated() {
@@ -136,6 +170,7 @@ class GlassSurfaceLayout @JvmOverloads constructor(
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         rebuildClipPath(w, h)
+        invalidateOutline()
         updateFallbackShaders(w, h)
         lastEffectSignature = 0L
     }
@@ -204,7 +239,7 @@ class GlassSurfaceLayout @JvmOverloads constructor(
             background = when (role) {
                 GlassRole.CHROME_BAR, GlassRole.CLEAR_MEDIA -> LiquidGlass.dock(context, cornerRadiusDp = cornerRadiusDp)
                 GlassRole.CONTROL -> LiquidGlass.pill(context, accentColor = accentTintOverride ?: AppColors.gold, filled = accentTintOverride != null, cornerRadiusDp = cornerRadiusDp)
-                GlassRole.OVERLAY_SHEET, GlassRole.PRIMARY_CARD -> LiquidGlass.surface(
+                GlassRole.OVERLAY_SHEET, GlassRole.PRIMARY_CARD, GlassRole.SOFT_GLASS -> LiquidGlass.surface(
                     context = context,
                     tintColor = accentTintOverride ?: AppColors.glassFill,
                     rimColor = AppColors.glassRimSoft,
@@ -301,10 +336,14 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         val blurPx = (spec.blurRadiusDp * density).coerceAtLeast(0f)
         val tintRgb = accentTintOverride ?: GlassMaterialConfig.adaptiveTintColor(role, AppColors.isDark)
 
+        val effLightX = (lightX + touchLightBiasX * 0.65f).coerceIn(-1f, 1f)
+        val effLightY = (lightY + touchLightBiasY * 0.65f).coerceIn(-1f, 1f)
+        val dark = AppColors.isDark
+
         // Rebuild RenderEffect graph ONLY when optical inputs change past a small epsilon.
         val sig = computeSignature(
             nodeW, nodeH, radiusPx, blurPx, tintRgb,
-            spec.clarity, spec.refractionStrengthDp, spec.vibrancy, spec.superellipseExponent, lightX, lightY
+            spec.clarity, spec.refractionStrengthDp, spec.vibrancy, spec.superellipseExponent, effLightX, effLightY, dark
         )
         if (sig != lastEffectSignature) {
             lastEffectSignature = sig
@@ -320,8 +359,9 @@ class GlassSurfaceLayout @JvmOverloads constructor(
                 spec = spec,
                 density = density,
                 tintRgb = tintRgb,
-                lightX = lightX,
-                lightY = lightY
+                lightX = effLightX,
+                lightY = effLightY,
+                isDark = dark
             )
             val shaderEffect = RenderEffect.createRuntimeShaderEffect(shader, "content")
             val finalEffect = if (blurPx >= 0.75f) {
@@ -407,8 +447,8 @@ class GlassSurfaceLayout @JvmOverloads constructor(
     private fun drawTintAndRim(canvas: Canvas, spec: GlassMaterialSpec, radiusPx: Float) {
         val dark = AppColors.isDark
         val tint = accentTintOverride ?: GlassMaterialConfig.adaptiveTintColor(role, dark)
-        val tintA = (spec.tintAlpha * if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) 170f else 225f)
-            .toInt().coerceIn(48, 232)
+        val tintA = (spec.tintAlpha * if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) 145f else 185f)
+            .toInt().coerceIn(32, 200)
 
         val save = canvas.save()
         if (clipPath.isEmpty) rebuildClipPath(width, height)
@@ -420,11 +460,22 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         canvas.restoreToCount(save)
 
         val inset = rimPaint.strokeWidth * 0.5f
-        val rimAlpha = if (dark) (86 * spec.rimIntensity).toInt().coerceIn(36, 130)
-        else (185 * spec.rimIntensity).toInt().coerceIn(90, 220)
-        rimPaint.color = if (dark) Color.argb(rimAlpha, 255, 255, 255)
-        else Color.argb(rimAlpha, Color.red(cachedShadowRimColor), Color.green(cachedShadowRimColor), Color.blue(cachedShadowRimColor))
-        canvas.drawRoundRect(inset, inset, width - inset, height - inset, radiusPx, radiusPx, rimPaint)
+        if (!dark) {
+            // Light Mode outer mineral-slate hairline so glass separates clearly on white paper/PDFs.
+            val prevW = rimPaint.strokeWidth
+            rimPaint.strokeWidth = (1.1f * density).coerceAtLeast(1f)
+            rimPaint.color = Color.argb((74 * spec.edgeContrast + 28).toInt().coerceIn(36, 98), 46, 52, 64)
+            canvas.drawRoundRect(inset, inset, width - inset, height - inset, radiusPx, radiusPx, rimPaint)
+            // Inner crisp specular highlight lip just inside the outer contour
+            val innerInset = inset + rimPaint.strokeWidth
+            rimPaint.strokeWidth = prevW
+            rimPaint.color = Color.argb((195 * spec.rimIntensity).toInt().coerceIn(110, 235), 255, 255, 255)
+            canvas.drawRoundRect(innerInset, innerInset, width - innerInset, height - innerInset, (radiusPx - innerInset).coerceAtLeast(2f), (radiusPx - innerInset).coerceAtLeast(2f), rimPaint)
+        } else {
+            val rimAlpha = (118 * spec.rimIntensity).toInt().coerceIn(54, 165)
+            rimPaint.color = Color.argb(rimAlpha, 238, 244, 255)
+            canvas.drawRoundRect(inset, inset, width - inset, height - inset, radiusPx, radiusPx, rimPaint)
+        }
     }
 
     private fun computeSignature(
@@ -438,7 +489,8 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         vibrancy: Float,
         superellipse: Float,
         lx: Float,
-        ly: Float
+        ly: Float,
+        isDark: Boolean
     ): Long {
         var h = 17L
         h = 31L * h + nodeW
@@ -452,6 +504,7 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         h = 31L * h + (superellipse * 10f).toInt()
         h = 31L * h + (lx * 64f).toInt()
         h = 31L * h + (ly * 64f).toInt()
+        h = 31L * h + if (isDark) 1 else 0
         return h
     }
 
