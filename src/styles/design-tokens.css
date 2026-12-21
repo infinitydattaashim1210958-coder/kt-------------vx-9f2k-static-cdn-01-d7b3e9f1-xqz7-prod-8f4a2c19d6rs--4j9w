@@ -1,0 +1,96 @@
+/* Swadhyay Unified Design Tokens — synced 1:1 with /docs/ui-ux/swadhyay-design-tokens.json */
+
+:root {
+  /* Spacing scale */
+  --sw-space-xs: 4px;
+  --sw-space-sm: 8px;
+  --sw-space-md: 12px;
+  --sw-space-lg: 16px;
+  --sw-space-xl: 24px;
+  --sw-space-xxl: 32px;
+
+  /* Corner radii */
+  --sw-radius-sm: 8px;
+  --sw-radius-md: 12px;
+  --sw-radius-lg: 16px;
+  --sw-radius-xl: 20px;
+  --sw-radius-chrome: 24px;
+  --sw-radius-sheet: 26px;
+  --sw-radius-capsule: 999px;
+
+  /* Motion (spring-inspired curves matching GlassMotionController.kt) */
+  --sw-press-scale: 0.965;
+  --sw-spring-interactive: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --sw-spring-nav: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --sw-spring-sheet: 360ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Touch targets */
+  --sw-touch-mobile: 44px;
+  --sw-touch-desktop: 38px;
+
+  /* Light glass rim / tint defaults */
+  --lg-tint-rgb: 255 253 248;
+  --lg-tint-alpha: 0.62;
+  --lg-clear-media-alpha: 0.46;
+  --lg-rim-top: rgba(255, 255, 255, 0.86);
+  --lg-rim-outer: rgba(28, 26, 22, 0.09);
+  --lg-rim-inner: rgba(255, 255, 255, 0.56);
+  --lg-shadow-float: 0 12px 32px -12px rgba(28, 26, 22, 0.16), 0 2px 6px -2px rgba(28, 26, 22, 0.06);
+  --lg-shadow-dock: 0 18px 40px -16px rgba(28, 26, 22, 0.22), 0 2px 8px -2px rgba(28, 26, 22, 0.08);
+  --lg-saturate: 1.35;
+  --lg-contrast: 1.03;
+  --lg-blur: 16px;
+  --lg-blur-clear: 10px;
+}
+
+.dark,
+[data-theme="dark"] {
+  --lg-tint-rgb: 28 28 33;
+  --lg-tint-alpha: 0.58;
+  --lg-clear-media-alpha: 0.46;
+  --lg-rim-top: rgba(255, 255, 255, 0.24);
+  --lg-rim-outer: rgba(255, 255, 255, 0.11);
+  --lg-rim-inner: rgba(255, 255, 255, 0.09);
+  --lg-shadow-float: 0 16px 40px -14px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+  --lg-shadow-dock: 0 22px 48px -16px rgba(0, 0, 0, 0.68), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  --lg-saturate: 1.4;
+  --lg-contrast: 1.04;
+}
+
+[data-glass="crystal"] {
+  --lg-blur: 9px;
+  --lg-blur-clear: 7px;
+  --lg-tint-alpha: 0.42;
+  --lg-clear-media-alpha: 0.34;
+  --lg-saturate: 1.5;
+  --lg-contrast: 1.05;
+}
+
+.dark[data-glass="crystal"],
+[data-theme="dark"][data-glass="crystal"] {
+  --lg-tint-alpha: 0.36;
+  --lg-clear-media-alpha: 0.30;
+}
+
+[data-glass="frosted"] {
+  --lg-blur: 24px;
+  --lg-blur-clear: 18px;
+  --lg-tint-alpha: 0.78;
+  --lg-clear-media-alpha: 0.64;
+  --lg-saturate: 1.2;
+}
+
+.dark[data-glass="frosted"],
+[data-theme="dark"][data-glass="frosted"] {
+  --lg-tint-alpha: 0.72;
+  --lg-clear-media-alpha: 0.60;
+}
+
+[data-glass="lite"] {
+  --lg-blur: 0px;
+  --lg-blur-clear: 0px;
+  --lg-tint-alpha: 0.94;
+  --lg-clear-media-alpha: 0.90;
+  --lg-saturate: 1;
+  --lg-contrast: 1;
+}

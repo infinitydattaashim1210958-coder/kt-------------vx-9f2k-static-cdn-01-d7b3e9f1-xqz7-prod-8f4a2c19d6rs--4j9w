@@ -38,6 +38,7 @@ import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
 import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
 import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
 import com.kyronix.swadhyaa.ui.glass.Candy
+import com.kyronix.swadhyaa.ui.glass.GlassRole
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.theme.AppColors
@@ -171,7 +172,10 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         topBar.addView(themeBtn)
 
         topBar.addView(chipBtn("⋮") { showMoreMenu() })
-        rootBg.addView(topBar)
+        val useDeferredAttach = LiquidGlass.isOpticalModeActive(this)
+        if (!useDeferredAttach) {
+            rootBg.addView(topBar)
+        }
 
         // Floating Annotation glass bar (shown when Annotate mode is active)
         annotateToolbar = LinearLayout(this).apply {
@@ -203,7 +207,9 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         })
         annotateToolbar.addView(chipBtn("আন্ডু") { annotationView.undoLastStroke() })
         annotateToolbar.addView(chipBtn("মুছুন") { annotationView.clearStrokes() })
-        rootBg.addView(annotateToolbar)
+        if (!useDeferredAttach) {
+            rootBg.addView(annotateToolbar)
+        }
 
         // Page notes strip
         pageNotesStrip = LinearLayout(this).apply {
@@ -211,7 +217,9 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             setPadding(dp(10), dp(4), dp(10), dp(4))
             visibility = View.GONE
         }
-        rootBg.addView(pageNotesStrip)
+        if (!useDeferredAttach) {
+            rootBg.addView(pageNotesStrip)
+        }
 
         // Scrollable PDF page container with pinch zoom
         val vScroll = ScrollView(this).apply {
@@ -259,7 +267,9 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
         centerBox.addView(pageFrame, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
         hScroll.addView(centerBox)
         vScroll.addView(hScroll)
-        rootBg.addView(vScroll)
+        if (!useDeferredAttach) {
+            rootBg.addView(vScroll)
+        }
 
         scaleDetector = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
             override fun onScale(detector: ScaleGestureDetector): Boolean {
@@ -316,9 +326,84 @@ class ArtefactPdfReaderActivity : AppCompatActivity() {
             ).apply { setMargins(dp(10), dp(4), dp(10), dp(10)) }
             addView(bottomBar)
         }
-        rootBg.addView(bottomScroll)
+        val opticalMode = LiquidGlass.isOpticalModeActive(this)
+        if (!opticalMode) {
+            rootBg.addView(bottomScroll)
+            setContentView(LiquidGlass.wrapWithBackdrop(this, rootBg))
+        } else {
+            // Optical Liquid Glass mode: PDF pages stay 100% crisp & unblurred inside the backdrop host,
+            // while CLEAR_MEDIA glass capsules float cleanly above the reading viewport.
+            centerBox.setPadding(dp(8), dp(74), dp(8), dp(86))
+            vScroll.layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            val host = LiquidGlass.createOpticalHost(this, vScroll)
 
-        setContentView(LiquidGlass.wrapWithBackdrop(this, rootBg))
+            val topOverlayStack = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(Color.TRANSPARENT)
+            }
+            val topGlass = LiquidGlass.opticalContainer(
+                context = this,
+                host = host,
+                role = GlassRole.CLEAR_MEDIA,
+                cornerRadiusDp = 24f
+            ).apply {
+                topBar.background = null
+                (topBar.layoutParams as? LinearLayout.LayoutParams)?.setMargins(0, 0, 0, 0)
+                addView(
+                    topBar,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+            }
+            topOverlayStack.addView(
+                topGlass,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(dp(10), dp(10), dp(10), dp(4)) }
+            )
+            topOverlayStack.addView(annotateToolbar)
+            topOverlayStack.addView(pageNotesStrip)
+            host.addOverlayView(
+                topOverlayStack,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.TOP
+                )
+            )
+
+            bottomScroll.background = null
+            val bottomGlass = LiquidGlass.opticalContainer(
+                context = this,
+                host = host,
+                role = GlassRole.CLEAR_MEDIA,
+                cornerRadiusDp = 26f
+            ).apply {
+                addView(
+                    bottomScroll,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+            }
+            bottomScroll.layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT
+            )
+            host.addOverlayView(
+                bottomGlass,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.BOTTOM
+                ).apply { setMargins(dp(10), dp(4), dp(10), dp(10)) }
+            )
+            setContentView(host)
+        }
     }
 
     private var keepScreenOn: Boolean = false

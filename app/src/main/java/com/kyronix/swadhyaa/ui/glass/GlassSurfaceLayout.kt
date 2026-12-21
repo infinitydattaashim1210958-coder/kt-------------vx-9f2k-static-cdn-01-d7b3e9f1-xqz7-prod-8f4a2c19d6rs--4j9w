@@ -202,7 +202,7 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         }
         if (!classicApplied || lastEnabled || lastDarkState != AppColors.isDark || lastPreset != ArtefactGlassSettings.glassPreset) {
             background = when (role) {
-                GlassRole.CHROME_BAR -> LiquidGlass.dock(context, cornerRadiusDp = cornerRadiusDp)
+                GlassRole.CHROME_BAR, GlassRole.CLEAR_MEDIA -> LiquidGlass.dock(context, cornerRadiusDp = cornerRadiusDp)
                 GlassRole.CONTROL -> LiquidGlass.pill(context, accentColor = accentTintOverride ?: AppColors.gold, filled = accentTintOverride != null, cornerRadiusDp = cornerRadiusDp)
                 GlassRole.OVERLAY_SHEET, GlassRole.PRIMARY_CARD -> LiquidGlass.surface(
                     context = context,
@@ -304,7 +304,7 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         // Rebuild RenderEffect graph ONLY when optical inputs change past a small epsilon.
         val sig = computeSignature(
             nodeW, nodeH, radiusPx, blurPx, tintRgb,
-            spec.clarity, spec.refractionStrengthDp, lightX, lightY
+            spec.clarity, spec.refractionStrengthDp, spec.vibrancy, spec.superellipseExponent, lightX, lightY
         )
         if (sig != lastEffectSignature) {
             lastEffectSignature = sig
@@ -435,6 +435,8 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         tintRgb: Int,
         clarity: Float,
         refractDp: Float,
+        vibrancy: Float,
+        superellipse: Float,
         lx: Float,
         ly: Float
     ): Long {
@@ -446,8 +448,36 @@ class GlassSurfaceLayout @JvmOverloads constructor(
         h = 31L * h + tintRgb
         h = 31L * h + (clarity * 100f).toInt()
         h = 31L * h + (refractDp * 10f).toInt()
+        h = 31L * h + (vibrancy * 100f).toInt()
+        h = 31L * h + (superellipse * 10f).toInt()
         h = 31L * h + (lx * 64f).toInt()
         h = 31L * h + (ly * 64f).toInt()
         return h
+    }
+
+    /**
+     * Adaptive luminance helper (View equivalent of Compose rememberGlassInk).
+     * Computes Rec.709 relative luminance so text/icons over translucent glass chrome
+     * always maintain high contrast across Day, Sepia, Night, and Dark modes.
+     */
+    object GlassLuminanceHelper {
+        fun relativeLuminance(color: Int): Float {
+            val r = Color.red(color) / 255f
+            val g = Color.green(color) / 255f
+            val b = Color.blue(color) / 255f
+            return 0.2126f * r + 0.7152f * g + 0.0722f * b
+        }
+
+        fun recommendedInkColor(
+            backdropColor: Int,
+            isDarkTheme: Boolean = AppColors.isDark
+        ): Int {
+            val lum = relativeLuminance(backdropColor)
+            return if (lum > 0.52f || (!isDarkTheme && lum > 0.44f)) {
+                Color.rgb(28, 26, 22) // Swadhyay warm editorial ink
+            } else {
+                Color.rgb(244, 240, 232) // Swadhyay obsidian ivory ink
+            }
+        }
     }
 }

@@ -609,7 +609,11 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
   return (
     <div ref={containerRef} className={`flex flex-col gap-3 ${fullscreen ? "fixed inset-0 z-50 bg-[var(--bg-sunken)] p-3 dark:bg-[#0B0E14]" : ""}`}>
       {/* Primary Reader Toolbar */}
-      <div className="workspace-surface flex flex-wrap items-center justify-between gap-2 rounded-[10px] px-3 py-2">
+      <div
+        data-lg-surface="true"
+        data-lg-radius="18"
+        className="lg-clear-media flex flex-wrap items-center justify-between gap-2 rounded-[18px] px-3.5 py-2"
+      >
         <div className="flex min-w-0 items-center gap-2">
           <select
             value={doc.id}
@@ -684,7 +688,7 @@ export const PdfReaderView: React.FC<PdfReaderViewProps> = ({
       </div>
 
       {/* Annotation & Export Toolbar */}
-      <div className="workspace-surface flex flex-wrap items-center gap-1.5 rounded-[10px] px-3 py-2 text-xs">
+      <div className="lg-clear-media flex flex-wrap items-center gap-1.5 rounded-[14px] px-3 py-2 text-xs">
         {(
           [
             { id: "none", label: "Select", Icon: MousePointer2 },

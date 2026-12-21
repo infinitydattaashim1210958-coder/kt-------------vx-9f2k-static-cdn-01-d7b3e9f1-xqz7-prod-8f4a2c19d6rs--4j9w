@@ -1,36 +1,58 @@
-// liquid_glass.agsl — Swadhyay Native Android 13+ (API 33+) Optical Liquid Glass Shader
+// liquid_glass.agsl — Swadhyay Native Android 13+ (API 33+) Optical Liquid Glass Shader (v2)
 // Features:
-//   - Signed distance rounded-rectangle geometry with degenerate radius clamping
-//   - Analytical central-difference surface normal (ALU-only, no extra fetches)
-//   - Curved meniscus edge refraction driven by real backdrop sampling
-//   - Localized edge-only chromatic aberration (RGB split)
-//   - Dynamic directional specular rim, opposing bounce rim, and broad face sheen
-//   - Adaptive tint & frosted light scatter for light/dark readability
+//   - Continuous superellipse / rounded-rectangle SDF with degenerate radius clamping
+//   - Analytical central-difference surface normal (ALU-only, zero extra texture fetches)
+//   - circleMap() curved-edge meniscus refraction profile (physical convex rim compression)
+//   - Edge-only RGB chromatic dispersion keeping interior typography razor sharp
+//   - Combined Rec.709 color controls (saturation, contrast, vibrancy) inside lens pass
+//   - Dynamic directional specular rim, opposing bounce rim, inner caustic & face sheen
 //   - Mathematically valid smoothstep ordering (edge0 < edge1) & premultiplied alpha
 
 uniform shader content;
 
 uniform float2 resolution;          // Target glass surface size in pixels
-uniform float2 contentOffset;       // Top-left of glass surface relative to backdrop (px)
-uniform float2 backdropSize;        // Total backdrop RenderNode size in pixels
+uniform float2 contentOffset;       // Sampling margin (left, top) inside padded RenderNode (px)
+uniform float2 backdropSize;        // Total padded backdrop RenderNode size in pixels
 uniform float cornerRadius;         // Corner radius in pixels
 
 uniform float clarity;              // 0.0 (frosted/opaque) .. 1.0 (crystal clear)
 uniform float bezelWidth;           // Curved meniscus edge width in pixels
 uniform float refractionStrength;   // Lens distortion displacement in pixels
 uniform float chromaticAberration;  // Edge-only RGB split displacement in pixels
+uniform float superellipseExponent; // 2.0 = circular arc, ~3.4 = smooth squircle
+
+uniform float saturation;           // Rec.709 saturation multiplier (1.0 = neutral)
+uniform float contrast;             // Mild contrast lift around mid-grey (1.0 = neutral)
+uniform float vibrancy;             // Selective saturation lift for muted colors (0.0..0.6)
 
 uniform float2 lightDir;            // Normalized XY light vector (gyroscope or default)
 uniform float4 tintColor;           // Adaptive glass tint RGB (0..1) + unused A
 uniform float tintAlpha;            // Base adaptive tint opacity (0..1)
 uniform float rimIntensity;         // Specular & hairline rim brightness multiplier
 uniform float rimWidth;             // Hairline rim thickness in pixels
-uniform float specularIntensity;    // Broad face sheen & top-lip strength
+uniform float specularIntensity;    // Broad face sheen & inner caustic strength
 
-// Signed distance to a rounded box centered at the origin.
+// Physical circular arc lens mapping: 1 - sqrt(1 - x^2).
+// Compresses backdrop smoothly near the outer bezel while keeping the center calm.
+float circleMap(float x) {
+    float c = clamp(x, 0.0, 1.0);
+    return 1.0 - sqrt(max(1.0 - c * c, 0.0));
+}
+
+// Smooth superellipse-blended rounded box SDF centered at origin.
 float sdRoundedBox(float2 p, float2 b, float r) {
     float2 q = abs(p) - b + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+    float2 qPos = max(q, 0.0);
+    float nExp = clamp(superellipseExponent, 2.0, 4.5);
+    float cornerDist;
+    if (nExp <= 2.05) {
+        cornerDist = length(qPos);
+    } else {
+        // Blend Euclidean length with gentle Lp norm for continuous iOS-like curvature.
+        float pNorm = pow(pow(max(qPos.x, 1e-5), nExp) + pow(max(qPos.y, 1e-5), nExp), 1.0 / nExp);
+        cornerDist = mix(length(qPos), pNorm, 0.55);
+    }
+    return min(max(q.x, q.y), 0.0) + cornerDist - r;
 }
 
 // Analytical gradient normal via central difference.
@@ -44,17 +66,30 @@ float2 sdfNormal(float2 p, float2 b, float r) {
 }
 
 // Safe clamped backdrop sample preventing out-of-bounds edge bleed.
-// nodeCoord is already in the padded RenderNode coordinate space [0..backdropSize].
 half4 sampleBackdropClamped(float2 nodeCoord) {
     float2 safeMax = max(backdropSize - float2(1.0), float2(1.0));
     float2 uv = clamp(nodeCoord, float2(0.0), safeMax);
     return content.eval(uv);
 }
 
+// Combined Rec.709 color controls + vibrancy inside the refraction pass
+// (avoids an extra full-screen ColorFilter pass on Android RenderThread).
+half3 applyRec709ColorControls(half3 rgb) {
+    float3 c = float3(rgb);
+    float luma = dot(c, float3(0.2126, 0.7152, 0.0722));
+    float maxCh = max(c.r, max(c.g, c.b));
+    float minCh = min(c.r, min(c.g, c.b));
+    float chroma = maxCh - minCh;
+    // Vibrancy lifts low-saturation tones more than already-vivid accents.
+    float satEff = max(saturation + vibrancy * (1.0 - chroma), 0.0);
+    c = mix(float3(luma), c, satEff);
+    c = (c - 0.5) * contrast + 0.5;
+    return half3(clamp(c, float3(0.0), float3(1.0)));
+}
+
 half4 main(float2 fragCoord) {
     float2 safeRes = max(resolution, float2(2.0));
     float2 halfRes = safeRes * 0.5;
-    // contentOffset holds the sampling margin (left, top) inside the padded RenderNode.
     float2 localCoord = fragCoord - contentOffset;
     float2 p = localCoord - halfRes;
     float maxR = max(min(halfRes.x, halfRes.y), 1.0);
@@ -71,17 +106,16 @@ half4 main(float2 fragCoord) {
     float2 n = sdfNormal(p, halfRes, r);
     float safeBezel = max(bezelWidth, 1.0);
 
-    // Meniscus curvature profile: 0.0 in flat interior, smoothly ramping to 1.0 at outer edge.
+    // Meniscus curvature using circleMap for physical convex rim lensing.
     float edgeT = clamp(1.0 + dist / safeBezel, 0.0, 1.0);
-    float lensSlope = edgeT * edgeT * (3.0 - 2.0 * edgeT);
+    float lensSlope = mix(edgeT * edgeT * (3.0 - 2.0 * edgeT), circleMap(edgeT), 0.72);
 
-    // Slightly stronger bending when clarity is higher so crystal glass feels genuinely refractive.
-    float activeRefract = refractionStrength * (0.65 + 0.35 * clarity) * lensSlope;
+    float activeRefract = refractionStrength * (0.62 + 0.38 * clarity) * lensSlope;
     float2 refractVec = -n * activeRefract;
 
-    // Subtle edge-only chromatic dispersion to keep interior text/content sharp & avoid rainbow borders.
+    // Edge-only chromatic dispersion keeping center content razor sharp.
     half3 refractedRgb;
-    if (edgeT > 0.04 && chromaticAberration > 0.01) {
+    if (edgeT > 0.05 && chromaticAberration > 0.01) {
         float2 chromaVec = n * (chromaticAberration * lensSlope);
         half rCh = sampleBackdropClamped(fragCoord + refractVec + chromaVec).r;
         half gCh = sampleBackdropClamped(fragCoord + refractVec).g;
@@ -91,11 +125,14 @@ half4 main(float2 fragCoord) {
         refractedRgb = sampleBackdropClamped(fragCoord + refractVec).rgb;
     }
 
+    // Apply unified Rec.709 saturation, vibrancy, and gentle contrast lift.
+    refractedRgb = applyRec709ColorControls(refractedRgb);
+
     // Gentle frosted scatter lift (lower clarity scatters slightly more light).
-    float frostLift = (1.0 - clarity) * 0.055;
+    float frostLift = (1.0 - clarity) * 0.05;
     refractedRgb = clamp(refractedRgb + half3(frostLift), half3(0.0), half3(1.0));
 
-    // Adaptive luminance tint composite (preserves contrast for Bengali/Devanagari typography).
+    // Adaptive luminance tint composite (protects Bengali/Devanagari legibility).
     float effectiveTint = clamp(tintAlpha * (1.12 - 0.50 * clarity), 0.05, 0.80);
     half3 glassRgb = mix(refractedRgb, half3(tintColor.rgb), half(effectiveTint));
 
@@ -106,21 +143,21 @@ half4 main(float2 fragCoord) {
     // Broad surface sheen responding softly to device tilt.
     float2 normP = p / max(halfRes, float2(1.0));
     float faceDot = clamp(dot(normP, safeLight) * 0.5 + 0.5, 1e-4, 1.0);
-    float sheenAmt = pow(faceDot, 3.0) * (0.035 + 0.065 * clarity) * specularIntensity;
+    float sheenAmt = pow(faceDot, 3.0) * (0.032 + 0.068 * clarity) * specularIntensity;
     glassRgb += half3(sheenAmt);
 
-    // Delicate inner curved-bezel caustic highlight (gives physical glass thickness).
-    float causticBand = (1.0 - smoothstep(0.0, safeBezel * 0.55, abs(dist + safeBezel * 0.22)));
+    // Inner curved-bezel caustic highlight (gives physical glass thickness).
+    float causticBand = 1.0 - smoothstep(0.0, safeBezel * 0.55, abs(dist + safeBezel * 0.22));
     float causticDir = clamp(dot(n, -safeLight), 0.0, 1.0);
-    glassRgb += half3(causticBand * causticDir * 0.055 * specularIntensity);
+    glassRgb += half3(causticBand * causticDir * 0.060 * specularIntensity);
 
-    // Crisp hairline specular rim + opposing bounce highlight (valid smoothstep edge0 < edge1).
+    // Crisp hairline specular rim + opposing bounce highlight (edge0 < edge1).
     float safeRimW = max(rimWidth, 0.75);
     float rimBand = 1.0 - smoothstep(0.0, safeRimW * 1.15, abs(dist + safeRimW * 0.52));
     float primarySpec = pow(clamp(dot(n, safeLight), 1e-4, 1.0), 2.2);
-    float bounceSpec = pow(clamp(dot(n, -safeLight), 1e-4, 1.0), 3.6) * 0.38;
+    float bounceSpec = pow(clamp(dot(n, -safeLight), 1e-4, 1.0), 3.6) * 0.40;
     float baseRim = 0.14;
-    float rimEnergy = rimBand * (baseRim + primarySpec * 0.80 + bounceSpec) * rimIntensity;
+    float rimEnergy = rimBand * (baseRim + primarySpec * 0.82 + bounceSpec) * rimIntensity;
     glassRgb += half3(rimEnergy);
 
     // Premultiplied alpha output required by Android RuntimeShader / Skia RenderEffect.

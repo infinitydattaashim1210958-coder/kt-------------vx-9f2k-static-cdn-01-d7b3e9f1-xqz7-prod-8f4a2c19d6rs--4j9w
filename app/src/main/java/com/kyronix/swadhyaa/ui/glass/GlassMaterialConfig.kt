@@ -5,8 +5,8 @@ import com.kyronix.swadhyaa.ui.theme.AppColors
 
 /**
  * Centralized optical material parameters for all Liquid Glass surfaces.
- * Changing a [GlassPreset] updates real rendering parameters (blur, refraction,
- * bezel curvature, chromatic aberration, rim & specular intensity), not just tint color.
+ * Synced with `/docs/ui-ux/swadhyay-design-tokens.json` so Web and Android
+ * share identical clarity, refraction, bezel curvature, color vibrancy, and rim physics.
  */
 data class GlassMaterialSpec(
     val clarity: Float,
@@ -19,10 +19,14 @@ data class GlassMaterialSpec(
     val rimIntensity: Float,
     val specularIntensity: Float,
     val cornerRadiusDp: Float,
-    val reducedEffects: Boolean
+    val reducedEffects: Boolean,
+    val saturationBoost: Float = 1.18f,
+    val contrastBoost: Float = 1.03f,
+    val vibrancy: Float = 0.24f,
+    val superellipseExponent: Float = 3.4f
 )
 
-/** Role-based glass tuning so toolbars, docks, cards, and buttons stay legible & balanced. */
+/** Role-based glass tuning so toolbars, docks, cards, PDF controls, and sheets stay legible. */
 enum class GlassRole {
     /** Floating top header bar & bottom navigation capsule. */
     CHROME_BAR,
@@ -31,7 +35,9 @@ enum class GlassRole {
     /** Floating search pill, chips, buttons, and icon controls. */
     CONTROL,
     /** Elevated sheets, drawers, and modal overlays. */
-    OVERLAY_SHEET
+    OVERLAY_SHEET,
+    /** High-transparency floating controls over PDFs, images, or rich reading canvases. */
+    CLEAR_MEDIA
 }
 
 object GlassMaterialConfig {
@@ -60,7 +66,11 @@ object GlassMaterialConfig {
                     rimIntensity = 0.85f,
                     specularIntensity = 0.85f,
                     cornerRadiusDp = cornerRadiusDp,
-                    reducedEffects = false
+                    reducedEffects = false,
+                    saturationBoost = 1.18f,
+                    contrastBoost = 1.03f,
+                    vibrancy = 0.24f,
+                    superellipseExponent = 3.4f
                 )
             } else {
                 GlassMaterialSpec(
@@ -74,7 +84,11 @@ object GlassMaterialConfig {
                     rimIntensity = 0.92f,
                     specularIntensity = 0.90f,
                     cornerRadiusDp = cornerRadiusDp,
-                    reducedEffects = false
+                    reducedEffects = false,
+                    saturationBoost = 1.18f,
+                    contrastBoost = 1.03f,
+                    vibrancy = 0.24f,
+                    superellipseExponent = 3.4f
                 )
             }
 
@@ -90,7 +104,11 @@ object GlassMaterialConfig {
                     rimIntensity = 1.15f,
                     specularIntensity = 1.15f,
                     cornerRadiusDp = cornerRadiusDp,
-                    reducedEffects = false
+                    reducedEffects = false,
+                    saturationBoost = 1.28f,
+                    contrastBoost = 1.05f,
+                    vibrancy = 0.34f,
+                    superellipseExponent = 3.6f
                 )
             } else {
                 GlassMaterialSpec(
@@ -104,7 +122,11 @@ object GlassMaterialConfig {
                     rimIntensity = 1.18f,
                     specularIntensity = 1.15f,
                     cornerRadiusDp = cornerRadiusDp,
-                    reducedEffects = false
+                    reducedEffects = false,
+                    saturationBoost = 1.28f,
+                    contrastBoost = 1.05f,
+                    vibrancy = 0.34f,
+                    superellipseExponent = 3.6f
                 )
             }
 
@@ -120,7 +142,11 @@ object GlassMaterialConfig {
                     rimIntensity = 0.72f,
                     specularIntensity = 0.65f,
                     cornerRadiusDp = cornerRadiusDp,
-                    reducedEffects = false
+                    reducedEffects = false,
+                    saturationBoost = 1.12f,
+                    contrastBoost = 1.02f,
+                    vibrancy = 0.16f,
+                    superellipseExponent = 3.2f
                 )
             } else {
                 GlassMaterialSpec(
@@ -134,7 +160,11 @@ object GlassMaterialConfig {
                     rimIntensity = 0.78f,
                     specularIntensity = 0.72f,
                     cornerRadiusDp = cornerRadiusDp,
-                    reducedEffects = false
+                    reducedEffects = false,
+                    saturationBoost = 1.12f,
+                    contrastBoost = 1.02f,
+                    vibrancy = 0.16f,
+                    superellipseExponent = 3.2f
                 )
             }
 
@@ -149,7 +179,11 @@ object GlassMaterialConfig {
                 rimIntensity = 0.50f,
                 specularIntensity = 0.35f,
                 cornerRadiusDp = cornerRadiusDp,
-                reducedEffects = true
+                reducedEffects = true,
+                saturationBoost = 1.0f,
+                contrastBoost = 1.0f,
+                vibrancy = 0.0f,
+                superellipseExponent = 2.0f
             )
         }
 
@@ -173,6 +207,18 @@ object GlassMaterialConfig {
                 refractionStrengthDp = base.refractionStrengthDp * 0.7f,
                 chromaticAberrationDp = base.chromaticAberrationDp * 0.5f
             )
+            GlassRole.CLEAR_MEDIA -> if (base.reducedEffects) {
+                base.copy(tintAlpha = if (isDark) 0.82f else 0.86f)
+            } else {
+                base.copy(
+                    clarity = (base.clarity + 0.16f).coerceAtMost(0.90f),
+                    blurRadiusDp = (base.blurRadiusDp * 0.68f).coerceIn(6f, 16f),
+                    tintAlpha = (base.tintAlpha - 0.14f).coerceAtLeast(0.32f),
+                    refractionStrengthDp = (base.refractionStrengthDp * 1.05f).coerceAtMost(13f),
+                    chromaticAberrationDp = base.chromaticAberrationDp * 0.65f,
+                    rimIntensity = (base.rimIntensity * 1.08f).coerceAtMost(1.25f)
+                )
+            }
         }
     }
 
@@ -184,12 +230,14 @@ object GlassMaterialConfig {
         when (role) {
             GlassRole.OVERLAY_SHEET -> Color.rgb(18, 18, 22)
             GlassRole.PRIMARY_CARD -> Color.rgb(24, 24, 28)
+            GlassRole.CLEAR_MEDIA -> Color.rgb(20, 20, 26)
             else -> Color.rgb(28, 28, 33)
         }
     } else {
         when (role) {
             GlassRole.OVERLAY_SHEET -> Color.rgb(252, 250, 245)
             GlassRole.PRIMARY_CARD -> Color.rgb(255, 254, 251)
+            GlassRole.CLEAR_MEDIA -> Color.rgb(255, 252, 246)
             else -> Color.rgb(255, 253, 248)
         }
     }
@@ -199,6 +247,7 @@ object GlassMaterialConfig {
         GlassRole.PRIMARY_CARD -> 20f
         GlassRole.CONTROL -> 16f
         GlassRole.OVERLAY_SHEET -> 26f
+        GlassRole.CLEAR_MEDIA -> 22f
     }
 
     /** Extra sampling margin (px) around a glass view so refraction/blur/chroma never clip edges. */

@@ -17,16 +17,28 @@ object UiTokens {
     const val SPACE_XL = 24
     const val SPACE_XXL = 32
 
-    /** Corner radius (dp). */
+    /** Corner radius (dp) — synced with docs/ui-ux/swadhyay-design-tokens.json. */
     const val RADIUS_SM = 8
     const val RADIUS_MD = 12
     const val RADIUS_LG = 16
+    const val RADIUS_XL = 20
+    const val RADIUS_CHROME = 24
+    const val RADIUS_SHEET = 26
+    const val RADIUS_CAPSULE = 999
 
     /** Minimum touch target (dp) — Material / a11y guidance. */
     const val TOUCH_MIN = 48
 
+    /** Spring motion durations (ms) — synced with Web design tokens. */
+    const val MOTION_PRESS_SCALE = 0.965f
+    const val MOTION_SPRING_INTERACTIVE_MS = 220L
+    const val MOTION_SPRING_NAV_MS = 280L
+    const val MOTION_SPRING_SHEET_MS = 360L
+
     /** Type scale (sp). */
+    const val TYPE_DISPLAY = 30f
     const val TYPE_TITLE = 22f
+    const val TYPE_HEADING = 17f
     const val TYPE_SECTION = 13f
     const val TYPE_BODY = 15f
     const val TYPE_META = 12f

@@ -91,6 +91,11 @@ object GlassShaderManager {
         shader.setFloatUniform("bezelWidth", (spec.bezelWidthDp * density).coerceAtLeast(1f))
         shader.setFloatUniform("refractionStrength", (spec.refractionStrengthDp * density).coerceAtLeast(0f))
         shader.setFloatUniform("chromaticAberration", (spec.chromaticAberrationDp * density).coerceAtLeast(0f))
+        shader.setFloatUniform("superellipseExponent", spec.superellipseExponent.coerceIn(2f, 4.5f))
+
+        shader.setFloatUniform("saturation", spec.saturationBoost.coerceIn(0.6f, 1.8f))
+        shader.setFloatUniform("contrast", spec.contrastBoost.coerceIn(0.85f, 1.25f))
+        shader.setFloatUniform("vibrancy", spec.vibrancy.coerceIn(0f, 0.6f))
 
         shader.setFloatUniform("lightDir", lightX, lightY)
         shader.setFloatUniform(

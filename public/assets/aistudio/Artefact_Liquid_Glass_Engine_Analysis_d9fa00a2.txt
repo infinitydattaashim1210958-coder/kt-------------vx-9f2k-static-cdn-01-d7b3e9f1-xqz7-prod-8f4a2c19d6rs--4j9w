@@ -1,0 +1,109 @@
+﻿Artefact অ্যাপে Apple iOS-এর মতো Liquid Glass ইফেক্ট তৈরির প্রযুক্তিগত বিশ্লেষণ
+GitHub-এর ওপেন-সোর্স অ্যান্ড্রয়েড অ্যাপ Artefact (পূর্বনাম ClearPDF)-এ Apple iOS 26-এর মতো Liquid Glass ইফেক্ট তৈরি করা হয়েছে Jetpack Compose এবং ভেন্ডরকৃত (vendored) Kyant0/AndroidLiquidGlass (backdrop লাইব্রেরি) ইঞ্জিনের মাধ্যমে। এখানে একটি গুরুত্বপূর্ণ পার্থক্য হলো—Artefact-এর ডকুমেন্ট প্রসেসিং (PDF, Word, Excel, PowerPoint ও ইমেজ) চলে Rust ইঞ্জিনে, কিন্তু Liquid Glass UI ইফেক্ট রেন্ডার করতে Rust ব্যবহৃত হয় না; সেটি চলে Android-এর GPU-ভিত্তিক AGSL (Android Graphics Shading Language), RuntimeShader এবং RenderEffect পাইপলাইনের ওপর। এর সাথে মোশন ও ইন্টারঅ্যাক্টিভ ফিজিক্সের জন্য QmDeve/AndroidLiquidGlassView (MIT লাইসেন্স) থেকে মোশন টেকনিক এবং Material 3 Expressive মোশন সিস্টেম ব্যবহার করা হয়েছে।
+সাধারণ ফ্রস্টেড ব্লার বা আধা-স্বচ্ছ কালার ওভারলের বদলে এই ইঞ্জিনটি SDF (Signed Distance Field) গাণিতিক মডেল ব্যবহার করে রিয়েল-টাইম লেন্স রিফ্র্যাকশন (আলো বাঁকানো), ক্রোম্যাটিক ডিসপারশন (প্রিজম এজ বা রঙ বিচ্ছুরণ), ভাইব্র্যান্সি/কালার কারেকশন, এবং ডাইরেকশনাল রিম হাইলাইট তৈরি করে। তবে একটি সীমাবদ্ধতা উল্লেখ করা প্রয়োজন: Artefact-এর পাবলিক ডকুমেন্টেশনে প্রতিটি অভ্যন্তরীণ .kt ফাইলের পূর্ণ সোর্স কোড বা Gradle minSdk কনফিগারেশন বিস্তারিত উন্মুক্ত নয়। ফলে কিছু লো-লেভেল শেডার ও স্প্রিং ডিটেইল সরাসরি আপস্ট্রিম Kyant0/AndroidLiquidGlass ইঞ্জিন এবং এর বিশ্বস্ত পোর্টগুলোর (যেমন flutter_liquid_glasses, GlassLiquify) ডকুমেন্টেশনের ভিত্তিতে ব্যাখ্যা করা হয়েছে। এছাড়া অ্যাপটি Android 10 (API 29+) থেকে ইনস্টল করা গেলেও, পূর্ণ AGSL লেন্স রিফ্র্যাকশন শেডারের জন্য Android 13 (API 33+) প্রয়োজন হয়; পুরোনো ভার্সনগুলোতে (যেমন Android 10–11) গ্লাস প্রিসেটগুলো ভিন্নভাবে বা ফলব্যাক আকারে প্রদর্শিত হয়।
+১. আর্কিটেকচার বিভাজন: Rust ডকুমেন্ট ইঞ্জিন বনাম Liquid Glass UI ইঞ্জিন
+Artefact অ্যাপের কোডবেসটি মূলত দুটি সম্পূর্ণ আলাদা স্তরে বিভক্ত। ডকুমেন্ট পার্সিং ও রেন্ডারিংয়ের কাজ Rust-এ হলেও, গ্লাস ম্যাটেরিয়াল ও ইন্টারঅ্যাক্টিভ অ্যানিমেশনের সব কাজ হয় Kotlin ও Jetpack Compose লেয়ারে।
+লেয়ার / মডিউল
+	ব্যবহৃত প্রযুক্তি ও ইঞ্জিন
+	কোডবেসের অবস্থান
+	মূল দায়িত্ব
+	ডকুমেন্ট ও মিডিয়া ইঞ্জিন
+	Rust (PdfCraft, WordCraft, DeckCraft, GridCraft, LightCraft), libartefact.so, Mozilla UniFFI
+	engine/ (engine/mobile)
+	অফলাইনে PDF, Word, Excel, PowerPoint ও ইমেজ খোলা, এডিট ও রেন্ডার করা (অ্যাপের কোনো INTERNET পারমিশন নেই)।
+	UI ফ্রেমওয়ার্ক
+	Kotlin এবং Jetpack Compose
+	android/app/
+	অ্যাপের স্ক্রিন, নেভিগেশন, ফাইল ডেস্ক, টুলবার এবং Quick Preview কার্ড রেন্ডার করা।
+	Liquid Glass শেডার ইঞ্জিন
+	Kyant0/AndroidLiquidGlass (backdrop, Apache-2.0, ভেন্ডরকৃত)
+	android/backdrop/
+	ব্যাকড্রপ ক্যাপচার, AGSL RuntimeShader রিফ্র্যাকশন, ব্লার, ভাইব্র্যান্সি, হাইলাইট ও শ্যাডো।
+	ডিজাইন সিস্টেম ও গ্লাস কিট
+	কাস্টম Compose কম্পোনেন্ট (GlassSettings, GlassStyle, GlassMotion)
+	android/.../ui/glass/
+	গ্লাস প্রিসেট, অ্যাডাপ্টিভ লুমিন্যান্স, হ্যাপটিক্স, মোশন এবং ইউজার সেটিংস নিয়ন্ত্রণ।
+	মোশন ও ফিজিক্স অনুপ্রেরণা
+	QmDeve/AndroidLiquidGlassView (MIT) ও Material 3 Expressive
+	ui/glass/ (মোশন স্পেক)
+	বাউন্স, ড্যাম্পড স্প্রিং, মর্ফিং এবং ইন্টারঅ্যাক্টিভ টাচ রেসপন্স।
+	২. Artefact-এ Two-Layer Backdrop আর্কিটেকচার
+Artefact-এর ডিজাইন গাইড (DESIGN.md) অনুযায়ী, কোনো ফ্লোটিং UI উপাদানকে কেবল আধা-স্বচ্ছ রঙ দিয়ে "ভুয়া গ্লাস" বানানো হয় না। এর বদলে প্রতিটি ফ্লোটিং বার বা কার্ড তার পেছনের আসল কনটেন্ট (PDF পেজ, ছবি বা নোট কার্ড) রিয়েল-টাইমে রিফ্র্যাক্ট করে। এর জন্য অ্যাপটিতে একটি টু-লেয়ার ব্যাকড্রপ ক্যাপচার পাইপলাইন ব্যবহৃত হয়:
+1. ব্যাকড্রপ লেয়ার (layerBackdrop): rememberLayerBackdrop() দিয়ে একটি শেয়ার্ড ব্যাকড্রপ স্টেট তৈরি করা হয় এবং স্ক্রিনের মূল কনটেন্ট কন্টেইনারে Modifier.layerBackdrop(backdrop) যুক্ত করা হয়। ফলে নিচের কনটেন্টটি সরাসরি একটি গ্রাফিক্স লেয়ারে ক্যাপচার হয়।
+2. গ্লাস ক্রোম লেয়ার (LocalBackdrop): CompositionLocalProvider(LocalBackdrop provides backdrop)-এর মাধ্যমে সেই ক্যাপচার করা লেয়ারটি উপরের ফ্লোটিং টুলবার, বাটন ও মেনুগুলোতে পৌঁছে দেওয়া হয়, যাতে প্রতিটি কম্পোনেন্টে ম্যানুয়ালি ব্যাকড্রপ পাস করতে না হয়।
+এই বেস পাইপলাইনের ওপর Artefact একটি নিজস্ব কনফিগারেশন লেয়ার যুক্ত করেছে। স্ক্রিনগুলো সরাসরি GlassStyle মান না পড়ে GlassSettings (glass/Style.kt) পড়ে, যাতে ইউজার Settings ▸ Liquid glass & motion থেকে কোনো পরিবর্তন করলে তা পুরো অ্যাপে তাৎক্ষণিকভাবে কার্যকর হয়। এতে ফ্রস্ট (ব্লার), লেন্স ডেপথ ও স্ট্রেংথ (রিফ্র্যাকশন), টিন্ট, কালার, ব্রাইটনেস, রিম লাইট, ডেপথ এবং প্রিজম এজ (ডিসপারশন) কাস্টমাইজ করা যায়। প্রিসেটগুলোর মধ্যে রয়েছে GlassStyle.Default, Frosted, Cry[span_36](start_span)[span_36](end_span)stal, Lite, এবং মেনুর জন্য MenuFrost / MenuFrostDark।
+পাশাপাশি পাঠযোগ্যতা নিশ্চিত করতে Adaptive Luminance (remem[span_37](start_span)[span_37](end_span)berGlassInk) ব্যবহার করা হয়েছে। গ্লাসের পেছনে থাকা পেজটি সাদা না গাঢ় তা বুঝে rememberGlassInk(...) / LocalGlassInk স্বয়ংক্রিয়ভাবে আইকন ও টেক্সটের রঙ বদলে দেয়, তবে ফটো এডিটরের মতো ডার্ক এডিটরে rememberGlassInk(Color.White) ফোর্স করা হয়। অ্যাক্সেসিবিলিটির জন্য Reduce transparency সুইচ রয়েছে, যা সলিড বার চালু করে দেয়। অন্যদিকে অ্যান্ড্রয়েডের হোম স্ক্রিন উইজেট কেবল স্ট্যাটিক ছবি ও ট্যাপ ইভেন্ট সাপোর্ট করে বলে উইজেটে লাইভ লিকুইড গ্লাস শেডার বা প্রেস স্প্রিং চালানো সম্ভব নয়।
+৩. GPU শেডার পাইপলাইন: সাধারণ ব্লার থেকে iOS-এর মতো 'Lensing' কীভাবে তৈরি হয়
+Apple তার WWDC 2025 উপস্থাপনায় ঐতিহ্যবাহী ব্লার ও Liquid Glass-এর মূল পার্থক্য হিসেবে Lensing-কে চিহ্নিত করেছে—ব্লার আলোকে ছড়িয়ে দেয়, আর লেন্সিং আলোকে বাস্তব বাঁকা কাচের মতো বাঁকিয়ে ও ঘনীভূত করে। Kyant0/AndroidLiquidGlass লাইব্রেরিটি Android 13+ (API 33+) ডিভাইসে AGSL RuntimeShader ও RenderEffect-এর মাধ্যমে GPU-তে এই একই অপটিক্যাল প্রক্রিয়াটি কয়েকটি ধাপে সম্পন্ন করে।
+SDF (Signed Distance Field) জ্যামিতি
+শেডারটি প্রথমে রাউন্ডেড রেকট্যাঙ্গেলের একটি গাণিতিক SDF (sdRoundedRectangle) হিসাব করে। এর মাধ্যমে জানা যায় প্রতিটি পিক্সেল গ্লাস কার্ডের কিনারা থেকে ঠিক কত দূরে রয়েছে। Kyant0-এর অপটিক্সের ওপর ভিত্তি করে তৈরি পোর্ট ডকুমেন্টেশন অনুযায়ী, এই SDF ±0.5px অ্যান্টি-অ্যালায়াসড ক্লিপিং দেয় এবং এর গ্র্যাডিয়েন্ট (gradSdRoundedRectangle) থেকে প্রতিটি প্রান্তের সারফেস নরমাল নির্ধারণ করা হয়।
+circleMap লেন্স রিফ্র্যাকশন
+কাচের কিনারার দিকে তাকালে পেছনের কনটেন্ট যেমন সংকুচিত ও বাঁকা হয়ে যায়, সেই প্রভাব তৈরি করতে RoundedRectRefractionShaderString-এর ভেতরে circleMap ফাংশন ব্যবহার করা হয়। এটি SDF নরমাল বরাবর ব্যাকড্রপের স্যাম্পলিং কো-অর্ডিনেটকে ভেতরের দিকে সরিয়ে দেয় (ডিসপ্লেসমেন্ট)। ঐচ্ছিক depthEffect চালু থাকলে নরমালগুলো রেডিয়াল দিকে আরও বেঁকে গিয়ে গভীরতার অনুভূতি বাড়ায়।
+ক্রোম্যাটিক ডিসপারশন (প্রিজম এজ)
+বাস্তব কাচের প্রান্তে আলো প্রতিসরিত হয়ে বিভিন্ন তরঙ্গদৈর্ঘ্যে ভেঙে যায়। এই ইফেক্টটি অনুকরণ করতে সারফেস নরমাল বরাবর কালার চ্যানেলগুলো সামান্য ভিন্ন দূরত্বে স্যাম্পল করা হয়। Kyant0-এর অপটিক্সের ফ্লাটার পোর্ট (flutter_liquid_glasses) এটিকে 7-path ROYGCBP চ্যানেল-সেপারেটেড স্যাম্পলিং হিসেবে বর্ণনা করেছে, যার ফলে গ্লাসের কিনারায় ও কোনায় সূক্ষ্ম প্রিজম এজ তৈরি হয়।
+Blur, Rec.709 Color Controls এবং Vibrancy
+ব্যাকগ্রাউন্ডে গাউসিয়ান ব্লার প্রয়োগ করলে সাধারণত পেছনের রঙ ফিকে হয়ে যায়। iOS-এর মতো উজ্জ্বল কাচের অনুভূতি ফিরিয়ে আনতে পাইপলাইনটি Rec.709 মানদণ্ডে colorControls(brightness, contrast, saturation) এবং vibrancy() প্রয়োগ করে। এছাড়া Kyant0/AndroidLiquidGlass-এর সাম্প্রতিক আপডেটে RuntimeShader কালার ইউনিফর্মের জন্য extended sRGB কালার স্পেস ব্যবহার করা হচ্ছে। AOSP নিয়ম অনুযায়ী, AGSL কেবল layout(color) যুক্ত ইউনিফর্ম অটো-কনভার্ট করে এবং main ফাংশনকে প্রি-মাল্টিপ্লাইড আলফা রিটার্ন করতে হয়।
+ডাইরেকশনাল হাইলাইট, ইনার শ্যাডো ও ড্রপ শ্যাডো
+বর্তমানে Kyant0/AndroidLiquidGlass-এ স্মুথ রাউন্ডেড রেকট্যাঙ্গেলের একক SDF জটিল হওয়ায় Highlight (Plain, Default, Ambient), Shadow এবং InnerShadow মূল রিফ্র্যাকশন শেডারের বদলে আলাদা লেয়ারে ড্র করা হয়। তবে সব ধরনের SDF যুক্ত হলে এটিকে একটি সিঙ্গেল শেডারে নিয়ে আসার পরিকল্পনা লাইব্রেরিটির মেইনটেইনার উল্লেখ করেছেন।
+৪. ফিজিক্স, মোশন এবং ইন্টারঅ্যাক্টিভিটি
+Liquid Glass কেবল একটি স্থির গ্রাফিক্স ইফেক্ট নয়; আঙুলের স্পর্শে এর "তরল" প্রতিক্রিয়াই একে জীবন্ত করে তোলে। আপস্ট্রিম Kyant0/AndroidLiquidGlass-এর ক্যাটালগ অ্যাপে ব্যবহৃত DampedDragAnimation ক্লাসটি পজিশন, ভেলোসিটি, প্রেস প্রগ্রেস এবং স্কেলিংয়ের জন্য একাধিক সমান্তরাল Animatable ইনস্ট্যান্স চালায়। এর কমিউনিটি বিশ্লেষণ ও পোর্ট ডকুমেন্টেশন অনুযায়ী, পজিশন ও প্রেস প্রগ্রেসের জন্য spring(1f, 1000f), ভেলোসিটির জন্য spring(0.5f, 300f) এবং scaleX-এর জন্য spring(0.6f, 250f) কনস্ট্যান্ট ব্যবহৃত হয়। পাশাপাশি InteractiveHighlight আঙুলের স্পর্শস্থলে একটি রেডিয়াল আলোকচ্ছটা (pointer-following glow) তৈরি করে।
+নিজস্ব অ্যাপে পারফরম্যান্স ও স্থিতিশীলতার জন্য Artefact কিছু কাস্টম মোশন নিয়ম প্রয়োগ করেছে। অ্যাপটির রোডম্যাপ (PLAN.md) অনুযায়ী, + ফ্যান ও শিটগুলোতে ওপেন-এন্ডেড স্প্রিংয়ের বদলে ফিক্সড-টাইম বাউন্স টুইন (GlassMotion.bounce) ব্যবহার করা হয়েছে যাতে গ্লাসটি একটি নির্দিষ্ট ফ্রেমে স্থির হয়। বাটন থেকে মেনু পরিবর্তন ও মর্ফিংয়ের জন্য ui/glass/MorphButton.kt (LiquidMorph) যুক্ত করা হয়েছে। এছাড়া ডিজাইন গাইড অনুযায়ী, ট্যাপযোগ্য প্রতিটি উপাদান Modifier.pressable(pressedScale = 0.9f) দিয়ে আঙুলের নিচে হালকা সংকুচিত হয় এবং স্থির পেজ অকারণে শিমার বা ব্রিদ করে না।
+৫. Apple iOS 26 Native Liquid Glass-এর সাথে তুলনা
+Apple-এর সিস্টেম-লেভেল Liquid Glass এবং Artefact-এ ব্যবহৃত Kyant0/AndroidLiquidGlass-এর মূল দর্শন এক হলেও প্ল্যাটফর্ম ও রেন্ডারিং আর্কিটেকচারে কিছু মৌলিক পার্থক্য রয়েছে।
+বৈশিষ্ট্য
+	Apple iOS 26 Native Liquid Glass
+	Artefact (Kyant0/AndroidLiquidGlass)
+	মূল API / ইঞ্জিন
+	SwiftUI / UIKit (.glassEffect(), GlassEffectContainer, glassEffectID)
+	Jetpack Compose + AGSL RuntimeShader ও RenderEffect
+	অপটিক্যাল পদ্ধতি
+	রিয়েল-টাইম লেন্সিং, রিফ্র্যাকশন, অ্যাডাপ্টিভ শ্যাডো ও স্পেকুলার হাইলাইট
+	SDF (sdRo[span_89](start_span)[span_89](end_span)[span_91](start_span)[span_91](end_span)undedRectangle) + circleMap রিফ্র্যাকশন + ডিসপারশন
+	মাল্টি-এলিমেন্ট ব্যাচিং
+	GlassEffectContainer একক রেন্ডার পাসে একাধিক গ্লাস ব্লেন্ড ও মর্ফ করে
+	প্রতিটি গ্লাস আলাদাভাবে শেয়ার্ড LayerBackdrop স্যাম্পল করে; হাইলাইট ও শ্যাডো আলাদা লেয়ারে ড্র হয়
+	অ্যাডাপ্টিভ কন্ট্রাস্ট
+	সিস্টেম-অটোমেটিক (Reduce Transparency, Tinted Mode, Increased Contrast)
+	rememberGlassInk / Adaptive luminance এবং Settings-এ Reduce transparency সুইচ
+	ডিজাইন রুল
+	কেবল নেভিগেশন লেয়ারে; কনটেন্ট লেয়ার বা গ্লাসের ওপর গ্লাস নিষিদ্ধ
+	ডকুমেন্টই হিরো; কেবল ফ্লোটিং ক্রোম ও কন্ট্রোল গ্লাসের তৈরি
+	৬. পারফরম্যান্স, রিয়েল-ওয়ার্ল্ড ইস্যু ও Android ভার্সন সাপোর্ট
+রিয়েল-টাইমে প্রতিটি ফ্রেমে ব্লার, রিফ্র্যাকশন ও হাইলাইট হিসাব করা GPU ও CPU-এর জন্য ব্যয়বহুল। Artefact-এর GitHub ইস্যু #53-এ ব্যবহারকারীরা রিপোর্ট করেছিলেন যে, খুব কম ব্লার ও বেশি স্বচ্ছতার কারণে সাদা PDF-এর ওপর টেক্সট পড়তে সমস্যা হয় এবং নেভিগেশন বার দিয়ে পেজ বদলানোর সময় ল্যাগ দেখা দেয়। এর সমাধান হিসেবেই Artefact পরবর্তীতে ইউজার-কাস্টমাইজেবল গ্লাস সেটিংস (ব্লার, টিন্ট, রিফ্র্যাকশন প্রিসেট ও Reduce transparency) যুক্ত করে।
+Kyant0/AndroidLiquidGlass-এর GitHub ইস্যু #126-এ দেওয়া একটি প্রোফাইলিং প্রস্তাবে পাঁচটি অপ্টিমাইজেশন পরীক্ষা করা হয় (যার মধ্যে shared shaders ও catalog droplet Android-এ কোনো পরিমাপযোগ্য লাভ দেয়নি বা কেবল ক্যাটালগ-ভিত্তিক ছিল)। নিচে সেই প্রোফাইলিং রিপোর্টের প্রধান ফলাফলগুলো দেওয়া হলো (এটি কোনো স্বাধীন ল্যাব বেঞ্চমার্ক নয়, বরং লাইব্রেরির গিটহাব ইস্যুতে দেওয়া ডেভেলপার প্রোফাইলিং ডেটা; বন্ধনীতে শতাংশ-পয়েন্ট বা pp পরিবর্তন দেখানো হয়েছে):
+অপ্টিমাইজেশন কৌশল
+	ট্যাব সুইচিংয়ে লেট ফ্রেম (>4 ms)
+	গ্লাস-হেভি স্ক্রিন খোলার সময় P90 Overrun
+	CPU P90 সময়
+	বেসলাইন (kmp)
+	44.8%
+	40.88 ms
+	45.09 ms
+	১. শ্যাডো ও হাইলাইট লেয়ার একবার রেকর্ড করা (সাইজ/শেপ না বদলালে পুনঃরেকর্ড নয়)
+	35.4% (-9.5 pp)
+	37.97 ms
+	35.24 ms
+	২. কেবল পজিশন বদলালে ব্যাকড্রপ পুনঃরেকর্ড করা
+	37.4% (-7.4 pp)
+	42.73 ms
+	45.79 ms
+	৪. লেন্স শেডারের ভেতরেই ভাইব্র্যান্সি প্রয়োগ করা
+	41.3% (-3.5 pp)
+	19.08 ms
+	25.73 ms
+	পাঁচটি পরিবর্তন একসাথে
+	32.2% (-12.6 pp)
+	21.02 ms
+	28.70 ms
+	লম্বা LazyList স্ক্রলিংয়ের সময় পাঁচটি অপ্টিমাইজেশন একসাথে প্রয়োগের পরও লেট ফ্রেম 90.3% থেকে কমে কেবল 87.5% হয়েছিল, যা ইঙ্গিত দেয় যে স্ক্রলিং কনটেন্টের নিচে অতিরিক্ত গ্লাস ব্যবহার করলে এখনও ফ্রেম-টাইম চাপের মুখে থাকে।
+Android ভার্সন
+	রেন্ডারিং সক্ষমতা ও আচরণ
+	Android 13+ (API 33+)
+	AGSL RuntimeShader এবং RenderEffect সাপোর্ট থাকার কারণে পূর্ণ SDF লেন্স রিফ্র্যাকশন, ক্রোম্যাটিক ডিসপারশন ও ডাইরেকশনাল হাইলাইট GPU-তে চালু থাকে।
+	Android 12 (API 31–32)
+	প্ল্যাটফর্মের RenderEffect দিয়ে লাইভ ব্লার ও স্যাচুরেশন সম্ভব হলেও AGSL-ভিত্তিক রিফ্র্যাকশন লেন্স কাজ করে না।
+	Android 10–11 (API 29–30)
+	Artefact এই ভার্সনগুলোতেও ইনস্টল ও ব্যবহার করা যায়, তবে RenderEffect ও AGSL না থাকায় গ্লাস প্রিসেটগুলো ভিন্ন বা সাধারণ ফলব্যাক রূপে দেখায়।
+	সংক্ষেপে, Artefact অ্যাপটি Rust-কে কেবল ডকুমেন্টের ভারী কাজের জন্য আলাদা রেখে Android UI-তে Kyant0/AndroidLiquidGlass (backdrop) ও AGSL GPU শেডার-এর সমন্বয়ে একটি রিফ্র্যাক্টিভ, কাস্টমাইজেবল ও ফিজিক্স-ভিত্তিক গ্লাস সিস্টেম তৈরি করেছে, যা Android ওপেন-সোর্স ইকোসিস্টেমে Apple iOS 26-এর Liquid Glass-এর অন্যতম ঘনিষ্ঠ বাস্তবায়ন।
+Works cited
+1. GitHub - ArtefactApp/Artefact: Free, open-source PDF reader and, https://github.com/ArtefactApp/Artefact 2. Artefact/CODE.md at main · Chethan616/Artefact - GitHub, https://github.com/Chethan616/Artefact/blob/main/CODE.md 3. Artefact - GitHub, https://github.com/ArtefactApp 4. GitHub - Kashif-E/KMPLiquidGlass: A library to create liquid glass, https://github.com/Kashif-E/KMPLiquidGlass 5. Artefact/DESIGN.md at main · Chethan616/Artefact - GitHub, https://github.com/Chethan616/Artefact/blob/main/DESIGN.md 6. Package flutter_liquid_glasses - OnePub, https://onepub.dev/packages/flutter_liquid_glasses 7. Add new glass parameter: bleed opacity · 2391aef5bf ... - Gitea, https://git.crischarles.com/ssbg04/AndroidLiquidGlass/commit/2391aef5bf4cb1ca4aa69fb94b3ae524c7b8cbb6?style=split&whitespace=ignore-change&show-outdated= 8. NOTICE.md - satomasahiro2005/GlassLiquify - GitHub, https://github.com/satomasahiro2005/GlassLiquify/blob/fork/NOTICE.md 9. Releases · ArtefactApp/Artefact - GitHub, https://github.com/ArtefactApp/Artefact/releases 10. GitHub - QWEA0/Liquid-Glass-Android, https://github.com/QWEA0/Liquid-Glass-Android 11. Artefact/PLAN.md at main - GitHub, https://github.com/Chethan616/ClearPDF/blob/main/PLAN.md 12. Liquid Glass in Swift: Official Best Practices for iOS 26 & macOS Tahoe, https://dev.to/diskcleankit/liquid-glass-in-swift-official-best-practices-for-ios-26-macos-tahoe-1coo 13. The Liquid Glass UI Revolution: Everything iOS Developers Need to, https://vikramios.medium.com/the-liquid-glass-ui-revolution-everything-ios-developers-need-to-know-right-now-e29144a5e88a 14. 04-jetpack-compose-glass-cookbook.md - GitHub, https://github.com/dev-hkm/apple-glass/blob/main/references/04-jetpack-compose-glass-cookbook.md 15. Liquid glass containers · Issue #104 · Kyant0/AndroidLiquidGlass, https://github.com/Kyant0/AndroidLiquidGlass/issues/104 16. react-native-blur-overlay CDN by jsDelivr - A CDN for npm and GitHub, https://www.jsdelivr.com/package/npm/react-native-blur-overlay 17. Android 液态玻璃效果实战指南：三小时从零做出会“呼吸“的玻璃态控件, https://blog.csdn.net/gitblog_01191/article/details/159428104 18. 基于Compose Multiplatform 打造可定制的Liquid Glass 玻璃拟态效果, https://blog.csdn.net/gitblog_01139/article/details/156971098 19. 开源鸿蒙平台CMP 三方库「AndroidLiquidGlass」适配全流程原创, https://blog.csdn.net/m0_73330435/article/details/169170287 20. Releases · Kyant0/AndroidLiquidGlass - GitHub, https://github.com/Kyant0/AndroidLiquidGlass/releases 21. HDR support and the compatibility questions it raises #121 - GitHub, https://github.com/Kyant0/AndroidLiquidGlass/issues/121 22. iOS 26 Liquid Glass: Comprehensive Reference | Medium, https://medium.com/@madebyluddy/overview-37b3685227aa 23. 基于Compose的跨平台液态玻璃效果架构与实现 - CSDN博客, https://blog.csdn.net/gitblog_00789/article/details/158904192 24. [Feature]: Adjustable liquid glass #53 - Chethan616/Artefact - GitHub, https://github.com/Chethan616/Artefact/issues/53 25. avoid re-recording glass layers and recompiling shaders (measured, https://github.com/Kyant0/AndroidLiquidGlass/issues/126 26. feat: Liquid Glass Refraction · Issue #440 · SysAdminDoc/HushFeed, https://github.com/SysAdminDoc/HushFeed/issues/440

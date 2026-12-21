@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/design-tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -158,6 +159,64 @@
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   border-color: var(--border-hairline);
+}
+
+[data-glass-fx="on"] .glass-chrome {
+  background-color: rgb(var(--lg-tint-rgb) / var(--lg-tint-alpha));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow-float);
+}
+
+.lg-surface {
+  background-color: rgb(var(--lg-tint-rgb) / var(--lg-tint-alpha));
+  border: 1px solid var(--lg-rim-outer);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-inner), var(--lg-shadow-float);
+}
+
+.lg-clear-media {
+  background-color: rgb(var(--lg-tint-rgb) / var(--lg-clear-media-alpha));
+  border: 1px solid var(--lg-rim-outer);
+  backdrop-filter: blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(var(--lg-blur-clear)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow-float);
+}
+
+.lg-floating-island {
+  background-color: rgb(var(--lg-tint-rgb) / calc(var(--lg-tint-alpha) + 0.08));
+  border: 1px solid var(--lg-rim-outer);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) contrast(var(--lg-contrast));
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-inner), var(--lg-shadow-dock);
+}
+
+.lg-control {
+  background-color: rgb(var(--lg-tint-rgb) / calc(var(--lg-tint-alpha) + 0.14));
+  border: 1px solid var(--lg-rim-outer);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+[data-glass="lite"] .lg-surface,
+[data-glass="lite"] .lg-clear-media,
+[data-glass="lite"] .lg-floating-island,
+[data-glass="lite"] .glass-chrome {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lg-press {
+  transition:
+    transform var(--sw-spring-interactive),
+    background-color 150ms var(--ease-standard),
+    border-color 150ms var(--ease-standard),
+    color 150ms var(--ease-standard),
+    opacity 150ms ease;
+}
+
+.lg-press:active:not(:disabled) {
+  transform: scale(var(--sw-press-scale));
 }
 
 /* Editorial form controls: >= 16px on mobile to prevent iOS Safari auto-zoom */
@@ -320,6 +379,7 @@
     scroll-behavior: auto;
   }
   .btn-press,
+  .lg-press,
   .btn-primary,
   .btn-secondary,
   .sw-input,

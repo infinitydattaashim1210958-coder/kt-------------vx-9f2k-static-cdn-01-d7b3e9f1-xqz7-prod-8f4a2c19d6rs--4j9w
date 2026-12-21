@@ -31,6 +31,12 @@ import { createZip } from "../engines/archiveEngine";
 import { bytesToBlob, unicodeTextToPdf } from "../engines/pdfEngine";
 import { getDocBlob, getStorageEstimate } from "../engines/storageEngine";
 import { downloadBlob, formatBytes, sanitizeFilename } from "../engines/securityGuards";
+import {
+  detectGlassCapabilitiesAsync,
+  getGlassCapabilities,
+  type GlassCapabilities,
+} from "../engines/glass/GlassCapabilities";
+import { LiquidGlassSwitch } from "./glass/LiquidGlass";
 
 // Raw markdown report imports (7 new governance reports + 6 original repo reports)
 import auditReportMd from "../../AUDIT_REPORT.md?raw";
@@ -1075,10 +1081,12 @@ export const ReportsView: React.FC = () => {
 interface SettingsViewProps {
   theme: AppTheme;
   glassPreset: GlassPreset;
+  glassOptIn?: boolean;
   lang: AppLang;
   docCount: number;
   onChangeTheme: (t: AppTheme) => void;
   onChangeGlass: (g: GlassPreset) => void;
+  onChangeGlassOptIn?: (enabled: boolean) => void;
   onChangeLang: (l: AppLang) => void;
   onClearAllCache: () => Promise<void>;
 }
@@ -1086,20 +1094,33 @@ interface SettingsViewProps {
 export const SettingsView: React.FC<SettingsViewProps> = ({
   theme,
   glassPreset,
+  glassOptIn = false,
   lang,
   docCount,
   onChangeTheme,
   onChangeGlass,
+  onChangeGlassOptIn,
   onChangeLang,
   onClearAllCache,
 }) => {
   const [storage, setStorage] = useState<{ usedBytes: number; quotaBytes: number }>({ usedBytes: 0, quotaBytes: 0 });
   const [confirmClear, setConfirmClear] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [glassCaps, setGlassCaps] = useState<GlassCapabilities>(() => getGlassCapabilities());
 
   useEffect(() => {
     void getStorageEstimate().then(setStorage);
   }, [docCount]);
+
+  useEffect(() => {
+    let active = true;
+    void detectGlassCapabilitiesAsync().then((caps) => {
+      if (active) setGlassCaps(caps);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="space-y-5">
@@ -1139,6 +1160,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </div>
 
+          {onChangeGlassOptIn && (
+            <div className="space-y-2">
+              <LiquidGlassSwitch
+                checked={glassOptIn}
+                onChange={onChangeGlassOptIn}
+                label="Liquid Glass Optics (GPU)"
+                description={`Enable WebGL2 / WebGPU refraction rims, meniscus lensing, and ambient light field on floating navigation bars. Keeps classic lightweight UI when off. Active capability: ${glassCaps.summary}${glassCaps.reducedMotion ? " · Reduced Motion" : ""}.`}
+              />
+            </div>
+          )}
+
           <div className="space-y-1.5">
             <div className="font-medium text-[var(--text-body)]">Glass Surface Preset</div>
             <div className="grid grid-cols-2 gap-2">
@@ -1153,7 +1185,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       : "border border-[var(--border-strong)] text-[var(--text-body)]"
                   }`}
                 >
-                  {g}
+                  {g === "default" ? "Standard" : g === "lite" ? "Ultra Lite" : g}
                 </button>
               ))}
             </div>

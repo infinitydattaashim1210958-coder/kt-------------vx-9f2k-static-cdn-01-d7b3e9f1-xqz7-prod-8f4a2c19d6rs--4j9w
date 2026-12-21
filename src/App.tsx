@@ -76,6 +76,8 @@ import {
   ReportsView,
   SettingsView,
 } from "./components/WorkspaceExtraViews";
+import { GlassCanvasLayer } from "./components/glass/GlassCanvasLayer";
+import { LiquidGlassTabBar } from "./components/glass/LiquidGlass";
 
 const STORAGE_KEYS = {
   docs: "swadhyay_docs_v1",
@@ -92,6 +94,7 @@ const STORAGE_KEYS = {
   wfHistory: "swadhyay_wf_history_v1",
   theme: "swadhyay_theme_v1",
   glass: "swadhyay_glass_v1",
+  glassFx: "swadhyay_glass_fx_v1",
   lang: "swadhyay_lang_v1",
 };
 
@@ -309,6 +312,9 @@ export function App() {
   const [glassPreset, setGlassPreset] = useState<GlassPreset>(() =>
     loadJson<GlassPreset>(STORAGE_KEYS.glass, "default")
   );
+  const [glassOptIn, setGlassOptIn] = useState<boolean>(() =>
+    loadJson<boolean>(STORAGE_KEYS.glassFx, false)
+  );
   const [lang, setLang] = useState<AppLang>(() => loadJson<AppLang>(STORAGE_KEYS.lang, "en"));
 
   const [docs, setDocs] = useState<WorkspaceDoc[]>(() => loadJson(STORAGE_KEYS.docs, STARTER_DOCS));
@@ -331,17 +337,20 @@ export function App() {
     return initial.find((d) => d.format === "PDF")?.id ?? null;
   });
 
-  // Sync theme, glass preset, language, and native color-scheme
+  // Sync theme, glass preset, optical mode, language, and native color-scheme
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
+    root.setAttribute("data-theme", theme);
     root.setAttribute("data-glass", glassPreset);
+    root.setAttribute("data-glass-fx", glassOptIn && glassPreset !== "lite" ? "on" : "off");
     root.lang = lang;
     saveJson(STORAGE_KEYS.theme, theme);
     saveJson(STORAGE_KEYS.glass, glassPreset);
+    saveJson(STORAGE_KEYS.glassFx, glassOptIn);
     saveJson(STORAGE_KEYS.lang, lang);
-  }, [theme, glassPreset, lang]);
+  }, [theme, glassPreset, glassOptIn, lang]);
 
   // Manage mobile drawer keyboard Escape & focus return
   useEffect(() => {
@@ -704,14 +713,15 @@ export function App() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)]">
+    <div className="relative flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)]">
+      <GlassCanvasLayer enabled={glassOptIn} theme={theme} preset={glassPreset} />
       <a href="#main-content" className="skip-link">
         {lang === "bn" ? "মূল অংশে যান" : "Skip to content"}
       </a>
 
       {/* Desktop Collapsible Sidebar */}
       {desktopNavOpen && (
-        <aside className="hidden w-[252px] shrink-0 border-r border-[var(--border-hairline)] lg:block">
+        <aside className="relative z-10 hidden w-[252px] shrink-0 border-r border-[var(--border-hairline)] lg:block">
           <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
         </aside>
       )}
@@ -730,9 +740,13 @@ export function App() {
       )}
 
       {/* Main Column */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Restrained Liquid-Glass Sticky Header (single row, compact height) */}
-        <header className="glass-chrome safe-top sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 pb-3 lg:px-8">
+        <header
+          data-lg-surface={glassOptIn ? "true" : undefined}
+          data-lg-radius="0"
+          className="glass-chrome safe-top sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 pb-3 lg:px-8"
+        >
           <div className="flex min-w-0 items-center gap-3">
             <button
               ref={menuTriggerRef}
@@ -1242,15 +1256,34 @@ export function App() {
             <SettingsView
               theme={theme}
               glassPreset={glassPreset}
+              glassOptIn={glassOptIn}
               lang={lang}
               docCount={docs.length}
               onChangeTheme={setTheme}
               onChangeGlass={setGlassPreset}
+              onChangeGlassOptIn={setGlassOptIn}
               onChangeLang={setLang}
               onClearAllCache={handleClearAllCache}
             />
           )}
+          <div className="h-24 lg:hidden" aria-hidden="true" />
         </main>
+
+        {/* Floating iOS-inspired Liquid Glass Navigation Island (Mobile) */}
+        <div className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-3 lg:hidden">
+          <LiquidGlassTabBar<AppSection>
+            className="pointer-events-auto w-full max-w-md"
+            activeId={section}
+            onSelect={setSection}
+            items={[
+              { id: "home", label: lang === "bn" ? "হোম" : "Home", icon: Home },
+              { id: "dockyard", label: lang === "bn" ? "ডকইয়ার্ড" : "Dock", icon: Anchor },
+              { id: "files", label: lang === "bn" ? "ফাইল" : "Files", icon: FolderOpen },
+              { id: "reader", label: lang === "bn" ? "পাঠক" : "Read", icon: BookOpen },
+              { id: "settings", label: lang === "bn" ? "সেটিংস" : "Settings", icon: Settings },
+            ]}
+          />
+        </div>
       </div>
     </div>
   );
