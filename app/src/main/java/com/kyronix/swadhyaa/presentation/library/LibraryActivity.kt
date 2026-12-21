@@ -126,14 +126,12 @@ class LibraryActivity : AppCompatActivity() {
         ) {
             ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
         }
-        root.addView(
-            LiquidGlass.headerBar(
-                context = this,
-                title = "ডিজিটাল লাইব্রেরি",
-                subtitle = "Artefact PDF রিডার · ৭০,০০০+ মুক্ত বই · ডেস্ক",
-                onBack = { finish() },
-                trailing = glassBtn
-            )
+        val header = LiquidGlass.headerBar(
+            context = this,
+            title = "ডিজিটাল লাইব্রেরি",
+            subtitle = "Artefact PDF রিডার · ৭০,০০০+ মুক্ত বই · ডেস্ক",
+            onBack = { finish() },
+            trailing = glassBtn
         )
 
         // Floating Liquid Glass 4-Tab Dock
@@ -141,20 +139,17 @@ class LibraryActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(8), dp(6), dp(8), dp(6))
         }
-        root.addView(HorizontalScrollView(this).apply {
+        val tabStrip = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             background = LiquidGlass.dock(this@LibraryActivity, cornerRadiusDp = 24f)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(dp(12), dp(2), dp(12), dp(8)) }
             addView(tabRow)
-        })
+        }
 
         // Scrollable Body
         val scroll = ScrollView(this).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-            )
             clipToPadding = false
         }
         body = LinearLayout(this).apply {
@@ -162,9 +157,22 @@ class LibraryActivity : AppCompatActivity() {
             setPadding(dp(16), dp(6), dp(16), dp(28))
         }
         scroll.addView(body)
-        root.addView(scroll)
 
-        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+        if (LiquidGlass.isOpticalModeActive(this)) {
+            val chromeCol = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(header.apply { background = null })
+                addView(tabStrip.apply { background = null })
+            }
+            setContentView(LiquidGlass.wrapWithFloatingHeader(this, chromeCol, scroll, body, topExtraOffsetDp = 136f))
+        } else {
+            root.addView(header)
+            root.addView(tabStrip)
+            root.addView(scroll, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+            ))
+            setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+        }
         renderTabs()
         observeCatalogState()
         refreshShelf()

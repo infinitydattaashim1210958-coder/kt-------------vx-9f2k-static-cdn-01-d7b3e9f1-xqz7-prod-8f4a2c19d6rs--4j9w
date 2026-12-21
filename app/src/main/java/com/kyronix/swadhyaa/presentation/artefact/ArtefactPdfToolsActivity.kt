@@ -64,27 +64,20 @@ class ArtefactPdfToolsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         preselectedDocId = intent.getStringExtra(EXTRA_DOC_ID)
 
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundColor(android.graphics.Color.TRANSPARENT)
-        }
-        root.addView(
-            LiquidGlass.headerBar(
-                context = this,
-                title = "Artefact PDF টুলস",
-                subtitle = "মার্জ · স্প্লিট · অর্গানাইজ · স্ক্যান · সিগনেচার",
-                onBack = { finish() }
-            )
+        val header = LiquidGlass.headerBar(
+            context = this,
+            title = "Artefact PDF টুলস",
+            subtitle = "মার্জ · স্প্লিট · অর্গানাইজ · স্ক্যান · সিগনেচার",
+            onBack = { finish() }
         )
 
-        val scroll = ScrollView(this)
+        val scroll = ScrollView(this).apply { clipToPadding = false }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(8), dp(16), dp(28))
         }
         scroll.addView(content)
-        root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+        setContentView(LiquidGlass.wrapWithFloatingHeader(this, header, scroll, content, topExtraOffsetDp = 82f))
 
         renderToolHub()
     }

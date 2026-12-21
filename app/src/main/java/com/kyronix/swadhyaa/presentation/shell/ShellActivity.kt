@@ -40,6 +40,12 @@ import com.kyronix.swadhyaa.presentation.artefact.ArtefactPdfToolsActivity
 import com.kyronix.swadhyaa.presentation.artefact.DockyardActivity
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
+import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
+import com.kyronix.swadhyaa.ui.glass.GlassBackdropHost
+import com.kyronix.swadhyaa.ui.glass.GlassGyroSensor
+import com.kyronix.swadhyaa.ui.glass.GlassMotionController
+import com.kyronix.swadhyaa.ui.glass.GlassRole
+import com.kyronix.swadhyaa.ui.glass.GlassSurfaceLayout
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons
 import com.kyronix.swadhyaa.ui.icons.SwadhyayIcons.Hue
@@ -88,9 +94,15 @@ class ShellActivity : AppCompatActivity() {
     private var searchJob: Job? = null
     private var renderJob: Job? = null
     private var settingsScreen: String? = null
+    private var opticalHost: GlassBackdropHost? = null
+    private var floatingNavGlass: GlassSurfaceLayout? = null
+    private var navCompact = false
+    private val navLabelViews = mutableListOf<TextView>()
+    private var lastScrollY = 0
+    private var opticalMode = false
     // ── Collapsible side drawer ───────────────────────────────────────────
     private var drawerScrim: View? = null
-    private var drawerPanel: LinearLayout? = null
+    private var drawerPanel: View? = null
     private var drawerOpen = false
     // ── In-app update ─────────────────────────────────────────────────────
     private var updateCardContainer: android.widget.FrameLayout? = null
@@ -113,20 +125,21 @@ class ShellActivity : AppCompatActivity() {
         vedaRepo = VedaRepository(core, applicationContext)
         searchRepo = SearchRepository(core, ram, applicationContext)
 
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundColor(android.graphics.Color.TRANSPARENT)
-        }
+        ArtefactGlassSettings.init(this)
+        opticalMode = ArtefactGlassSettings.isPremiumGlassActive(this)
+
         // Editorial top bar with upper-left collapsible hamburger toggle button
         val topHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(12), dp(10), dp(12), dp(10))
-            background = LiquidGlass.dock(this@ShellActivity, cornerRadiusDp = 18f)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins(dp(12), dp(8), dp(12), dp(4)) }
+            if (!opticalMode) {
+                background = LiquidGlass.dock(this@ShellActivity, cornerRadiusDp = 18f)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(dp(12), dp(8), dp(12), dp(4)) }
+            }
         }
         val menuBtn = LiquidGlass.vectorIconButton(
             context = this,
@@ -136,7 +149,9 @@ class ShellActivity : AppCompatActivity() {
             iconSizeDp = 21f
         ) { toggleDrawer() }.apply {
             contentDescription = "Open navigation menu"
-            (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(12)
+            minimumWidth = dp(48)
+            minimumHeight = dp(48)
+            (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(10)
         }
         topHeader.addView(menuBtn)
         topHeader.addView(LinearLayout(this).apply {
@@ -158,6 +173,7 @@ class ShellActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
+            minimumHeight = dp(40)
             background = LiquidGlass.pill(this@ShellActivity, AppColors.primaryTerracotta, filled = true, cornerRadiusDp = 14f)
             isClickable = true
             isFocusable = true
@@ -177,40 +193,157 @@ class ShellActivity : AppCompatActivity() {
             }
         }
         topHeader.addView(dockyardBtn)
+
         val scroll = ScrollView(this).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-            )
             clipToPadding = false
+            isVerticalScrollBarEnabled = false
         }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(12), dp(16), dp(12))
+            if (opticalMode) {
+                // Space for floating glass header & bottom capsule while scrolling behind them
+                setPadding(dp(16), dp(84), dp(16), dp(104))
+            } else {
+                setPadding(dp(16), dp(12), dp(16), dp(12))
+            }
         }
         scroll.addView(content)
+
         tabBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = LiquidGlass.dock(this@ShellActivity, cornerRadiusDp = 26f)
             setPadding(dp(6), dp(6), dp(6), dp(6))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply {
-                setMargins(dp(12), dp(6), dp(12), dp(12))
+            if (!opticalMode) {
+                background = LiquidGlass.dock(this@ShellActivity, cornerRadiusDp = 26f)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    setMargins(dp(12), dp(6), dp(12), dp(12))
+                }
             }
         }
-        root.addView(topHeader)
-        root.addView(scroll)
-        root.addView(tabBar)
 
-        val backdropRoot = LiquidGlass.wrapWithBackdrop(this, root)
+        val backdropRoot: FrameLayout = if (opticalMode) {
+            val host = LiquidGlass.createOpticalHost(this, scroll)
+            opticalHost = host
+
+            val headerGlass = LiquidGlass.opticalContainer(
+                context = this,
+                host = host,
+                role = GlassRole.CHROME_BAR,
+                cornerRadiusDp = 22f
+            ).apply {
+                elevation = dp(6).toFloat()
+                addView(
+                    topHeader,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+            }
+            host.addOverlayView(
+                headerGlass,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.TOP
+                ).apply { setMargins(dp(12), dp(10), dp(12), 0) }
+            )
+
+            val navGlass = LiquidGlass.opticalContainer(
+                context = this,
+                host = host,
+                role = GlassRole.CHROME_BAR,
+                cornerRadiusDp = 28f
+            ).apply {
+                elevation = dp(10).toFloat()
+                addView(
+                    tabBar,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+            }
+            floatingNavGlass = navGlass
+            host.addOverlayView(
+                navGlass,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.BOTTOM
+                ).apply { setMargins(dp(14), 0, dp(14), dp(14)) }
+            )
+
+            // Scroll-linked floating nav bar compression & backdrop refresh
+            scroll.viewTreeObserver.addOnScrollChangedListener {
+                val y = scroll.scrollY
+                val dy = y - lastScrollY
+                lastScrollY = y
+                host.markBackdropDirty()
+                if (y <= dp(20)) {
+                    setNavCompact(false)
+                } else if (dy > dp(10)) {
+                    setNavCompact(true)
+                } else if (dy < -dp(10)) {
+                    setNavCompact(false)
+                }
+            }
+            host
+        } else {
+            val root = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            }
+            scroll.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+            )
+            root.addView(topHeader)
+            root.addView(scroll)
+            root.addView(tabBar)
+            LiquidGlass.wrapWithBackdrop(this, root)
+        }
+
         attachCollapsibleDrawer(backdropRoot)
         setContentView(backdropRoot)
 
         buildTabs()
         show(Tab.HOME)
         justCreated = true
+    }
+
+    private fun setNavCompact(compact: Boolean) {
+        if (!opticalMode || navCompact == compact) return
+        navCompact = compact
+        val navGlass = floatingNavGlass ?: return
+        val dur = GlassMotionController.effectiveDuration(this, GlassMotionController.barCompressionSpec.durationMs)
+        val interp = GlassMotionController.springInterpolator(GlassMotionController.barCompressionSpec)
+        val targetPadH = if (compact) dp(26) else dp(14)
+        val lp = navGlass.layoutParams as? FrameLayout.LayoutParams
+        if (lp != null) {
+            lp.leftMargin = targetPadH
+            lp.rightMargin = targetPadH
+            navGlass.layoutParams = lp
+        }
+        val targetScaleY = if (compact) 0.90f else 1.0f
+        navGlass.animate()
+            .scaleX(if (compact) 0.96f else 1.0f)
+            .scaleY(targetScaleY)
+            .translationY(if (compact) dp(4).toFloat() else 0f)
+            .setDuration(dur)
+            .setInterpolator(interp)
+            .start()
+        navGlass.setGlassCornerRadius(if (compact) 30f else 28f)
+        for (tv in navLabelViews) {
+            tv.animate()
+                .alpha(if (compact) 0f else 1f)
+                .setDuration((dur * 0.75f).toLong())
+                .withEndAction { tv.visibility = if (compact) View.GONE else View.VISIBLE }
+                .start()
+            if (!compact) tv.visibility = View.VISIBLE
+        }
     }
 
     private fun attachCollapsibleDrawer(host: FrameLayout) {
@@ -223,11 +356,35 @@ class ShellActivity : AppCompatActivity() {
         val panelWidth = (resources.displayMetrics.widthPixels * 0.78f).toInt().coerceIn(dp(248), dp(312))
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(if (AppColors.isDark) Color.parseColor("#0D0D10") else Color.parseColor("#FAF8F3"))
-            elevation = dp(16).toFloat()
-            visibility = View.GONE
-            translationX = -panelWidth.toFloat()
+            if (!opticalMode) {
+                setBackgroundColor(if (AppColors.isDark) Color.parseColor("#0D0D10") else Color.parseColor("#FAF8F3"))
+                elevation = dp(16).toFloat()
+                visibility = View.GONE
+                translationX = -panelWidth.toFloat()
+            }
             isClickable = true
+        }
+        val drawerContainer: View = if (opticalMode) {
+            LiquidGlass.opticalContainer(
+                context = this,
+                host = opticalHost,
+                role = GlassRole.OVERLAY_SHEET,
+                cornerRadiusDp = 24f
+            ).apply {
+                elevation = dp(16).toFloat()
+                visibility = View.GONE
+                translationX = -panelWidth.toFloat()
+                isClickable = true
+                addView(
+                    panel,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.MATCH_PARENT
+                    )
+                )
+            }
+        } else {
+            panel
         }
         // Drawer header
         panel.addView(LinearLayout(this).apply {
@@ -348,9 +505,10 @@ class ShellActivity : AppCompatActivity() {
         addItem(IconKind.MALA, Hue.Emerald, "শ্রীমদ্ভগবদ্গীতা") { startActivity(Intent(this, GitaActivity::class.java)) }
 
         drawerScrim = scrim
-        drawerPanel = panel
-        host.addView(scrim, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-        host.addView(panel, FrameLayout.LayoutParams(panelWidth, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.START))
+        drawerPanel = drawerContainer
+        val overlayTarget = opticalHost?.overlayContainer ?: host
+        overlayTarget.addView(scrim, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        overlayTarget.addView(drawerContainer, FrameLayout.LayoutParams(panelWidth, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.START))
     }
 
     private fun toggleDrawer() {
@@ -363,17 +521,32 @@ class ShellActivity : AppCompatActivity() {
         drawerOpen = true
         scrim.visibility = View.VISIBLE
         panel.visibility = View.VISIBLE
-        scrim.animate().alpha(1f).setDuration(180).start()
-        panel.animate().translationX(0f).setDuration(220).start()
+        if (opticalMode) {
+            val dur = GlassMotionController.effectiveDuration(this, GlassMotionController.drawerSpec.durationMs)
+            val interp = GlassMotionController.springInterpolator(GlassMotionController.drawerSpec)
+            scrim.animate().alpha(1f).setDuration((dur * 0.8f).toLong()).start()
+            panel.animate().translationX(0f).setDuration(dur).setInterpolator(interp).start()
+        } else {
+            scrim.animate().alpha(1f).setDuration(180).start()
+            panel.animate().translationX(0f).setDuration(220).start()
+        }
     }
 
     private fun closeDrawer() {
         val scrim = drawerScrim ?: return
         val panel = drawerPanel ?: return
         drawerOpen = false
-        scrim.animate().alpha(0f).setDuration(160).withEndAction { scrim.visibility = View.GONE }.start()
-        panel.animate().translationX(-panel.width.toFloat().coerceAtLeast(300f)).setDuration(190)
-            .withEndAction { panel.visibility = View.GONE }.start()
+        val targetX = -panel.width.toFloat().coerceAtLeast(300f)
+        if (opticalMode) {
+            val dur = GlassMotionController.effectiveDuration(this, (GlassMotionController.drawerSpec.durationMs * 0.82f).toLong())
+            scrim.animate().alpha(0f).setDuration(dur).withEndAction { scrim.visibility = View.GONE }.start()
+            panel.animate().translationX(targetX).setDuration(dur)
+                .withEndAction { panel.visibility = View.GONE }.start()
+        } else {
+            scrim.animate().alpha(0f).setDuration(160).withEndAction { scrim.visibility = View.GONE }.start()
+            panel.animate().translationX(targetX).setDuration(190)
+                .withEndAction { panel.visibility = View.GONE }.start()
+        }
     }
 
     private var justCreated = false
@@ -387,8 +560,16 @@ class ShellActivity : AppCompatActivity() {
         }
     }
 
+    override fun onPause() {
+        GlassGyroSensor.pause()
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        if (opticalMode) {
+            GlassGyroSensor.resume(this)
+        }
         if (intent.getBooleanExtra(EXTRA_SHOW_UPDATE, false)) {
             intent.removeExtra(EXTRA_SHOW_UPDATE)
             show(Tab.SETTINGS)
@@ -405,6 +586,7 @@ class ShellActivity : AppCompatActivity() {
 
     private fun buildTabs() {
         tabBar.removeAllViews()
+        navLabelViews.clear()
         listOf(
             Triple(Tab.HOME, "হোম", IconKind.HOME),
             Triple(Tab.LIBRARY, "লাইব্রেরি", IconKind.LIBRARY),
@@ -414,13 +596,26 @@ class ShellActivity : AppCompatActivity() {
         ).forEach { (tab, label, icon) ->
             val isSelected = tab == current
             val fg = if (isSelected) Color.WHITE else AppColors.ivory
+            val labelTv = TextView(this@ShellActivity).apply {
+                text = label
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
+                typeface = if (isSelected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                setTextColor(fg)
+                maxLines = 1
+                visibility = if (navCompact) View.GONE else View.VISIBLE
+                alpha = if (navCompact) 0f else 1f
+            }
+            navLabelViews.add(labelTv)
             val t = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(dp(4), dp(7), dp(4), dp(7))
+                minimumHeight = dp(48)
+                setPadding(dp(4), dp(6), dp(4), dp(6))
                 if (isSelected) {
                     background = LiquidGlass.pill(this@ShellActivity, AppColors.primaryTerracotta, filled = true, cornerRadiusDp = 18f)
                 }
+                contentDescription = label
                 isClickable = true
                 isFocusable = true
                 LiquidGlass.attachPressFeedback(this)
@@ -428,15 +623,11 @@ class ShellActivity : AppCompatActivity() {
                     setImageDrawable(SwadhyayIcons.drawable(icon, fg))
                     layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { bottomMargin = dp(2) }
                 })
-                addView(TextView(this@ShellActivity).apply {
-                    text = label
-                    gravity = Gravity.CENTER
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
-                    typeface = if (isSelected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-                    setTextColor(fg)
-                    maxLines = 1
-                })
-                setOnClickListener { show(tab) }
+                addView(labelTv)
+                setOnClickListener {
+                    setNavCompact(false)
+                    show(tab)
+                }
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                     marginStart = dp(2)
                     marginEnd = dp(2)
@@ -458,6 +649,7 @@ class ShellActivity : AppCompatActivity() {
             Tab.SEARCH -> renderSearch()
             Tab.SETTINGS -> { settingsScreen = null; lifecycleScope.launch { renderSettings() } }
         }
+        opticalHost?.markBackdropDirty()
     }
 
     private fun title(text: String) = TextView(this).apply {
@@ -844,10 +1036,55 @@ class ShellActivity : AppCompatActivity() {
             hint = "সন্ধান… (অগ্নি / तपः …)"
             setHintTextColor(AppColors.muted)
             setTextColor(AppColors.ivory)
-            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setPadding(dp(14), dp(12), dp(10), dp(12))
+            setBackgroundColor(Color.TRANSPARENT)
+            isSingleLine = true
         }
-        GlowBox.applyTo(input, GlowBox.panel(this, color = AppColors.border, fillColor = AppColors.elevated, cornerRadiusDp = 12f))
-        content.addView(input)
+        val clearBtn = LiquidGlass.vectorIconButton(
+            context = this,
+            icon = IconKind.CLOSE,
+            tintColor = AppColors.muted,
+            sizeDp = 34,
+            iconSizeDp = 16f
+        ) {
+            input.setText("")
+        }.apply {
+            contentDescription = "Clear search"
+            visibility = View.GONE
+        }
+        val searchRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(48)
+            setPadding(dp(4), dp(2), dp(6), dp(2))
+            addView(ImageView(this@ShellActivity).apply {
+                setImageDrawable(SwadhyayIcons.drawable(IconKind.SEARCH, AppColors.muted))
+                layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(10) }
+            })
+            addView(input, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(clearBtn)
+        }
+        input.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                clearBtn.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
+            }
+            override fun afterTextChanged(s: android.text.Editable?) = Unit
+        })
+        if (opticalMode) {
+            val searchGlass = LiquidGlass.opticalContainer(
+                context = this,
+                host = null,
+                role = GlassRole.CONTROL,
+                cornerRadiusDp = 24f
+            ).apply {
+                addView(searchRow, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
+            }
+            content.addView(searchGlass)
+        } else {
+            GlowBox.applyTo(searchRow, GlowBox.panel(this, color = AppColors.border, fillColor = AppColors.elevated, cornerRadiusDp = 14f))
+            content.addView(searchRow)
+        }
         val results = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(12), 0, 0)
@@ -1023,8 +1260,26 @@ class ShellActivity : AppCompatActivity() {
                 setPadding(0, dp(2), 0, 0)
             })
         })
-        content.addView(settingsRow(IconKind.GLASS, Hue.Cyan, "Liquid Glass & Motion (${com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.glassPreset.displayName})") {
-            com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
+        content.addView(card {
+            addView(toggleRow("Liquid Glass UI (iOS 26 Style)", ArtefactGlassSettings.isPremiumGlassActive(this@ShellActivity)) { enabled ->
+                ArtefactGlassSettings.setLiquidGlassEnabled(this@ShellActivity, enabled)
+                Toast.makeText(
+                    this@ShellActivity,
+                    if (enabled) "Liquid Glass UI চালু হয়েছে" else "Classic Lightweight UI ফিরে এসেছে",
+                    Toast.LENGTH_SHORT
+                ).show()
+                recreate()
+            })
+            addView(TextView(this@ShellActivity).apply {
+                text = "চালু করলে প্রিমিয়াম অপটিক্যাল গ্লাস, ব্লাড় ও রিফ্র্যাকশন চালু হবে। বন্ধ থাকলে (ডিফল্ট) সব ফোনে দ্রুত ও হালকা ক্লাসিক UI থাকবে।\n${ArtefactGlassSettings.capabilitySummary(this@ShellActivity)}"
+                setTextColor(AppColors.mutedDim)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                setPadding(0, dp(2), 0, 0)
+                setLineSpacing(0f, 1.25f)
+            })
+        })
+        content.addView(settingsRow(IconKind.GLASS, Hue.Cyan, "Liquid Glass Presets & Motion (${ArtefactGlassSettings.glassPreset.displayName})") {
+            ArtefactGlassSettings.showSettingsDialog(this) { recreate() }
         })
 
         // ── READER ────────────────────────────────────────────────────────

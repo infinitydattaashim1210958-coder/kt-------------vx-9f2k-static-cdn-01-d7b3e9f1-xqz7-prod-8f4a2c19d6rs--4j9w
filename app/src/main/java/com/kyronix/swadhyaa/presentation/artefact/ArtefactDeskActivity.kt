@@ -98,36 +98,46 @@ class ArtefactDeskActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(android.graphics.Color.TRANSPARENT)
         }
-        root.addView(
-            LiquidGlass.headerBar(
-                context = this,
-                title = "Artefact স্টাডি ডেস্ক",
-                subtitle = "নোট · টু-ডু · ভয়েস মেমো · ফটো নোট",
-                onBack = { finish() }
-            )
+        val header = LiquidGlass.headerBar(
+            context = this,
+            title = "Artefact স্টাডি ডেস্ক",
+            subtitle = "নোট · টু-ডু · ভয়েস মেমো · ফটো নোট",
+            onBack = { finish() }
         )
 
         tabRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(8), dp(6), dp(8), dp(6))
         }
-        root.addView(HorizontalScrollView(this).apply {
+        val tabStrip = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             background = LiquidGlass.dock(this@ArtefactDeskActivity, cornerRadiusDp = 24f)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(dp(12), dp(2), dp(12), dp(8)) }
             addView(tabRow)
-        })
+        }
 
-        val scroll = ScrollView(this)
+        val scroll = ScrollView(this).apply { clipToPadding = false }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(8), dp(14), dp(24))
         }
         scroll.addView(content)
-        root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+
+        if (LiquidGlass.isOpticalModeActive(this)) {
+            val chromeCol = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(header.apply { background = null })
+                addView(tabStrip.apply { background = null })
+            }
+            setContentView(LiquidGlass.wrapWithFloatingHeader(this, chromeCol, scroll, content, topExtraOffsetDp = 136f))
+        } else {
+            root.addView(header)
+            root.addView(tabStrip)
+            root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+            setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+        }
 
         renderTabs()
         renderCurrentTab()

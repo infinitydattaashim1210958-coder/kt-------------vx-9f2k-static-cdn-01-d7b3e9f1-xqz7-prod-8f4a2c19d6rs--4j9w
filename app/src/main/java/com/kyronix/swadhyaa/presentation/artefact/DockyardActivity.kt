@@ -296,22 +296,19 @@ class DockyardActivity : AppCompatActivity() {
         val importBtn = LiquidGlass.pillButton(this, "+ Import", filled = true, accentColor = AppColors.primaryTerracotta, textSizeSp = 12f) {
             importDocLauncher.launch(arrayOf("*/*"))
         }
-        root.addView(
-            LiquidGlass.headerBar(
-                context = this,
-                title = "Dockyard",
-                subtitle = "PDFBox · BouncyCastle · ZXing · ML Kit OCR",
-                onBack = { finish() },
-                trailing = importBtn
-            )
+        val header = LiquidGlass.headerBar(
+            context = this,
+            title = "Dockyard",
+            subtitle = "PDFBox · BouncyCastle · ZXing · ML Kit OCR",
+            onBack = { finish() },
+            trailing = importBtn
         )
 
         statsText = TextView(this).apply {
             setTextColor(AppColors.muted)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-            setPadding(dp(16), 0, dp(16), dp(8))
+            setPadding(dp(16), dp(2), dp(16), dp(6))
         }
-        root.addView(statsText)
 
         tabRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -319,19 +316,31 @@ class DockyardActivity : AppCompatActivity() {
             background = LiquidGlass.dock(this@DockyardActivity, cornerRadiusDp = 16f)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins(dp(12), 0, dp(12), dp(8)) }
+            ).apply { setMargins(dp(12), 0, dp(12), dp(6)) }
         }
-        root.addView(tabRow)
 
-        val scroll = ScrollView(this)
+        val scroll = ScrollView(this).apply { clipToPadding = false }
         bodyContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(4), dp(14), dp(28))
         }
         scroll.addView(bodyContainer)
-        root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
-        setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+        if (LiquidGlass.isOpticalModeActive(this)) {
+            val chromeCol = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(header.apply { background = null })
+                addView(statsText)
+                addView(tabRow.apply { background = null })
+            }
+            setContentView(LiquidGlass.wrapWithFloatingHeader(this, chromeCol, scroll, bodyContainer, topExtraOffsetDp = 148f))
+        } else {
+            root.addView(header)
+            root.addView(statsText)
+            root.addView(tabRow)
+            root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+            setContentView(LiquidGlass.wrapWithBackdrop(this, root))
+        }
         renderTabs()
         renderBody()
         refreshStats()

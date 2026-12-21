@@ -266,11 +266,15 @@ object LiquidGlass {
         intArrayOf(Color.TRANSPARENT, AppColors.glassDivider, Color.TRANSPARENT)
     ).apply { shape = GradientDrawable.RECTANGLE }
 
-    /** Real GPU RenderEffect blur on Android 12+ (API 31+). */
+    /** Returns true when the user opted into premium iOS 26-style Liquid Glass UI. */
+    fun isOpticalModeActive(context: Context): Boolean =
+        ArtefactGlassSettings.isPremiumGlassActive(context)
+
+    /** Real GPU RenderEffect blur on Android 12+ (API 31+), safe against Power Saver / Lite mode. */
     fun applyBlurIfSupported(target: View, radiusDp: Float = 24f) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val scale = ArtefactGlassSettings.glassPreset.blurScale
-            if (scale <= 0f) {
+            if (scale <= 0f || GlassPerformanceController.isPowerSaveMode(target.context)) {
                 runCatching { target.setRenderEffect(null) }
                 return
             }
@@ -311,10 +315,18 @@ object LiquidGlass {
         }
     }
 
-    /** Wraps any screen's root View inside a [FrameLayout] with blurred [GlassAmbientBackdrop]. */
+    /**
+     * Wraps any screen's root View with [GlassAmbientBackdrop].
+     * - When opt-in Liquid Glass UI is OFF (default): exact classic FrameLayout wrapper.
+     * - When opt-in Liquid Glass UI is ON: returns a [GlassBackdropHost] so overlaid
+     *   [GlassSurfaceLayout] chrome samples real underlying content via RenderNode.
+     */
     fun wrapWithBackdrop(activity: Activity, content: View): FrameLayout {
         applySystemChrome(activity)
         content.setBackgroundColor(Color.TRANSPARENT)
+        if (isOpticalModeActive(activity)) {
+            return createOpticalHost(activity, content)
+        }
         val backdrop = GlassAmbientBackdrop(activity)
         applyBlurIfSupported(backdrop, radiusDp = 26f)
         return FrameLayout(activity).apply {
@@ -337,7 +349,126 @@ object LiquidGlass {
     }
 
     /**
-     * Interactive touch-tracking specular glare + damped spring physics (iOS Liquid Glass feel).
+     * Creates an isolated [GlassBackdropHost] whose backdrop layer contains the ambient
+     * mesh + scrollable screen content (separate from overlay chrome to prevent loops).
+     */
+    fun createOpticalHost(activity: Activity, content: View): GlassBackdropHost {
+        applySystemChrome(activity)
+        content.setBackgroundColor(Color.TRANSPARENT)
+        val host = GlassBackdropHost(activity).apply {
+            setBackgroundColor(AppColors.bg)
+        }
+        val backdropLayer = FrameLayout(activity).apply {
+            addView(
+                GlassAmbientBackdrop(activity),
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+            addView(
+                content,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+        }
+        host.setBackdropContent(backdropLayer)
+        return host
+    }
+
+    /** Builds a reusable optical [GlassSurfaceLayout] registered against [host]. */
+    fun opticalContainer(
+        context: Context,
+        host: GlassBackdropHost? = null,
+        role: GlassRole = GlassRole.CHROME_BAR,
+        cornerRadiusDp: Float = GlassMaterialConfig.defaultCornerRadius(role),
+        accentTintOverride: Int? = null
+    ): GlassSurfaceLayout = GlassSurfaceLayout(
+        context = context,
+        role = role,
+        cornerRadiusDp = cornerRadiusDp,
+        accentTintOverride = accentTintOverride
+    ).also { it.attachToHost(host) }
+
+    /**
+     * Wraps a screen with a floating optical top header (and optional extra top dock)
+     * when opt-in Liquid Glass UI is ON, keeping the scrollable body cleanly padded underneath
+     * so real content refracts behind the bar during scrolling.
+     * When OFF, falls back to the exact classic stacked vertical [LinearLayout] via [wrapWithBackdrop].
+     */
+    fun wrapWithFloatingHeader(
+        activity: Activity,
+        headerView: View,
+        scrollView: View,
+        scrollableContent: View,
+        topExtraOffsetDp: Float = 84f
+    ): FrameLayout {
+        if (!isOpticalModeActive(activity)) {
+            val root = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(Color.TRANSPARENT)
+                addView(headerView)
+                addView(
+                    scrollView,
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                    )
+                )
+            }
+            return wrapWithBackdrop(activity, root)
+        }
+
+        val density = activity.resources.displayMetrics.density
+        val topOffsetPx = (topExtraOffsetDp * density).toInt()
+        scrollableContent.setPadding(
+            scrollableContent.paddingLeft,
+            scrollableContent.paddingTop + topOffsetPx,
+            scrollableContent.paddingRight,
+            scrollableContent.paddingBottom
+        )
+        if (scrollView is ViewGroup) {
+            scrollView.clipToPadding = false
+        }
+
+        val host = createOpticalHost(activity, scrollView)
+        val marginH = (12f * density).toInt()
+        val marginTop = (10f * density).toInt()
+        val headerGlass = opticalContainer(
+            context = activity,
+            host = host,
+            role = GlassRole.CHROME_BAR,
+            cornerRadiusDp = 22f
+        ).apply {
+            elevation = 6f * density
+            headerView.background = null
+            addView(
+                headerView,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+        }
+        host.addOverlayView(
+            headerGlass,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP
+            ).apply { setMargins(marginH, marginTop, marginH, 0) }
+        )
+        scrollView.viewTreeObserver.addOnScrollChangedListener {
+            host.markBackdropDirty()
+        }
+        return host
+    }
+
+    /**
+     * Interactive touch-tracking specular glare + damped spring physics.
+     * Uses [GlassMotionController] when opt-in Liquid Glass UI is enabled;
+     * preserves original overshoot rebound when disabled.
      */
     @SuppressLint("ClickableViewAccessibility")
     fun attachPressFeedback(view: View) {
@@ -347,14 +478,21 @@ object LiquidGlass {
         }
         view.setOnTouchListener { v, event ->
             val mp = ArtefactGlassSettings.motionPreset
+            val optical = ArtefactGlassSettings.liquidGlassEnabled
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     glare.showAt(event.x, event.y, v.width.toFloat(), v.height.toFloat())
+                    val scale = if (optical) GlassMotionController.pressScale(v.context, mp) else mp.pressScale
+                    val dur = if (optical) {
+                        GlassMotionController.effectiveDuration(v.context, GlassMotionController.pressSpec.durationMs, mp)
+                    } else {
+                        (90f / mp.speed).toLong().coerceAtLeast(45L)
+                    }
                     v.animate()
-                        .scaleX(mp.pressScale)
-                        .scaleY(mp.pressScale)
+                        .scaleX(scale)
+                        .scaleY(scale)
                         .alpha(0.95f)
-                        .setDuration((90f / mp.speed).toLong().coerceAtLeast(45L))
+                        .setDuration(dur)
                         .start()
                     v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                 }
@@ -363,12 +501,22 @@ object LiquidGlass {
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     glare.hide()
+                    val dur = if (optical) {
+                        GlassMotionController.effectiveDuration(v.context, GlassMotionController.releaseSpec.durationMs, mp)
+                    } else {
+                        (240f / mp.speed).toLong().coerceAtLeast(120L)
+                    }
+                    val interp = if (optical) {
+                        GlassMotionController.springInterpolator(GlassMotionController.releaseSpec, mp)
+                    } else {
+                        OvershootInterpolator(mp.overshoot)
+                    }
                     v.animate()
                         .scaleX(1f)
                         .scaleY(1f)
                         .alpha(1f)
-                        .setDuration((240f / mp.speed).toLong().coerceAtLeast(120L))
-                        .setInterpolator(OvershootInterpolator(mp.overshoot))
+                        .setDuration(dur)
+                        .setInterpolator(interp)
                         .start()
                 }
             }

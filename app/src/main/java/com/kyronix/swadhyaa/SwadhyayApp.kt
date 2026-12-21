@@ -80,6 +80,9 @@ class SwadhyayApp : Application() {
         // Background periodic update checker (every 6 h, Wi-Fi or mobile data)
         AppUpdateWorker.schedule(this)
 
+        // Load opt-in Liquid Glass preferences (defaults to OFF for broad device compatibility).
+        com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings.init(this)
+
         try {
             val saved = runBlocking { SettingsRepository(this@SwadhyayApp).settingsFlow.first() }
             AppColors.applyTheme(saved.theme, AppColors.isSystemDark(this@SwadhyayApp))

@@ -29,7 +29,12 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
         repeatCount = ValueAnimator.INFINITE
         interpolator = LinearInterpolator()
         addUpdateListener {
-            if (ArtefactGlassSettings.ambientMotionEnabled) {
+            if (
+                visibility == View.VISIBLE &&
+                ArtefactGlassSettings.ambientMotionEnabled &&
+                ArtefactGlassSettings.glassPreset != GlassPreset.LITE &&
+                !GlassPerformanceController.isReducedMotion(context)
+            ) {
                 phase = it.animatedValue as Float
                 invalidate()
             }
@@ -87,7 +92,9 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         rebuildBasePaint(w, h)
-        LiquidGlass.applyBlurIfSupported(this, radiusDp = 28f)
+        if (ArtefactGlassSettings.glassPreset != GlassPreset.LITE && !GlassPerformanceController.isPowerSaveMode(context)) {
+            LiquidGlass.applyBlurIfSupported(this, radiusDp = 28f)
+        }
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -121,10 +128,33 @@ class GlassAmbientBackdrop(context: Context) : View(context) {
         }
     }
 
+    override fun onVisibilityChanged(changedView: View, visibility: Int) {
+        super.onVisibilityChanged(changedView, visibility)
+        if (visibility == View.VISIBLE) {
+            startIfAllowed()
+        } else {
+            animator.pause()
+        }
+    }
+
+    private fun startIfAllowed() {
+        val allowed = visibility == View.VISIBLE &&
+            ArtefactGlassSettings.ambientMotionEnabled &&
+            ArtefactGlassSettings.glassPreset != GlassPreset.LITE &&
+            !GlassPerformanceController.isReducedMotion(context)
+        if (allowed) {
+            if (!animator.isStarted) animator.start() else if (animator.isPaused) animator.resume()
+        } else {
+            animator.pause()
+        }
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        LiquidGlass.applyBlurIfSupported(this, radiusDp = 28f)
-        if (!animator.isStarted) animator.start()
+        if (ArtefactGlassSettings.glassPreset != GlassPreset.LITE && !GlassPerformanceController.isPowerSaveMode(context)) {
+            LiquidGlass.applyBlurIfSupported(this, radiusDp = 28f)
+        }
+        startIfAllowed()
     }
 
     override fun onDetachedFromWindow() {
