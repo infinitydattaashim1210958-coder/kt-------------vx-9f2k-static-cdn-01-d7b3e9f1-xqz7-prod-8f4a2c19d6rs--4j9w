@@ -600,20 +600,20 @@ class DockyardActivity : AppCompatActivity() {
         })
         bodyContainer.addView(LiquidGlass.card(this, cornerRadiusDp = 16f) {
             addView(TextView(this@DockyardActivity).apply {
-                text = "Clean-Room License Matrix"
+                text = "Open Source License Matrix"
                 setTextColor(AppColors.ivory)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
                 typeface = Typeface.DEFAULT_BOLD
             })
             addView(TextView(this@DockyardActivity).apply {
-                text = "• Apache PDFBox-Android 2.0.27.0 — Apache-2.0\n" +
+                text = "• GNU LibreDWG 0.13.3 (libdwg_bridge.so) — GPL-3.0-or-later\n" +
+                    "• Tesseract4Android 4.9.0 — Apache-2.0\n" +
+                    "• Apache PDFBox-Android 2.0.27.0 — Apache-2.0\n" +
                     "• BouncyCastle 1.72 (jdk15to18) — MIT-style\n" +
                     "• Apache ZXing Core 3.5.4 — Apache-2.0\n" +
                     "• Google ML Kit OCR 16.0.1 — Apache-2.0\n" +
                     "• Android PdfRenderer / PdfDocument — Apache-2.0\n" +
-                    "• Rust swadhyay_core — First-party Swadhyay\n" +
-                    "• BentoPDF / PDFCraft / PDFsam — AGPL-3.0 (Zero code copied)\n" +
-                    "• Okular — GPL-2.0 (Zero code copied)"
+                    "• Rust swadhyay_core — First-party Swadhyay (GPL-3.0 compatible)"
                 setTextColor(AppColors.body)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setLineSpacing(4f, 1.25f)
@@ -1351,7 +1351,7 @@ class DockyardActivity : AppCompatActivity() {
                 contentResolver.openInputStream(uri)?.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
             }
             val out = File(store.docsDir, "dxf_${UUID.randomUUID().toString().take(8)}.pdf")
-            DockyardOfficeCadPdfAEngine.dxfToPdf(tmp, out)
+            DockyardOfficeCadPdfAEngine.dxfToPdf(tmp, out, cacheDir)
                 .onSuccess { summary ->
                     val saved = store.registerGeneratedFile(
                         file = out,

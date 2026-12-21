@@ -160,6 +160,23 @@ jobs:
           test -s app/src/main/assets/tessdata/eng.traineddata
           test -s app/src/main/assets/icc/sRGB.icc
 
+      - name: Fetch GNU LibreDWG 0.13.3 source (GPL-3.0-or-later) for NDK vector DWG bridge
+        run: |
+          echo "=== Downloading GNU LibreDWG 0.13.3 ==="
+          rm -rf app/src/main/cpp/libredwg /tmp/libredwg.tar.gz
+          mkdir -p app/src/main/cpp/libredwg
+          curl -fSL --retry 3 --retry-delay 2 \
+            "https://github.com/LibreDWG/libredwg/archive/refs/tags/0.13.3.tar.gz" \
+            -o /tmp/libredwg.tar.gz
+          tar -xzf /tmp/libredwg.tar.gz --strip-components=1 -C app/src/main/cpp/libredwg
+          rm -f /tmp/libredwg.tar.gz
+          test -f app/src/main/cpp/libredwg/CMakeLists.txt
+          test -f app/src/main/cpp/libredwg/src/out_dxf.h
+          if [ ! -f app/src/main/cpp/libredwg/.tarball-version ]; then
+            echo "0.13.3" > app/src/main/cpp/libredwg/.tarball-version
+          fi
+          ls -la app/src/main/cpp/libredwg/CMakeLists.txt app/src/main/cpp/libredwg/src/out_dxf.h
+
       - name: Run unit tests (includes real DB count verification & Kotlin fallbacks)
         run: ./gradlew :app:testDevDebugUnitTest --stacktrace
 
@@ -190,6 +207,9 @@ jobs:
           unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
           unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
           unzip -l "$APK" | grep "lib/x86_64/libswadhyay_core.so"
+          unzip -l "$APK" | grep "lib/arm64-v8a/libdwg_bridge.so"
+          unzip -l "$APK" | grep "lib/armeabi-v7a/libdwg_bridge.so"
+          unzip -l "$APK" | grep "lib/x86_64/libdwg_bridge.so"
 
       # Keep the artifact upload for manual downloads (3-day retention)
       - name: Upload APK artifact

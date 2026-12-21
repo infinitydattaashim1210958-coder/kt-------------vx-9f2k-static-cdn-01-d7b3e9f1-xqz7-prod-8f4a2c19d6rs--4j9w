@@ -36,17 +36,21 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * 100% Offline, License-Safe Native Conversion Suite (Zero external servers, zero GPL/AGPL):
+ * 100% Offline Native Conversion Suite (Zero external servers):
  *
  * 1. Office (DOCX, XLSX, PPTX) -> PDF
  *    Pure-Android OOXML (ZipFile + XmlPullParser) -> styled HTML/CSS embedding bundled
  *    `hind_siliguri_regular.ttf` (Bengali+Latin) & `noto_serif_devanagari.ttf` (Devanagari/Sanskrit),
  *    rendered via offscreen Chromium WebView (HarfBuzz shaping) onto paginated A4 PdfDocument.
  *
- * 2. CAD (DXF) -> Vector PDF
- *    Clean-room ASCII DXF vector parser supporting LINE, LWPOLYLINE, POLYLINE/VERTEX,
- *    CIRCLE, ARC, ELLIPSE, POINT, TEXT, MTEXT, SOLID, layers, and ACI colors onto
- *    landscape A3 vector PdfDocument canvas.
+ * 2. CAD (.DWG & .DXF) -> Vector PDF
+ *    • .DWG (R13–R2018+): GNU LibreDWG 0.13.3 (GPL-3.0-or-later) compiled statically via NDK/CMake
+ *      into `libdwg_bridge.so` converts binary .dwg -> ASCII .dxf on-device, then renders true
+ *      lossless vector paths. Falls back to embedded preview + layer/text extraction only if the
+ *      native library is unavailable or the file is corrupt.
+ *    • .DXF: Clean-room ASCII DXF vector parser supporting LINE, LWPOLYLINE, POLYLINE/VERTEX,
+ *      CIRCLE, ARC, ELLIPSE, POINT, TEXT, MTEXT, SOLID, layers, and ACI colors onto
+ *      landscape A3 vector PdfDocument canvas.
  *
  * 3. PDF/A-1b Conversion
  *    Apache PDFBox-Android 2.0.27.0: sets PDF 1.4, strips encryption/JS actions,
@@ -54,6 +58,20 @@ import kotlin.math.sin
  *    ISO 19005-1 PDF/A-1b XMP packet into PDMetadata, and syncs DocumentInformation.
  */
 object DockyardOfficeCadPdfAEngine {
+
+    private val libreDwgLoaded: Boolean = try {
+        System.loadLibrary("dwg_bridge")
+        true
+    } catch (_: UnsatisfiedLinkError) {
+        false
+    }
+
+    external fun isLibreDwgAvailableNative(): Boolean
+
+    external fun convertDwgToDxfNative(inputDwgPath: String, outputDxfPath: String): Boolean
+
+    fun isLibreDwgAvailable(): Boolean =
+        libreDwgLoaded && runCatching { isLibreDwgAvailableNative() }.getOrDefault(false)
 
     // ══════════════════════════════════════════════════════════════════════════
     // 1. OFFICE (DOCX / XLSX / PPTX) -> STYLED HTML -> PAGINATED PDF
@@ -494,12 +512,13 @@ object DockyardOfficeCadPdfAEngine {
 
     suspend fun dxfToPdf(
         sourceDxf: File,
-        outputPdf: File
+        outputPdf: File,
+        cacheDir: File? = null
     ): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             val ext = sourceDxf.extension.lowercase(Locale.ROOT)
             if (ext == "dwg") {
-                return@runCatching dwgToPdf(sourceDxf, outputPdf).getOrThrow()
+                return@runCatching dwgToPdf(sourceDxf, outputPdf, cacheDir).getOrThrow()
             }
             val lines = sourceDxf.readLines(Charsets.UTF_8)
             val pairs = mutableListOf<Pair<Int, String>>()
@@ -892,12 +911,42 @@ object DockyardOfficeCadPdfAEngine {
         return texts.toList() to layers.toList()
     }
 
-    /** Clean-room R13–R2018 binary `.dwg` fallback renderer to landscape A3 PDF. */
+    /**
+     * Converts binary AutoCAD `.dwg` (R13–R2018+) to landscape A3 vector PDF:
+     * 1. Primary path: GNU LibreDWG native JNI bridge (`libdwg_bridge.so`) -> temporary `.dxf`
+     *    -> full lossless vector `dxfToPdf()` renderer.
+     * 2. Fallback path (only if native bridge is absent or file is corrupt): embedded preview
+     *    thumbnail + readable layer/text extraction sheet.
+     */
     suspend fun dwgToPdf(
         sourceDwg: File,
-        outputPdf: File
+        outputPdf: File,
+        cacheDir: File? = null
     ): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
+            if (isLibreDwgAvailable()) {
+                val scratchDir = cacheDir ?: sourceDwg.parentFile ?: outputPdf.parentFile
+                val tempDxf = File(scratchDir, "${sourceDwg.nameWithoutExtension}_${System.currentTimeMillis()}_tmp.dxf")
+                try {
+                    val converted = runCatching {
+                        convertDwgToDxfNative(sourceDwg.absolutePath, tempDxf.absolutePath)
+                    }.getOrDefault(false)
+                    if (converted && tempDxf.exists() && tempDxf.length() > 0L) {
+                        val dxfRes = dxfToPdf(tempDxf, outputPdf, cacheDir)
+                        if (dxfRes.isSuccess) {
+                            return@runCatching "GNU LibreDWG vector DWG→DXF→PDF: ${dxfRes.getOrThrow()}"
+                        }
+                    }
+                } finally {
+                    runCatching { tempDxf.delete() }
+                }
+            }
+            fallbackThumbnailToPdf(sourceDwg, outputPdf)
+        }
+    }
+
+    private fun fallbackThumbnailToPdf(sourceDwg: File, outputPdf: File): String {
+        run {
             val bytes = sourceDwg.readBytes()
             require(bytes.size >= 32) { "Invalid DWG file (too small)." }
             val magic = String(bytes, 0, 6, Charsets.US_ASCII)
@@ -1044,11 +1093,11 @@ object DockyardOfficeCadPdfAEngine {
                 meta.previewBitmap?.recycle()
             }
 
-            buildString {
-                append("${meta.releaseName} (${meta.magic}) rendered to A3 PDF ")
+            return buildString {
+                append("${meta.releaseName} (${meta.magic}) rendered via fallback extractor to A3 PDF ")
                 append(if (preview != null) "with embedded preview image, " else "without preview image, ")
                 append("${layers.size} layer hints, and ${texts.size} extracted text annotations. ")
-                append("For full vector line/arc paths, export as ASCII .dxf.")
+                append("Native GNU LibreDWG vector conversion could not decode this file or is unavailable.")
             }
         }
     }

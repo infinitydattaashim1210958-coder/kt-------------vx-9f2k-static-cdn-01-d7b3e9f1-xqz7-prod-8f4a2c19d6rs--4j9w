@@ -1,0 +1,22 @@
+Swadhyay — License Notice (GNU GPLv3)
+
+This project incorporates GNU LibreDWG 0.13.3 (licensed under GPL-3.0-or-later)
+via the native JNI bridge in `app/src/main/cpp/dwg_bridge.c` for offline binary
+AutoCAD `.dwg` to `.dxf` vector conversion.
+
+Accordingly, the combined work is distributed under the terms of the
+GNU General Public License, Version 3 (GPL-3.0):
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Before publishing a public release, replace this notice with the full official
+text of GPL-3.0 from the URL above.
+
+Third-Party Open Source Libraries:
+- GNU LibreDWG 0.13.3 — GPL-3.0-or-later (https://www.gnu.org/software/libredwg/)
+- Tesseract4Android 4.9.0 — Apache-2.0
+- Apache PDFBox-Android 2.0.27.0 — Apache-2.0
+- BouncyCastle 1.72 (jdk15to18) — MIT-style
+- Apache ZXing Core 3.5.4 — Apache-2.0
+- Google ML Kit OCR 16.0.1 — Apache-2.0
+- AndroidX / Room / OkHttp — Apache-2.0
+- Hind Siliguri / Noto Fonts — SIL OFL 1.1

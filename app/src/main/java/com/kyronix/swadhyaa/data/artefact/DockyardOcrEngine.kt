@@ -41,7 +41,7 @@ object DockyardOcrEngine {
     private val BUNDLED_MODELS = listOf("ben.traineddata", "eng.traineddata")
 
     /**
-     * Idempotently copies bundled `assets/tessdata/*.traineddata` to `context.filesDir/tessdata/`.
+     * Idempotently copies bundled `assets/tessdata/ben.traineddata` and `eng.traineddata` to `context.filesDir/tessdata/`.
      * Safe to call from `Application.onCreate()` on a background coroutine or before OCR runs.
      */
     suspend fun ensureTessDataCopied(context: Context): Result<File> =
@@ -157,7 +157,7 @@ object DockyardOcrEngine {
             tess.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
             tess.setVariable("preserve_interword_spaces", "1")
             tess.setImage(prepared)
-            tess.utF8Text.orEmpty().trim()
+            tess.getUTF8Text().orEmpty().trim()
         } finally {
             runCatching { tess.recycle() }
             if (prepared !== bitmap) prepared.recycle()

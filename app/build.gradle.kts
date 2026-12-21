@@ -32,6 +32,21 @@ android {
                 ?: ""
             ).replace("\"", "\\\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
+        externalNativeBuild {
+            cmake {
+                cFlags += listOf("-O2")
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     signingConfigs {
@@ -158,6 +173,7 @@ dependencies {
     implementation("com.google.zxing:core:3.5.4")
     // 5. Tesseract4Android (Apache-2.0): embedded offline Bengali + English LSTM OCR (ben+eng)
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
+    // 6. GNU LibreDWG 0.13.3 (GPL-3.0-or-later): compiled statically via NDK/CMake into libdwg_bridge.so
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")

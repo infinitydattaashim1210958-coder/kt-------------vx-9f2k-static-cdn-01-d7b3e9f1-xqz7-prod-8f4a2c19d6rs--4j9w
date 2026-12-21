@@ -1,0 +1,1237 @@
+﻿2026-12-20T21:29:17.7513700Z Current runner version: '2.338.2'
+2026-12-20T21:29:17.7553421Z ##[group]Runner Image Provisioner
+2026-12-20T21:29:17.7554880Z Hosted Compute Agent
+2026-12-20T21:29:17.7556065Z Version: 20261207.648
+2026-12-20T21:29:17.7557250Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-20T21:29:17.7558661Z Build Date: 2026-12-07T12:11:09Z
+2026-12-20T21:29:17.7560293Z Worker ID: {f68e9400-b8c5-4e63-aa82-aa017ede3c9c}
+2026-12-20T21:29:17.7561724Z Region: eastus2
+2026-12-20T21:29:17.7562713Z Cloud: Azure
+2026-12-20T21:29:17.7563600Z ##[endgroup]
+2026-12-20T21:29:17.7566203Z ##[group]Operating System
+2026-12-20T21:29:17.7567343Z Ubuntu
+2026-12-20T21:29:17.7568433Z 26.04.1
+2026-12-20T21:29:17.7569328Z LTS
+2026-12-20T21:29:17.7570571Z ##[endgroup]
+2026-12-20T21:29:17.7571550Z ##[group]Runner Image
+2026-12-20T21:29:17.7572795Z Image: ubuntu-26.04
+2026-12-20T21:29:17.7573823Z Version: 20261214.36.1
+2026-12-20T21:29:17.7576104Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-20T21:29:17.7578831Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-20T21:29:17.7580822Z ##[endgroup]
+2026-12-20T21:29:17.7582943Z ##[group]GITHUB_TOKEN Permissions
+2026-12-20T21:29:17.7586042Z Contents: write
+2026-12-20T21:29:17.7587052Z Metadata: read
+2026-12-20T21:29:17.7587956Z ##[endgroup]
+2026-12-20T21:29:17.7591769Z Secret source: Actions
+2026-12-20T21:29:17.7593505Z Cache mode: write
+2026-12-20T21:29:17.7594752Z Prepare workflow directory
+2026-12-20T21:29:17.8119672Z Prepare all required actions
+2026-12-20T21:29:17.8191933Z Getting action download info
+2026-12-20T21:29:18.1681750Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-20T21:29:18.2829680Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-20T21:29:18.5187375Z Download action repository 'gradle/actions@v3' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-12-20T21:29:18.8813649Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-20T21:29:18.9728984Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-20T21:29:19.0394686Z Download action repository 'r0adkll/sign-android-release@v1' (SHA:349ebdef58775b1e0d8099458af0816dc79b6407)
+2026-12-20T21:29:20.7398495Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-20T21:29:20.9966138Z Complete job name: build
+2026-12-20T21:29:21.0943891Z ##[group]Run actions/checkout@v4
+2026-12-20T21:29:21.0944607Z with:
+2026-12-20T21:29:21.0945213Z   repository: infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:29:21.0948175Z   token: ***
+2026-12-20T21:29:21.0948454Z   ssh-strict: true
+2026-12-20T21:29:21.0948722Z   ssh-user: git
+2026-12-20T21:29:21.0949006Z   persist-credentials: true
+2026-12-20T21:29:21.0949336Z   clean: true
+2026-12-20T21:29:21.0949613Z   sparse-checkout-cone-mode: true
+2026-12-20T21:29:21.0949935Z   fetch-depth: 1
+2026-12-20T21:29:21.0950535Z   fetch-tags: false
+2026-12-20T21:29:21.0950809Z   show-progress: true
+2026-12-20T21:29:21.0951078Z   lfs: false
+2026-12-20T21:29:21.0951318Z   submodules: false
+2026-12-20T21:29:21.0951582Z   set-safe-directory: true
+2026-12-20T21:29:21.0951882Z   allow-unsafe-pr-checkout: false
+2026-12-20T21:29:21.0952498Z ##[endgroup]
+2026-12-20T21:29:21.2039457Z Syncing repository: infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:29:21.2042718Z ##[group]Getting Git version info
+2026-12-20T21:29:21.2044403Z Working directory is '/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-20T21:29:21.2046551Z [command]/usr/bin/git version
+2026-12-20T21:29:21.2057289Z git version 2.56.1
+2026-12-20T21:29:21.2083608Z ##[endgroup]
+2026-12-20T21:29:21.2100489Z Temporarily overriding HOME='/home/runner/work/_temp/bab0db87-136e-4a72-82a5-9199f5341942' before making global git config changes
+2026-12-20T21:29:21.2102187Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T21:29:21.2106908Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:29:21.2185545Z Deleting the contents of '/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-20T21:29:21.2187818Z ##[group]Initializing the repository
+2026-12-20T21:29:21.2194439Z [command]/usr/bin/git init /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:29:21.2333720Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-20T21:29:21.2334506Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-20T21:29:21.2335138Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-20T21:29:21.2336017Z hint: call:
+2026-12-20T21:29:21.2336288Z hint:
+2026-12-20T21:29:21.2336685Z hint: 	git config --global init.defaultBranch <name>
+2026-12-20T21:29:21.2337127Z hint:
+2026-12-20T21:29:21.2337501Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-20T21:29:21.2338408Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-20T21:29:21.2338887Z hint:
+2026-12-20T21:29:21.2339164Z hint: 	git branch -m <name>
+2026-12-20T21:29:21.2339472Z hint:
+2026-12-20T21:29:21.2339874Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-20T21:29:21.2344691Z Initialized empty Git repository in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/.git/
+2026-12-20T21:29:21.2359321Z [command]/usr/bin/git remote add origin https://github.com/infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:29:21.2416072Z ##[endgroup]
+2026-12-20T21:29:21.2416953Z ##[group]Disabling automatic garbage collection
+2026-12-20T21:29:21.2420964Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-20T21:29:21.2457448Z ##[endgroup]
+2026-12-20T21:29:21.2458277Z ##[group]Setting up auth
+2026-12-20T21:29:21.2465258Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T21:29:21.2511701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T21:29:21.3033145Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T21:29:21.3074909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T21:29:21.3360251Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T21:29:21.3397258Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T21:29:21.3685346Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-20T21:29:21.3730193Z ##[endgroup]
+2026-12-20T21:29:21.3730978Z ##[group]Fetching the repository
+2026-12-20T21:29:21.3741269Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aed267adcf037c358c3c4bfbb645921d29bfbd4b:refs/remotes/origin/main
+2026-12-20T21:29:22.1088123Z From https://github.com/infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:29:22.1092778Z  * [new ref]         aed267adcf037c358c3c4bfbb645921d29bfbd4b -> origin/main
+2026-12-20T21:29:22.1102840Z ##[endgroup]
+2026-12-20T21:29:22.1103566Z ##[group]Determining the checkout info
+2026-12-20T21:29:22.1104427Z ##[endgroup]
+2026-12-20T21:29:22.1105142Z [command]/usr/bin/git sparse-checkout disable
+2026-12-20T21:29:22.1185420Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-20T21:29:22.1311290Z ##[group]Checking out the ref
+2026-12-20T21:29:22.1315012Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-20T21:29:22.2145580Z Switched to a new branch 'main'
+2026-12-20T21:29:22.2151234Z branch 'main' set up to track 'origin/main'.
+2026-12-20T21:29:22.2159684Z ##[endgroup]
+2026-12-20T21:29:22.2209745Z [command]/usr/bin/git log -1 --format=%H
+2026-12-20T21:29:22.2235602Z aed267adcf037c358c3c4bfbb645921d29bfbd4b
+2026-12-20T21:29:22.2538505Z ##[group]Run actions/setup-java@v4
+2026-12-20T21:29:22.2538819Z with:
+2026-12-20T21:29:22.2539021Z   distribution: temurin
+2026-12-20T21:29:22.2539247Z   java-version: 17
+2026-12-20T21:29:22.2539461Z   java-package: jdk
+2026-12-20T21:29:22.2539673Z   check-latest: false
+2026-12-20T21:29:22.2539894Z   server-id: github
+2026-12-20T21:29:22.2540293Z   server-username: GITHUB_ACTOR
+2026-12-20T21:29:22.2540565Z   server-password: GITHUB_TOKEN
+2026-12-20T21:29:22.2540823Z   overwrite-settings: true
+2026-12-20T21:29:22.2541059Z   job-status: success
+2026-12-20T21:29:22.2543526Z   token: ***
+2026-12-20T21:29:22.2543747Z ##[endgroup]
+2026-12-20T21:29:22.4305227Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-20T21:29:22.4313915Z ##[group]Installed distributions
+2026-12-20T21:29:22.4501339Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-20T21:29:22.4501914Z Setting Java 17.0.21+2 as the default
+2026-12-20T21:29:22.4512036Z (node:2356) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T21:29:22.4512984Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T21:29:22.4516427Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-20T21:29:22.4592958Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-20T21:29:22.4593685Z 
+2026-12-20T21:29:22.4593913Z Java configuration:
+2026-12-20T21:29:22.4594296Z   Distribution: temurin
+2026-12-20T21:29:22.4594692Z   Version: 17.0.21+2
+2026-12-20T21:29:22.4595196Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:22.4595568Z 
+2026-12-20T21:29:22.4596021Z ##[endgroup]
+2026-12-20T21:29:22.4612430Z Creating settings.xml with server-id: github
+2026-12-20T21:29:22.4644567Z Writing to /home/runner/.m2/settings.xml
+2026-12-20T21:29:22.4980209Z ##[group]Run gradle/actions/setup-gradle@v3
+2026-12-20T21:29:22.4980788Z with:
+2026-12-20T21:29:22.4981157Z   cache-disabled: false
+2026-12-20T21:29:22.4981566Z   cache-read-only: false
+2026-12-20T21:29:22.4981970Z   cache-write-only: false
+2026-12-20T21:29:22.4982365Z   cache-overwrite-existing: false
+2026-12-20T21:29:22.4982826Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-20T21:29:22.4983417Z   gradle-home-cache-cleanup: false
+2026-12-20T21:29:22.4983868Z   add-job-summary: always
+2026-12-20T21:29:22.4984294Z   add-job-summary-as-pr-comment: never
+2026-12-20T21:29:22.4984773Z   dependency-graph: disabled
+2026-12-20T21:29:22.4985247Z   dependency-graph-continue-on-failure: true
+2026-12-20T21:29:22.4985761Z   build-scan-publish: false
+2026-12-20T21:29:22.4986176Z   validate-wrappers: false
+2026-12-20T21:29:22.4986581Z   generate-job-summary: true
+2026-12-20T21:29:22.4987019Z   gradle-home-cache-strict-match: false
+2026-12-20T21:29:22.4987807Z   workflow-job-context: null
+2026-12-20T21:29:22.4992532Z   github-token: ***
+2026-12-20T21:29:22.4992889Z env:
+2026-12-20T21:29:22.4993386Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:22.4994221Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:22.4994871Z ##[endgroup]
+2026-12-20T21:29:22.7067284Z (node:2368) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T21:29:22.7069133Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T21:29:23.9397098Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-20T21:29:23.9401149Z ##[group]Restore Gradle state from cache
+2026-12-20T21:29:24.0367344Z ##[warning]Failed to restore gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-aed267adcf037c358c3c4bfbb645921d29bfbd4b: Error: Cache service responded with 400
+2026-12-20T21:29:24.0438052Z Gradle User Home cache not found. Will initialize empty.
+2026-12-20T21:29:24.0439063Z ##[endgroup]
+2026-12-20T21:29:24.0725861Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-20T21:29:24.0726204Z with:
+2026-12-20T21:29:24.0726553Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-20T21:29:24.0727000Z   components: rustfmt,clippy
+2026-12-20T21:29:24.0727252Z   toolchain: stable
+2026-12-20T21:29:24.0727459Z env:
+2026-12-20T21:29:24.0727764Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.0728268Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.0728696Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:24.0729016Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:24.0729336Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:24.0729778Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:24.0730541Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:24.0730912Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:24.0731184Z ##[endgroup]
+2026-12-20T21:29:24.0799336Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-20T21:29:24.0854615Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-20T21:29:24.0855027Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-20T21:29:24.0855649Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-20T21:29:24.0856234Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-20T21:29:24.0856550Z [36;1m  exit 1[0m
+2026-12-20T21:29:24.0856895Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-20T21:29:24.0857362Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-20T21:29:24.0857910Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-20T21:29:24.0858498Z [36;1m  else[0m
+2026-12-20T21:29:24.0858948Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-20T21:29:24.0859430Z [36;1m  fi[0m
+2026-12-20T21:29:24.0859743Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-20T21:29:24.0860590Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-20T21:29:24.0861068Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-20T21:29:24.0861601Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-20T21:29:24.0862103Z [36;1melse[0m
+2026-12-20T21:29:24.0862432Z [36;1m  delimiter=EOF[0m
+2026-12-20T21:29:24.0862841Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-20T21:29:24.0863776Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-20T21:29:24.0864361Z [36;1mfi[0m
+2026-12-20T21:29:24.0904284Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:24.0904792Z env:
+2026-12-20T21:29:24.0905288Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.0905933Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.0906447Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:24.0906932Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:24.0907327Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:24.0907893Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:24.0908538Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:24.0908994Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:24.0909415Z   toolchain: stable
+2026-12-20T21:29:24.0909720Z ##[endgroup]
+2026-12-20T21:29:24.1059674Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=25]
+2026-12-20T21:29:24.1064895Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-20T21:29:24.1088683Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-20T21:29:24.1089228Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-20T21:29:24.1125023Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:24.1125390Z env:
+2026-12-20T21:29:24.1125706Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.1126237Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.1126687Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:24.1127010Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:24.1127316Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:24.1127788Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:24.1128297Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:24.1128635Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:24.1128986Z ##[endgroup]
+2026-12-20T21:29:24.1195953Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=13]
+2026-12-20T21:29:24.1198397Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-20T21:29:24.1218505Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-20T21:29:24.1218910Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-20T21:29:24.1219685Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-20T21:29:24.1220732Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-20T21:29:24.1221053Z [36;1mfi[0m
+2026-12-20T21:29:24.1256169Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:24.1256526Z env:
+2026-12-20T21:29:24.1256843Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.1257352Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.1257790Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:24.1258108Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:24.1258406Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:24.1258868Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:24.1259367Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:24.1259703Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:24.1260211Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:24.1260474Z ##[endgroup]
+2026-12-20T21:29:24.1326996Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2026-12-20T21:29:24.1329739Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-20T21:29:24.1336505Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-20T21:29:24.1350936Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-20T21:29:24.1368633Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-20T21:29:24.1369337Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-20T21:29:24.1369784Z [36;1mflags=()[0m
+2026-12-20T21:29:24.1370269Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-20T21:29:24.1370698Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-20T21:29:24.1371213Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-20T21:29:24.1371843Z [36;1mlog=$(mktemp)[0m
+2026-12-20T21:29:24.1372104Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-20T21:29:24.1372370Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-20T21:29:24.1372949Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-20T21:29:24.1373525Z [36;1m    break[0m
+2026-12-20T21:29:24.1373728Z [36;1m  else[0m
+2026-12-20T21:29:24.1373929Z [36;1m    status=$?[0m
+2026-12-20T21:29:24.1374140Z [36;1m  fi[0m
+2026-12-20T21:29:24.1374440Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-20T21:29:24.1375018Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-20T21:29:24.1375492Z [36;1m    exit "$status"[0m
+2026-12-20T21:29:24.1375723Z [36;1m  fi[0m
+2026-12-20T21:29:24.1376080Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-20T21:29:24.1376514Z [36;1m  sleep 30[0m
+2026-12-20T21:29:24.1376718Z [36;1mdone[0m
+2026-12-20T21:29:24.1412007Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:24.1412364Z env:
+2026-12-20T21:29:24.1412686Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.1413198Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:24.1413631Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:24.1413946Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:24.1414251Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:24.1414692Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:24.1415190Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:24.1415526Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:24.1415818Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:24.1416074Z   toolchain: stable
+2026-12-20T21:29:24.1416434Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-20T21:29:24.1416866Z   components: rustfmt,clippy
+2026-12-20T21:29:24.1417125Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-20T21:29:24.1417368Z ##[endgroup]
+2026-12-20T21:29:24.4455146Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-20T21:29:24.7035809Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-20T21:29:24.7233796Z info: component clippy is up to date
+2026-12-20T21:29:24.7234366Z info: component rustfmt is up to date
+2026-12-20T21:29:24.7239379Z info: downloading 3 components
+2026-12-20T21:29:30.6854675Z 
+2026-12-20T21:29:30.6940652Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-20T21:29:30.6941678Z 
+2026-12-20T21:29:30.7195428Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=6584]
+2026-12-20T21:29:30.7201728Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-20T21:29:30.7219090Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-20T21:29:30.7219720Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-20T21:29:30.7256527Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.7256878Z env:
+2026-12-20T21:29:30.7257186Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.7257691Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.7258127Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.7258444Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.7258736Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.7259171Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.7259674Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.7260460Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.7260768Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.7261012Z   toolchain: stable
+2026-12-20T21:29:30.7261211Z ##[endgroup]
+2026-12-20T21:29:30.7362602Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-20T21:29:30.7370362Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-20T21:29:30.7370713Z 
+2026-12-20T21:29:30.7449507Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-20T21:29:30.7450362Z 
+2026-12-20T21:29:30.7467543Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=26]
+2026-12-20T21:29:30.7471223Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-20T21:29:30.7488070Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-20T21:29:30.7488989Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-20T21:29:30.7489686Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-20T21:29:30.7490468Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-20T21:29:30.7526710Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.7527050Z env:
+2026-12-20T21:29:30.7527358Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.7527861Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.7528301Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.7528618Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.7528914Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.7529366Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.7529881Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.7530432Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.7530716Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.7530961Z   toolchain: stable
+2026-12-20T21:29:30.7531165Z ##[endgroup]
+2026-12-20T21:29:30.8194177Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=72]
+2026-12-20T21:29:30.8197081Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-20T21:29:30.8215946Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-20T21:29:30.8216343Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-20T21:29:30.8216678Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-20T21:29:30.8216967Z [36;1mfi[0m
+2026-12-20T21:29:30.8252965Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.8253480Z env:
+2026-12-20T21:29:30.8253790Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8254300Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8254725Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.8255041Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.8255334Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.8255772Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.8256260Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.8256588Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.8256864Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.8257106Z ##[endgroup]
+2026-12-20T21:29:30.8318829Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=12]
+2026-12-20T21:29:30.8321542Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-20T21:29:30.8337899Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-20T21:29:30.8338268Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-20T21:29:30.8338614Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-20T21:29:30.8338910Z [36;1mfi[0m
+2026-12-20T21:29:30.8371977Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.8372323Z env:
+2026-12-20T21:29:30.8372634Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8373141Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8373567Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.8373885Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.8374176Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.8374612Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.8375126Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.8375463Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.8375739Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.8375983Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:30.8376190Z ##[endgroup]
+2026-12-20T21:29:30.8436962Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2026-12-20T21:29:30.8439737Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-20T21:29:30.8478738Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-20T21:29:30.8479262Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-20T21:29:30.8480183Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-20T21:29:30.8481133Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-20T21:29:30.8481761Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-20T21:29:30.8482329Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-20T21:29:30.8482865Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-20T21:29:30.8483459Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-20T21:29:30.8483989Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-20T21:29:30.8484355Z [36;1m  fi[0m
+2026-12-20T21:29:30.8484547Z [36;1mfi[0m
+2026-12-20T21:29:30.8516721Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.8517056Z env:
+2026-12-20T21:29:30.8517357Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8518130Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8518570Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.8518893Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.8519188Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.8519622Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.8520328Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.8520665Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.8520941Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.8521188Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:30.8521404Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:30.8521626Z   toolchain: stable
+2026-12-20T21:29:30.8521827Z ##[endgroup]
+2026-12-20T21:29:30.8848397Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=40]
+2026-12-20T21:29:30.8852479Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-20T21:29:30.8870744Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-20T21:29:30.8871537Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-20T21:29:30.8872178Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-20T21:29:30.8872670Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-20T21:29:30.8872982Z [36;1mfi[0m
+2026-12-20T21:29:30.8909188Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.8909531Z env:
+2026-12-20T21:29:30.8909834Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8910725Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.8911169Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.8911496Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.8911795Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.8912230Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.8912722Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.8913052Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.8913331Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.8913587Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:30.8913806Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:30.8914027Z   toolchain: stable
+2026-12-20T21:29:30.8914227Z ##[endgroup]
+2026-12-20T21:29:30.9109569Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=25]
+2026-12-20T21:29:30.9114356Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-20T21:29:30.9131005Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-20T21:29:30.9131404Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-20T21:29:30.9167299Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-20T21:29:30.9167681Z env:
+2026-12-20T21:29:30.9167982Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.9168486Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:30.9168903Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:30.9169233Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:30.9169530Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:30.9170149Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:30.9170732Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:30.9171071Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:30.9171358Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:30.9171607Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:30.9172010Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:30.9172232Z   toolchain: stable
+2026-12-20T21:29:30.9172440Z ##[endgroup]
+2026-12-20T21:29:30.9347105Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-20T21:29:30.9347680Z binary: rustc
+2026-12-20T21:29:30.9348114Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-20T21:29:30.9348657Z commit-date: 2026-11-25
+2026-12-20T21:29:30.9349039Z host: x86_64-unknown-linux-gnu
+2026-12-20T21:29:30.9349435Z release: 1.100.1
+2026-12-20T21:29:30.9350192Z LLVM version: 23.1.5
+2026-12-20T21:29:30.9375711Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=26]
+2026-12-20T21:29:31.0094894Z ##[group]Run actions/cache@v4
+2026-12-20T21:29:31.0095186Z with:
+2026-12-20T21:29:31.0095574Z   path: ~/.cargo/bin
+~/.cargo/registry/index
+~/.cargo/registry/cache
+~/.cargo/git/db
+rust/target
+
+2026-12-20T21:29:31.0096233Z   key: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-20T21:29:31.0096748Z   restore-keys: rust-android-Linux-
+
+2026-12-20T21:29:31.0097038Z   enableCrossOsArchive: false
+2026-12-20T21:29:31.0097298Z   fail-on-cache-miss: false
+2026-12-20T21:29:31.0097537Z   lookup-only: false
+2026-12-20T21:29:31.0097748Z   save-always: false
+2026-12-20T21:29:31.0097947Z env:
+2026-12-20T21:29:31.0098243Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:31.0098739Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:31.0099166Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:31.0099482Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:31.0099809Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:31.0100459Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:31.0100957Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:31.0101287Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:31.0101576Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:31.0101824Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:31.0102069Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:31.0102295Z ##[endgroup]
+2026-12-20T21:29:31.1169397Z (node:2527) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T21:29:31.1170635Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T21:29:31.2294516Z Cache hit for: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-20T21:29:31.2417680Z (node:2527) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-20T21:29:32.2695719Z Received 213909504 of 506217312 (42.3%), 203.0 MBs/sec
+2026-12-20T21:29:33.2783082Z Received 457179136 of 506217312 (90.3%), 216.8 MBs/sec
+2026-12-20T21:29:33.4539045Z Received 506217312 of 506217312 (100.0%), 220.5 MBs/sec
+2026-12-20T21:29:33.4541563Z Cache Size: ~483 MB (506217312 B)
+2026-12-20T21:29:33.4582643Z [command]/usr/bin/tar -xf /home/runner/work/_temp/55666738-898d-4a40-b571-a55dbdc10745/cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-20T21:29:37.5015816Z Cache restored successfully
+2026-12-20T21:29:37.5450929Z Cache restored from key: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-20T21:29:37.6660457Z ##[group]Run if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
+2026-12-20T21:29:37.6661445Z [36;1mif [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then[0m
+2026-12-20T21:29:37.6662356Z [36;1m  NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)[0m
+2026-12-20T21:29:37.6663445Z [36;1m  if [ -z "${NDK_DIR}" ]; then[0m
+2026-12-20T21:29:37.6664226Z [36;1m    yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null[0m
+2026-12-20T21:29:37.6665068Z [36;1m    NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"[0m
+2026-12-20T21:29:37.6665570Z [36;1m  fi[0m
+2026-12-20T21:29:37.6666022Z [36;1m  echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"[0m
+2026-12-20T21:29:37.6666574Z [36;1mfi[0m
+2026-12-20T21:29:37.6666994Z [36;1mif ! command -v cargo-ndk >/dev/null 2>&1; then[0m
+2026-12-20T21:29:37.6667627Z [36;1m  cargo install cargo-ndk --version 3.5.4 --locked[0m
+2026-12-20T21:29:37.6668199Z [36;1mfi[0m
+2026-12-20T21:29:37.6718205Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:37.6718612Z env:
+2026-12-20T21:29:37.6719131Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:37.6720167Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:37.6720901Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:37.6721445Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:37.6721950Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:37.6722701Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:37.6723546Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:37.6724108Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:37.6724591Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:37.6725010Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:37.6725377Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:37.6725757Z ##[endgroup]
+2026-12-20T21:29:37.9640782Z ##[group]Run SECRET_VAL="${DEBUG_KEYSTORE_BASE64:-${DEBUG_KEYSTORE:-}}"
+2026-12-20T21:29:37.9641686Z [36;1mSECRET_VAL="${DEBUG_KEYSTORE_BASE64:-${DEBUG_KEYSTORE:-}}"[0m
+2026-12-20T21:29:37.9642323Z [36;1mif [ -n "$SECRET_VAL" ]; then[0m
+2026-12-20T21:29:37.9643020Z [36;1m  if [ -n "${DEV_KEYSTORE_PASSWORD:-}" ] && [ -n "${DEV_KEY_ALIAS:-}" ]; then[0m
+2026-12-20T21:29:37.9643864Z [36;1m    KS_PATH="${RUNNER_TEMP}/dev-persistent.keystore"[0m
+2026-12-20T21:29:37.9644638Z [36;1m    printf '%s' "$SECRET_VAL" | tr -d '\r\n ' | base64 --decode > "$KS_PATH"[0m
+2026-12-20T21:29:37.9645417Z [36;1m    echo "DEV_KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"[0m
+2026-12-20T21:29:37.9646108Z [36;1m    echo "Restored persistent custom keystore to $KS_PATH"[0m
+2026-12-20T21:29:37.9646679Z [36;1m  else[0m
+2026-12-20T21:29:37.9647038Z [36;1m    mkdir -p "${HOME}/.android"[0m
+2026-12-20T21:29:37.9647838Z [36;1m    printf '%s' "$SECRET_VAL" | tr -d '\r\n ' | base64 --decode > "${HOME}/.android/debug.keystore"[0m
+2026-12-20T21:29:37.9648816Z [36;1m    echo "Restored persistent debug keystore to ~/.android/debug.keystore"[0m
+2026-12-20T21:29:37.9649495Z [36;1m  fi[0m
+2026-12-20T21:29:37.9649905Z [36;1m  echo "from_secret=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-20T21:29:37.9650571Z [36;1melse[0m
+2026-12-20T21:29:37.9651859Z [36;1m  echo "::warning::DEBUG_KEYSTORE_BASE64 secret is not set. Falling back to actions/cache (~/.android/debug.keystore), which expires after 7 days of inactivity and can cause signature mismatch errors."[0m
+2026-12-20T21:29:37.9653352Z [36;1m  echo "from_secret=false" >> "$GITHUB_OUTPUT"[0m
+2026-12-20T21:29:37.9653865Z [36;1mfi[0m
+2026-12-20T21:29:37.9730867Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:37.9731314Z env:
+2026-12-20T21:29:37.9731829Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:37.9732701Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:37.9733444Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:37.9733983Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:37.9734498Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:37.9735253Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:37.9736111Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:37.9736935Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:37.9737423Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:37.9737844Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:37.9738211Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:37.9738600Z   DEBUG_KEYSTORE_BASE64: 
+2026-12-20T21:29:37.9738979Z   DEBUG_KEYSTORE: 
+2026-12-20T21:29:37.9739323Z   DEV_KEYSTORE_PASSWORD: 
+2026-12-20T21:29:37.9739691Z   DEV_KEY_ALIAS: 
+2026-12-20T21:29:37.9740171Z   DEV_KEY_PASSWORD: 
+2026-12-20T21:29:37.9740529Z ##[endgroup]
+2026-12-20T21:29:38.0099101Z ##[warning]DEBUG_KEYSTORE_BASE64 secret is not set. Falling back to actions/cache (~/.android/debug.keystore), which expires after 7 days of inactivity and can cause signature mismatch errors.
+2026-12-20T21:29:38.1042144Z ##[group]Run actions/cache@v4
+2026-12-20T21:29:38.1042440Z with:
+2026-12-20T21:29:38.1042660Z   path: ~/.android/debug.keystore
+2026-12-20T21:29:38.1043090Z   key: android-debug-keystore-v1
+2026-12-20T21:29:38.1043616Z   enableCrossOsArchive: false
+2026-12-20T21:29:38.1044032Z   fail-on-cache-miss: false
+2026-12-20T21:29:38.1044449Z   lookup-only: false
+2026-12-20T21:29:38.1044686Z   save-always: false
+2026-12-20T21:29:38.1044899Z env:
+2026-12-20T21:29:38.1045214Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:38.1045732Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:38.1046169Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:38.1046512Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:38.1046816Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:38.1047278Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:38.1047825Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:38.1048166Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:38.1048456Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:38.1048716Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:38.1048945Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:38.1049177Z ##[endgroup]
+2026-12-20T21:29:38.2291783Z (node:2549) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T21:29:38.2293024Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T21:29:38.3033480Z Cache not found for input keys: android-debug-keystore-v1
+2026-12-20T21:29:38.3159759Z ##[group]Run chmod +x gradlew rust/build_android.sh
+2026-12-20T21:29:38.3161063Z [36;1mchmod +x gradlew rust/build_android.sh[0m
+2026-12-20T21:29:38.3199306Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:38.3199571Z env:
+2026-12-20T21:29:38.3199898Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:38.3200741Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:38.3201191Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:38.3201536Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:38.3201842Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:38.3202294Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:38.3202795Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:38.3203130Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:38.3203423Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:38.3203706Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:38.3203928Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:38.3204156Z ##[endgroup]
+2026-12-20T21:29:38.4533865Z ##[group]Run mkdir -p app/src/main/assets/databases
+2026-12-20T21:29:38.4534663Z [36;1mmkdir -p app/src/main/assets/databases[0m
+2026-12-20T21:29:38.4535256Z [36;1mgh release download v1 \[0m
+2026-12-20T21:29:38.4536222Z [36;1m  --repo "infinitydattaashim1210958-coder/-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w" \[0m
+2026-12-20T21:29:38.4537676Z [36;1m  --pattern "core.db.gz" --pattern "ramayana_core.db.gz" \[0m
+2026-12-20T21:29:38.4538390Z [36;1m  --clobber --dir app/src/main/assets/databases[0m
+2026-12-20T21:29:38.4538999Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-20T21:29:38.4580504Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:38.4580777Z env:
+2026-12-20T21:29:38.4581100Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:38.4581634Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:38.4582289Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:38.4582754Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:38.4583184Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:38.4583861Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:38.4584670Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:38.4585249Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:38.4585751Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:38.4586191Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:38.4586575Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:38.4591798Z   GH_TOKEN: ***
+2026-12-20T21:29:38.4592169Z ##[endgroup]
+2026-12-20T21:29:39.7310518Z total 11M
+2026-12-20T21:29:39.7310866Z -rw-r--r-- 1 runner runner 7.9M Dec 20 21:29 core.db.gz
+2026-12-20T21:29:39.7311339Z -rw-r--r-- 1 runner runner 2.6M Dec 20 21:29 ramayana_core.db.gz
+2026-12-20T21:29:39.7347416Z ##[group]Run echo "=== Decompressing .db.gz assets ==="
+2026-12-20T21:29:39.7347870Z [36;1mecho "=== Decompressing .db.gz assets ==="[0m
+2026-12-20T21:29:39.7348205Z [36;1mcd app/src/main/assets/databases[0m
+2026-12-20T21:29:39.7348505Z [36;1mgunzip -k -f core.db.gz[0m
+2026-12-20T21:29:39.7348789Z [36;1mgunzip -k -f ramayana_core.db.gz[0m
+2026-12-20T21:29:39.7349108Z [36;1mrm -f core.db.gz ramayana_core.db.gz[0m
+2026-12-20T21:29:39.7349397Z [36;1mls -lh[0m
+2026-12-20T21:29:39.7349626Z [36;1mtest -f core.db[0m
+2026-12-20T21:29:39.7349870Z [36;1mtest -f ramayana_core.db[0m
+2026-12-20T21:29:39.7350501Z [36;1mecho "Decompression successful"[0m
+2026-12-20T21:29:39.7387069Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:39.7387331Z env:
+2026-12-20T21:29:39.7387676Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:39.7388210Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:39.7388670Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:39.7388996Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:39.7389296Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:39.7389731Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:39.7390428Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:39.7390767Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:39.7391054Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:39.7391312Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:39.7391543Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:39.7391766Z ##[endgroup]
+2026-12-20T21:29:39.7449259Z === Decompressing .db.gz assets ===
+2026-12-20T21:29:39.8807809Z total 40M
+2026-12-20T21:29:39.8808296Z -rw-r--r-- 1 runner runner  32M Dec 20 21:29 core.db
+2026-12-20T21:29:39.8808767Z -rw-r--r-- 1 runner runner 7.7M Dec 20 21:29 ramayana_core.db
+2026-12-20T21:29:39.8812018Z Decompression successful
+2026-12-20T21:29:39.8843494Z ##[group]Run echo "=== Asset check ==="
+2026-12-20T21:29:39.8843870Z [36;1mecho "=== Asset check ==="[0m
+2026-12-20T21:29:39.8844185Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-20T21:29:39.8844595Z [36;1mtest -f app/src/main/assets/databases/core.db[0m
+2026-12-20T21:29:39.8844992Z [36;1mtest -f app/src/main/assets/databases/ramayana_core.db[0m
+2026-12-20T21:29:39.8845362Z [36;1mecho "Assets present"[0m
+2026-12-20T21:29:39.8881353Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:39.8881782Z env:
+2026-12-20T21:29:39.8882096Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:39.8882614Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:39.8883052Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:39.8883364Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:39.8883666Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:39.8884132Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:39.8884651Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:39.8884987Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:39.8885267Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:39.8885523Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:39.8885749Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:39.8885975Z ##[endgroup]
+2026-12-20T21:29:39.8942009Z === Asset check ===
+2026-12-20T21:29:39.8978769Z total 40M
+2026-12-20T21:29:39.8979248Z -rw-r--r-- 1 runner runner  32M Dec 20 21:29 core.db
+2026-12-20T21:29:39.8979841Z -rw-r--r-- 1 runner runner 7.7M Dec 20 21:29 ramayana_core.db
+2026-12-20T21:29:39.8983676Z Assets present
+2026-12-20T21:29:39.9027840Z ##[group]Run ./rust/build_android.sh
+2026-12-20T21:29:39.9028419Z [36;1m./rust/build_android.sh[0m
+2026-12-20T21:29:39.9069477Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:29:39.9069748Z env:
+2026-12-20T21:29:39.9070368Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:39.9070932Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:29:39.9071379Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:29:39.9071701Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:29:39.9072004Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:29:39.9072446Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:29:39.9072948Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:29:39.9073299Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:29:39.9073597Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:29:39.9073880Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:29:39.9074104Z   CARGO_TERM_COLOR: always
+2026-12-20T21:29:39.9074382Z   SWADHYAY_ANDROID_ABIS: arm64-v8a armeabi-v7a x86_64
+2026-12-20T21:29:39.9074692Z ##[endgroup]
+2026-12-20T21:29:39.9210952Z === 1. Cargo fmt, clippy, and unit tests ===
+2026-12-20T21:29:42.3040493Z [1m[92m    Updating[0m crates.io index
+2026-12-20T21:29:43.1196624Z [1m[92m     Locking[0m 124 packages to highest compatible versions
+2026-12-20T21:29:43.1359434Z [1m[92m      Adding[0m fancy-regex v0.14.0 [1m[33m(available: v0.21.0)[0m
+2026-12-20T21:29:43.1365191Z [1m[92m      Adding[0m generic-array v0.14.7 [1m[33m(available: v0.14.9)[0m
+2026-12-20T21:29:43.1484578Z [1m[92m      Adding[0m rusqlite v0.32.1 [1m[33m(available: v0.44.0)[0m
+2026-12-20T21:29:43.1515919Z [1m[92m      Adding[0m sha2 v0.10.9 [1m[33m(available: v0.11.3)[0m
+2026-12-20T21:29:43.1617291Z [1m[92m      Adding[0m uniffi v0.28.3 [1m[33m(available: v0.33.0)[0m
+2026-12-20T21:29:43.6114327Z [1m[92m    Checking[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-20T21:29:50.0453858Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 8.25s
+2026-12-20T21:29:50.1791291Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-20T21:29:55.6842489Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 5.59s
+2026-12-20T21:29:55.6943134Z [1m[92m     Running[0m unittests src/lib.rs (rust/target/debug/build/swadhyay_core/3053d425321edb84/out/swadhyay_core-3053d425321edb84)
+2026-12-20T21:29:55.6954407Z 
+2026-12-20T21:29:55.6954646Z running 0 tests
+2026-12-20T21:29:55.6954840Z 
+2026-12-20T21:29:55.6955143Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-20T21:29:55.6955534Z 
+2026-12-20T21:29:55.6958106Z [1m[92m     Running[0m tests/database_tests.rs (rust/target/debug/build/swadhyay_core/24c53ddc78d6d696/out/database_tests-24c53ddc78d6d696)
+2026-12-20T21:29:55.6968887Z 
+2026-12-20T21:29:55.6969024Z running 1 test
+2026-12-20T21:29:55.6993823Z test verify_production_databases_when_assets_present ... ok
+2026-12-20T21:29:55.6994287Z 
+2026-12-20T21:29:55.6994685Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-20T21:29:55.6995058Z 
+2026-12-20T21:29:55.6997203Z [1m[92m     Running[0m tests/domain_tests.rs (rust/target/debug/build/swadhyay_core/ee0a6a1d027d3d56/out/domain_tests-ee0a6a1d027d3d56)
+2026-12-20T21:29:55.7009212Z 
+2026-12-20T21:29:55.7009401Z running 4 tests
+2026-12-20T21:29:55.7031364Z test backup_rejects_unsupported_schema_and_empty_account ... ok
+2026-12-20T21:29:55.7032480Z test backup_sign_and_tamper_detection ... ok
+2026-12-20T21:29:55.7036696Z test footnote_marker_inserter_preserves_utf16_spans_and_bengali_digit_guard ... ok
+2026-12-20T21:29:55.7065220Z test legacy_migration_parsers_and_id_maps ... ok
+2026-12-20T21:29:55.7065626Z 
+2026-12-20T21:29:55.7066072Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-20T21:29:55.7066673Z 
+2026-12-20T21:29:55.7070744Z [1m[92m     Running[0m tests/retrieval_tests.rs (rust/target/debug/build/swadhyay_core/4bc9d4dc017b330b/out/retrieval_tests-4bc9d4dc017b330b)
+2026-12-20T21:29:55.7083877Z 
+2026-12-20T21:29:55.7084094Z running 3 tests
+2026-12-20T21:29:55.7147589Z test fallback_terms_and_window_are_unicode_safe ... ok
+2026-12-20T21:29:55.7190895Z test verify_claims_rejects_hallucinated_citations_quotes_and_numbers ... ok
+2026-12-20T21:29:55.7281066Z test gita_ref_parser_handles_bengali_and_english ... ok
+2026-12-20T21:29:55.7281364Z 
+2026-12-20T21:29:55.7281666Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-20T21:29:55.7282022Z 
+2026-12-20T21:29:55.7286125Z [1m[92m     Running[0m tests/search_tests.rs (rust/target/debug/build/swadhyay_core/09ffb5299a3298f1/out/search_tests-09ffb5299a3298f1)
+2026-12-20T21:29:55.7297614Z 
+2026-12-20T21:29:55.7297802Z running 3 tests
+2026-12-20T21:29:55.7309338Z test escape_like_matches_literal_percent_with_escape_clause ... ok
+2026-12-20T21:29:55.7325272Z test escape_fts_query_matches_english_bengali_and_devanagari ... ok
+2026-12-20T21:29:55.7328928Z test escape_fts_query_never_throws_on_previously_crashing_inputs ... ok
+2026-12-20T21:29:55.7329427Z 
+2026-12-20T21:29:55.7329885Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-20T21:29:55.7330629Z 
+2026-12-20T21:29:55.7360497Z === 2. Build unstripped host debug cdylib & generate UniFFI Kotlin bindings ===
+2026-12-20T21:29:55.8186335Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+2026-12-20T21:29:55.8933468Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-20T21:29:56.0089151Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-20T21:29:56.0228410Z info: component clippy is up to date
+2026-12-20T21:29:56.0229005Z info: component rust-std for target aarch64-linux-android is up to date
+2026-12-20T21:29:56.0229739Z info: component rust-std for target armv7-linux-androideabi is up to date
+2026-12-20T21:29:56.0230725Z info: component rust-std for target x86_64-linux-android is up to date
+2026-12-20T21:29:56.0231277Z info: component rustfmt is up to date
+2026-12-20T21:29:56.0232321Z info: downloading component rust-std
+2026-12-20T21:29:58.3413584Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-20T21:30:01.2994772Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 3.06s
+2026-12-20T21:30:01.3064423Z [1m[92m     Running[0m `target/debug/uniffi-bindgen generate --library /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/target/debug/libswadhyay_core.so --language kotlin --out-dir /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin`
+2026-12-20T21:30:01.6986520Z Warning: Unable to auto-format swadhyay_core.kt using ktlint: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-12-20T21:30:01.7011969Z === 3. Cross-compile Android JNI .so targets via cargo-ndk (arm64-v8a armeabi-v7a x86_64) ===
+2026-12-20T21:30:01.8153719Z     Building arm64-v8a (aarch64-linux-android)
+2026-12-20T21:30:01.9359434Z [1m[92m   Compiling[0m libc v0.2.192
+2026-12-20T21:30:02.7509077Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-20T21:30:02.7750279Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-20T21:30:03.6479570Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-20T21:30:17.9453352Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 16.12s
+2026-12-20T21:30:17.9549514Z     Building armeabi-v7a (armv7-linux-androideabi)
+2026-12-20T21:30:18.1299828Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-20T21:30:23.7178177Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 5.75s
+2026-12-20T21:30:23.7267812Z     Building x86_64 (x86_64-linux-android)
+2026-12-20T21:30:23.7914094Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-20T21:30:28.7529277Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 5.02s
+2026-12-20T21:30:28.7622253Z      Copying libraries to /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs
+2026-12-20T21:30:29.5326494Z === Generated native artifacts ===
+2026-12-20T21:30:29.5378475Z -rwxr-xr-x 1 runner runner 3.3M Dec 20 21:30 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/arm64-v8a/libswadhyay_core.so
+2026-12-20T21:30:29.5381925Z -rwxr-xr-x 1 runner runner 2.4M Dec 20 21:30 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/armeabi-v7a/libswadhyay_core.so
+2026-12-20T21:30:29.5384243Z -rwxr-xr-x 1 runner runner 3.6M Dec 20 21:30 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/x86_64/libswadhyay_core.so
+2026-12-20T21:30:29.5432102Z -rw-r--r-- 1 runner runner 125K Dec 20 21:30 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/swadhyay_core/swadhyay_core.kt
+2026-12-20T21:30:29.5475121Z ##[group]Run mkdir -p app/src/main/assets/tessdata app/src/main/assets/icc
+2026-12-20T21:30:29.5475730Z [36;1mmkdir -p app/src/main/assets/tessdata app/src/main/assets/icc[0m
+2026-12-20T21:30:29.5476190Z [36;1mecho "=== Downloading tessdata_best (Apache-2.0) ==="[0m
+2026-12-20T21:30:29.5476591Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-20T21:30:29.5477115Z [36;1m  "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/ben.traineddata" \[0m
+2026-12-20T21:30:29.5477669Z [36;1m  -o app/src/main/assets/tessdata/ben.traineddata[0m
+2026-12-20T21:30:29.5478041Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-20T21:30:29.5478543Z [36;1m  "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/eng.traineddata" \[0m
+2026-12-20T21:30:29.5479083Z [36;1m  -o app/src/main/assets/tessdata/eng.traineddata[0m
+2026-12-20T21:30:29.5479535Z [36;1mecho "=== Downloading sRGB ICC profile for PDF/A-1b OutputIntent ==="[0m
+2026-12-20T21:30:29.5480476Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-20T21:30:29.5481001Z [36;1m  "https://raw.githubusercontent.com/CreunaFI/color-space-fixer/master/icc/sRGB2014.icc" \[0m
+2026-12-20T21:30:29.5481518Z [36;1m  -o app/src/main/assets/icc/sRGB.icc \[0m
+2026-12-20T21:30:29.5481872Z [36;1m|| curl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-20T21:30:29.5482310Z [36;1m  "https://raw.githubusercontent.com/sibrus/tcpdf/master/sRGB.icc" \[0m
+2026-12-20T21:30:29.5482750Z [36;1m  -o app/src/main/assets/icc/sRGB.icc[0m
+2026-12-20T21:30:29.5483150Z [36;1mls -lh app/src/main/assets/tessdata/ app/src/main/assets/icc/[0m
+2026-12-20T21:30:29.5483604Z [36;1mtest -s app/src/main/assets/tessdata/ben.traineddata[0m
+2026-12-20T21:30:29.5484017Z [36;1mtest -s app/src/main/assets/tessdata/eng.traineddata[0m
+2026-12-20T21:30:29.5484391Z [36;1mtest -s app/src/main/assets/icc/sRGB.icc[0m
+2026-12-20T21:30:29.5521496Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:30:29.5521952Z env:
+2026-12-20T21:30:29.5522508Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:30:29.5523419Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:30:29.5524139Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:30:29.5524471Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:30:29.5524797Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:30:29.5525258Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:30:29.5525778Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:30:29.5526134Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:30:29.5526424Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:30:29.5526680Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:30:29.5526912Z   CARGO_TERM_COLOR: always
+2026-12-20T21:30:29.5527139Z ##[endgroup]
+2026-12-20T21:30:29.5622819Z === Downloading tessdata_best (Apache-2.0) ===
+2026-12-20T21:30:29.5725370Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-20T21:30:29.5726513Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-20T21:30:29.5727185Z 
+2026-12-20T21:30:29.6616628Z   0      0   0      0   0      0      0      0                              0
+2026-12-20T21:30:29.6617412Z 100 10.53M 100 10.53M   0      0 117.2M      0                              0
+2026-12-20T21:30:29.6618158Z 100 10.53M 100 10.53M   0      0 117.1M      0                              0
+2026-12-20T21:30:29.6618847Z 100 10.53M 100 10.53M   0      0 117.1M      0                              0
+2026-12-20T21:30:29.6699315Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-20T21:30:29.6699934Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-20T21:30:29.6700521Z 
+2026-12-20T21:30:29.8972459Z   0      0   0      0   0      0      0      0                              0
+2026-12-20T21:30:29.8973811Z 100 14.68M 100 14.68M   0      0 64.55M      0                              0
+2026-12-20T21:30:29.8974327Z 100 14.68M 100 14.68M   0      0 64.53M      0                              0
+2026-12-20T21:30:29.8974800Z 100 14.68M 100 14.68M   0      0 64.51M      0                              0
+2026-12-20T21:30:29.8999604Z === Downloading sRGB ICC profile for PDF/A-1b OutputIntent ===
+2026-12-20T21:30:29.9057790Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-20T21:30:29.9058735Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-20T21:30:29.9059127Z 
+2026-12-20T21:30:29.9749236Z   0      0   0      0   0      0      0      0                              0
+2026-12-20T21:30:29.9750398Z 100   3024 100   3024   0      0  43686      0                              0
+2026-12-20T21:30:29.9751144Z 100   3024 100   3024   0      0  43639      0                              0
+2026-12-20T21:30:29.9751735Z 100   3024 100   3024   0      0  43594      0                              0
+2026-12-20T21:30:29.9814204Z app/src/main/assets/icc/:
+2026-12-20T21:30:29.9814626Z total 4.0K
+2026-12-20T21:30:29.9815228Z -rw-r--r-- 1 runner runner 3.0K Dec 20 21:30 sRGB.icc
+2026-12-20T21:30:29.9815489Z 
+2026-12-20T21:30:29.9815603Z app/src/main/assets/tessdata/:
+2026-12-20T21:30:29.9815871Z total 26M
+2026-12-20T21:30:29.9816156Z -rw-r--r-- 1 runner runner 11M Dec 20 21:30 ben.traineddata
+2026-12-20T21:30:29.9816569Z -rw-r--r-- 1 runner runner 15M Dec 20 21:30 eng.traineddata
+2026-12-20T21:30:29.9852179Z ##[group]Run ./gradlew :app:testDevDebugUnitTest --stacktrace
+2026-12-20T21:30:29.9852682Z [36;1m./gradlew :app:testDevDebugUnitTest --stacktrace[0m
+2026-12-20T21:30:29.9889343Z shell: /usr/bin/bash -e {0}
+2026-12-20T21:30:29.9889612Z env:
+2026-12-20T21:30:29.9889935Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:30:29.9890753Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T21:30:29.9891221Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T21:30:29.9891550Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T21:30:29.9891860Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T21:30:29.9892318Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T21:30:29.9892828Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T21:30:29.9893179Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T21:30:29.9893499Z   CARGO_HOME: /home/runner/.cargo
+2026-12-20T21:30:29.9893763Z   CARGO_INCREMENTAL: 0
+2026-12-20T21:30:29.9893994Z   CARGO_TERM_COLOR: always
+2026-12-20T21:30:29.9894223Z ##[endgroup]
+2026-12-20T21:30:30.4856469Z Downloading https://services.gradle.org/distributions/gradle-8.7-bin.zip
+2026-12-20T21:30:33.2294503Z ............10%.............20%.............30%.............40%............50%.............60%.............70%.............80%.............90%............100%
+2026-12-20T21:30:34.4653031Z 
+2026-12-20T21:30:34.4653981Z Welcome to Gradle 8.7!
+2026-12-20T21:30:34.4654602Z 
+2026-12-20T21:30:34.4655486Z Here are the highlights of this release:
+2026-12-20T21:30:34.4656668Z  - Compiling and testing with Java 22
+2026-12-20T21:30:34.4658207Z  - Cacheable Groovy script compilation
+2026-12-20T21:30:34.4659256Z  - New methods in lazy collection properties
+2026-12-20T21:30:34.4660282Z 
+2026-12-20T21:30:34.4661756Z For more details see https://docs.gradle.org/8.7/release-notes.html
+2026-12-20T21:30:34.4662708Z 
+2026-12-20T21:30:34.6651669Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-20T21:31:32.8699814Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-20T21:31:32.8715776Z > Task :app:preBuild UP-TO-DATE
+2026-12-20T21:31:32.8716549Z > Task :app:preDevDebugBuild UP-TO-DATE
+2026-12-20T21:31:33.0650931Z > Task :app:generateDevDebugBuildConfig
+2026-12-20T21:31:41.5667285Z > Task :app:generateDevDebugResValues
+2026-12-20T21:31:41.6681150Z > Task :app:checkDevDebugAarMetadata
+2026-12-20T21:31:41.7658640Z > Task :app:mapDevDebugSourceSetPaths
+2026-12-20T21:31:41.7663817Z > Task :app:generateDevDebugResources
+2026-12-20T21:31:43.3651354Z > Task :app:packageDevDebugResources
+2026-12-20T21:31:44.7651083Z > Task :app:createDevDebugCompatibleScreenManifests
+2026-12-20T21:31:44.7680574Z > Task :app:extractDeepLinksDevDebug
+2026-12-20T21:31:44.8654826Z > Task :app:parseDevDebugLocalResources
+2026-12-20T21:31:45.1645128Z > Task :app:mergeDevDebugResources
+2026-12-20T21:31:45.3662571Z > Task :app:processDevDebugMainManifest
+2026-12-20T21:31:45.4644648Z > Task :app:processDevDebugManifest
+2026-12-20T21:31:47.0645753Z > Task :app:preDevDebugUnitTestBuild UP-TO-DATE
+2026-12-20T21:31:47.1644777Z > Task :app:javaPreCompileDevDebugUnitTest
+2026-12-20T21:31:47.1645536Z > Task :app:javaPreCompileDevDebug
+2026-12-20T21:31:47.1648536Z > Task :app:processDevDebugManifestForPackage
+2026-12-20T21:31:49.3644504Z > Task :app:processDevDebugResources
+2026-12-20T21:32:07.5702621Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/java/com/kyronix/swadhyaa/data/artefact/DockyardOcrEngine.kt:41:78 Missing '}
+2026-12-20T21:32:07.5732999Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/java/com/kyronix/swadhyaa/data/artefact/DockyardOcrEngine.kt:240:1 Unclosed comment
+2026-12-20T21:32:07.5735038Z 
+2026-12-20T21:32:07.5760338Z 
+2026-12-20T21:32:07.5820875Z FAILURE: Build failed with an exception.
+2026-12-20T21:32:07.5821551Z > Task :app:kspDevDebugKotlin FAILED
+2026-12-20T21:32:07.5880326Z 
+2026-12-20T21:32:07.5910675Z * What went wrong:
+2026-12-20T21:32:07.5911259Z Execution failed for task ':app:kspDevDebugKotlin'.
+2026-12-20T21:32:07.5912581Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+2026-12-20T21:32:07.5913871Z    > Compilation error. See log for more details
+2026-12-20T21:32:07.5914257Z 
+2026-12-20T21:32:07.5914395Z * Try:
+2026-12-20T21:32:07.5914855Z > Run with --info or --debug option to get more log output.
+2026-12-20T21:32:07.5915469Z > Run with --scan to get full insights.
+2026-12-20T21:32:07.5916024Z > Get more help at https://help.gradle.org.
+2026-12-20T21:32:07.5916393Z 
+2026-12-20T21:32:07.5916535Z * Exception is:
+2026-12-20T21:32:07.5917304Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:kspDevDebugKotlin'.
+2026-12-20T21:32:07.5918871Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
+2026-12-20T21:32:07.5920408Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
+2026-12-20T21:32:07.5921741Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
+2026-12-20T21:32:07.5923512Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+2026-12-20T21:32:07.5925238Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-20T21:32:07.5927145Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-20T21:32:07.5929032Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-20T21:32:07.5930945Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-20T21:32:07.5932638Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-20T21:32:07.5934329Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-20T21:32:07.5936443Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-20T21:32:07.5938012Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-20T21:32:07.5939815Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-20T21:32:07.5952354Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-20T21:32:07.5954190Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.5955751Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.5957354Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.5958951Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.5960660Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T21:32:07.5962192Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-20T21:32:07.5964218Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-20T21:32:07.5965682Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+2026-12-20T21:32:07.5967280Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+2026-12-20T21:32:07.5969168Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+2026-12-20T21:32:07.5971409Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+2026-12-20T21:32:07.5973204Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+2026-12-20T21:32:07.5974925Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+2026-12-20T21:32:07.5976978Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+2026-12-20T21:32:07.5978699Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+2026-12-20T21:32:07.6030399Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+2026-12-20T21:32:07.6031856Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:116)
+2026-12-20T21:32:07.6033439Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+2026-12-20T21:32:07.6035113Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+2026-12-20T21:32:07.6036568Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+2026-12-20T21:32:07.6037926Z 	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+2026-12-20T21:32:07.6039591Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+2026-12-20T21:32:07.6041805Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+2026-12-20T21:32:07.6043772Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-20T21:32:07.6045774Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-20T21:32:07.6048034Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.6049648Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.6051462Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.6053061Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.6054585Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T21:32:07.6056141Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-20T21:32:07.6057857Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+2026-12-20T21:32:07.6059509Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+2026-12-20T21:32:07.6091535Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-20T21:32:07.6093185Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+2026-12-20T21:32:07.6094891Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+2026-12-20T21:32:07.6096305Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+2026-12-20T21:32:07.6097962Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+2026-12-20T21:32:07.6099817Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+2026-12-20T21:32:07.6101748Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+2026-12-20T21:32:07.6103290Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+2026-12-20T21:32:07.6104788Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+2026-12-20T21:32:07.6106233Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+2026-12-20T21:32:07.6107776Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+2026-12-20T21:32:07.6109319Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+2026-12-20T21:32:07.6111025Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+2026-12-20T21:32:07.6112549Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-20T21:32:07.6113969Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-20T21:32:07.6116206Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+2026-12-20T21:32:07.6118613Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:287)
+2026-12-20T21:32:07.6136799Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+2026-12-20T21:32:07.6138141Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+2026-12-20T21:32:07.6139145Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:336)
+2026-12-20T21:32:07.6140971Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:319)
+2026-12-20T21:32:07.6142298Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:324)
+2026-12-20T21:32:07.6697053Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+2026-12-20T21:32:07.6711437Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+2026-12-20T21:32:07.6761372Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+2026-12-20T21:32:07.6785870Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+2026-12-20T21:32:07.6801104Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:252)
+2026-12-20T21:32:07.6802532Z 17 actionable tasks: 17 executed
+2026-12-20T21:32:07.6857660Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-20T21:32:07.6868160Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-20T21:32:07.6870174Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.6871933Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.6874178Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.6876040Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.6877697Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-20T21:32:07.6879294Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:68)
+2026-12-20T21:32:07.6881082Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:229)
+2026-12-20T21:32:07.6882459Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:212)
+2026-12-20T21:32:07.6902119Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:195)
+2026-12-20T21:32:07.6911098Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:162)
+2026-12-20T21:32:07.6940847Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+2026-12-20T21:32:07.6970778Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+2026-12-20T21:32:07.6979393Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+2026-12-20T21:32:07.6981150Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+2026-12-20T21:32:07.6982895Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-20T21:32:07.6985376Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-20T21:32:07.6987269Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.6988904Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.6990791Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.6992575Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.6994249Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T21:32:07.6995911Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-20T21:32:07.6997893Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+2026-12-20T21:32:07.6999129Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+2026-12-20T21:32:07.7000703Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
+2026-12-20T21:32:07.7002269Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
+2026-12-20T21:32:07.7017047Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-20T21:32:07.7018513Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+2026-12-20T21:32:07.7019611Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+2026-12-20T21:32:07.7021410Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+2026-12-20T21:32:07.7023104Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+2026-12-20T21:32:07.7024932Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+2026-12-20T21:32:07.7026899Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+2026-12-20T21:32:07.7028343Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:67)
+2026-12-20T21:32:07.7030390Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:45)
+2026-12-20T21:32:07.7032401Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+2026-12-20T21:32:07.7033537Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+2026-12-20T21:32:07.7034861Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-20T21:32:07.7036013Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+2026-12-20T21:32:07.7036909Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$4(BuildCacheStep.java:101)
+2026-12-20T21:32:07.7038188Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$5(BuildCacheStep.java:101)
+2026-12-20T21:32:07.7039167Z 	at org.gradle.internal.Try$Success.map(Try.java:164)
+2026-12-20T21:32:07.7039797Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:85)
+2026-12-20T21:32:07.7041241Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:74)
+2026-12-20T21:32:07.7041864Z 	at org.gradle.internal.Either$Left.fold(Either.java:115)
+2026-12-20T21:32:07.7042393Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-20T21:32:07.7044880Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+2026-12-20T21:32:07.7046240Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+2026-12-20T21:32:07.7047351Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-20T21:32:07.7048293Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-20T21:32:07.7049172Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:76)
+2026-12-20T21:32:07.7050519Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:54)
+2026-12-20T21:32:07.7051783Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:54)
+2026-12-20T21:32:07.7053070Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:36)
+2026-12-20T21:32:07.7055114Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-20T21:32:07.7057148Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-20T21:32:07.7059318Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-20T21:32:07.7062045Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-20T21:32:07.7064101Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-20T21:32:07.7073638Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-20T21:32:07.7075349Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+2026-12-20T21:32:07.7076798Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+2026-12-20T21:32:07.7078291Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:106)
+2026-12-20T21:32:07.7079471Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
+2026-12-20T21:32:07.7081662Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
+2026-12-20T21:32:07.7084076Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
+2026-12-20T21:32:07.7086139Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
+2026-12-20T21:32:07.7087967Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:61)
+2026-12-20T21:32:07.7089433Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-20T21:32:07.7110186Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-20T21:32:07.7111993Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-20T21:32:07.7113686Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-20T21:32:07.7115221Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+2026-12-20T21:32:07.7116593Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+2026-12-20T21:32:07.7118125Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-20T21:32:07.7119620Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
+2026-12-20T21:32:07.7121239Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-20T21:32:07.7122776Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-20T21:32:07.7124188Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-20T21:32:07.7125467Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-20T21:32:07.7127089Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-20T21:32:07.7129079Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-20T21:32:07.7131484Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-20T21:32:07.7133034Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-20T21:32:07.7134350Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-20T21:32:07.7135485Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
+2026-12-20T21:32:07.7136565Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
+2026-12-20T21:32:07.7137785Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
+2026-12-20T21:32:07.7139361Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
+2026-12-20T21:32:07.7163087Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+2026-12-20T21:32:07.7164863Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-20T21:32:07.7166649Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-20T21:32:07.7168414Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-20T21:32:07.7184249Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-20T21:32:07.7185905Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-20T21:32:07.7187503Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-20T21:32:07.7188998Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-20T21:32:07.7190924Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-20T21:32:07.7192641Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-20T21:32:07.7194565Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-20T21:32:07.7196274Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.7197759Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.7199250Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.7200941Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.7202428Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T21:32:07.7203856Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-20T21:32:07.7205442Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-20T21:32:07.7206814Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+2026-12-20T21:32:07.7208335Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+2026-12-20T21:32:07.7260485Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+2026-12-20T21:32:07.7262519Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+2026-12-20T21:32:07.7264513Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+2026-12-20T21:32:07.7266178Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+2026-12-20T21:32:07.7268152Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+2026-12-20T21:32:07.7269825Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+2026-12-20T21:32:07.7271410Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+2026-12-20T21:32:07.7272640Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:116)
+2026-12-20T21:32:07.7274045Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+2026-12-20T21:32:07.7275631Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+2026-12-20T21:32:07.7277042Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+2026-12-20T21:32:07.7278378Z 	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+2026-12-20T21:32:07.7280443Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+2026-12-20T21:32:07.7282396Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+2026-12-20T21:32:07.7284352Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-20T21:32:07.7286353Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-20T21:32:07.7288123Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.7289676Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.7310337Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.7311920Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.7313412Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T21:32:07.7314927Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-20T21:32:07.7316566Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+2026-12-20T21:32:07.7318317Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+2026-12-20T21:32:07.7319925Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-20T21:32:07.7321566Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+2026-12-20T21:32:07.7322887Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+2026-12-20T21:32:07.7324209Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+2026-12-20T21:32:07.7325774Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+2026-12-20T21:32:07.7327527Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+2026-12-20T21:32:07.7329180Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+2026-12-20T21:32:07.7383237Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+2026-12-20T21:32:07.7384630Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+2026-12-20T21:32:07.7385934Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+2026-12-20T21:32:07.7387349Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+2026-12-20T21:32:07.7388738Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+2026-12-20T21:32:07.7390282Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+2026-12-20T21:32:07.7391667Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-20T21:32:07.7392939Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-20T21:32:07.7394237Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+2026-12-20T21:32:07.7395643Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+2026-12-20T21:32:07.7396980Z 	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:119)
+2026-12-20T21:32:07.7398948Z 	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
+2026-12-20T21:32:07.7400681Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+2026-12-20T21:32:07.7401816Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+2026-12-20T21:32:07.7403008Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+2026-12-20T21:32:07.7404257Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+2026-12-20T21:32:07.7405675Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+2026-12-20T21:32:07.7406808Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+2026-12-20T21:32:07.7407695Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+2026-12-20T21:32:07.7409010Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-20T21:32:07.7413432Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-20T21:32:07.7415070Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T21:32:07.7460892Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.7462522Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-20T21:32:07.7464134Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T21:32:07.7465714Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T21:32:07.7467323Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-20T21:32:07.7468870Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+2026-12-20T21:32:07.7470525Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+2026-12-20T21:32:07.7471951Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+2026-12-20T21:32:07.7473920Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
+2026-12-20T21:32:07.7475834Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
+2026-12-20T21:32:07.7477691Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
+2026-12-20T21:32:07.7478982Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+2026-12-20T21:32:07.7482807Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+2026-12-20T21:32:07.7484391Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+2026-12-20T21:32:07.7485990Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
+2026-12-20T21:32:07.7487714Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
+2026-12-20T21:32:07.7489540Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
+2026-12-20T21:32:07.7501252Z 	... 2 more
+2026-12-20T21:32:07.7501464Z 
+2026-12-20T21:32:07.7501472Z 
+2026-12-20T21:32:07.7501628Z BUILD FAILED in 1m 37s
+2026-12-20T21:32:08.1675061Z ##[error]Process completed with exit code 1.
+2026-12-20T21:32:08.1838359Z Post job cleanup.
+2026-12-20T21:32:08.3768873Z In post-action step
+2026-12-20T21:32:08.3778912Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-12-20T21:32:08.3780415Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7
+2026-12-20T21:32:08.3793719Z (node:3259) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T21:32:08.3795047Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T21:32:08.3800327Z [command]/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu/gradle-8.7/bin/gradle --stop
+2026-12-20T21:32:09.3772503Z Stopping Daemon(s)
+2026-12-20T21:32:09.3971485Z 1 Daemon stopped
+2026-12-20T21:32:09.4188031Z ##[group]Caching Gradle state
+2026-12-20T21:32:09.4562639Z Caching generated-gradle-jars with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and cache key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee
+2026-12-20T21:32:09.4594423Z Caching wrapper-zips with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and cache key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a
+2026-12-20T21:32:09.4824205Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:09.4872329Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:10.3588242Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/8.7/generated-gradle-jars/gradle-api-8.7.jar' and key: gradle-generated-gradle-jars-v1-d6d47bedd9337a0be6f3a426277e63ee: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0WkkoawAAAAC1h+4IGlsdTaFrXoCkgFWeUEhMMzBFREdFMDIxNQBFZGdl
+2026-12-20T21:32:10.4033357Z Caching dependencies with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and cache key: gradle-dependencies-v1-f6594db68e0faa9690b48a4803397a43
+2026-12-20T21:32:10.4119197Z Caching instrumented-jars with path '/home/runner/.gradle/caches/jars-*/*/' and cache key: gradle-instrumented-jars-v1-2b1406f03e5d68e4f5786f9c71d76e99
+2026-12-20T21:32:10.4224161Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/wrapper/dists/gradle-8.7-bin/bhs2wmbdwecv87pi65oeuq5iu' and key: gradle-wrapper-zips-v1-09242415bccaaeb0f8be2fc74b9ad33a: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0WkkoawAAAADZSLd0TEurTatBrsLXIRerUEhMMzBFREdFMDIxNgBFZGdl
+2026-12-20T21:32:10.4871019Z Caching kotlin-dsl with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+2026-12-20T21:32:10.4872722Z /home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and cache key: gradle-kotlin-dsl-v1-61566c193ebd93e8829caf5f37c576eb
+2026-12-20T21:32:10.4907935Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:10.5135748Z Caching groovy-dsl with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and cache key: gradle-groovy-dsl-v1-571862c491b3f8e35c2103eb590b4c52
+2026-12-20T21:32:10.5455485Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:10.5667017Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/jars-*/*/' and key: gradle-instrumented-jars-v1-2b1406f03e5d68e4f5786f9c71d76e99: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0WkkoawAAAAD/nJIk7dtVQroDwZgREDs/UEhMMzBFREdFMDExMABFZGdl
+2026-12-20T21:32:10.5724999Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:10.6447229Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/groovy-dsl/*/' and key: gradle-groovy-dsl-v1-571862c491b3f8e35c2103eb590b4c52: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0WkkoawAAAACTa1XbSqu9QpbNEgLwI1u3UEhMMzBFREdFMDExNgBFZGdl
+2026-12-20T21:32:10.6700370Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/
+/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/' and key: gradle-kotlin-dsl-v1-61566c193ebd93e8829caf5f37c576eb: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0WkkoawAAAACBn2SHl803Q41Hj3RuboHxUEhMMzBFREdFMDExOQBFZGdl
+2026-12-20T21:32:10.9580704Z Caching transforms with path '/home/runner/.gradle/caches/transforms-4/*/
+2026-12-20T21:32:10.9581893Z /home/runner/.gradle/caches/*/transforms/*/' and cache key: gradle-transforms-v1-8f6011b393e125bd8b53ab1ad6e41b93
+2026-12-20T21:32:11.1222252Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:11.3623907Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:12.2913462Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/modules-*/files-*/*/*/*/*' and key: gradle-dependencies-v1-f6594db68e0faa9690b48a4803397a43: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0XEkoawAAAACfcx5v2pLRR4CaOapxTziAUEhMMzBFREdFMDQwNwBFZGdl
+2026-12-20T21:32:13.3331154Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches/transforms-4/*/
+/home/runner/.gradle/caches/*/transforms/*/' and key: gradle-transforms-v1-8f6011b393e125bd8b53ab1ad6e41b93: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0XUkoawAAAACqQq7G4KDERKi0NIAWMkZCUEhMMzBFREdFMDIyMgBFZGdl
+2026-12-20T21:32:13.8793924Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-aed267adcf037c358c3c4bfbb645921d29bfbd4b
+2026-12-20T21:32:13.8902264Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T21:32:14.0639820Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-aed267adcf037c358c3c4bfbb645921d29bfbd4b: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0XkkoawAAAAC/qf3XCNa9Qq/h+rZeq9GzUEhMMzBFREdFMDIwOABFZGdl
+2026-12-20T21:32:14.0643383Z ##[endgroup]
+2026-12-20T21:32:14.0644912Z Generating Job Summary
+2026-12-20T21:32:14.0658465Z Completed post-action step
+2026-12-20T21:32:14.0880512Z Post job cleanup.
+2026-12-20T21:32:14.2281688Z (node:3361) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T21:32:14.2282577Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T21:32:14.2507665Z Post job cleanup.
+2026-12-20T21:32:14.3534197Z [command]/usr/bin/git version
+2026-12-20T21:32:14.3586723Z git version 2.56.1
+2026-12-20T21:32:14.3633456Z Temporarily overriding HOME='/home/runner/work/_temp/b29f422f-ad4f-4efa-bc9b-fde1441df3cf' before making global git config changes
+2026-12-20T21:32:14.3635119Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T21:32:14.3642875Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-20T21:32:14.3705597Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T21:32:14.3752622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T21:32:14.4110155Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T21:32:14.4140658Z http.https://github.com/.extraheader
+2026-12-20T21:32:14.4154553Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-20T21:32:14.4220565Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T21:32:14.4578663Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T21:32:14.4621132Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T21:32:14.5082618Z Cleaning up orphan processes
+2026-12-20T21:32:14.5484105Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, gradle/actions/setup-gradle@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
