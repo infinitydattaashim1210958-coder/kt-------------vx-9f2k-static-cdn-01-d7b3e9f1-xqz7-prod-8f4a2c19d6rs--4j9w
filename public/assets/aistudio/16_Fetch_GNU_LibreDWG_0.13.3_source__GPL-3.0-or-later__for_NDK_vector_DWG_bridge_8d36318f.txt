@@ -1,0 +1,43 @@
+﻿2026-12-21T05:08:50.0143846Z ##[group]Run echo "=== Downloading GNU LibreDWG 0.13.3 ==="
+2026-12-21T05:08:50.0144334Z [36;1mecho "=== Downloading GNU LibreDWG 0.13.3 ==="[0m
+2026-12-21T05:08:50.0144737Z [36;1mrm -rf app/src/main/cpp/libredwg /tmp/libredwg.tar.gz[0m
+2026-12-21T05:08:50.0145364Z [36;1mmkdir -p app/src/main/cpp/libredwg[0m
+2026-12-21T05:08:50.0145693Z [36;1mcurl -fSL --retry 3 --retry-delay 2 \[0m
+2026-12-21T05:08:50.0146158Z [36;1m  "https://github.com/LibreDWG/libredwg/archive/refs/tags/0.13.3.tar.gz" \[0m
+2026-12-21T05:08:50.0146613Z [36;1m  -o /tmp/libredwg.tar.gz[0m
+2026-12-21T05:08:50.0147043Z [36;1mtar -xzf /tmp/libredwg.tar.gz --strip-components=1 -C app/src/main/cpp/libredwg[0m
+2026-12-21T05:08:50.0147499Z [36;1mrm -f /tmp/libredwg.tar.gz[0m
+2026-12-21T05:08:50.0148015Z [36;1mtest -f app/src/main/cpp/libredwg/CMakeLists.txt[0m
+2026-12-21T05:08:50.0148409Z [36;1mtest -f app/src/main/cpp/libredwg/src/out_dxf.h[0m
+2026-12-21T05:08:50.0148817Z [36;1mif [ ! -f app/src/main/cpp/libredwg/.tarball-version ]; then[0m
+2026-12-21T05:08:50.0149303Z [36;1m  echo "0.13.3" > app/src/main/cpp/libredwg/.tarball-version[0m
+2026-12-21T05:08:50.0149640Z [36;1mfi[0m
+2026-12-21T05:08:50.0150036Z [36;1mls -la app/src/main/cpp/libredwg/CMakeLists.txt app/src/main/cpp/libredwg/src/out_dxf.h[0m
+2026-12-21T05:08:50.0185967Z shell: /usr/bin/bash -e {0}
+2026-12-21T05:08:50.0186230Z env:
+2026-12-21T05:08:50.0186558Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:08:50.0187084Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:08:50.0187528Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-21T05:08:50.0187853Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-21T05:08:50.0188157Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-21T05:08:50.0188618Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-21T05:08:50.0189127Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-21T05:08:50.0189477Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-21T05:08:50.0189765Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T05:08:50.0190031Z   CARGO_INCREMENTAL: 0
+2026-12-21T05:08:50.0190257Z   CARGO_TERM_COLOR: always
+2026-12-21T05:08:50.0190484Z ##[endgroup]
+2026-12-21T05:08:50.0245683Z === Downloading GNU LibreDWG 0.13.3 ===
+2026-12-21T05:08:50.0340945Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-21T05:08:50.0342246Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-21T05:08:50.0342763Z 
+2026-12-21T05:08:50.2979980Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T05:08:50.2980679Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T05:08:50.2981370Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T05:08:50.2981868Z 
+2026-12-21T05:08:51.0224701Z   0      0   0      0   0      0      0      0                              0
+2026-12-21T05:08:51.0225866Z 100 19.78M 100 19.78M   0      0 20.01M      0                              0
+2026-12-21T05:08:51.0226515Z 100 19.78M 100 19.78M   0      0 20.01M      0                              0
+2026-12-21T05:08:51.0227148Z 100 19.78M 100 19.78M   0      0 20.01M      0                              0
+2026-12-21T05:08:51.2883050Z -rw-r--r-- 1 runner runner 14140 Feb 26  2024 app/src/main/cpp/libredwg/CMakeLists.txt
+2026-12-21T05:08:51.2884241Z -rw-r--r-- 1 runner runner  1975 Feb 26  2024 app/src/main/cpp/libredwg/src/out_dxf.h

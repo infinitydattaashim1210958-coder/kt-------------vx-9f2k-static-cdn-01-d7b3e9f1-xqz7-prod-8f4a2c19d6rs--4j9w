@@ -1,0 +1,103 @@
+﻿2026-12-21T05:08:14.3079979Z ##[group]Run ./rust/build_android.sh
+2026-12-21T05:08:14.3080308Z [36;1m./rust/build_android.sh[0m
+2026-12-21T05:08:14.3112861Z shell: /usr/bin/bash -e {0}
+2026-12-21T05:08:14.3113124Z env:
+2026-12-21T05:08:14.3113443Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:08:14.3113969Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:08:14.3114413Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-21T05:08:14.3114736Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-21T05:08:14.3115270Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-21T05:08:14.3115748Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-21T05:08:14.3116266Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-21T05:08:14.3116608Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-21T05:08:14.3116891Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T05:08:14.3117142Z   CARGO_INCREMENTAL: 0
+2026-12-21T05:08:14.3117398Z   CARGO_TERM_COLOR: always
+2026-12-21T05:08:14.3117677Z   SWADHYAY_ANDROID_ABIS: arm64-v8a armeabi-v7a x86_64
+2026-12-21T05:08:14.3117994Z ##[endgroup]
+2026-12-21T05:08:14.3249048Z === 1. Cargo fmt, clippy, and unit tests ===
+2026-12-21T05:08:15.0339193Z [1m[92m    Updating[0m crates.io index
+2026-12-21T05:08:15.3573009Z [1m[92m     Locking[0m 124 packages to highest compatible versions
+2026-12-21T05:08:15.3734697Z [1m[92m      Adding[0m fancy-regex v0.14.0 [1m[33m(available: v0.21.0)[0m
+2026-12-21T05:08:15.3741484Z [1m[92m      Adding[0m generic-array v0.14.7 [1m[33m(available: v0.14.9)[0m
+2026-12-21T05:08:15.3861213Z [1m[92m      Adding[0m rusqlite v0.32.1 [1m[33m(available: v0.44.0)[0m
+2026-12-21T05:08:15.3891582Z [1m[92m      Adding[0m sha2 v0.10.9 [1m[33m(available: v0.11.3)[0m
+2026-12-21T05:08:15.3991979Z [1m[92m      Adding[0m uniffi v0.28.3 [1m[33m(available: v0.33.0)[0m
+2026-12-21T05:08:15.8395597Z [1m[92m    Checking[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-21T05:08:17.7462480Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.91s
+2026-12-21T05:08:17.8803992Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-21T05:08:21.3672938Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 3.57s
+2026-12-21T05:08:21.3732730Z [1m[92m     Running[0m unittests src/lib.rs (rust/target/debug/build/swadhyay_core/3053d425321edb84/out/swadhyay_core-3053d425321edb84)
+2026-12-21T05:08:21.3744239Z 
+2026-12-21T05:08:21.3744444Z running 0 tests
+2026-12-21T05:08:21.3744706Z 
+2026-12-21T05:08:21.3745581Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-21T05:08:21.3746267Z 
+2026-12-21T05:08:21.3749241Z [1m[92m     Running[0m tests/database_tests.rs (rust/target/debug/build/swadhyay_core/24c53ddc78d6d696/out/database_tests-24c53ddc78d6d696)
+2026-12-21T05:08:21.3758585Z 
+2026-12-21T05:08:21.3758783Z running 1 test
+2026-12-21T05:08:21.3782946Z test verify_production_databases_when_assets_present ... ok
+2026-12-21T05:08:21.3783451Z 
+2026-12-21T05:08:21.3783896Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-21T05:08:21.3784563Z 
+2026-12-21T05:08:21.3787932Z [1m[92m     Running[0m tests/domain_tests.rs (rust/target/debug/build/swadhyay_core/ee0a6a1d027d3d56/out/domain_tests-ee0a6a1d027d3d56)
+2026-12-21T05:08:21.3798654Z 
+2026-12-21T05:08:21.3798918Z running 4 tests
+2026-12-21T05:08:21.3815460Z test backup_sign_and_tamper_detection ... ok
+2026-12-21T05:08:21.3816591Z test backup_rejects_unsupported_schema_and_empty_account ... ok
+2026-12-21T05:08:21.3837213Z test footnote_marker_inserter_preserves_utf16_spans_and_bengali_digit_guard ... ok
+2026-12-21T05:08:21.3847203Z test legacy_migration_parsers_and_id_maps ... ok
+2026-12-21T05:08:21.3847622Z 
+2026-12-21T05:08:21.3848198Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-21T05:08:21.3848917Z 
+2026-12-21T05:08:21.3851637Z [1m[92m     Running[0m tests/retrieval_tests.rs (rust/target/debug/build/swadhyay_core/4bc9d4dc017b330b/out/retrieval_tests-4bc9d4dc017b330b)
+2026-12-21T05:08:21.3864412Z 
+2026-12-21T05:08:21.3864661Z running 3 tests
+2026-12-21T05:08:21.3962302Z test fallback_terms_and_window_are_unicode_safe ... ok
+2026-12-21T05:08:21.3980283Z test verify_claims_rejects_hallucinated_citations_quotes_and_numbers ... ok
+2026-12-21T05:08:21.4076695Z test gita_ref_parser_handles_bengali_and_english ... ok
+2026-12-21T05:08:21.4076995Z 
+2026-12-21T05:08:21.4077267Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-21T05:08:21.4077646Z 
+2026-12-21T05:08:21.4082320Z [1m[92m     Running[0m tests/search_tests.rs (rust/target/debug/build/swadhyay_core/09ffb5299a3298f1/out/search_tests-09ffb5299a3298f1)
+2026-12-21T05:08:21.4097150Z 
+2026-12-21T05:08:21.4097360Z running 3 tests
+2026-12-21T05:08:21.4111735Z test escape_like_matches_literal_percent_with_escape_clause ... ok
+2026-12-21T05:08:21.4127087Z test escape_fts_query_matches_english_bengali_and_devanagari ... ok
+2026-12-21T05:08:21.4130792Z test escape_fts_query_never_throws_on_previously_crashing_inputs ... ok
+2026-12-21T05:08:21.4131596Z 
+2026-12-21T05:08:21.4132336Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-21T05:08:21.4133122Z 
+2026-12-21T05:08:21.4170582Z === 2. Build unstripped host debug cdylib & generate UniFFI Kotlin bindings ===
+2026-12-21T05:08:21.5114416Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+2026-12-21T05:08:21.5909386Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-21T05:08:21.7427815Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-21T05:08:21.7572281Z info: component clippy is up to date
+2026-12-21T05:08:21.7573157Z info: component rust-std for target aarch64-linux-android is up to date
+2026-12-21T05:08:21.7574129Z info: component rust-std for target armv7-linux-androideabi is up to date
+2026-12-21T05:08:21.7575283Z info: component rust-std for target x86_64-linux-android is up to date
+2026-12-21T05:08:21.7576035Z info: component rustfmt is up to date
+2026-12-21T05:08:21.7576588Z info: downloading component rust-std
+2026-12-21T05:08:24.0479801Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-21T05:08:26.6890315Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.73s
+2026-12-21T05:08:26.6957306Z [1m[92m     Running[0m `target/debug/uniffi-bindgen generate --library /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/target/debug/libswadhyay_core.so --language kotlin --out-dir /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin`
+2026-12-21T05:08:27.0345639Z Warning: Unable to auto-format swadhyay_core.kt using ktlint: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-12-21T05:08:27.0370490Z === 3. Cross-compile Android JNI .so targets via cargo-ndk (arm64-v8a armeabi-v7a x86_64) ===
+2026-12-21T05:08:27.1055059Z     Building arm64-v8a (aarch64-linux-android)
+2026-12-21T05:08:27.2075642Z [1m[92m   Compiling[0m libc v0.2.192
+2026-12-21T05:08:27.7741087Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-21T05:08:27.7935228Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-21T05:08:28.5971499Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-21T05:08:38.6262155Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 11.51s
+2026-12-21T05:08:38.6357144Z     Building armeabi-v7a (armv7-linux-androideabi)
+2026-12-21T05:08:38.7236176Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-21T05:08:43.8930847Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 5.25s
+2026-12-21T05:08:43.9017775Z     Building x86_64 (x86_64-linux-android)
+2026-12-21T05:08:43.9655101Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-21T05:08:48.5609379Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 4.65s
+2026-12-21T05:08:48.5698252Z      Copying libraries to /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs
+2026-12-21T05:08:48.9063178Z === Generated native artifacts ===
+2026-12-21T05:08:48.9114463Z -rwxr-xr-x 1 runner runner 3.3M Dec 21 05:08 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/arm64-v8a/libswadhyay_core.so
+2026-12-21T05:08:48.9118045Z -rwxr-xr-x 1 runner runner 2.4M Dec 21 05:08 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/armeabi-v7a/libswadhyay_core.so
+2026-12-21T05:08:48.9120394Z -rwxr-xr-x 1 runner runner 3.6M Dec 21 05:08 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/x86_64/libswadhyay_core.so
+2026-12-21T05:08:48.9167136Z -rw-r--r-- 1 runner runner 125K Dec 21 05:08 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/swadhyay_core/swadhyay_core.kt

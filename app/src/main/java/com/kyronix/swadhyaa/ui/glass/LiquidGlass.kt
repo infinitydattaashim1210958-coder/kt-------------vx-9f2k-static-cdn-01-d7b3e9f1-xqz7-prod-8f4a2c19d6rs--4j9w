@@ -482,7 +482,7 @@ object LiquidGlass {
         gravity = Gravity.CENTER
         val darkInk = accentColor == Candy.Chip && !AppColors.isDark
         setTextColor(if (filled && darkInk) Color.parseColor("#1C1A16") else if (filled) Color.WHITE else AppColors.ivory)
-        setPadding(dp(context, 14f), dp(9f), dp(14f), dp(9f))
+        setPadding(dp(context, 14f), dp(context, 9f), dp(context, 14f), dp(context, 9f))
         background = pill(context, accentColor, filled, cornerRadiusDp = 14f)
         isClickable = true
         isFocusable = true
@@ -551,13 +551,13 @@ object LiquidGlass {
     ): LinearLayout = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(context, 12f), dp(10f), dp(12f), dp(10f))
+        setPadding(dp(context, 12f), dp(context, 10f), dp(context, 12f), dp(context, 10f))
         background = dock(context, cornerRadiusDp = 22f)
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            setMargins(dp(context, 12f), dp(10f), dp(12f), dp(8f))
+            setMargins(dp(context, 12f), dp(context, 10f), dp(context, 12f), dp(context, 8f))
         }
 
         if (onBack != null) {
@@ -569,7 +569,7 @@ object LiquidGlass {
                     sizeDp = 38,
                     iconSizeDp = 20f
                 ) { onBack() }.apply {
-                    (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(10f)
+                    (layoutParams as LinearLayout.LayoutParams).marginEnd = dp(context, 10f)
                 }
             )
         }

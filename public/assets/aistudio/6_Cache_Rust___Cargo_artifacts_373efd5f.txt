@@ -1,0 +1,40 @@
+﻿2026-12-21T05:08:01.3003008Z ##[group]Run actions/cache@v4
+2026-12-21T05:08:01.3003316Z with:
+2026-12-21T05:08:01.3003699Z   path: ~/.cargo/bin
+~/.cargo/registry/index
+~/.cargo/registry/cache
+~/.cargo/git/db
+rust/target
+
+2026-12-21T05:08:01.3004360Z   key: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-21T05:08:01.3005127Z   restore-keys: rust-android-Linux-
+
+2026-12-21T05:08:01.3005430Z   enableCrossOsArchive: false
+2026-12-21T05:08:01.3005687Z   fail-on-cache-miss: false
+2026-12-21T05:08:01.3005927Z   lookup-only: false
+2026-12-21T05:08:01.3006133Z   save-always: false
+2026-12-21T05:08:01.3006328Z env:
+2026-12-21T05:08:01.3006618Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:08:01.3007118Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:08:01.3007538Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-21T05:08:01.3007854Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-21T05:08:01.3008152Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-21T05:08:01.3008625Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-21T05:08:01.3009123Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-21T05:08:01.3009452Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-21T05:08:01.3009735Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T05:08:01.3009984Z   CARGO_INCREMENTAL: 0
+2026-12-21T05:08:01.3010203Z   CARGO_TERM_COLOR: always
+2026-12-21T05:08:01.3010425Z ##[endgroup]
+2026-12-21T05:08:01.4121282Z (node:2491) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-21T05:08:01.4122533Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21T05:08:01.6258469Z Cache hit for: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-21T05:08:01.6369287Z (node:2491) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-21T05:08:02.8378610Z Received 50331648 of 506217312 (9.9%), 48.0 MBs/sec
+2026-12-21T05:08:03.8386235Z Received 197132288 of 506217312 (38.9%), 94.0 MBs/sec
+2026-12-21T05:08:04.8390706Z Received 369098752 of 506217312 (72.9%), 117.3 MBs/sec
+2026-12-21T05:08:05.6287356Z Received 506217312 of 506217312 (100.0%), 127.3 MBs/sec
+2026-12-21T05:08:05.6300605Z Cache Size: ~483 MB (506217312 B)
+2026-12-21T05:08:05.6337191Z [command]/usr/bin/tar -xf /home/runner/work/_temp/61f117a7-a547-485b-b217-6588081cf761/cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-21T05:08:09.0047262Z Cache restored successfully
+2026-12-21T05:08:09.0982443Z Cache restored from key: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73

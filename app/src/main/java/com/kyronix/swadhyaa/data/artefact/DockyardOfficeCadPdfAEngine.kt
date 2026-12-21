@@ -1011,7 +1011,7 @@ object DockyardOfficeCadPdfAEngine {
                 // Header bar
                 canvas.drawText(sourceDwg.name, 40f, 52f, headingPaint)
                 canvas.drawText(
-                    "${meta.releaseName} (${meta.magic})  |  ${ArtefactPdfEngine.formatBytes(bytes.length.toLong())}  |  CodePage: ${meta.codePage}  |  Sections: ${if (meta.sectionCount > 0) meta.sectionCount else "R2004+ Packed"}",
+                    "${meta.releaseName} (${meta.magic})  |  ${ArtefactPdfEngine.formatBytes(bytes.size.toLong())}  |  CodePage: ${meta.codePage}  |  Sections: ${if (meta.sectionCount > 0) meta.sectionCount else "R2004+ Packed"}",
                     40f, 70f, subPaint
                 )
                 val divPaint = Paint().apply { color = Color.rgb(203, 213, 225); strokeWidth = 1f }

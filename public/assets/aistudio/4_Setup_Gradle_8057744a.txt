@@ -1,0 +1,31 @@
+﻿2026-12-21T05:07:53.2743518Z ##[group]Run gradle/actions/setup-gradle@v3
+2026-12-21T05:07:53.2744069Z with:
+2026-12-21T05:07:53.2744358Z   cache-disabled: false
+2026-12-21T05:07:53.2744604Z   cache-read-only: false
+2026-12-21T05:07:53.2745040Z   cache-write-only: false
+2026-12-21T05:07:53.2745458Z   cache-overwrite-existing: false
+2026-12-21T05:07:53.2745779Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-21T05:07:53.2746386Z   gradle-home-cache-cleanup: false
+2026-12-21T05:07:53.2746681Z   add-job-summary: always
+2026-12-21T05:07:53.2747052Z   add-job-summary-as-pr-comment: never
+2026-12-21T05:07:53.2747511Z   dependency-graph: disabled
+2026-12-21T05:07:53.2747939Z   dependency-graph-continue-on-failure: true
+2026-12-21T05:07:53.2748250Z   build-scan-publish: false
+2026-12-21T05:07:53.2748704Z   validate-wrappers: false
+2026-12-21T05:07:53.2749117Z   generate-job-summary: true
+2026-12-21T05:07:53.2749615Z   gradle-home-cache-strict-match: false
+2026-12-21T05:07:53.2750460Z   workflow-job-context: null
+2026-12-21T05:07:53.2756512Z   github-token: ***
+2026-12-21T05:07:53.2756870Z env:
+2026-12-21T05:07:53.2757356Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:07:53.2758193Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T05:07:53.2758856Z ##[endgroup]
+2026-12-21T05:07:53.4738146Z (node:2327) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-21T05:07:53.4739621Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21T05:07:54.6680928Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-21T05:07:54.6683707Z ##[group]Restore Gradle state from cache
+2026-12-21T05:07:54.7216269Z ##[warning]Failed to restore gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-413128c97ddac61c70d3b2369bcfa5701499823e: Error: Cache service responded with 400
+2026-12-21T05:07:54.7283325Z Gradle User Home cache not found. Will initialize empty.
+2026-12-21T05:07:54.7284375Z ##[endgroup]
