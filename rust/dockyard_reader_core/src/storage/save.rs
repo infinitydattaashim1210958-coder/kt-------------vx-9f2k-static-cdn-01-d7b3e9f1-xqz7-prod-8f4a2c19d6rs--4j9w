@@ -42,13 +42,16 @@ pub fn decide_save_strategy(
         return SaveDecision {
             strategy: SaveStrategy::SaveCopyViaCreateDocument,
             requires_signed_pdf_warning: false,
-            reason: "Explicit user confirmation is required before overwriting the original PDF.".to_string(),
+            reason: "Explicit user confirmation is required before overwriting the original PDF."
+                .to_string(),
         };
     }
     SaveDecision {
         strategy: SaveStrategy::OverwriteOriginalWithConfirmation,
         requires_signed_pdf_warning: false,
-        reason: "Writable source confirmed; safe incremental save may proceed with integrity check.".to_string(),
+        reason:
+            "Writable source confirmed; safe incremental save may proceed with integrity check."
+                .to_string(),
     }
 }
 

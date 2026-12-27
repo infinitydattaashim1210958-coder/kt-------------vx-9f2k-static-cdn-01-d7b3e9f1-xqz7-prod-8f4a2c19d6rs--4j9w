@@ -12,9 +12,9 @@ use crate::document::page::ensure_page_in_range;
 use crate::document::signature::validate_signature_placement;
 use crate::error::ReaderError;
 use crate::models::{
-    AnnotationRecord, BackendInfo, CapabilityStatus, DocumentInfo, FormFieldRecord,
-    LiquidDocument, OutlineNode, PageInfo, PageLink, ReaderCapability, ReaderLimits,
-    RenderedBitmap, SaveDecision, SaveResult, SearchHit, SearchOptions, SignaturePlacement,
+    AnnotationRecord, BackendInfo, CapabilityStatus, DocumentInfo, FormFieldRecord, LiquidDocument,
+    OutlineNode, PageInfo, PageLink, ReaderCapability, ReaderLimits, RenderedBitmap, SaveDecision,
+    SaveResult, SearchHit, SearchOptions, SignaturePlacement,
 };
 use crate::render::cache::{BoundedRenderCache, RenderCacheKey};
 use crate::render::page::compute_fit_dimensions;
@@ -237,7 +237,9 @@ impl ReaderEngineState {
             }
         }
         self.check_cancelled(handle)?;
-        let rendered = self.backend.render_page(backend_id, page_index, w, h, rot)?;
+        let rendered = self
+            .backend
+            .render_page(backend_id, page_index, w, h, rot)?;
         if let Ok(mut cache) = self.cache.lock() {
             cache.insert(key, rendered.clone());
         }
@@ -274,7 +276,9 @@ impl ReaderEngineState {
                 return Ok(hit);
             }
         }
-        let rendered = self.backend.render_page(backend_id, page_index, w, h, rot)?;
+        let rendered = self
+            .backend
+            .render_page(backend_id, page_index, w, h, rot)?;
         if let Ok(mut cache) = self.cache.lock() {
             cache.insert(key, rendered.clone());
         }
@@ -396,8 +400,12 @@ impl ReaderEngineState {
                 message: "Form field not found".to_string(),
             })?;
         let validated = validate_form_update(target, value, checked)?;
-        self.backend
-            .set_form_field_value(backend_id, &validated.field_name, &validated.value, validated.checked)
+        self.backend.set_form_field_value(
+            backend_id,
+            &validated.field_name,
+            &validated.value,
+            validated.checked,
+        )
     }
 
     pub fn place_signature_appearance(
@@ -438,7 +446,11 @@ impl ReaderEngineState {
         ))
     }
 
-    pub fn save_document_copy(&self, handle: u64, dest_path: &Path) -> Result<SaveResult, ReaderError> {
+    pub fn save_document_copy(
+        &self,
+        handle: u64,
+        dest_path: &Path,
+    ) -> Result<SaveResult, ReaderError> {
         let (backend_id, _info) = self.lookup(handle)?;
         self.backend.save_copy(backend_id, dest_path)
     }

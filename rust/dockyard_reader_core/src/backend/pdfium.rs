@@ -3,8 +3,8 @@ use std::path::Path;
 use crate::backend::PdfBackend;
 use crate::error::ReaderError;
 use crate::models::{
-    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo,
-    PageLink, ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
+    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo, PageLink,
+    ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
 };
 
 /// Isolated PDFium backend adapter boundary.
@@ -157,7 +157,11 @@ impl PdfBackend for PdfiumBackend {
         Err(Self::unavailable())
     }
 
-    fn save_copy(&self, _backend_doc_id: u64, _dest_path: &Path) -> Result<SaveResult, ReaderError> {
+    fn save_copy(
+        &self,
+        _backend_doc_id: u64,
+        _dest_path: &Path,
+    ) -> Result<SaveResult, ReaderError> {
         Err(Self::unavailable())
     }
 }

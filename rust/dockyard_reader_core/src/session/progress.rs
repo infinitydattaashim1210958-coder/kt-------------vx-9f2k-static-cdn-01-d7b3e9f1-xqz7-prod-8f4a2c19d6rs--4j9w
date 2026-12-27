@@ -48,9 +48,12 @@ pub fn parse_one_based_page_input(input: &str, page_count: u32) -> Result<u32, R
             page_count: 0,
         });
     }
-    let parsed: u32 = input.trim().parse().map_err(|_| ReaderError::InvalidInput {
-        message: "Enter a valid page number".to_string(),
-    })?;
+    let parsed: u32 = input
+        .trim()
+        .parse()
+        .map_err(|_| ReaderError::InvalidInput {
+            message: "Enter a valid page number".to_string(),
+        })?;
     if parsed == 0 || parsed > page_count {
         return Err(ReaderError::PageOutOfRange {
             page_index: parsed.saturating_sub(1),

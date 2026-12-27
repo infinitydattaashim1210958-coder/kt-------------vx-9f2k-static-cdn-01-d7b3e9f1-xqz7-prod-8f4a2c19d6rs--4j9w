@@ -22,9 +22,13 @@ pub fn validate_new_annotation(
             page_count,
         });
     }
-    if !matches!(record.kind, AnnotationKind::Highlight | AnnotationKind::Comment) {
+    if !matches!(
+        record.kind,
+        AnnotationKind::Highlight | AnnotationKind::Comment
+    ) {
         return Err(ReaderError::AnnotationError {
-            message: "Only Highlight and Comment annotations can be created in the free reader".to_string(),
+            message: "Only Highlight and Comment annotations can be created in the free reader"
+                .to_string(),
         });
     }
     validate_unit_rect(

@@ -5,9 +5,5 @@ pub fn slice_selected_text(page_text: &str, start_char: u32, end_char: u32) -> S
     if end <= start {
         return String::new();
     }
-    page_text
-        .chars()
-        .skip(start)
-        .take(end - start)
-        .collect()
+    page_text.chars().skip(start).take(end - start).collect()
 }

@@ -58,7 +58,10 @@ fn form_validation_handles_dropdown_checkbox_and_readonly() {
     assert!(validate_form_update(&combo, "bn", false).is_ok());
     assert!(validate_form_update(&combo, "fr", false).is_err());
 
-    let ro = FormFieldRecord { read_only: true, ..combo };
+    let ro = FormFieldRecord {
+        read_only: true,
+        ..combo
+    };
     assert!(validate_form_update(&ro, "en", false).is_err());
 }
 

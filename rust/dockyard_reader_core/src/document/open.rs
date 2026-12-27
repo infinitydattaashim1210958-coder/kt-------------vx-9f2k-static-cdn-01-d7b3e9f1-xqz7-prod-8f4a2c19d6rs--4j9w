@@ -20,9 +20,10 @@ pub fn preflight_pdf_path(path: &Path, limits: &ReaderLimits) -> Result<u64, Rea
         message: format!("Cannot open PDF file: {e}"),
     })?;
     let mut prefix = vec![0u8; PDF_HEADER_SCAN_WINDOW.min(size as usize)];
-    file.read_exact(&mut prefix).map_err(|e| ReaderError::IoError {
-        message: format!("Cannot read PDF header: {e}"),
-    })?;
+    file.read_exact(&mut prefix)
+        .map_err(|e| ReaderError::IoError {
+            message: format!("Cannot read PDF header: {e}"),
+        })?;
     validate_pdf_header(&prefix)?;
     Ok(size)
 }

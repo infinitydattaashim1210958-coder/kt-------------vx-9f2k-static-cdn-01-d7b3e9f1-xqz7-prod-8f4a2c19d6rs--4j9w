@@ -36,7 +36,8 @@ pub fn search_pages(pages_text: &[String], query: &str, options: &SearchOptions)
                 let word_ok = if options.whole_word {
                     let left_ok = i == 0 || !hay_chars[i - 1].is_alphanumeric();
                     let right_idx = i + needle_chars.len();
-                    let right_ok = right_idx == hay_chars.len() || !hay_chars[right_idx].is_alphanumeric();
+                    let right_ok =
+                        right_idx == hay_chars.len() || !hay_chars[right_idx].is_alphanumeric();
                     left_ok && right_ok
                 } else {
                     true

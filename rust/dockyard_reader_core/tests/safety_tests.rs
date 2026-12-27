@@ -1,7 +1,7 @@
 use dockyard_reader_core::models::ReaderLimits;
+use dockyard_reader_core::models::SaveStrategy;
 use dockyard_reader_core::security::sanitization::validate_pdf_header;
 use dockyard_reader_core::storage::save::{decide_save_strategy, write_verified_copy};
-use dockyard_reader_core::models::SaveStrategy;
 use dockyard_reader_core::DockyardReaderEngine;
 
 #[test]
@@ -30,9 +30,15 @@ fn readonly_provider_uses_sidecar_only() {
 #[test]
 fn overwrite_requires_explicit_user_confirmation() {
     let unconfirmed = decide_save_strategy(true, true, true, false, false);
-    assert_eq!(unconfirmed.strategy, SaveStrategy::SaveCopyViaCreateDocument);
+    assert_eq!(
+        unconfirmed.strategy,
+        SaveStrategy::SaveCopyViaCreateDocument
+    );
     let confirmed = decide_save_strategy(true, true, true, false, true);
-    assert_eq!(confirmed.strategy, SaveStrategy::OverwriteOriginalWithConfirmation);
+    assert_eq!(
+        confirmed.strategy,
+        SaveStrategy::OverwriteOriginalWithConfirmation
+    );
 }
 
 #[test]

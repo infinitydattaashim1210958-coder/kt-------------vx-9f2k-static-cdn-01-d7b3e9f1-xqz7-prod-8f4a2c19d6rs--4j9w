@@ -17,7 +17,11 @@ pub fn validate_form_update(
         }),
         FormFieldKind::Checkbox | FormFieldKind::Radio => Ok(FormFieldRecord {
             checked: new_checked,
-            value: if new_checked { "Yes".to_string() } else { "Off".to_string() },
+            value: if new_checked {
+                "Yes".to_string()
+            } else {
+                "Off".to_string()
+            },
             ..field.clone()
         }),
         FormFieldKind::ComboBox | FormFieldKind::ListBox => {

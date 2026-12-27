@@ -29,9 +29,16 @@ pub fn build_liquid_document(pages_text: &[String]) -> LiquidDocument {
             }
             let single_line = !trimmed.contains('\n');
             let char_count = trimmed.chars().count();
-            let kind = if trimmed.starts_with("- ") || trimmed.starts_with("• ") || trimmed.starts_with("* ") {
+            let kind = if trimmed.starts_with("- ")
+                || trimmed.starts_with("• ")
+                || trimmed.starts_with("* ")
+            {
                 LiquidBlockKind::ListItem
-            } else if single_line && char_count <= 72 && !trimmed.ends_with('.') && !trimmed.ends_with('।') {
+            } else if single_line
+                && char_count <= 72
+                && !trimmed.ends_with('.')
+                && !trimmed.ends_with('।')
+            {
                 LiquidBlockKind::Heading
             } else {
                 LiquidBlockKind::Paragraph

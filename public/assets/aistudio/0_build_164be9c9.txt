@@ -1,0 +1,1086 @@
+﻿2026-12-27T13:45:55.6696032Z Current runner version: '2.338.2'
+2026-12-27T13:45:55.6730759Z ##[group]Runner Image Provisioner
+2026-12-27T13:45:55.6732209Z Hosted Compute Agent
+2026-12-27T13:45:55.6733035Z Version: 20261207.648
+2026-12-27T13:45:55.6733930Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T13:45:55.6734925Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T13:45:55.6735895Z Worker ID: {14cca4d0-824f-453d-89ed-95308b5c69ea}
+2026-12-27T13:45:55.6736941Z Region: eastus
+2026-12-27T13:45:55.6737654Z Cloud: Azure
+2026-12-27T13:45:55.6738347Z ##[endgroup]
+2026-12-27T13:45:55.6740441Z ##[group]Operating System
+2026-12-27T13:45:55.6741308Z Ubuntu
+2026-12-27T13:45:55.6742305Z 26.04.1
+2026-12-27T13:45:55.6743084Z LTS
+2026-12-27T13:45:55.6743767Z ##[endgroup]
+2026-12-27T13:45:55.6744563Z ##[group]Runner Image
+2026-12-27T13:45:55.6745381Z Image: ubuntu-26.04
+2026-12-27T13:45:55.6746265Z Version: 20261214.36.1
+2026-12-27T13:45:55.6747909Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T13:45:55.6750411Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T13:45:55.6752095Z ##[endgroup]
+2026-12-27T13:45:55.6753771Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T13:45:55.6756332Z Contents: write
+2026-12-27T13:45:55.6757207Z Metadata: read
+2026-12-27T13:45:55.6757977Z ##[endgroup]
+2026-12-27T13:45:55.6760732Z Secret source: Actions
+2026-12-27T13:45:55.6762266Z Cache mode: write
+2026-12-27T13:45:55.6763344Z Prepare workflow directory
+2026-12-27T13:45:55.7177718Z Prepare all required actions
+2026-12-27T13:45:55.7243069Z Getting action download info
+2026-12-27T13:45:56.0818094Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-27T13:45:56.1840261Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-27T13:45:56.4353483Z Download action repository 'gradle/actions@v3' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-12-27T13:45:57.1991460Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-27T13:45:57.2964158Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-27T13:45:57.3851299Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-27T13:45:57.6797619Z Complete job name: build
+2026-12-27T13:45:57.7835856Z ##[group]Run actions/checkout@v4
+2026-12-27T13:45:57.7837093Z with:
+2026-12-27T13:45:57.7838926Z   repository: infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:45:57.7847692Z   token: ***
+2026-12-27T13:45:57.7848612Z   ssh-strict: true
+2026-12-27T13:45:57.7849522Z   ssh-user: git
+2026-12-27T13:45:57.7850419Z   persist-credentials: true
+2026-12-27T13:45:57.7851440Z   clean: true
+2026-12-27T13:45:57.7852597Z   sparse-checkout-cone-mode: true
+2026-12-27T13:45:57.7853640Z   fetch-depth: 1
+2026-12-27T13:45:57.7854568Z   fetch-tags: false
+2026-12-27T13:45:57.7855503Z   show-progress: true
+2026-12-27T13:45:57.7856467Z   lfs: false
+2026-12-27T13:45:57.7857324Z   submodules: false
+2026-12-27T13:45:57.7858239Z   set-safe-directory: true
+2026-12-27T13:45:57.7859290Z   allow-unsafe-pr-checkout: false
+2026-12-27T13:45:57.7860560Z ##[endgroup]
+2026-12-27T13:45:57.8850202Z Syncing repository: infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:45:57.8855700Z ##[group]Getting Git version info
+2026-12-27T13:45:57.8859936Z Working directory is '/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-27T13:45:57.8866574Z [command]/usr/bin/git version
+2026-12-27T13:45:57.8868356Z git version 2.56.1
+2026-12-27T13:45:57.8878412Z ##[endgroup]
+2026-12-27T13:45:57.8887324Z Temporarily overriding HOME='/home/runner/work/_temp/d910027c-cebe-4915-a2ed-06d25958f0f9' before making global git config changes
+2026-12-27T13:45:57.8891213Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T13:45:57.8896658Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:45:57.8939638Z Deleting the contents of '/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-27T13:45:57.8954633Z ##[group]Initializing the repository
+2026-12-27T13:45:57.8961212Z [command]/usr/bin/git init /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:45:57.9123308Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T13:45:57.9126095Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T13:45:57.9130305Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T13:45:57.9132958Z hint: call:
+2026-12-27T13:45:57.9134274Z hint:
+2026-12-27T13:45:57.9136001Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T13:45:57.9137963Z hint:
+2026-12-27T13:45:57.9139771Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T13:45:57.9142705Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T13:45:57.9144465Z hint:
+2026-12-27T13:45:57.9145923Z hint: 	git branch -m <name>
+2026-12-27T13:45:57.9147494Z hint:
+2026-12-27T13:45:57.9149545Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T13:45:57.9157282Z Initialized empty Git repository in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/.git/
+2026-12-27T13:45:57.9166526Z [command]/usr/bin/git remote add origin https://github.com/infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:45:57.9406992Z ##[endgroup]
+2026-12-27T13:45:57.9409413Z ##[group]Disabling automatic garbage collection
+2026-12-27T13:45:57.9411795Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T13:45:57.9493910Z ##[endgroup]
+2026-12-27T13:45:57.9496477Z ##[group]Setting up auth
+2026-12-27T13:45:57.9505186Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T13:45:57.9534875Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T13:45:57.9988522Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T13:45:58.0015718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T13:45:58.0226734Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T13:45:58.0254916Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T13:45:58.0469676Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T13:45:58.0638702Z ##[endgroup]
+2026-12-27T13:45:58.0650545Z ##[group]Fetching the repository
+2026-12-27T13:45:58.0654400Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d366c49136f8d2d9c6599f1b20bd6d189209ceb8:refs/remotes/origin/main
+2026-12-27T13:45:59.0235088Z From https://github.com/infinitydattaashim1210958-coder/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:45:59.0236666Z  * [new ref]         d366c49136f8d2d9c6599f1b20bd6d189209ceb8 -> origin/main
+2026-12-27T13:45:59.0241071Z ##[endgroup]
+2026-12-27T13:45:59.0241922Z ##[group]Determining the checkout info
+2026-12-27T13:45:59.0249732Z ##[endgroup]
+2026-12-27T13:45:59.0250792Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T13:45:59.0329396Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T13:45:59.0362610Z ##[group]Checking out the ref
+2026-12-27T13:45:59.0366584Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-27T13:45:59.0954257Z Switched to a new branch 'main'
+2026-12-27T13:45:59.0965218Z branch 'main' set up to track 'origin/main'.
+2026-12-27T13:45:59.0971826Z ##[endgroup]
+2026-12-27T13:45:59.1013444Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T13:45:59.1033524Z d366c49136f8d2d9c6599f1b20bd6d189209ceb8
+2026-12-27T13:45:59.1389354Z ##[group]Run actions/setup-java@v4
+2026-12-27T13:45:59.1389661Z with:
+2026-12-27T13:45:59.1389887Z   distribution: temurin
+2026-12-27T13:45:59.1390128Z   java-version: 17
+2026-12-27T13:45:59.1390356Z   java-package: jdk
+2026-12-27T13:45:59.1390583Z   check-latest: false
+2026-12-27T13:45:59.1390809Z   server-id: github
+2026-12-27T13:45:59.1391044Z   server-username: GITHUB_ACTOR
+2026-12-27T13:45:59.1391325Z   server-password: GITHUB_TOKEN
+2026-12-27T13:45:59.1391858Z   overwrite-settings: true
+2026-12-27T13:45:59.1392133Z   job-status: success
+2026-12-27T13:45:59.1394605Z   token: ***
+2026-12-27T13:45:59.1394824Z ##[endgroup]
+2026-12-27T13:45:59.2983784Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-27T13:45:59.2993344Z ##[group]Installed distributions
+2026-12-27T13:45:59.3021241Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-27T13:45:59.3022045Z Setting Java 17.0.21+2 as the default
+2026-12-27T13:45:59.3029545Z (node:2110) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T13:45:59.3030272Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:45:59.3032717Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-27T13:45:59.3103257Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-27T13:45:59.3103679Z 
+2026-12-27T13:45:59.3103840Z Java configuration:
+2026-12-27T13:45:59.3104204Z   Distribution: temurin
+2026-12-27T13:45:59.3104554Z   Version: 17.0.21+2
+2026-12-27T13:45:59.3105089Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:45:59.3105524Z 
+2026-12-27T13:45:59.3106017Z ##[endgroup]
+2026-12-27T13:45:59.3123959Z Creating settings.xml with server-id: github
+2026-12-27T13:45:59.3152732Z Writing to /home/runner/.m2/settings.xml
+2026-12-27T13:45:59.3477586Z ##[group]Run gradle/actions/setup-gradle@v3
+2026-12-27T13:45:59.3478060Z with:
+2026-12-27T13:45:59.3478491Z   cache-disabled: false
+2026-12-27T13:45:59.3478877Z   cache-read-only: false
+2026-12-27T13:45:59.3479284Z   cache-write-only: false
+2026-12-27T13:45:59.3479625Z   cache-overwrite-existing: false
+2026-12-27T13:45:59.3480087Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-27T13:45:59.3480558Z   gradle-home-cache-cleanup: false
+2026-12-27T13:45:59.3480929Z   add-job-summary: always
+2026-12-27T13:45:59.3481274Z   add-job-summary-as-pr-comment: never
+2026-12-27T13:45:59.3481858Z   dependency-graph: disabled
+2026-12-27T13:45:59.3482259Z   dependency-graph-continue-on-failure: true
+2026-12-27T13:45:59.3482679Z   build-scan-publish: false
+2026-12-27T13:45:59.3483038Z   validate-wrappers: false
+2026-12-27T13:45:59.3483395Z   generate-job-summary: true
+2026-12-27T13:45:59.3483773Z   gradle-home-cache-strict-match: false
+2026-12-27T13:45:59.3484233Z   workflow-job-context: null
+2026-12-27T13:45:59.3487784Z   github-token: ***
+2026-12-27T13:45:59.3488113Z env:
+2026-12-27T13:45:59.3488796Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:45:59.3489538Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:45:59.3490109Z ##[endgroup]
+2026-12-27T13:45:59.7461143Z (node:2123) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T13:45:59.7462788Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:45:59.9513565Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-27T13:45:59.9516008Z ##[group]Restore Gradle state from cache
+2026-12-27T13:46:00.0300291Z ##[warning]Failed to restore gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-d366c49136f8d2d9c6599f1b20bd6d189209ceb8: Error: Cache service responded with 400
+2026-12-27T13:46:00.0382802Z Gradle User Home cache not found. Will initialize empty.
+2026-12-27T13:46:00.0383496Z ##[endgroup]
+2026-12-27T13:46:00.0607782Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-27T13:46:00.0608128Z with:
+2026-12-27T13:46:00.0608514Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-27T13:46:00.0608993Z   components: rustfmt,clippy
+2026-12-27T13:46:00.0609257Z   toolchain: stable
+2026-12-27T13:46:00.0609497Z env:
+2026-12-27T13:46:00.0609825Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.0610352Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.0610809Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:00.0611151Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:00.0611467Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:00.0612194Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:00.0612694Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:00.0613115Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:00.0613422Z ##[endgroup]
+2026-12-27T13:46:00.0681399Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-27T13:46:00.0738333Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-27T13:46:00.0738777Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-27T13:46:00.0739318Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-27T13:46:00.0739851Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-27T13:46:00.0740164Z [36;1m  exit 1[0m
+2026-12-27T13:46:00.0740521Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-27T13:46:00.0740943Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-27T13:46:00.0741497Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-27T13:46:00.0742314Z [36;1m  else[0m
+2026-12-27T13:46:00.0742738Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-27T13:46:00.0743178Z [36;1m  fi[0m
+2026-12-27T13:46:00.0743492Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-27T13:46:00.0744008Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-27T13:46:00.0744452Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-27T13:46:00.0744943Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-27T13:46:00.0745421Z [36;1melse[0m
+2026-12-27T13:46:00.0745640Z [36;1m  delimiter=EOF[0m
+2026-12-27T13:46:00.0745950Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-27T13:46:00.0746436Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-27T13:46:00.0747035Z [36;1mfi[0m
+2026-12-27T13:46:00.0773930Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:00.0774308Z env:
+2026-12-27T13:46:00.0774642Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.0775135Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.0775559Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:00.0775884Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:00.0776192Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:00.0776624Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:00.0777095Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:00.0777443Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:00.0777722Z   toolchain: stable
+2026-12-27T13:46:00.0777954Z ##[endgroup]
+2026-12-27T13:46:00.0879761Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=19]
+2026-12-27T13:46:00.0884259Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-27T13:46:00.0903730Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-27T13:46:00.0904204Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-27T13:46:00.0923064Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:00.0923399Z env:
+2026-12-27T13:46:00.0923708Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.0924161Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.0924563Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:00.0924864Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:00.0925152Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:00.0925571Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:00.0926131Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:00.0926481Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:00.0926744Z ##[endgroup]
+2026-12-27T13:46:00.0972337Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=8]
+2026-12-27T13:46:00.0974953Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-27T13:46:00.0996563Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-27T13:46:00.0996944Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-27T13:46:00.0997675Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-27T13:46:00.0998360Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-27T13:46:00.0998638Z [36;1mfi[0m
+2026-12-27T13:46:00.1016995Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:00.1017364Z env:
+2026-12-27T13:46:00.1017679Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.1018147Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.1018556Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:00.1018889Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:00.1019184Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:00.1019591Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:00.1020051Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:00.1020372Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:00.1020651Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:00.1020904Z ##[endgroup]
+2026-12-27T13:46:00.1065209Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=8]
+2026-12-27T13:46:00.1067481Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-27T13:46:00.1073152Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-27T13:46:00.1085690Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-27T13:46:00.1107390Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-27T13:46:00.1108181Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-27T13:46:00.1108718Z [36;1mflags=()[0m
+2026-12-27T13:46:00.1109095Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-27T13:46:00.1109595Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-27T13:46:00.1110162Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-27T13:46:00.1110819Z [36;1mlog=$(mktemp)[0m
+2026-12-27T13:46:00.1111190Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-27T13:46:00.1111777Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-27T13:46:00.1112448Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-27T13:46:00.1113068Z [36;1m    break[0m
+2026-12-27T13:46:00.1113404Z [36;1m  else[0m
+2026-12-27T13:46:00.1113731Z [36;1m    status=$?[0m
+2026-12-27T13:46:00.1114092Z [36;1m  fi[0m
+2026-12-27T13:46:00.1114577Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-27T13:46:00.1115191Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-27T13:46:00.1115772Z [36;1m    exit "$status"[0m
+2026-12-27T13:46:00.1116115Z [36;1m  fi[0m
+2026-12-27T13:46:00.1116539Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-27T13:46:00.1117073Z [36;1m  sleep 30[0m
+2026-12-27T13:46:00.1117382Z [36;1mdone[0m
+2026-12-27T13:46:00.1135823Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:00.1136238Z env:
+2026-12-27T13:46:00.1136686Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.1137261Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:00.1137787Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:00.1138180Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:00.1138542Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:00.1139065Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:00.1139605Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:00.1140009Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:00.1140410Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:00.1140768Z   toolchain: stable
+2026-12-27T13:46:00.1141239Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-27T13:46:00.1141896Z   components: rustfmt,clippy
+2026-12-27T13:46:00.1142240Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-27T13:46:00.1142602Z ##[endgroup]
+2026-12-27T13:46:00.3651102Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-27T13:46:00.4630024Z info: latest update on 2026-12-24 for version 1.101.0 (4fe83d837 2026-12-22)
+2026-12-27T13:46:00.4768465Z info: removing previous version of component rustfmt
+2026-12-27T13:46:00.4790150Z info: removing previous version of component clippy
+2026-12-27T13:46:00.4799173Z info: removing previous version of component cargo
+2026-12-27T13:46:00.4833442Z info: removing previous version of component rust-std
+2026-12-27T13:46:00.4859763Z info: removing previous version of component rustc
+2026-12-27T13:46:00.4897933Z info: downloading 8 components
+2026-12-27T13:46:16.1592773Z 
+2026-12-27T13:46:16.1655592Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.101.0 (4fe83d837 2026-12-22) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-27T13:46:16.1656532Z 
+2026-12-27T13:46:16.1844297Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=16075]
+2026-12-27T13:46:16.1851773Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-27T13:46:16.1873644Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-27T13:46:16.1874161Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-27T13:46:16.1897236Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.1897638Z env:
+2026-12-27T13:46:16.1898097Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.1898644Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.1899147Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.1899579Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.1900105Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.1900674Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.1901222Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.1901881Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.1902294Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.1902627Z   toolchain: stable
+2026-12-27T13:46:16.1902956Z ##[endgroup]
+2026-12-27T13:46:16.1988294Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-27T13:46:16.1998662Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-27T13:46:16.1999166Z 
+2026-12-27T13:46:16.2055810Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.101.0 (4fe83d837 2026-12-22)
+2026-12-27T13:46:16.2056253Z 
+2026-12-27T13:46:16.2069784Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=21]
+2026-12-27T13:46:16.2074556Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-27T13:46:16.2093573Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-27T13:46:16.2094471Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-27T13:46:16.2095201Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-27T13:46:16.2095809Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-27T13:46:16.2115995Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.2116486Z env:
+2026-12-27T13:46:16.2116914Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2117460Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2118000Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.2118413Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.2118797Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.2119317Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.2119918Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.2120360Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.2120732Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.2121084Z   toolchain: stable
+2026-12-27T13:46:16.2121424Z ##[endgroup]
+2026-12-27T13:46:16.2398194Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=32]
+2026-12-27T13:46:16.2401034Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-27T13:46:16.2420939Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-27T13:46:16.2421402Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-27T13:46:16.2421986Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-27T13:46:16.2422545Z [36;1mfi[0m
+2026-12-27T13:46:16.2441157Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.2441726Z env:
+2026-12-27T13:46:16.2442156Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2442684Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2443141Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.2443531Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.2443888Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.2444435Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.2444961Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.2445345Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.2445706Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.2446155Z ##[endgroup]
+2026-12-27T13:46:16.2490099Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=8]
+2026-12-27T13:46:16.2493066Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-27T13:46:16.2511335Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-27T13:46:16.2512074Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-27T13:46:16.2512502Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-27T13:46:16.2512918Z [36;1mfi[0m
+2026-12-27T13:46:16.2530777Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.2531199Z env:
+2026-12-27T13:46:16.2531815Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2532418Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2532910Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.2533377Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.2533766Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.2534278Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.2534861Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.2535270Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.2535643Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.2535980Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:16.2536362Z ##[endgroup]
+2026-12-27T13:46:16.2580401Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=8]
+2026-12-27T13:46:16.2584382Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-27T13:46:16.2604646Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-27T13:46:16.2605282Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-27T13:46:16.2606001Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-27T13:46:16.2606788Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-27T13:46:16.2607396Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-27T13:46:16.2608027Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-27T13:46:16.2608572Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-27T13:46:16.2609148Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-27T13:46:16.2609710Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-27T13:46:16.2610107Z [36;1m  fi[0m
+2026-12-27T13:46:16.2610383Z [36;1mfi[0m
+2026-12-27T13:46:16.2627902Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.2628547Z env:
+2026-12-27T13:46:16.2628957Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2629504Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2629979Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.2630347Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.2630733Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.2631217Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.2631975Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.2632409Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.2632739Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.2633087Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:16.2633412Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:16.2633715Z   toolchain: stable
+2026-12-27T13:46:16.2634006Z ##[endgroup]
+2026-12-27T13:46:16.2864231Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=27]
+2026-12-27T13:46:16.2867877Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-27T13:46:16.2885723Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-27T13:46:16.2886501Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-27T13:46:16.2887140Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-27T13:46:16.2887671Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-27T13:46:16.2888044Z [36;1mfi[0m
+2026-12-27T13:46:16.2905339Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.2905786Z env:
+2026-12-27T13:46:16.2906187Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2906760Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.2907271Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.2907693Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.2908089Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.2908583Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.2909129Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.2909522Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.2909886Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.2910277Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:16.2910584Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:16.2910896Z   toolchain: stable
+2026-12-27T13:46:16.2911182Z ##[endgroup]
+2026-12-27T13:46:16.3046476Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=17]
+2026-12-27T13:46:16.3051126Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-27T13:46:16.3069432Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-27T13:46:16.3069870Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-27T13:46:16.3087467Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T13:46:16.3087950Z env:
+2026-12-27T13:46:16.3088346Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.3088895Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.3089401Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.3089820Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.3090181Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.3090704Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.3091279Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.3091889Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.3092390Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.3092702Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:16.3093015Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:16.3093451Z   toolchain: stable
+2026-12-27T13:46:16.3093849Z ##[endgroup]
+2026-12-27T13:46:16.3212004Z rustc 1.101.0 (4fe83d837 2026-12-22)
+2026-12-27T13:46:16.3212560Z binary: rustc
+2026-12-27T13:46:16.3213112Z commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+2026-12-27T13:46:16.3213633Z commit-date: 2026-12-22
+2026-12-27T13:46:16.3214126Z host: x86_64-unknown-linux-gnu
+2026-12-27T13:46:16.3214596Z release: 1.101.0
+2026-12-27T13:46:16.3215335Z LLVM version: 23.1.8
+2026-12-27T13:46:16.3225011Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=17]
+2026-12-27T13:46:16.3854726Z ##[group]Run actions/cache@v4
+2026-12-27T13:46:16.3855053Z with:
+2026-12-27T13:46:16.3855514Z   path: ~/.cargo/bin
+~/.cargo/registry/index
+~/.cargo/registry/cache
+~/.cargo/git/db
+rust/target
+
+2026-12-27T13:46:16.3856232Z   key: rust-android-Linux-6708b2e7569e76763460cb3c930ad2573d8264a354729f07f65b02e88a590b6c
+2026-12-27T13:46:16.3856733Z   restore-keys: rust-android-Linux-
+
+2026-12-27T13:46:16.3857109Z   enableCrossOsArchive: false
+2026-12-27T13:46:16.3857454Z   fail-on-cache-miss: false
+2026-12-27T13:46:16.3857763Z   lookup-only: false
+2026-12-27T13:46:16.3858061Z   save-always: false
+2026-12-27T13:46:16.3858339Z env:
+2026-12-27T13:46:16.3858718Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.3859238Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:16.3859757Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:16.3860133Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:16.3860575Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:16.3861054Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:16.3861741Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:16.3862176Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:16.3862519Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:16.3862823Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:16.3863144Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:16.3863461Z ##[endgroup]
+2026-12-27T13:46:16.4838098Z (node:2315) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T13:46:16.4838995Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:46:16.5444732Z Cache hit for restore-key: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-27T13:46:16.5533121Z (node:2315) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-27T13:46:17.6383504Z Received 146800640 of 506217312 (29.0%), 140.0 MBs/sec
+2026-12-27T13:46:18.6392628Z Received 293601280 of 506217312 (58.0%), 139.9 MBs/sec
+2026-12-27T13:46:19.6381726Z Received 502023008 of 506217312 (99.2%), 159.6 MBs/sec
+2026-12-27T13:46:19.7023443Z Received 506217312 of 506217312 (100.0%), 157.6 MBs/sec
+2026-12-27T13:46:19.7025595Z Cache Size: ~483 MB (506217312 B)
+2026-12-27T13:46:19.7150902Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2d8c9758-60f5-41df-b99f-3437b4d800a0/cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-27T13:46:26.9658315Z Cache restored successfully
+2026-12-27T13:46:26.9904640Z Cache restored from key: rust-android-Linux-01258e1031daa9a08680b9212d7a532db7b1e7121c5b3bfe3eadc6b84341af73
+2026-12-27T13:46:27.0048688Z ##[group]Run if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
+2026-12-27T13:46:27.0049668Z [36;1mif [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then[0m
+2026-12-27T13:46:27.0050210Z [36;1m  NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)[0m
+2026-12-27T13:46:27.0050718Z [36;1m  if [ -z "${NDK_DIR}" ]; then[0m
+2026-12-27T13:46:27.0051248Z [36;1m    yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null[0m
+2026-12-27T13:46:27.0052158Z [36;1m    NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"[0m
+2026-12-27T13:46:27.0052554Z [36;1m  fi[0m
+2026-12-27T13:46:27.0052881Z [36;1m  echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"[0m
+2026-12-27T13:46:27.0053324Z [36;1mfi[0m
+2026-12-27T13:46:27.0053660Z [36;1mif ! command -v cargo-ndk >/dev/null 2>&1; then[0m
+2026-12-27T13:46:27.0054103Z [36;1m  cargo install cargo-ndk --version 3.5.4 --locked[0m
+2026-12-27T13:46:27.0054587Z [36;1mfi[0m
+2026-12-27T13:46:27.0078305Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:27.0078750Z env:
+2026-12-27T13:46:27.0079191Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.0079716Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.0080260Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:27.0080649Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:27.0081042Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:27.0081751Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:27.0082345Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:27.0082758Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:27.0083184Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:27.0083571Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:27.0083923Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:27.0084259Z ##[endgroup]
+2026-12-27T13:46:27.3136795Z ##[group]Run SECRET_VAL="${DEBUG_KEYSTORE_BASE64:-${DEBUG_KEYSTORE:-}}"
+2026-12-27T13:46:27.3137419Z [36;1mSECRET_VAL="${DEBUG_KEYSTORE_BASE64:-${DEBUG_KEYSTORE:-}}"[0m
+2026-12-27T13:46:27.3137910Z [36;1mif [ -n "$SECRET_VAL" ]; then[0m
+2026-12-27T13:46:27.3138361Z [36;1m  if [ -n "${DEV_KEYSTORE_PASSWORD:-}" ] && [ -n "${DEV_KEY_ALIAS:-}" ]; then[0m
+2026-12-27T13:46:27.3138924Z [36;1m    KS_PATH="${RUNNER_TEMP}/dev-persistent.keystore"[0m
+2026-12-27T13:46:27.3139633Z [36;1m    printf '%s' "$SECRET_VAL" | tr -d '\r\n ' | base64 --decode > "$KS_PATH"[0m
+2026-12-27T13:46:27.3140138Z [36;1m    echo "DEV_KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"[0m
+2026-12-27T13:46:27.3140701Z [36;1m    echo "Restored persistent custom keystore to $KS_PATH"[0m
+2026-12-27T13:46:27.3141145Z [36;1m  else[0m
+2026-12-27T13:46:27.3141485Z [36;1m    mkdir -p "${HOME}/.android"[0m
+2026-12-27T13:46:27.3142374Z [36;1m    printf '%s' "$SECRET_VAL" | tr -d '\r\n ' | base64 --decode > "${HOME}/.android/debug.keystore"[0m
+2026-12-27T13:46:27.3143069Z [36;1m    echo "Restored persistent debug keystore to ~/.android/debug.keystore"[0m
+2026-12-27T13:46:27.3143516Z [36;1m  fi[0m
+2026-12-27T13:46:27.3143921Z [36;1m  echo "from_secret=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-27T13:46:27.3144303Z [36;1melse[0m
+2026-12-27T13:46:27.3145071Z [36;1m  echo "::warning::DEBUG_KEYSTORE_BASE64 secret is not set. Falling back to actions/cache (~/.android/debug.keystore), which expires after 7 days of inactivity and can cause signature mismatch errors."[0m
+2026-12-27T13:46:27.3145965Z [36;1m  echo "from_secret=false" >> "$GITHUB_OUTPUT"[0m
+2026-12-27T13:46:27.3146335Z [36;1mfi[0m
+2026-12-27T13:46:27.3169677Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:27.3170108Z env:
+2026-12-27T13:46:27.3170525Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.3171096Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.3171813Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:27.3172223Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:27.3172797Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:27.3173313Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:27.3173853Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:27.3174425Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:27.3174804Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:27.3175187Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:27.3175494Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:27.3175792Z   DEBUG_KEYSTORE_BASE64: 
+2026-12-27T13:46:27.3176124Z   DEBUG_KEYSTORE: 
+2026-12-27T13:46:27.3176479Z   DEV_KEYSTORE_PASSWORD: 
+2026-12-27T13:46:27.3176801Z   DEV_KEY_ALIAS: 
+2026-12-27T13:46:27.3177091Z   DEV_KEY_PASSWORD: 
+2026-12-27T13:46:27.3177378Z ##[endgroup]
+2026-12-27T13:46:27.4552926Z ##[warning]DEBUG_KEYSTORE_BASE64 secret is not set. Falling back to actions/cache (~/.android/debug.keystore), which expires after 7 days of inactivity and can cause signature mismatch errors.
+2026-12-27T13:46:27.6222617Z ##[group]Run actions/cache@v4
+2026-12-27T13:46:27.6222999Z with:
+2026-12-27T13:46:27.6223288Z   path: ~/.android/debug.keystore
+2026-12-27T13:46:27.6223684Z   key: android-debug-keystore-v1
+2026-12-27T13:46:27.6224024Z   enableCrossOsArchive: false
+2026-12-27T13:46:27.6224351Z   fail-on-cache-miss: false
+2026-12-27T13:46:27.6224703Z   lookup-only: false
+2026-12-27T13:46:27.6225017Z   save-always: false
+2026-12-27T13:46:27.6225332Z env:
+2026-12-27T13:46:27.6225705Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.6226298Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.6226818Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:27.6227180Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:27.6227580Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:27.6228150Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:27.6228930Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:27.6229326Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:27.6229688Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:27.6230014Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:27.6230388Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:27.6230706Z ##[endgroup]
+2026-12-27T13:46:27.7311112Z (node:2338) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T13:46:27.7312516Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:46:27.7790064Z Cache not found for input keys: android-debug-keystore-v1
+2026-12-27T13:46:27.9213774Z ##[group]Run chmod +x gradlew rust/build_android.sh
+2026-12-27T13:46:27.9214422Z [36;1mchmod +x gradlew rust/build_android.sh[0m
+2026-12-27T13:46:27.9242336Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:27.9242768Z env:
+2026-12-27T13:46:27.9400472Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.9400955Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:27.9401345Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:27.9401777Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:27.9402063Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:27.9402459Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:27.9402916Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:27.9403241Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:27.9403524Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:27.9403845Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:27.9404083Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:27.9404317Z ##[endgroup]
+2026-12-27T13:46:28.2791800Z ##[group]Run mkdir -p app/src/main/assets/databases
+2026-12-27T13:46:28.2792356Z [36;1mmkdir -p app/src/main/assets/databases[0m
+2026-12-27T13:46:28.2792877Z [36;1mgh release download v1 \[0m
+2026-12-27T13:46:28.2793435Z [36;1m  --repo "infinitydattaashim1210958-coder/-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w" \[0m
+2026-12-27T13:46:28.2794070Z [36;1m  --pattern "core.db.gz" --pattern "ramayana_core.db.gz" \[0m
+2026-12-27T13:46:28.2794454Z [36;1m  --clobber --dir app/src/main/assets/databases[0m
+2026-12-27T13:46:28.2794789Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-27T13:46:28.2817729Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:28.2818020Z env:
+2026-12-27T13:46:28.2818330Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:28.2818790Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:28.2819235Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:28.2819550Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:28.2819841Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:28.2820271Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:28.2820731Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:28.2821049Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:28.2821324Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:28.2821677Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:28.2821913Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:28.2824516Z   GH_TOKEN: ***
+2026-12-27T13:46:28.2824743Z ##[endgroup]
+2026-12-27T13:46:29.1382207Z total 11M
+2026-12-27T13:46:29.1382676Z -rw-r--r-- 1 runner runner 7.9M Dec 27 13:46 core.db.gz
+2026-12-27T13:46:29.1383288Z -rw-r--r-- 1 runner runner 2.6M Dec 27 13:46 ramayana_core.db.gz
+2026-12-27T13:46:29.1647877Z ##[group]Run echo "=== Decompressing .db.gz assets ==="
+2026-12-27T13:46:29.1648285Z [36;1mecho "=== Decompressing .db.gz assets ==="[0m
+2026-12-27T13:46:29.1648598Z [36;1mcd app/src/main/assets/databases[0m
+2026-12-27T13:46:29.1648900Z [36;1mgunzip -k -f core.db.gz[0m
+2026-12-27T13:46:29.1649190Z [36;1mgunzip -k -f ramayana_core.db.gz[0m
+2026-12-27T13:46:29.1649492Z [36;1mrm -f core.db.gz ramayana_core.db.gz[0m
+2026-12-27T13:46:29.1649769Z [36;1mls -lh[0m
+2026-12-27T13:46:29.1649983Z [36;1mtest -f core.db[0m
+2026-12-27T13:46:29.1650225Z [36;1mtest -f ramayana_core.db[0m
+2026-12-27T13:46:29.1650495Z [36;1mecho "Decompression successful"[0m
+2026-12-27T13:46:29.1675029Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:29.1675458Z env:
+2026-12-27T13:46:29.1675784Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:29.1676364Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:29.1676890Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:29.1677225Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:29.1677572Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:29.1678029Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:29.1678605Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:29.1678940Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:29.1679295Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:29.1679562Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:29.1679811Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:29.1680130Z ##[endgroup]
+2026-12-27T13:46:29.2262924Z === Decompressing .db.gz assets ===
+2026-12-27T13:46:29.3703679Z total 40M
+2026-12-27T13:46:29.3704144Z -rw-r--r-- 1 runner runner  32M Dec 27 13:46 core.db
+2026-12-27T13:46:29.3704617Z -rw-r--r-- 1 runner runner 7.7M Dec 27 13:46 ramayana_core.db
+2026-12-27T13:46:29.3706621Z Decompression successful
+2026-12-27T13:46:29.4644573Z ##[group]Run echo "=== Asset check ==="
+2026-12-27T13:46:29.4645011Z [36;1mecho "=== Asset check ==="[0m
+2026-12-27T13:46:29.4645441Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-27T13:46:29.4645907Z [36;1mtest -f app/src/main/assets/databases/core.db[0m
+2026-12-27T13:46:29.4646661Z [36;1mtest -f app/src/main/assets/databases/ramayana_core.db[0m
+2026-12-27T13:46:29.4647140Z [36;1mecho "Assets present"[0m
+2026-12-27T13:46:29.4670124Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:29.4670409Z env:
+2026-12-27T13:46:29.4670721Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:29.4671190Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:29.4671679Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:29.4671999Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:29.4672289Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:29.4672744Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:29.4673220Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:29.4673544Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:29.4673834Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:29.4674106Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:29.4674335Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:29.4674569Z ##[endgroup]
+2026-12-27T13:46:29.4946552Z === Asset check ===
+2026-12-27T13:46:29.4978695Z total 40M
+2026-12-27T13:46:29.4979116Z -rw-r--r-- 1 runner runner  32M Dec 27 13:46 core.db
+2026-12-27T13:46:29.4979690Z -rw-r--r-- 1 runner runner 7.7M Dec 27 13:46 ramayana_core.db
+2026-12-27T13:46:29.4982614Z Assets present
+2026-12-27T13:46:29.5031090Z ##[group]Run ./rust/build_android.sh
+2026-12-27T13:46:29.5031693Z [36;1m./rust/build_android.sh[0m
+2026-12-27T13:46:29.5053478Z shell: /usr/bin/bash -e {0}
+2026-12-27T13:46:29.5053761Z env:
+2026-12-27T13:46:29.5054086Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:29.5054577Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T13:46:29.5054993Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T13:46:29.5055316Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T13:46:29.5055638Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T13:46:29.5056063Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T13:46:29.5056564Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T13:46:29.5056899Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T13:46:29.5057184Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T13:46:29.5057487Z   CARGO_INCREMENTAL: 0
+2026-12-27T13:46:29.5057724Z   CARGO_TERM_COLOR: always
+2026-12-27T13:46:29.5058010Z   SWADHYAY_ANDROID_ABIS: arm64-v8a armeabi-v7a x86_64
+2026-12-27T13:46:29.5058312Z ##[endgroup]
+2026-12-27T13:46:29.5921161Z === 1. Cargo fmt, clippy, and workspace unit tests ===
+2026-12-27T13:46:29.6283539Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/backend/mod.rs:4:
+2026-12-27T13:46:29.6284795Z  
+2026-12-27T13:46:29.6285138Z  use crate::error::ReaderError;
+2026-12-27T13:46:29.6285649Z  use crate::models::{
+2026-12-27T13:46:29.6286300Z -    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo,
+2026-12-27T13:46:29.6287094Z -    PageLink, ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
+2026-12-27T13:46:29.6287967Z +    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo, PageLink,
+2026-12-27T13:46:29.6288779Z +    ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
+2026-12-27T13:46:29.6289272Z  };
+2026-12-27T13:46:29.6289531Z  
+2026-12-27T13:46:29.6289995Z  /// Isolated rendering backend trait so the PDFium adapter can be replaced in
+2026-12-27T13:46:29.6291676Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/backend/mod.rs:35:
+2026-12-27T13:46:29.6292984Z  
+2026-12-27T13:46:29.6293470Z      fn get_outline(&self, backend_doc_id: u64) -> Result<Vec<OutlineNode>, ReaderError>;
+2026-12-27T13:46:29.6294360Z  
+2026-12-27T13:46:29.6294922Z -    fn get_links(&self, backend_doc_id: u64, page_index: u32) -> Result<Vec<PageLink>, ReaderError>;
+2026-12-27T13:46:29.6295617Z +    fn get_links(&self, backend_doc_id: u64, page_index: u32)
+2026-12-27T13:46:29.6296104Z +        -> Result<Vec<PageLink>, ReaderError>;
+2026-12-27T13:46:29.6296510Z  
+2026-12-27T13:46:29.6297043Z -    fn extract_page_text(&self, backend_doc_id: u64, page_index: u32) -> Result<String, ReaderError>;
+2026-12-27T13:46:29.6297616Z +    fn extract_page_text(
+2026-12-27T13:46:29.6297928Z +        &self,
+2026-12-27T13:46:29.6298228Z +        backend_doc_id: u64,
+2026-12-27T13:46:29.6298583Z +        page_index: u32,
+2026-12-27T13:46:29.6298928Z +    ) -> Result<String, ReaderError>;
+2026-12-27T13:46:29.6299275Z  
+2026-12-27T13:46:29.6299525Z      fn get_annotations(
+2026-12-27T13:46:29.6299833Z          &self,
+2026-12-27T13:46:29.6300638Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/backend/mod.rs:57:
+2026-12-27T13:46:29.6301463Z          record: &AnnotationRecord,
+2026-12-27T13:46:29.6302057Z      ) -> Result<AnnotationRecord, ReaderError>;
+2026-12-27T13:46:29.6302410Z  
+2026-12-27T13:46:29.6303074Z -    fn delete_annotation(&self, backend_doc_id: u64, annotation_id: &str) -> Result<(), ReaderError>;
+2026-12-27T13:46:29.6303511Z +    fn delete_annotation(
+2026-12-27T13:46:29.6303789Z +        &self,
+2026-12-27T13:46:29.6304049Z +        backend_doc_id: u64,
+2026-12-27T13:46:29.6304327Z +        annotation_id: &str,
+2026-12-27T13:46:29.6304567Z +    ) -> Result<(), ReaderError>;
+2026-12-27T13:46:29.6304888Z  
+2026-12-27T13:46:29.6305213Z      fn get_form_fields(&self, backend_doc_id: u64) -> Result<Vec<FormFieldRecord>, ReaderError>;
+2026-12-27T13:46:29.6305583Z  
+2026-12-27T13:46:29.6306395Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/backend/pdfium.rs:3:
+2026-12-27T13:46:29.6307230Z  use crate::backend::PdfBackend;
+2026-12-27T13:46:29.6307490Z  use crate::error::ReaderError;
+2026-12-27T13:46:29.6307743Z  use crate::models::{
+2026-12-27T13:46:29.6308104Z -    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo,
+2026-12-27T13:46:29.6308623Z -    PageLink, ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
+2026-12-27T13:46:29.6309130Z +    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo, PageLink,
+2026-12-27T13:46:29.6309627Z +    ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
+2026-12-27T13:46:29.6309932Z  };
+2026-12-27T13:46:29.6310107Z  
+2026-12-27T13:46:29.6310315Z  /// Isolated PDFium backend adapter boundary.
+2026-12-27T13:46:29.6311144Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/backend/pdfium.rs:157:
+2026-12-27T13:46:29.6312119Z          Err(Self::unavailable())
+2026-12-27T13:46:29.6312367Z      }
+2026-12-27T13:46:29.6312554Z  
+2026-12-27T13:46:29.6312905Z -    fn save_copy(&self, _backend_doc_id: u64, _dest_path: &Path) -> Result<SaveResult, ReaderError> {
+2026-12-27T13:46:29.6313308Z +    fn save_copy(
+2026-12-27T13:46:29.6313519Z +        &self,
+2026-12-27T13:46:29.6313731Z +        _backend_doc_id: u64,
+2026-12-27T13:46:29.6313993Z +        _dest_path: &Path,
+2026-12-27T13:46:29.6314242Z +    ) -> Result<SaveResult, ReaderError> {
+2026-12-27T13:46:29.6314510Z          Err(Self::unavailable())
+2026-12-27T13:46:29.6314737Z      }
+2026-12-27T13:46:29.6314924Z  }
+2026-12-27T13:46:29.6315672Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/document/annotations.rs:22:
+2026-12-27T13:46:29.6316610Z              page_count,
+2026-12-27T13:46:29.6316825Z          });
+2026-12-27T13:46:29.6317020Z      }
+2026-12-27T13:46:29.6317537Z -    if !matches!(record.kind, AnnotationKind::Highlight | AnnotationKind::Comment) {
+2026-12-27T13:46:29.6318060Z +    if !matches!(
+2026-12-27T13:46:29.6318340Z +        record.kind,
+2026-12-27T13:46:29.6318764Z +        AnnotationKind::Highlight | AnnotationKind::Comment
+2026-12-27T13:46:29.6319199Z +    ) {
+2026-12-27T13:46:29.6319519Z          return Err(ReaderError::AnnotationError {
+2026-12-27T13:46:29.6320200Z -            message: "Only Highlight and Comment annotations can be created in the free reader".to_string(),
+2026-12-27T13:46:29.6321085Z +            message: "Only Highlight and Comment annotations can be created in the free reader"
+2026-12-27T13:46:29.6321833Z +                .to_string(),
+2026-12-27T13:46:29.6322175Z          });
+2026-12-27T13:46:29.6322438Z      }
+2026-12-27T13:46:29.6322728Z      validate_unit_rect(
+2026-12-27T13:46:29.6323925Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/document/forms.rs:17:
+2026-12-27T13:46:29.6325428Z          }),
+2026-12-27T13:46:29.6325906Z          FormFieldKind::Checkbox | FormFieldKind::Radio => Ok(FormFieldRecord {
+2026-12-27T13:46:29.6326634Z              checked: new_checked,
+2026-12-27T13:46:29.6327164Z -            value: if new_checked { "Yes".to_string() } else { "Off".to_string() },
+2026-12-27T13:46:29.6327706Z +            value: if new_checked {
+2026-12-27T13:46:29.6328090Z +                "Yes".to_string()
+2026-12-27T13:46:29.6328422Z +            } else {
+2026-12-27T13:46:29.6328694Z +                "Off".to_string()
+2026-12-27T13:46:29.6328990Z +            },
+2026-12-27T13:46:29.6329211Z              ..field.clone()
+2026-12-27T13:46:29.6329442Z          }),
+2026-12-27T13:46:29.6329812Z          FormFieldKind::ComboBox | FormFieldKind::ListBox => {
+2026-12-27T13:46:29.6330731Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/document/open.rs:20:
+2026-12-27T13:46:29.6331802Z          message: format!("Cannot open PDF file: {e}"),
+2026-12-27T13:46:29.6332105Z      })?;
+2026-12-27T13:46:29.6332394Z      let mut prefix = vec![0u8; PDF_HEADER_SCAN_WINDOW.min(size as usize)];
+2026-12-27T13:46:29.6332818Z -    file.read_exact(&mut prefix).map_err(|e| ReaderError::IoError {
+2026-12-27T13:46:29.6333216Z -        message: format!("Cannot read PDF header: {e}"),
+2026-12-27T13:46:29.6333504Z -    })?;
+2026-12-27T13:46:29.6333714Z +    file.read_exact(&mut prefix)
+2026-12-27T13:46:29.6333983Z +        .map_err(|e| ReaderError::IoError {
+2026-12-27T13:46:29.6334304Z +            message: format!("Cannot read PDF header: {e}"),
+2026-12-27T13:46:29.6334587Z +        })?;
+2026-12-27T13:46:29.6334797Z      validate_pdf_header(&prefix)?;
+2026-12-27T13:46:29.6335039Z      Ok(size)
+2026-12-27T13:46:29.6335233Z  }
+2026-12-27T13:46:29.6341330Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/engine.rs:12:
+2026-12-27T13:46:29.6342872Z  use crate::document::signature::validate_signature_placement;
+2026-12-27T13:46:29.6343378Z  use crate::error::ReaderError;
+2026-12-27T13:46:29.6343722Z  use crate::models::{
+2026-12-27T13:46:29.6344248Z -    AnnotationRecord, BackendInfo, CapabilityStatus, DocumentInfo, FormFieldRecord,
+2026-12-27T13:46:29.6344983Z -    LiquidDocument, OutlineNode, PageInfo, PageLink, ReaderCapability, ReaderLimits,
+2026-12-27T13:46:29.6345507Z -    RenderedBitmap, SaveDecision, SaveResult, SearchHit, SearchOptions, SignaturePlacement,
+2026-12-27T13:46:29.6346257Z +    AnnotationRecord, BackendInfo, CapabilityStatus, DocumentInfo, FormFieldRecord, LiquidDocument,
+2026-12-27T13:46:29.6346839Z +    OutlineNode, PageInfo, PageLink, ReaderCapability, ReaderLimits, RenderedBitmap, SaveDecision,
+2026-12-27T13:46:29.6347317Z +    SaveResult, SearchHit, SearchOptions, SignaturePlacement,
+2026-12-27T13:46:29.6347634Z  };
+2026-12-27T13:46:29.6347902Z  use crate::render::cache::{BoundedRenderCache, RenderCacheKey};
+2026-12-27T13:46:29.6348257Z  use crate::render::page::compute_fit_dimensions;
+2026-12-27T13:46:29.6349065Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/engine.rs:237:
+2026-12-27T13:46:29.6349845Z              }
+2026-12-27T13:46:29.6350040Z          }
+2026-12-27T13:46:29.6350252Z          self.check_cancelled(handle)?;
+2026-12-27T13:46:29.6350633Z -        let rendered = self.backend.render_page(backend_id, page_index, w, h, rot)?;
+2026-12-27T13:46:29.6351061Z +        let rendered = self
+2026-12-27T13:46:29.6351390Z +            .backend
+2026-12-27T13:46:29.6351859Z +            .render_page(backend_id, page_index, w, h, rot)?;
+2026-12-27T13:46:29.6352341Z          if let Ok(mut cache) = self.cache.lock() {
+2026-12-27T13:46:29.6352878Z              cache.insert(key, rendered.clone());
+2026-12-27T13:46:29.6353257Z          }
+2026-12-27T13:46:29.6354166Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/engine.rs:274:
+2026-12-27T13:46:29.6354960Z                  return Ok(hit);
+2026-12-27T13:46:29.6355189Z              }
+2026-12-27T13:46:29.6355378Z          }
+2026-12-27T13:46:29.6355668Z -        let rendered = self.backend.render_page(backend_id, page_index, w, h, rot)?;
+2026-12-27T13:46:29.6356039Z +        let rendered = self
+2026-12-27T13:46:29.6356259Z +            .backend
+2026-12-27T13:46:29.6356507Z +            .render_page(backend_id, page_index, w, h, rot)?;
+2026-12-27T13:46:29.6356814Z          if let Ok(mut cache) = self.cache.lock() {
+2026-12-27T13:46:29.6357107Z              cache.insert(key, rendered.clone());
+2026-12-27T13:46:29.6357359Z          }
+2026-12-27T13:46:29.6358076Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/engine.rs:396:
+2026-12-27T13:46:29.6358888Z                  message: "Form field not found".to_string(),
+2026-12-27T13:46:29.6359173Z              })?;
+2026-12-27T13:46:29.6359443Z          let validated = validate_form_update(target, value, checked)?;
+2026-12-27T13:46:29.6359759Z -        self.backend
+2026-12-27T13:46:29.6360129Z -            .set_form_field_value(backend_id, &validated.field_name, &validated.value, validated.checked)
+2026-12-27T13:46:29.6360562Z +        self.backend.set_form_field_value(
+2026-12-27T13:46:29.6360819Z +            backend_id,
+2026-12-27T13:46:29.6361040Z +            &validated.field_name,
+2026-12-27T13:46:29.6361286Z +            &validated.value,
+2026-12-27T13:46:29.6361653Z +            validated.checked,
+2026-12-27T13:46:29.6362034Z +        )
+2026-12-27T13:46:29.6362224Z      }
+2026-12-27T13:46:29.6362411Z  
+2026-12-27T13:46:29.6362615Z      pub fn place_signature_appearance(
+2026-12-27T13:46:29.6363431Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/engine.rs:438:
+2026-12-27T13:46:29.6364375Z          ))
+2026-12-27T13:46:29.6364639Z      }
+2026-12-27T13:46:29.6364827Z  
+2026-12-27T13:46:29.6365183Z -    pub fn save_document_copy(&self, handle: u64, dest_path: &Path) -> Result<SaveResult, ReaderError> {
+2026-12-27T13:46:29.6365684Z +    pub fn save_document_copy(
+2026-12-27T13:46:29.6365916Z +        &self,
+2026-12-27T13:46:29.6366123Z +        handle: u64,
+2026-12-27T13:46:29.6366340Z +        dest_path: &Path,
+2026-12-27T13:46:29.6366629Z +    ) -> Result<SaveResult, ReaderError> {
+2026-12-27T13:46:29.6366937Z          let (backend_id, _info) = self.lookup(handle)?;
+2026-12-27T13:46:29.6367262Z          self.backend.save_copy(backend_id, dest_path)
+2026-12-27T13:46:29.6367545Z      }
+2026-12-27T13:46:29.6368280Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/lib.rs:254:
+2026-12-27T13:46:29.6369061Z      label: String,
+2026-12-27T13:46:29.6369276Z      created_at_ms: i64,
+2026-12-27T13:46:29.6369513Z  ) -> Result<BookmarkRecord, ReaderError> {
+2026-12-27T13:46:29.6369950Z -    session::bookmarks::validate_bookmark(&id, &doc_id, page_index, page_count, &label, created_at_ms)
+2026-12-27T13:46:29.6370389Z +    session::bookmarks::validate_bookmark(
+2026-12-27T13:46:29.6370653Z +        &id,
+2026-12-27T13:46:29.6370845Z +        &doc_id,
+2026-12-27T13:46:29.6371043Z +        page_index,
+2026-12-27T13:46:29.6371250Z +        page_count,
+2026-12-27T13:46:29.6371600Z +        &label,
+2026-12-27T13:46:29.6371890Z +        created_at_ms,
+2026-12-27T13:46:29.6372178Z +    )
+2026-12-27T13:46:29.6372436Z  }
+2026-12-27T13:46:29.6372620Z  
+2026-12-27T13:46:29.6372820Z  #[uniffi::export]
+2026-12-27T13:46:29.6373585Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/render/thumbnail.rs:12:
+2026-12-27T13:46:29.6374414Z      limits: &ReaderLimits,
+2026-12-27T13:46:29.6374678Z  ) -> Result<(u32, u32, i32), ReaderError> {
+2026-12-27T13:46:29.6374999Z      let edge = max_edge_px.clamp(32, MAX_THUMBNAIL_EDGE_PX);
+2026-12-27T13:46:29.6375458Z -    compute_fit_dimensions(page_width_pts, page_height_pts, edge, edge, rotation_degrees, limits)
+2026-12-27T13:46:29.6375872Z +    compute_fit_dimensions(
+2026-12-27T13:46:29.6376114Z +        page_width_pts,
+2026-12-27T13:46:29.6376337Z +        page_height_pts,
+2026-12-27T13:46:29.6376553Z +        edge,
+2026-12-27T13:46:29.6376740Z +        edge,
+2026-12-27T13:46:29.6376937Z +        rotation_degrees,
+2026-12-27T13:46:29.6377158Z +        limits,
+2026-12-27T13:46:29.6377344Z +    )
+2026-12-27T13:46:29.6377570Z  }
+2026-12-27T13:46:29.6377804Z  
+2026-12-27T13:46:29.6378691Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/security/sanitization.rs:26:
+2026-12-27T13:46:29.6379531Z          return None;
+2026-12-27T13:46:29.6379739Z      }
+2026-12-27T13:46:29.6379965Z      let lower = trimmed.to_ascii_lowercase();
+2026-12-27T13:46:29.6380271Z -    if lower.starts_with("https://")
+2026-12-27T13:46:29.6380549Z -        || lower.starts_with("http://")
+2026-12-27T13:46:29.6380821Z -        || lower.starts_with("mailto:")
+2026-12-27T13:46:29.6381242Z +    if lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:")
+2026-12-27T13:46:29.6381890Z      {
+2026-12-27T13:46:29.6382100Z          Some(trimmed.to_string())
+2026-12-27T13:46:29.6382352Z      } else {
+2026-12-27T13:46:29.6383153Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/security/sanitization.rs:55:
+2026-12-27T13:46:29.6384121Z  pub fn validate_color_hex(hex: &str) -> Result<String, ReaderError> {
+2026-12-27T13:46:29.6384493Z      let trimmed = hex.trim();
+2026-12-27T13:46:29.6384743Z      let bytes = trimmed.as_bytes();
+2026-12-27T13:46:29.6385003Z -    if bytes.len() == 7
+2026-12-27T13:46:29.6385314Z -        && bytes[0] == b'#'
+2026-12-27T13:46:29.6385589Z -        && bytes[1..].iter().all(|b| b.is_ascii_hexdigit())
+2026-12-27T13:46:29.6385875Z -    {
+2026-12-27T13:46:29.6386195Z +    if bytes.len() == 7 && bytes[0] == b'#' && bytes[1..].iter().all(|b| b.is_ascii_hexdigit()) {
+2026-12-27T13:46:29.6386668Z          Ok(trimmed.to_ascii_uppercase())
+2026-12-27T13:46:29.6387020Z      } else {
+2026-12-27T13:46:29.6387305Z          Err(ReaderError::InvalidInput {
+2026-12-27T13:46:29.6388594Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/session/progress.rs:48:
+2026-12-27T13:46:29.6389593Z              page_count: 0,
+2026-12-27T13:46:29.6389819Z          });
+2026-12-27T13:46:29.6390011Z      }
+2026-12-27T13:46:29.6390331Z -    let parsed: u32 = input.trim().parse().map_err(|_| ReaderError::InvalidInput {
+2026-12-27T13:46:29.6390750Z -        message: "Enter a valid page number".to_string(),
+2026-12-27T13:46:29.6391040Z -    })?;
+2026-12-27T13:46:29.6391244Z +    let parsed: u32 = input
+2026-12-27T13:46:29.6391485Z +        .trim()
+2026-12-27T13:46:29.6391878Z +        .parse()
+2026-12-27T13:46:29.6392123Z +        .map_err(|_| ReaderError::InvalidInput {
+2026-12-27T13:46:29.6392449Z +            message: "Enter a valid page number".to_string(),
+2026-12-27T13:46:29.6392839Z +        })?;
+2026-12-27T13:46:29.6393065Z      if parsed == 0 || parsed > page_count {
+2026-12-27T13:46:29.6393369Z          return Err(ReaderError::PageOutOfRange {
+2026-12-27T13:46:29.6393754Z              page_index: parsed.saturating_sub(1),
+2026-12-27T13:46:29.6394814Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/storage/save.rs:42:
+2026-12-27T13:46:29.6395645Z          return SaveDecision {
+2026-12-27T13:46:29.6395953Z              strategy: SaveStrategy::SaveCopyViaCreateDocument,
+2026-12-27T13:46:29.6396303Z              requires_signed_pdf_warning: false,
+2026-12-27T13:46:29.6396771Z -            reason: "Explicit user confirmation is required before overwriting the original PDF.".to_string(),
+2026-12-27T13:46:29.6397362Z +            reason: "Explicit user confirmation is required before overwriting the original PDF."
+2026-12-27T13:46:29.6397779Z +                .to_string(),
+2026-12-27T13:46:29.6398028Z          };
+2026-12-27T13:46:29.6398228Z      }
+2026-12-27T13:46:29.6398427Z      SaveDecision {
+2026-12-27T13:46:29.6399232Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/storage/save.rs:49:
+2026-12-27T13:46:29.6400174Z          strategy: SaveStrategy::OverwriteOriginalWithConfirmation,
+2026-12-27T13:46:29.6400539Z          requires_signed_pdf_warning: false,
+2026-12-27T13:46:29.6401018Z -        reason: "Writable source confirmed; safe incremental save may proceed with integrity check.".to_string(),
+2026-12-27T13:46:29.6401481Z +        reason:
+2026-12-27T13:46:29.6401987Z +            "Writable source confirmed; safe incremental save may proceed with integrity check."
+2026-12-27T13:46:29.6402389Z +                .to_string(),
+2026-12-27T13:46:29.6402715Z      }
+2026-12-27T13:46:29.6402985Z  }
+2026-12-27T13:46:29.6403225Z  
+2026-12-27T13:46:29.6404341Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/text/liquid_mode.rs:29:
+2026-12-27T13:46:29.6405206Z              }
+2026-12-27T13:46:29.6405464Z              let single_line = !trimmed.contains('\n');
+2026-12-27T13:46:29.6405796Z              let char_count = trimmed.chars().count();
+2026-12-27T13:46:29.6406531Z -            let kind = if trimmed.starts_with("- ") || trimmed.starts_with("• ") || trimmed.starts_with("* ") {
+2026-12-27T13:46:29.6407117Z +            let kind = if trimmed.starts_with("- ")
+2026-12-27T13:46:29.6407501Z +                || trimmed.starts_with("• ")
+2026-12-27T13:46:29.6407802Z +                || trimmed.starts_with("* ")
+2026-12-27T13:46:29.6408071Z +            {
+2026-12-27T13:46:29.6408314Z                  LiquidBlockKind::ListItem
+2026-12-27T13:46:29.6408856Z -            } else if single_line && char_count <= 72 && !trimmed.ends_with('.') && !trimmed.ends_with('।') {
+2026-12-27T13:46:29.6409294Z +            } else if single_line
+2026-12-27T13:46:29.6409564Z +                && char_count <= 72
+2026-12-27T13:46:29.6409840Z +                && !trimmed.ends_with('.')
+2026-12-27T13:46:29.6410173Z +                && !trimmed.ends_with('।')
+2026-12-27T13:46:29.6410441Z +            {
+2026-12-27T13:46:29.6410688Z                  LiquidBlockKind::Heading
+2026-12-27T13:46:29.6410958Z              } else {
+2026-12-27T13:46:29.6411224Z                  LiquidBlockKind::Paragraph
+2026-12-27T13:46:29.6412251Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/text/search.rs:36:
+2026-12-27T13:46:29.6413131Z                  let word_ok = if options.whole_word {
+2026-12-27T13:46:29.6413624Z                      let left_ok = i == 0 || !hay_chars[i - 1].is_alphanumeric();
+2026-12-27T13:46:29.6414007Z                      let right_idx = i + needle_chars.len();
+2026-12-27T13:46:29.6414454Z -                    let right_ok = right_idx == hay_chars.len() || !hay_chars[right_idx].is_alphanumeric();
+2026-12-27T13:46:29.6414867Z +                    let right_ok =
+2026-12-27T13:46:29.6415233Z +                        right_idx == hay_chars.len() || !hay_chars[right_idx].is_alphanumeric();
+2026-12-27T13:46:29.6415619Z                      left_ok && right_ok
+2026-12-27T13:46:29.6415883Z                  } else {
+2026-12-27T13:46:29.6416119Z                      true
+2026-12-27T13:46:29.6416952Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/src/text/selection.rs:5:
+2026-12-27T13:46:29.6422806Z      if end <= start {
+2026-12-27T13:46:29.6423314Z          return String::new();
+2026-12-27T13:46:29.6423685Z      }
+2026-12-27T13:46:29.6423979Z -    page_text
+2026-12-27T13:46:29.6424286Z -        .chars()
+2026-12-27T13:46:29.6424607Z -        .skip(start)
+2026-12-27T13:46:29.6424943Z -        .take(end - start)
+2026-12-27T13:46:29.6425284Z -        .collect()
+2026-12-27T13:46:29.6425719Z +    page_text.chars().skip(start).take(end - start).collect()
+2026-12-27T13:46:29.6426233Z  }
+2026-12-27T13:46:29.6426501Z  
+2026-12-27T13:46:29.6428106Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/tests/annotation_forms_session_tests.rs:58:
+2026-12-27T13:46:29.6429851Z      assert!(validate_form_update(&combo, "bn", false).is_ok());
+2026-12-27T13:46:29.6430483Z      assert!(validate_form_update(&combo, "fr", false).is_err());
+2026-12-27T13:46:29.6430965Z  
+2026-12-27T13:46:29.6431360Z -    let ro = FormFieldRecord { read_only: true, ..combo };
+2026-12-27T13:46:29.6431996Z +    let ro = FormFieldRecord {
+2026-12-27T13:46:29.6432372Z +        read_only: true,
+2026-12-27T13:46:29.6432707Z +        ..combo
+2026-12-27T13:46:29.6432999Z +    };
+2026-12-27T13:46:29.6433387Z      assert!(validate_form_update(&ro, "en", false).is_err());
+2026-12-27T13:46:29.6433856Z  }
+2026-12-27T13:46:29.6434110Z  
+2026-12-27T13:46:29.6435423Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/tests/safety_tests.rs:1:
+2026-12-27T13:46:29.6437208Z  use dockyard_reader_core::models::ReaderLimits;
+2026-12-27T13:46:29.6437750Z +use dockyard_reader_core::models::SaveStrategy;
+2026-12-27T13:46:29.6438406Z  use dockyard_reader_core::security::sanitization::validate_pdf_header;
+2026-12-27T13:46:29.6439186Z  use dockyard_reader_core::storage::save::{decide_save_strategy, write_verified_copy};
+2026-12-27T13:46:29.6439878Z -use dockyard_reader_core::models::SaveStrategy;
+2026-12-27T13:46:29.6440407Z  use dockyard_reader_core::DockyardReaderEngine;
+2026-12-27T13:46:29.6440853Z  
+2026-12-27T13:46:29.6441127Z  #[test]
+2026-12-27T13:46:29.6442663Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/tests/safety_tests.rs:30:
+2026-12-27T13:46:29.6444115Z  #[test]
+2026-12-27T13:46:29.6444502Z  fn overwrite_requires_explicit_user_confirmation() {
+2026-12-27T13:46:29.6445175Z      let unconfirmed = decide_save_strategy(true, true, true, false, false);
+2026-12-27T13:46:29.6445989Z -    assert_eq!(unconfirmed.strategy, SaveStrategy::SaveCopyViaCreateDocument);
+2026-12-27T13:46:29.6446603Z +    assert_eq!(
+2026-12-27T13:46:29.6446954Z +        unconfirmed.strategy,
+2026-12-27T13:46:29.6447406Z +        SaveStrategy::SaveCopyViaCreateDocument
+2026-12-27T13:46:29.6447843Z +    );
+2026-12-27T13:46:29.6448477Z      let confirmed = decide_save_strategy(true, true, true, false, true);
+2026-12-27T13:46:29.6449300Z -    assert_eq!(confirmed.strategy, SaveStrategy::OverwriteOriginalWithConfirmation);
+2026-12-27T13:46:29.6449949Z +    assert_eq!(
+2026-12-27T13:46:29.6450276Z +        confirmed.strategy,
+2026-12-27T13:46:29.6450740Z +        SaveStrategy::OverwriteOriginalWithConfirmation
+2026-12-27T13:46:29.6451226Z +    );
+2026-12-27T13:46:29.6451501Z  }
+2026-12-27T13:46:29.6451918Z  
+2026-12-27T13:46:29.6452189Z  #[test]
+2026-12-27T13:46:29.6453600Z Diff in /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/dockyard_reader_core/tests/search_tests.rs:32:
+2026-12-27T13:46:29.6455116Z      let doc = build_liquid_document(&scanned);
+2026-12-27T13:46:29.6455582Z      assert!(!doc.available);
+2026-12-27T13:46:29.6455978Z      assert!(doc.blocks.is_empty());
+2026-12-27T13:46:29.6456609Z -    assert!(doc.unavailable_reason.unwrap_or_default().contains("does not perform OCR"));
+2026-12-27T13:46:29.6457270Z +    assert!(doc
+2026-12-27T13:46:29.6457595Z +        .unavailable_reason
+2026-12-27T13:46:29.6457977Z +        .unwrap_or_default()
+2026-12-27T13:46:29.6458384Z +        .contains("does not perform OCR"));
+2026-12-27T13:46:29.6458792Z  }
+2026-12-27T13:46:29.6459048Z  
+2026-12-27T13:46:29.6459305Z  #[test]
+2026-12-27T13:46:29.6679427Z ##[error]Process completed with exit code 1.
+2026-12-27T13:46:29.7044662Z Post job cleanup.
+2026-12-27T13:46:29.8816785Z In post-action step
+2026-12-27T13:46:29.8822935Z Stopping all Gradle daemons before saving Gradle User Home state
+2026-12-27T13:46:29.8824655Z (node:2388) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T13:46:29.8825649Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:46:29.8829379Z ##[group]Caching Gradle state
+2026-12-27T13:46:29.9016251Z Caching Gradle User Home with cache key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-d366c49136f8d2d9c6599f1b20bd6d189209ceb8
+2026-12-27T13:46:29.9157906Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-27T13:46:29.9800251Z ##[warning]Failed to save cache entry with path '/home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle' and key: gradle-home-v1|Linux|build[35a96b76e974689d62523da8a231ff9f]-d366c49136f8d2d9c6599f1b20bd6d189209ceb8: Error: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0tRYxawAAAAB2geRcwmdZRoSwHPZRDTxFUEhMMzBFREdFMDExMABFZGdl
+2026-12-27T13:46:29.9877904Z ##[endgroup]
+2026-12-27T13:46:29.9881992Z Generating Job Summary
+2026-12-27T13:46:29.9908030Z Completed post-action step
+2026-12-27T13:46:30.1627161Z Post job cleanup.
+2026-12-27T13:46:30.3037876Z (node:2406) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T13:46:30.3038894Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T13:46:30.3815814Z Post job cleanup.
+2026-12-27T13:46:30.4688863Z [command]/usr/bin/git version
+2026-12-27T13:46:30.4734398Z git version 2.56.1
+2026-12-27T13:46:30.4775684Z Temporarily overriding HOME='/home/runner/work/_temp/ef3b67bd-6415-428c-9a36-46eb89ba1d04' before making global git config changes
+2026-12-27T13:46:30.4777040Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T13:46:30.4784467Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-27T13:46:30.5004872Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T13:46:30.5045961Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T13:46:30.5330884Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T13:46:30.5352203Z http.https://github.com/.extraheader
+2026-12-27T13:46:30.5364808Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-27T13:46:30.5903833Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T13:46:30.6124839Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T13:46:30.6155462Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T13:46:30.6490351Z Cleaning up orphan processes
+2026-12-27T13:46:30.6767998Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, gradle/actions/setup-gradle@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

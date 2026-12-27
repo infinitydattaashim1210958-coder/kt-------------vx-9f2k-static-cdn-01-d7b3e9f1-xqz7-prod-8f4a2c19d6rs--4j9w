@@ -4,8 +4,8 @@ use std::path::Path;
 
 use crate::error::ReaderError;
 use crate::models::{
-    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo,
-    PageLink, ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
+    AnnotationRecord, BackendInfo, DocumentInfo, FormFieldRecord, OutlineNode, PageInfo, PageLink,
+    ReaderLimits, RenderedBitmap, SaveResult, SignaturePlacement,
 };
 
 /// Isolated rendering backend trait so the PDFium adapter can be replaced in
@@ -35,9 +35,14 @@ pub trait PdfBackend: Send + Sync {
 
     fn get_outline(&self, backend_doc_id: u64) -> Result<Vec<OutlineNode>, ReaderError>;
 
-    fn get_links(&self, backend_doc_id: u64, page_index: u32) -> Result<Vec<PageLink>, ReaderError>;
+    fn get_links(&self, backend_doc_id: u64, page_index: u32)
+        -> Result<Vec<PageLink>, ReaderError>;
 
-    fn extract_page_text(&self, backend_doc_id: u64, page_index: u32) -> Result<String, ReaderError>;
+    fn extract_page_text(
+        &self,
+        backend_doc_id: u64,
+        page_index: u32,
+    ) -> Result<String, ReaderError>;
 
     fn get_annotations(
         &self,
@@ -57,7 +62,11 @@ pub trait PdfBackend: Send + Sync {
         record: &AnnotationRecord,
     ) -> Result<AnnotationRecord, ReaderError>;
 
-    fn delete_annotation(&self, backend_doc_id: u64, annotation_id: &str) -> Result<(), ReaderError>;
+    fn delete_annotation(
+        &self,
+        backend_doc_id: u64,
+        annotation_id: &str,
+    ) -> Result<(), ReaderError>;
 
     fn get_form_fields(&self, backend_doc_id: u64) -> Result<Vec<FormFieldRecord>, ReaderError>;
 

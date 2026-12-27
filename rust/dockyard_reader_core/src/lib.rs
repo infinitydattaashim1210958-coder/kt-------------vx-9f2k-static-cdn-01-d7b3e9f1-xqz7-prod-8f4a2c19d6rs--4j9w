@@ -254,7 +254,14 @@ pub fn validate_bookmark_record(
     label: String,
     created_at_ms: i64,
 ) -> Result<BookmarkRecord, ReaderError> {
-    session::bookmarks::validate_bookmark(&id, &doc_id, page_index, page_count, &label, created_at_ms)
+    session::bookmarks::validate_bookmark(
+        &id,
+        &doc_id,
+        page_index,
+        page_count,
+        &label,
+        created_at_ms,
+    )
 }
 
 #[uniffi::export]

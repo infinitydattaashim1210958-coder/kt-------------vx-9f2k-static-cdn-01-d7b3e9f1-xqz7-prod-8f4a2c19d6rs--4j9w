@@ -12,5 +12,12 @@ pub fn compute_thumbnail_dimensions(
     limits: &ReaderLimits,
 ) -> Result<(u32, u32, i32), ReaderError> {
     let edge = max_edge_px.clamp(32, MAX_THUMBNAIL_EDGE_PX);
-    compute_fit_dimensions(page_width_pts, page_height_pts, edge, edge, rotation_degrees, limits)
+    compute_fit_dimensions(
+        page_width_pts,
+        page_height_pts,
+        edge,
+        edge,
+        rotation_degrees,
+        limits,
+    )
 }

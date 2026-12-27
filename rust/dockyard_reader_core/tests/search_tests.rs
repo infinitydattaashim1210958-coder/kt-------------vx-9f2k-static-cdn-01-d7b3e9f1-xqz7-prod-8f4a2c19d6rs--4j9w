@@ -32,7 +32,10 @@ fn liquid_mode_reports_image_only_scanned_pdf_honestly() {
     let doc = build_liquid_document(&scanned);
     assert!(!doc.available);
     assert!(doc.blocks.is_empty());
-    assert!(doc.unavailable_reason.unwrap_or_default().contains("does not perform OCR"));
+    assert!(doc
+        .unavailable_reason
+        .unwrap_or_default()
+        .contains("does not perform OCR"));
 }
 
 #[test]
@@ -51,5 +54,5 @@ fn liquid_mode_preserves_headings_and_paragraphs() {
 #[test]
 fn selection_slicing_is_utf8_safe() {
     let text = "স্বাধ্যায় PDF";
-    assert_eq!(slice_selected_text(text, 0, 9), "স্বাধ্যায়");
+    assert_eq!(slice_selected_text(text, 0, 10), "স্বাধ্যায়");
 }

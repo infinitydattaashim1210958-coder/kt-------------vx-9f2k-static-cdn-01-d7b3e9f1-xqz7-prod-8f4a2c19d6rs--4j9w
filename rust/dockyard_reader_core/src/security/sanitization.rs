@@ -26,9 +26,7 @@ pub fn sanitize_external_uri(raw: &str) -> Option<String> {
         return None;
     }
     let lower = trimmed.to_ascii_lowercase();
-    if lower.starts_with("https://")
-        || lower.starts_with("http://")
-        || lower.starts_with("mailto:")
+    if lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:")
     {
         Some(trimmed.to_string())
     } else {
@@ -55,10 +53,7 @@ pub fn validate_unit_rect(left: f32, top: f32, right: f32, bottom: f32) -> Resul
 pub fn validate_color_hex(hex: &str) -> Result<String, ReaderError> {
     let trimmed = hex.trim();
     let bytes = trimmed.as_bytes();
-    if bytes.len() == 7
-        && bytes[0] == b'#'
-        && bytes[1..].iter().all(|b| b.is_ascii_hexdigit())
-    {
+    if bytes.len() == 7 && bytes[0] == b'#' && bytes[1..].iter().all(|b| b.is_ascii_hexdigit()) {
         Ok(trimmed.to_ascii_uppercase())
     } else {
         Err(ReaderError::InvalidInput {
