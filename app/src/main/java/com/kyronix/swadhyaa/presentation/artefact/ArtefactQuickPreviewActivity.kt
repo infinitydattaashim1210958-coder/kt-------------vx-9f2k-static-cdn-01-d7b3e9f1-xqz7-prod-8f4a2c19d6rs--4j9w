@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -15,20 +14,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
+import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
-import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
-import com.kyronix.swadhyaa.ui.theme.GlowBox
 import kotlinx.coroutines.launch
-import java.io.File
 
 /**
- * Floating glass-style Quick Preview card overlay inspired by Artefact:
- * Opens external ACTION_VIEW PDF/TXT/MD/CSV/DOCX files directly from other
- * apps (WhatsApp, Gmail, Files) without losing context, with one-tap import
- * into Swadhyay's offline Digital Library Shelf or full reader launch.
+ * Inbound ACTION_VIEW / ACTION_SEND Quick Preview for PDFs and plain-text documents.
+ * Validates MIME type and PDF header via SAF without duplicating PDFs unnecessarily
+ * and without any Kotlin/PDFBox parsing fallback.
  */
 class ArtefactQuickPreviewActivity : AppCompatActivity() {
 
@@ -36,11 +32,11 @@ class ArtefactQuickPreviewActivity : AppCompatActivity() {
     private val density by lazy { resources.displayMetrics.density }
     private fun dp(v: Int) = (v * density).toInt()
 
-    private var importedDoc: ArtefactDocument? = null
+    private var registeredDoc: ArtefactDocument? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val incomingUri: Uri? = intent?.data
+        val incomingUri: Uri? = intent?.data ?: intent?.getParcelableExtra(Intent.EXTRA_STREAM)
 
         val backdrop = FrameLayout(this).apply {
             setBackgroundColor(0xAA000000.toInt())
@@ -57,26 +53,21 @@ class ArtefactQuickPreviewActivity : AppCompatActivity() {
             background = LiquidGlass.dock(this@ArtefactQuickPreviewActivity, cornerRadiusDp = 28f, accentColor = Candy.Sky)
         }
         val header = TextView(this).apply {
-            text = "Artefact কুইক প্রিভিউ"
+            text = "Dockyard Reader · Quick Open"
             setTextColor(AppColors.goldBright)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
         }
         val title = TextView(this).apply {
-            text = "লোড হচ্ছে…"
+            text = "Opening…"
             setTextColor(AppColors.ivory)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             typeface = Typeface.DEFAULT_BOLD
             setPadding(0, dp(4), 0, dp(8))
         }
-        val previewImage = ImageView(this).apply {
-            adjustViewBounds = true
-            maxHeight = dp(320)
-            visibility = android.view.View.GONE
-        }
         val previewText = TextView(this).apply {
             setTextColor(AppColors.ivory)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-            maxLines = 12
+            maxLines = 10
             setPadding(0, dp(6), 0, dp(10))
         }
         val btnRow = LinearLayout(this).apply {
@@ -84,57 +75,53 @@ class ArtefactQuickPreviewActivity : AppCompatActivity() {
             gravity = Gravity.END
             setPadding(0, dp(10), 0, 0)
         }
-        val closeBtn = actionBtn("বন্ধ", false) { finish() }
-        val openBtn = actionBtn("পূর্ণ রিডারে খুলুন", true) {
-            val d = importedDoc ?: return@actionBtn
+        btnRow.addView(actionBtn("Close", false) { finish() })
+        btnRow.addView(actionBtn("Open in Reader", true) {
+            val d = registeredDoc ?: return@actionBtn
             val target = if (d.format == ArtefactDocFormat.PDF) {
                 ArtefactPdfReaderActivity::class.java
             } else {
                 ArtefactDocReaderActivity::class.java
             }
-            startActivity(
-                Intent(this, target).putExtra(ArtefactPdfReaderActivity.EXTRA_DOC_ID, d.id)
-            )
+            startActivity(Intent(this, target).putExtra(ArtefactPdfReaderActivity.EXTRA_DOC_ID, d.id))
             finish()
-        }
-        btnRow.addView(closeBtn)
-        btnRow.addView(openBtn)
+        })
 
         card.addView(header)
         card.addView(title)
-        card.addView(previewImage)
         card.addView(previewText)
         card.addView(btnRow)
         backdrop.addView(card)
         setContentView(backdrop)
 
         if (incomingUri == null) {
-            title.text = "কোনো ফাইল পাওয়া যায়নি"
+            title.text = "No document URI received"
             return
         }
 
         lifecycleScope.launch {
-            store.importFromUri(incomingUri, sourceLabel = "Quick Preview")
-                .onSuccess { d ->
-                    importedDoc = d
-                    title.text = "${d.title} (${d.format.badge})"
-                    if (d.format == ArtefactDocFormat.PDF) {
-                        val bmp = ArtefactPdfEngine.renderThumbnail(File(d.filePath), 0, 640)
-                        if (bmp != null) {
-                            previewImage.visibility = android.view.View.VISIBLE
-                            previewImage.setImageBitmap(bmp)
-                        }
-                        previewText.text = "${d.pageCount} পৃষ্ঠা • ${ArtefactPdfEngine.formatBytes(d.sizeBytes)} • লাইব্রেরি শেল্ফে সংরক্ষিত"
-                    } else {
-                        val snippet = ArtefactPdfEngine.readTextFile(File(d.filePath), d.format).take(700)
-                        previewText.text = snippet.ifBlank { "ফাইলটি শেল্ফে সংরক্ষিত হয়েছে।" }
-                    }
+            val result = store.registerSafUriReference(
+                uri = incomingUri,
+                intentFlags = intent.flags,
+                sourceLabel = "Shared / External"
+            )
+            result.onSuccess { d ->
+                registeredDoc = d
+                title.text = "${d.title} (${d.format.badge})"
+                previewText.text = if (d.format == ArtefactDocFormat.PDF) {
+                    val sizeLabel = if (d.sizeBytes > 0L) ArtefactEnvironment.formatBytes(d.sizeBytes) else "External URI"
+                    "Valid PDF header verified · $sizeLabel\nLinked by URI (no unnecessary duplicate copy created)."
+                } else {
+                    val snippet = runCatching {
+                        contentResolver.openInputStream(incomingUri)?.bufferedReader()?.use { it.readText().take(600) }
+                    }.getOrNull().orEmpty()
+                    snippet.ifBlank { "Document linked in your library." }
                 }
-                .onFailure { e ->
-                    title.text = "প্রিভিউ ব্যর্থ"
-                    previewText.text = e.message ?: "ফাইল পড়া যায়নি"
-                    Toast.makeText(this@ArtefactQuickPreviewActivity, "ফাইল পড়া যায়নি", Toast.LENGTH_SHORT).show()
-                }
+            }.onFailure { e ->
+                title.text = "Cannot open file"
+                previewText.text = e.message ?: "Unsupported or invalid document."
+                Toast.makeText(this@ArtefactQuickPreviewActivity, "Invalid or unreadable file", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

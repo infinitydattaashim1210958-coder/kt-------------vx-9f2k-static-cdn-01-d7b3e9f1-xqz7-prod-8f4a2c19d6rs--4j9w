@@ -36,8 +36,7 @@ import com.kyronix.swadhyaa.presentation.gita.GitaActivity
 import com.kyronix.swadhyaa.presentation.ramayana.RamayanaActivity
 import com.kyronix.swadhyaa.presentation.reader.ReaderActivity
 import com.kyronix.swadhyaa.presentation.artefact.ArtefactDeskActivity
-import com.kyronix.swadhyaa.presentation.artefact.ArtefactPdfToolsActivity
-import com.kyronix.swadhyaa.presentation.artefact.DockyardActivity
+import com.kyronix.swadhyaa.presentation.library.LibraryActivity
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
@@ -164,12 +163,12 @@ class ShellActivity : AppCompatActivity() {
                 typeface = Typeface.DEFAULT_BOLD
             })
             addView(TextView(this@ShellActivity).apply {
-                text = "Swadhyay · Dockyard"
+                text = "Swadhyay · PDF Reader"
                 setTextColor(AppColors.muted)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             })
         })
-        val dockyardBtn = LinearLayout(this).apply {
+        val readerBtn = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
@@ -179,20 +178,20 @@ class ShellActivity : AppCompatActivity() {
             isFocusable = true
             LiquidGlass.attachPressFeedback(this)
             addView(ImageView(this@ShellActivity).apply {
-                setImageDrawable(SwadhyayIcons.drawable(IconKind.ANCHOR, Color.WHITE))
+                setImageDrawable(SwadhyayIcons.drawable(IconKind.LIBRARY, Color.WHITE))
                 layoutParams = LinearLayout.LayoutParams(dp(15), dp(15)).apply { marginEnd = dp(6) }
             })
             addView(TextView(this@ShellActivity).apply {
-                text = "Dockyard"
+                text = "PDF Reader"
                 setTextColor(Color.WHITE)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 typeface = Typeface.DEFAULT_BOLD
             })
             setOnClickListener {
-                startActivity(Intent(this@ShellActivity, DockyardActivity::class.java))
+                startActivity(Intent(this@ShellActivity, LibraryActivity::class.java))
             }
         }
-        topHeader.addView(dockyardBtn)
+        topHeader.addView(readerBtn)
 
         val scroll = ScrollView(this).apply {
             clipToPadding = false
@@ -485,12 +484,9 @@ class ShellActivity : AppCompatActivity() {
             list.addView(row)
         }
 
-        addGroupLabel("DOCUMENTS & PDF")
-        addItem(IconKind.ANCHOR, Hue.Terracotta, "Dockyard", highlight = true) {
-            startActivity(Intent(this, DockyardActivity::class.java))
-        }
-        addItem(IconKind.WRENCH, Hue.Blue, "PDF Tools") {
-            startActivity(Intent(this, ArtefactPdfToolsActivity::class.java))
+        addGroupLabel("DOCUMENTS & READER")
+        addItem(IconKind.LIBRARY, Hue.Terracotta, "PDF Reader Library", highlight = true) {
+            startActivity(Intent(this, LibraryActivity::class.java))
         }
         addItem(IconKind.DESK, Hue.Teal, "Study Desk") {
             startActivity(Intent(this, ArtefactDeskActivity::class.java))
@@ -748,13 +744,13 @@ class ShellActivity : AppCompatActivity() {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                 addView(TextView(this@ShellActivity).apply {
-                    text = "Dockyard"
+                    text = "PDF Reader Library"
                     setTextColor(AppColors.ivory)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f)
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@ShellActivity).apply {
-                    text = "Offline PDF, Vector Tools, Crypto Sign, QR & OCR"
+                    text = "Open, read, search, annotate, fill & sign PDFs"
                     setTextColor(AppColors.muted)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                     setPadding(0, dp(2), dp(8), 0)
@@ -765,7 +761,7 @@ class ShellActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(dp(20), dp(20))
             })
             setOnClickListener {
-                startActivity(Intent(this@ShellActivity, DockyardActivity::class.java))
+                startActivity(Intent(this@ShellActivity, LibraryActivity::class.java))
             }
         })
 

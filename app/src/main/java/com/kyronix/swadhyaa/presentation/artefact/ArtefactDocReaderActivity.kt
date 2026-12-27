@@ -22,7 +22,6 @@ import androidx.lifecycle.lifecycleScope
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
-import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
 import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
 import com.kyronix.swadhyaa.ui.glass.Candy
@@ -37,9 +36,9 @@ import java.io.File
 import java.util.UUID
 
 /**
- * Offline reader & inline editor for Markdown (.md), TXT, CSV, HTML, and Word (.docx)
- * files inside Artefact Digital Library — supports Day/Sepia/Night themes, live search,
- * font sizing, Markdown preview, saving edits, and exporting straight to PDF.
+ * Offline reader & inline editor for Markdown (.md), TXT, CSV, and HTML
+ * files inside Swadhyay Library — supports Day/Sepia/Night themes, live search,
+ * font sizing, Markdown preview, and saving edits.
  */
 class ArtefactDocReaderActivity : AppCompatActivity() {
 
@@ -81,7 +80,9 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
             doc = loaded
             docFile = File(loaded.filePath)
             titleText.text = loaded.title
-            rawText = ArtefactPdfEngine.readTextFile(docFile!!, loaded.format)
+            rawText = withContext(Dispatchers.IO) {
+                runCatching { docFile!!.readText(Charsets.UTF_8) }.getOrDefault("")
+            }
             store.updateReadingProgress(loaded.id, 0, 1)
             renderContent()
         }
@@ -172,7 +173,6 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
             readView.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
             editView.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
         })
-        bottomBar.addView(chipBtn("PDF বানান") { exportAsPdf() })
         bottomBar.addView(chipBtn("শেয়ার") { shareDoc() })
         val bottomScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
@@ -217,7 +217,7 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
     private fun toggleEditMode() {
         val d = doc ?: return
         if (d.format == ArtefactDocFormat.DOCX || d.format == ArtefactDocFormat.HTML) {
-            Toast.makeText(this, "DOCX/HTML এখানে read-only — PDF হিসেবে এক্সপোর্ট করতে পারবেন", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "DOCX/HTML এখানে read-only", Toast.LENGTH_SHORT).show()
             return
         }
         if (!editing) {
@@ -313,30 +313,6 @@ class ArtefactDocReaderActivity : AppCompatActivity() {
             }
             .setNegativeButton("বাতিল", null)
             .show()
-    }
-
-    private fun exportAsPdf() {
-        val d = doc ?: return
-        lifecycleScope.launch {
-            Toast.makeText(this@ArtefactDocReaderActivity, "PDF তৈরি হচ্ছে…", Toast.LENGTH_SHORT).show()
-            val outFile = File(store.docsDir, "docpdf_${UUID.randomUUID().toString().take(8)}.pdf")
-            val body = if (editing) editView.text.toString() else rawText
-            ArtefactPdfEngine.textToPdf(d.title, body, outFile)
-                .onSuccess {
-                    store.registerGeneratedFile(
-                        file = outFile,
-                        title = "${d.title} (PDF)",
-                        author = d.author,
-                        shelfId = d.shelfId,
-                        format = ArtefactDocFormat.PDF,
-                        sourceLabel = "Artefact Export"
-                    )
-                    Toast.makeText(this@ArtefactDocReaderActivity, "PDF শেল্ফে সংরক্ষিত!", Toast.LENGTH_LONG).show()
-                }
-                .onFailure {
-                    Toast.makeText(this@ArtefactDocReaderActivity, "ব্যর্থ: ${it.message}", Toast.LENGTH_LONG).show()
-                }
-        }
     }
 
     private fun shareDoc() {

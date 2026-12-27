@@ -35,18 +35,6 @@ android {
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
-        externalNativeBuild {
-            cmake {
-                cFlags += listOf("-O2")
-            }
-        }
-    }
-
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
     }
 
     signingConfigs {
@@ -176,20 +164,8 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.google.apis:google-api-services-drive:v3-rev20240914-2.0.0")
 
-    // Dockyard Hybrid Native Engines (Apache-2.0 / License-safe):
-    // 1. Apache PDFBox-Android: true lossless vector PDF merge/split/imposition/encrypt/forms/attachments/text-extract
-    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
-    // 2. Google ML Kit bundled offline OCR (Latin/English + Devanagari/Sanskrit/Hindi)
-    implementation("com.google.mlkit:text-recognition:16.0.1")
-    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
-    // 3. BouncyCastle PKIX/CMS (matches pdfbox-android 2.0.27.0 exact 1.72 transitive version — zero duplicate class risk)
-    implementation("org.bouncycastle:bcprov-jdk15to18:1.72")
-    implementation("org.bouncycastle:bcpkix-jdk15to18:1.72")
-    // 4. Apache ZXing offline vector QR & Barcode encoder/decoder
-    implementation("com.google.zxing:core:3.5.4")
-    // 5. Tesseract4Android (Apache-2.0): embedded offline Bengali + English LSTM OCR (ben+eng)
-    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
-    // 6. GNU LibreDWG 0.13.3 (GPL-3.0-or-later): compiled statically via NDK/CMake into libdwg_bridge.so
+    // Dockyard Reader Engine is Rust-first (rust/dockyard_reader_core via UniFFI/JNA).
+    // Legacy PDFBox/ML Kit/BouncyCastle/ZXing/Tesseract/LibreDWG authoring & OCR deps removed.
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")

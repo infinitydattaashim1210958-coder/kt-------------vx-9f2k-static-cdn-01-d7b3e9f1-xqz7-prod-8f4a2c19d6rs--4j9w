@@ -1,95 +1,116 @@
 package com.kyronix.swadhyaa.presentation.artefact
 
 import android.app.AlertDialog
-import android.app.Dialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
 import android.text.InputType
 import android.util.TypedValue
+import android.view.GestureDetector
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
-import android.view.ViewGroup
-import android.view.Window
 import android.view.WindowManager
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.FrameLayout
-import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.kyronix.swadhyaa.data.artefact.ArtefactDeskNote
-import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocument
 import com.kyronix.swadhyaa.data.artefact.ArtefactEnvironment
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
-import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactReadingTheme
 import com.kyronix.swadhyaa.data.artefact.ArtefactSignature
-import com.kyronix.swadhyaa.data.artefact.DockyardPdfTextEditorEngine
-import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
+import com.kyronix.swadhyaa.data.artefact.ArtefactSourceType
+import com.kyronix.swadhyaa.data.nativebridge.DockyardReaderBridge
 import com.kyronix.swadhyaa.ui.glass.Candy
 import com.kyronix.swadhyaa.ui.glass.LiquidGlass
 import com.kyronix.swadhyaa.ui.theme.AppColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import uniffi.dockyard_reader_core.AnnotationKind
+import uniffi.dockyard_reader_core.AnnotationRecord
+import uniffi.dockyard_reader_core.DocumentInfo
+import uniffi.dockyard_reader_core.FormFieldKind
+import uniffi.dockyard_reader_core.SaveStrategy
+import uniffi.dockyard_reader_core.SignaturePlacement
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.io.FileOutputStream
 import java.util.UUID
 
 /**
- * Pure White Liquid Glass PDF Reader matching the Acrobat mobile UX:
- * - Top bar: Back, Read-Aloud pill toggle, Fit/Crop, Jump/Search, Share, More (⋮)
- * - Right-edge floating page number scrub pill (tap to jump)
- * - 6-tool bottom dock with drag handle: Edit PDF, Comment, Highlight, Draw, Fill & Sign, More tools
- * - 2-column Pages thumbnail grid with Edit PDF & Crop pages bottom bar
- * - Full More Options bottom sheet (View settings, Pages, Bookmarks, Comment List, Add bookmark,
- *   Edit PDF, Export, Add to Space, Create Study guide, Read aloud via TTS, Save a copy, Share)
+ * Focused Free PDF Reader UI over the Rust `dockyard_reader_core` engine.
+ *
+ * Strictly scoped to free-reader capabilities:
+ * - Open & view PDFs (SAF content:// URIs or app-managed offline copies)
+ * - Continuous/single-page view, zoom/pan, fit width/page, view-only rotation
+ * - Reading themes (visual only; never alters original PDF bytes)
+ * - Search, outline, bookmarks, Liquid Mode (text PDFs only; no OCR)
+ * - Highlights, sticky-note comments, AcroForm filling, finger-drawn signature appearance
+ * - Safe save-copy / durable sidecar semantics and signed-PDF warnings
+ *
+ * Zero Kotlin/PDFBox fallback. Zero PDF editor/merge/split/convert/OCR/AI tools.
  */
-class ArtefactPdfReaderActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
+class ArtefactPdfReaderActivity : AppCompatActivity() {
 
     private val store by lazy { ArtefactLibraryStore.getInstance(applicationContext) }
     private val density by lazy { resources.displayMetrics.density }
     private fun dp(v: Int) = (v * density).toInt()
 
     private var doc: ArtefactDocument? = null
-    private var pdfFile: File? = null
-    private var pageCount = 1
+    private var stagingFile: File? = null
+    private var activeHandle: ULong? = null
+    private var docInfo: DocumentInfo? = null
+    private var pageCount = 0
     private var currentPage = 0
     private var zoomScale = 1.0f
-    private var cropMarginDp = 8
+    private var viewRotationDeg = 0
+    private var continuousMode = true
+    private var fitWidth = true
     private var themeMode = ArtefactReadingTheme.DAY
-    private var currentBitmap: Bitmap? = null
-    private var bookmarkedPages: Set<Int> = emptySet()
     private var keepScreenOn = false
-
-    private var tts: TextToSpeech? = null
-    private var ttsReady = false
-    private var isSpeaking = false
+    private var currentBitmap: Bitmap? = null
+    private var renderJob: Job? = null
+    private var liquidModeActive = false
+    private var highlightColorHex = "#F4D35E"
 
     private lateinit var rootBg: LinearLayout
-    private lateinit var readAloudBtn: TextView
-    private lateinit var floatingPagePill: TextView
+    private lateinit var titleText: TextView
+    private lateinit var starBtn: TextView
+    private lateinit var statusBanner: TextView
+    private lateinit var pagePill: TextView
+    private lateinit var pageScroll: ScrollView
     private lateinit var pageFrame: FrameLayout
-    private lateinit var centerBox: FrameLayout
     private lateinit var pageImage: ImageView
-    private lateinit var annotationView: ArtefactAnnotationView
-    private lateinit var annotateToolbar: LinearLayout
-    private lateinit var pageNotesStrip: LinearLayout
+    private lateinit var liquidContainer: LinearLayout
+    private lateinit var bottomDock: LinearLayout
     private lateinit var scaleDetector: ScaleGestureDetector
+    private lateinit var gestureDetector: GestureDetector
+
+    private val createCopyLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { destUri ->
+            if (destUri != null) {
+                saveVerifiedCopyToUri(destUri)
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,983 +120,1004 @@ class ArtefactPdfReaderActivity : AppCompatActivity(), TextToSpeech.OnInitListen
             return
         }
 
-        tts = TextToSpeech(this, this)
+        continuousMode = ArtefactEnvironment.isContinuousScroll(this)
+        fitWidth = ArtefactEnvironment.isFitWidth(this)
+        themeMode = ArtefactEnvironment.getReadingTheme(this)
+        keepScreenOn = ArtefactEnvironment.isKeepScreenOn(this)
+        if (keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
         buildUi()
+        applyReadingTheme()
 
         lifecycleScope.launch {
             val loaded = store.getDocumentById(docId)
-            if (loaded == null || !File(loaded.filePath).exists()) {
-                Toast.makeText(this@ArtefactPdfReaderActivity, "PDF ফাইল পাওয়া যায়নি", Toast.LENGTH_LONG).show()
-                finish()
+            if (loaded == null) {
+                showFatalReaderError("Document entry not found in library.")
                 return@launch
             }
             doc = loaded
-            pdfFile = File(loaded.filePath)
-            pageCount = ArtefactPdfEngine.getPageCount(pdfFile!!).coerceAtLeast(1)
-            currentPage = loaded.lastPage.coerceIn(0, pageCount - 1)
+            titleText.text = loaded.title
+            starBtn.text = if (loaded.isFavorite) "★" else "☆"
+            zoomScale = loaded.zoomScale.coerceIn(0.5f, 4.0f)
             ArtefactEnvironment.setLastDocId(this@ArtefactPdfReaderActivity, loaded.id)
-            refreshBookmarks()
-            loadPage(currentPage)
-            if (intent.getBooleanExtra(EXTRA_EDIT_TEXT_MODE, false)) {
-                showInPlaceTextEditor()
-            }
+            openViaRustEngine(loaded, password = null)
         }
     }
 
-    override fun onInit(status: Int) {
-        ttsReady = (status == TextToSpeech.SUCCESS)
+    override fun onPause() {
+        persistProgress()
+        super.onPause()
     }
 
     override fun onDestroy() {
-        tts?.stop()
-        tts?.shutdown()
-        tts = null
+        renderJob?.cancel()
+        activeHandle?.let { handle ->
+            DockyardReaderBridge.cancelPending(handle)
+            DockyardReaderBridge.closeDocument(handle)
+        }
+        activeHandle = null
         currentBitmap?.recycle()
         currentBitmap = null
+        // Delete temporary provider staging file if we created one.
+        stagingFile?.let { runCatching { if (it.exists()) it.delete() } }
+        stagingFile = null
         super.onDestroy()
     }
 
     private fun buildUi() {
         rootBg = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.TRANSPARENT)
         }
-        keepScreenOn = ArtefactEnvironment.isKeepScreenOn(this)
-        if (keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        // ── TOP BAR (Back | Read-Aloud pill | Fit/Reflow | Jump | Share | More) ──
+        // Top Bar: Back | Title | Star | Search | More
         val topBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 24f)
+            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 22f)
             setPadding(dp(8), dp(6), dp(8), dp(6))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { setMargins(dp(10), dp(10), dp(10), dp(4)) }
         }
-        topBar.addView(iconChip("‹") { finish() }.apply { setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f) })
+        topBar.addView(iconChip("‹", "Back") { finish() })
 
-        // Vertical hairline divider
-        topBar.addView(View(this).apply {
-            setBackgroundColor(Color.argb(32, 15, 23, 42))
-            layoutParams = LinearLayout.LayoutParams(dp(1), dp(22)).apply {
-                marginStart = dp(6)
-                marginEnd = dp(8)
-            }
-        })
-
-        // Read-aloud toggle pill (matching Acrobat top-left mute/audio toggle)
-        readAloudBtn = TextView(this).apply {
-            text = "🔇"
-            gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            setPadding(dp(12), dp(6), dp(12), dp(6))
-            background = LiquidGlass.pill(this@ArtefactPdfReaderActivity, Candy.Sky, filled = false, cornerRadiusDp = 18f)
-            LiquidGlass.attachPressFeedback(this)
-            setOnClickListener { toggleReadAloud() }
+        titleText = TextView(this).apply {
+            text = "Loading…"
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setTextColor(AppColors.ivory)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(6), 0, dp(6), 0)
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
-        topBar.addView(readAloudBtn)
+        topBar.addView(titleText)
 
-        // Spacer
-        topBar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-
-        topBar.addView(iconChip("💧") { showViewSettingsSheet() })
-        topBar.addView(iconChip("🔍") { showJumpDialog() })
-        topBar.addView(iconChip("↗") { shareCurrentPdf() })
-        topBar.addView(iconChip("⋮") { showMoreSheet() })
+        starBtn = iconChip("☆", "Toggle favorite") { toggleFavorite() }
+        topBar.addView(starBtn)
+        topBar.addView(iconChip("🔍", "Search text") { showSearchDialog() })
+        topBar.addView(iconChip("⋮", "More reader options") { showMoreMenu() })
         rootBg.addView(topBar)
 
-        // ── Annotation Sub-Toolbar (shown when Highlight or Draw is active) ──
-        annotateToolbar = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 20f, accentColor = Candy.Sky)
-            setPadding(dp(8), dp(6), dp(8), dp(6))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins(dp(10), dp(2), dp(10), dp(4)) }
+        statusBanner = TextView(this).apply {
             visibility = View.GONE
+            setTextColor(Color.parseColor("#7C2D12"))
+            setBackgroundColor(Color.parseColor("#FEF3C7"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
         }
-        annotateToolbar.addView(smallChip("হাইলাইট") {
-            annotationView.isHighlighter = true
-            annotationView.strokeWidthDp = 18f
-            annotationView.strokeColor = Color.parseColor("#F5B749")
-        })
-        annotateToolbar.addView(smallChip("লাল") {
-            annotationView.isHighlighter = false
-            annotationView.strokeWidthDp = 4f
-            annotationView.strokeColor = Color.parseColor("#E5484D")
-        })
-        annotateToolbar.addView(smallChip("নীল") {
-            annotationView.isHighlighter = false
-            annotationView.strokeWidthDp = 4f
-            annotationView.strokeColor = Color.parseColor("#0A84FF")
-        })
-        annotateToolbar.addView(smallChip("↩") { annotationView.undoLastStroke() })
-        annotateToolbar.addView(smallChip("মুছুন") { annotationView.clearStrokes() })
-        annotateToolbar.addView(smallChip("বন্ধ ✓") { stopAnnotateMode() })
-        rootBg.addView(annotateToolbar)
+        rootBg.addView(statusBanner)
 
-        // ── Page Notes Strip ──
-        pageNotesStrip = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(10), dp(2), dp(10), dp(2))
-            visibility = View.GONE
-        }
-        rootBg.addView(pageNotesStrip)
-
-        // ── Canvas Container + Floating Right-Edge Page Number Pill ──
+        // Document Canvas Container
         val canvasHost = FrameLayout(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             )
         }
 
-        val vScroll = ScrollView(this).apply { isFillViewport = true }
-        val hScroll = HorizontalScrollView(this).apply { isFillViewport = true }
-        centerBox = FrameLayout(this).apply {
-            setPadding(dp(cropMarginDp), dp(8), dp(cropMarginDp), dp(16))
-        }
-
-        pageFrame = FrameLayout(this).apply {
-            background = GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = dp(10).toFloat()
-                setStroke(1, Color.argb(24, 15, 23, 42))
+        scaleDetector = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScale(detector: ScaleGestureDetector): Boolean {
+                zoomScale = (zoomScale * detector.scaleFactor).coerceIn(0.75f, 4.0f)
+                pageImage.scaleX = zoomScale
+                pageImage.scaleY = zoomScale
+                return true
             }
-            elevation = dp(3).toFloat()
+        })
+        gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDoubleTap(e: MotionEvent): Boolean {
+                zoomScale = if (zoomScale > 1.2f) 1.0f else 2.0f
+                pageImage.animate().scaleX(zoomScale).scaleY(zoomScale).setDuration(150).start()
+                return true
+            }
+        })
+
+        pageScroll = ScrollView(this).apply {
+            isFillViewport = true
+            setOnTouchListener { _, ev ->
+                scaleDetector.onTouchEvent(ev)
+                gestureDetector.onTouchEvent(ev)
+                false
+            }
+        }
+        pageFrame = FrameLayout(this).apply {
+            setPadding(dp(10), dp(10), dp(10), dp(24))
         }
         pageImage = ImageView(this).apply {
             adjustViewBounds = true
             scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "PDF page view"
         }
-        annotationView = ArtefactAnnotationView(this).apply {
-            onStrokesChanged = { updated ->
-                val d = doc
-                if (d != null) {
-                    lifecycleScope.launch { store.saveStrokesForPage(d.id, currentPage, updated) }
-                }
-            }
+        liquidContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(dp(16), dp(16), dp(16), dp(28))
         }
         pageFrame.addView(
             pageImage,
-            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER_HORIZONTAL
+            )
         )
         pageFrame.addView(
-            annotationView,
-            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
-        )
-        centerBox.addView(
-            pageFrame,
-            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT)
-        )
-        hScroll.addView(centerBox)
-        vScroll.addView(hScroll)
-        canvasHost.addView(
-            vScroll,
-            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
-        )
-
-        // Floating right-edge page pill (matches Acrobat Screenshots 1 & 2)
-        floatingPagePill = TextView(this).apply {
-            text = "1"
-            setTextColor(AppColors.ivory)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-            typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER
-            setPadding(dp(12), dp(8), dp(14), dp(8))
-            background = GradientDrawable().apply {
-                setColor(Color.argb(232, 255, 255, 255))
-                cornerRadii = floatArrayOf(
-                    dp(20).toFloat(), dp(20).toFloat(),
-                    0f, 0f,
-                    0f, 0f,
-                    dp(20).toFloat(), dp(20).toFloat()
-                )
-                setStroke(1, Color.argb(30, 15, 23, 42))
-            }
-            elevation = dp(4).toFloat()
-            LiquidGlass.attachPressFeedback(this)
-            setOnClickListener { showJumpDialog() }
-        }
-        canvasHost.addView(
-            floatingPagePill,
+            liquidContainer,
             FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.END or Gravity.CENTER_VERTICAL
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
             )
         )
+        pageScroll.addView(pageFrame)
+        canvasHost.addView(pageScroll)
+
+        // Floating Page Pill (tap to jump)
+        pagePill = TextView(this).apply {
+            text = "—"
+            setTextColor(AppColors.ivory)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(12), dp(6), dp(12), dp(6))
+            background = LiquidGlass.pill(this@ArtefactPdfReaderActivity, Candy.Sky, filled = false, cornerRadiusDp = 16f)
+            setOnClickListener { showPageJumpDialog() }
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.END or Gravity.TOP
+            ).apply { setMargins(0, dp(12), dp(12), 0) }
+        }
+        canvasHost.addView(pagePill)
         rootBg.addView(canvasHost)
 
-        // Pinch-to-zoom detector
-        scaleDetector = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-            override fun onScale(detector: ScaleGestureDetector): Boolean {
-                if (annotationView.drawEnabled) return false
-                zoomScale = (zoomScale * detector.scaleFactor).coerceIn(1.0f, 3.0f)
-                applyZoomWidth()
-                return true
-            }
-        })
-        vScroll.setOnTouchListener { _, ev ->
-            if (!annotationView.drawEnabled) scaleDetector.onTouchEvent(ev)
-            false
-        }
-
-        // ── 6-TOOL BOTTOM DOCK WITH DRAG HANDLE (Screenshots 1 & 2) ──
-        val bottomDock = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 26f)
-            setPadding(dp(6), dp(8), dp(6), dp(10))
+        // Contextual Free-Reader Bottom Toolbar (NO Edit PDF / Crop / Export / Compress / Tools)
+        bottomDock = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 24f)
+            setPadding(dp(8), dp(8), dp(8), dp(8))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins(dp(8), dp(4), dp(8), dp(8)) }
+            ).apply { setMargins(dp(10), dp(4), dp(10), dp(10)) }
         }
-
-        // Grab handle (tapping opens More Sheet!)
-        val handle = View(this).apply {
-            background = GradientDrawable().apply {
-                setColor(Color.argb(48, 15, 23, 42))
-                cornerRadius = dp(2).toFloat()
-            }
-            layoutParams = LinearLayout.LayoutParams(dp(40), dp(4)).apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-                bottomMargin = dp(8)
-            }
-            setOnClickListener { showMoreSheet() }
-        }
-        bottomDock.addView(handle)
-
-        val toolsRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        toolsRow.addView(dockToolBtn("✎", "Edit PDF") {
-            startActivity(
-                Intent(this, ArtefactPdfToolsActivity::class.java)
-                    .putExtra(ArtefactPdfToolsActivity.EXTRA_DOC_ID, doc?.id)
-            )
-        })
-        toolsRow.addView(dockToolBtn("💬", "Comment") { showAddPageNoteDialog() })
-        toolsRow.addView(dockToolBtn("🖍", "Highlight") { startAnnotateMode(isHighlighter = true) })
-        toolsRow.addView(dockToolBtn("〰", "Draw") { startAnnotateMode(isHighlighter = false) })
-        toolsRow.addView(dockToolBtn("✒", "Fill & Sign") { pickSignatureAndExport() })
-        toolsRow.addView(dockToolBtn("⊞", "More tools") { showMoreSheet() })
-        bottomDock.addView(toolsRow)
-
+        bottomDock.addView(dockAction("Highlight") { showAddHighlightDialog() })
+        bottomDock.addView(dockAction("Comment") { showAddCommentDialog() })
+        bottomDock.addView(dockAction("Fill & Sign") { showFillAndSignSheet() })
+        bottomDock.addView(dockAction("Pages") { showPagesNavigationDialog() })
         rootBg.addView(bottomDock)
-        setContentView(LiquidGlass.wrapWithBackdrop(this, rootBg))
+
+        setContentView(rootBg)
     }
 
-    private fun iconChip(label: String, onClick: () -> Unit): TextView = TextView(this).apply {
-        text = label
-        setTextColor(AppColors.ivory)
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-        gravity = Gravity.CENTER
-        setPadding(dp(9), dp(6), dp(9), dp(6))
-        layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { marginStart = dp(2) }
-        LiquidGlass.attachPressFeedback(this)
-        setOnClickListener { onClick() }
-    }
-
-    private fun smallChip(label: String, onClick: () -> Unit): TextView = TextView(this).apply {
-        text = label
-        setTextColor(AppColors.ivory)
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-        typeface = Typeface.DEFAULT_BOLD
-        setPadding(dp(10), dp(6), dp(10), dp(6))
-        layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { marginEnd = dp(5) }
-        background = LiquidGlass.pill(this@ArtefactPdfReaderActivity, Candy.Sky, filled = false, cornerRadiusDp = 14f)
-        LiquidGlass.attachPressFeedback(this)
-        setOnClickListener { onClick() }
-    }
-
-    private fun dockToolBtn(icon: String, label: String, onClick: () -> Unit): LinearLayout =
-        LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(dp(2), dp(4), dp(2), dp(4))
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            LiquidGlass.attachPressFeedback(this)
-            addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                text = icon
-                setTextColor(AppColors.ivory)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-                gravity = Gravity.CENTER
-            })
-            addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                text = label
-                setTextColor(AppColors.muted)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
-                maxLines = 1
-                gravity = Gravity.CENTER
-                setPadding(0, dp(2), 0, 0)
-            })
-            setOnClickListener { onClick() }
-        }
-
-    private fun applyZoomWidth() {
-        val screenW = (resources.displayMetrics.widthPixels - dp(cropMarginDp * 2)).coerceAtLeast(300)
-        val lp = pageFrame.layoutParams
-        lp.width = (screenW * zoomScale).toInt()
-        pageFrame.layoutParams = lp
-    }
-
-    private fun applyThemeFilter() {
-        pageImage.colorFilter = when (themeMode) {
-            ArtefactReadingTheme.DAY -> null
-            ArtefactReadingTheme.SEPIA -> ColorMatrixColorFilter(
-                ColorMatrix(
-                    floatArrayOf(
-                        0.96f, 0f, 0f, 0f, 10f,
-                        0f, 0.90f, 0f, 0f, 4f,
-                        0f, 0f, 0.78f, 0f, -6f,
-                        0f, 0f, 0f, 1f, 0f
-                    )
-                )
+    private suspend fun openViaRustEngine(document: ArtefactDocument, password: String?) {
+        val resolvedPath = resolveReadableLocalPath(document)
+        if (resolvedPath == null) {
+            showBanner(
+                "Source file could not be accessed. If this is a cloud/device URI whose permission expired, " +
+                    "return to Library and reconnect the document."
             )
-            ArtefactReadingTheme.NIGHT -> ColorMatrixColorFilter(
-                ColorMatrix(
-                    floatArrayOf(
-                        -1f, 0f, 0f, 0f, 255f,
-                        0f, -1f, 0f, 0f, 255f,
-                        0f, 0f, -1f, 0f, 255f,
-                        0f, 0f, 0f, 1f, 0f
-                    )
-                )
-            )
-        }
-    }
-
-    private fun startAnnotateMode(isHighlighter: Boolean) {
-        annotationView.drawEnabled = true
-        annotationView.isHighlighter = isHighlighter
-        annotationView.strokeWidthDp = if (isHighlighter) 18f else 4f
-        annotationView.strokeColor = if (isHighlighter) Color.parseColor("#F5B749") else Color.parseColor("#E5484D")
-        annotateToolbar.visibility = View.VISIBLE
-        Toast.makeText(this, if (isHighlighter) "হাইলাইটার চালু" else "ড্র মোড চালু", Toast.LENGTH_SHORT).show()
-    }
-
-    private fun stopAnnotateMode() {
-        annotationView.drawEnabled = false
-        annotateToolbar.visibility = View.GONE
-    }
-
-    private fun toggleReadAloud() {
-        if (isSpeaking) {
-            tts?.stop()
-            isSpeaking = false
-            readAloudBtn.text = "🔇"
-            Toast.makeText(this, "Read aloud বন্ধ", Toast.LENGTH_SHORT).show()
             return
         }
-        val d = doc ?: return
-        if (!ttsReady || tts == null) {
-            Toast.makeText(this, "Text-to-Speech প্রস্তুত নয়", Toast.LENGTH_SHORT).show()
-            return
+
+        val openRes = withContext(Dispatchers.IO) {
+            DockyardReaderBridge.openDocument(resolvedPath, password)
         }
-        val prompt = "${d.title}. Page ${currentPage + 1} of $pageCount."
-        tts?.speak(prompt, TextToSpeech.QUEUE_FLUSH, null, "swadhyay_pdf_tts")
-        isSpeaking = true
-        readAloudBtn.text = "🔊"
-        Toast.makeText(this, "Read aloud চালু…", Toast.LENGTH_SHORT).show()
+        openRes.onSuccess { info ->
+            docInfo = info
+            activeHandle = info.handle
+            pageCount = info.pageCount.toInt().coerceAtLeast(1)
+            currentPage = document.lastPage.coerceIn(0, pageCount - 1)
+            statusBanner.visibility = View.GONE
+
+            if (info.hasSignatures) {
+                showBanner(
+                    "This PDF contains existing digital signature(s). Certificate validation is not performed here; " +
+                        "modifying it may invalidate existing signatures. Defaulting to Save a copy."
+                )
+            }
+            if (info.hasXfa) {
+                showBanner("This PDF uses XFA forms, which are unsupported in the free reader. Source file is preserved.")
+            }
+
+            store.updateReadingProgress(document.id, currentPage, pageCount, document.scrollYRatio, zoomScale)
+            renderCurrentPage()
+        }.onFailure { err ->
+            val msg = err.message ?: "Unable to open PDF."
+            if (msg.contains("PasswordRequired", ignoreCase = true) || msg.contains("requires a password", ignoreCase = true)) {
+                showPasswordPrompt(document)
+            } else {
+                showFatalReaderError(msg)
+            }
+        }
     }
 
-    private fun loadPage(index: Int) {
-        val file = pdfFile ?: return
-        val d = doc ?: return
-        currentPage = index.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
-        floatingPagePill.text = "${currentPage + 1}"
-        applyZoomWidth()
+    private suspend fun resolveReadableLocalPath(document: ArtefactDocument): String? = withContext(Dispatchers.IO) {
+        document.offlineCopyPath?.let { path ->
+            if (File(path).exists()) return@withContext path
+        }
+        if (document.filePath.isNotBlank() && File(document.filePath).exists()) {
+            return@withContext document.filePath
+        }
+        val uriStr = document.sourceUri ?: return@withContext null
+        val uri = Uri.parse(uriStr)
+        val tmp = File(ArtefactEnvironment.stagingCacheDir(this@ArtefactPdfReaderActivity), "${document.id}.pdf")
+        return@withContext runCatching {
+            contentResolver.openInputStream(uri)?.use { input ->
+                FileOutputStream(tmp).use { output -> input.copyTo(output) }
+            } ?: return@runCatching null
+            stagingFile = tmp
+            tmp.absolutePath
+        }.getOrNull()
+    }
 
-        val renderWidth = (resources.displayMetrics.widthPixels * 1.35f).toInt().coerceIn(720, 1800)
-        lifecycleScope.launch {
-            val bmp = ArtefactPdfEngine.renderPage(file, currentPage, renderWidth)
-            if (bmp != null) {
-                currentBitmap?.recycle()
+    private fun renderCurrentPage() {
+        val handle = activeHandle ?: return
+        if (liquidModeActive) {
+            loadLiquidMode()
+            return
+        }
+        liquidContainer.visibility = View.GONE
+        pageImage.visibility = View.VISIBLE
+        pagePill.text = "${currentPage + 1} / $pageCount"
+
+        renderJob?.cancel()
+        renderJob = lifecycleScope.launch {
+            val targetW = resources.displayMetrics.widthPixels.coerceAtLeast(720).toUInt()
+            val targetH = (resources.displayMetrics.heightPixels * (if (fitWidth) 2 else 1)).coerceAtLeast(960).toUInt()
+            val res = withContext(Dispatchers.IO) {
+                DockyardReaderBridge.renderPageBitmap(
+                    handle = handle,
+                    pageIndex = currentPage.toUInt(),
+                    targetWidthPx = targetW,
+                    targetHeightPx = targetH,
+                    rotationDegrees = viewRotationDeg
+                )
+            }
+            res.onSuccess { bmp ->
+                val prev = currentBitmap
                 currentBitmap = bmp
                 pageImage.setImageBitmap(bmp)
-                applyThemeFilter()
-            } else {
-                Toast.makeText(this@ArtefactPdfReaderActivity, "পৃষ্ঠা রেন্ডার করা যায়নি", Toast.LENGTH_SHORT).show()
+                if (prev != null && prev != bmp && !prev.isRecycled) prev.recycle()
+                if (currentPage == 0) {
+                    ArtefactEnvironment.cacheCoverThumb(this@ArtefactPdfReaderActivity, doc?.id.orEmpty(), 280, bmp)
+                }
+            }.onFailure { err ->
+                showBanner(err.message ?: "Unable to render page.")
             }
-            val strokes = store.getStrokesForPage(d.id, currentPage)
-            annotationView.setPageStrokes(currentPage, strokes)
-            store.updateReadingProgress(d.id, currentPage, pageCount)
-            renderPageNotes()
         }
     }
 
-    private suspend fun refreshBookmarks() {
-        val d = doc ?: return
-        bookmarkedPages = store.getBookmarks(d.id).map { it.pageIndex }.toSet()
-    }
-
-    private fun toggleBookmarkCurrent() {
-        val d = doc ?: return
+    private fun loadLiquidMode() {
+        val handle = activeHandle ?: return
         lifecycleScope.launch {
-            val added = store.toggleBookmark(d.id, currentPage, "পৃষ্ঠা ${currentPage + 1}")
-            refreshBookmarks()
-            Toast.makeText(
-                this@ArtefactPdfReaderActivity,
-                if (added) "বুকমার্ক যোগ হয়েছে" else "বুকমার্ক সরানো হয়েছে",
-                Toast.LENGTH_SHORT
-            ).show()
+            val res = withContext(Dispatchers.IO) { DockyardReaderBridge.buildLiquidMode(handle) }
+            res.onSuccess { liquid ->
+                liquidContainer.removeAllViews()
+                pageImage.visibility = View.GONE
+                liquidContainer.visibility = View.VISIBLE
+
+                val returnBtn = TextView(this@ArtefactPdfReaderActivity).apply {
+                    text = "← Return to Original PDF"
+                    setTextColor(Candy.Sky)
+                    typeface = Typeface.DEFAULT_BOLD
+                    setPadding(0, 0, 0, dp(10))
+                    setOnClickListener {
+                        liquidModeActive = false
+                        renderCurrentPage()
+                    }
+                }
+                liquidContainer.addView(returnBtn)
+
+                liquidContainer.addView(TextView(this@ArtefactPdfReaderActivity).apply {
+                    text = liquid.disclaimer
+                    setTextColor(themeMode.secondaryColor)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                    setPadding(0, 0, 0, dp(12))
+                })
+
+                if (!liquid.available) {
+                    liquidContainer.addView(TextView(this@ArtefactPdfReaderActivity).apply {
+                        text = liquid.unavailableReason ?: "Liquid Mode is unavailable for this PDF."
+                        setTextColor(themeMode.textColor)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                    })
+                    return@onSuccess
+                }
+
+                val fontSp = ArtefactEnvironment.getLiquidFontSp(this@ArtefactPdfReaderActivity)
+                liquid.blocks.forEach { block ->
+                    liquidContainer.addView(TextView(this@ArtefactPdfReaderActivity).apply {
+                        text = block.text
+                        setTextColor(themeMode.textColor)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSp)
+                        setLineSpacing(dp(4).toFloat(), 1.15f)
+                        setPadding(0, 0, 0, dp(12))
+                    })
+                }
+            }.onFailure { err ->
+                liquidModeActive = false
+                showBanner(err.message ?: "Liquid Mode unavailable.")
+            }
         }
     }
 
-    private suspend fun renderPageNotes() {
-        val d = doc ?: return
-        val notes = store.getPageNotes(d.id).filter { it.pageIndex == currentPage }
-        pageNotesStrip.removeAllViews()
-        if (notes.isEmpty()) {
-            pageNotesStrip.visibility = View.GONE
+    private fun showPasswordPrompt(document: ArtefactDocument) {
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            hint = "PDF Password"
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Password Protected PDF")
+            .setMessage("Enter the password to open this document. Passwords are never saved or logged.")
+            .setView(input)
+            .setPositiveButton("Open") { _, _ ->
+                val pw = input.text.toString()
+                input.text.clear()
+                lifecycleScope.launch { openViaRustEngine(document, pw) }
+            }
+            .setNegativeButton("Cancel") { _, _ -> finish() }
+            .setCancelable(false)
+            .show()
+    }
+
+    private fun showMoreMenu() {
+        val items = arrayOf(
+            "Bookmarks",
+            "Outline / Table of Contents",
+            "Comments & Highlights",
+            if (liquidModeActive) "Return to Original PDF" else "Liquid Mode (Reflow)",
+            "View Settings",
+            "Document Information",
+            "Save a Copy…",
+            "Share PDF",
+            "Close Document"
+        )
+        AlertDialog.Builder(this)
+            .setTitle("Reader Options")
+            .setItems(items) { _, idx ->
+                when (idx) {
+                    0 -> showBookmarksDialog()
+                    1 -> showOutlineDialog()
+                    2 -> showCommentsDialog()
+                    3 -> {
+                        liquidModeActive = !liquidModeActive
+                        renderCurrentPage()
+                    }
+                    4 -> showViewSettingsDialog()
+                    5 -> showDocumentInfoDialog()
+                    6 -> launchSaveCopy()
+                    7 -> sharePdf()
+                    8 -> finish()
+                }
+            }
+            .show()
+    }
+
+    private fun showSearchDialog() {
+        val handle = activeHandle ?: run {
+            Toast.makeText(this, "Search requires the native PDF engine to open the file.", Toast.LENGTH_SHORT).show()
             return
         }
-        pageNotesStrip.visibility = View.VISIBLE
-        notes.forEach { n ->
-            pageNotesStrip.addView(TextView(this).apply {
-                text = "📝 ${n.text}"
-                setTextColor(Color.parseColor("#4A3408"))
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                setPadding(dp(10), dp(6), dp(10), dp(6))
-                background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#FFF8E6"))
-                    cornerRadius = dp(12).toFloat()
-                    setStroke(1, Color.argb(60, 184, 118, 10))
-                }
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = dp(4) }
-                setOnLongClickListener {
-                    lifecycleScope.launch {
-                        store.deletePageNote(n.id)
-                        renderPageNotes()
-                    }
-                    true
-                }
-            })
-        }
-    }
-
-    private fun showJumpDialog() {
-        val input = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER
-            hint = "1 থেকে $pageCount"
-            setText((currentPage + 1).toString())
-        }
+        val input = EditText(this).apply { hint = "Search text in document…" }
         AlertDialog.Builder(this)
-            .setTitle("পৃষ্ঠায় যান")
+            .setTitle("Search PDF")
             .setView(input)
-            .setPositiveButton("যান") { _, _ ->
-                val p = input.text.toString().trim().toIntOrNull()
-                if (p != null && p in 1..pageCount) loadPage(p - 1)
-            }
-            .setNegativeButton("বাতিল", null)
-            .show()
-    }
-
-    private fun showAddPageNoteDialog() {
-        val d = doc ?: return
-        val input = EditText(this).apply {
-            hint = "এই পৃষ্ঠার কমেন্ট/নোট লিখুন…"
-            minLines = 3
-        }
-        AlertDialog.Builder(this)
-            .setTitle("পৃষ্ঠা ${currentPage + 1}-এ নোট")
-            .setView(input)
-            .setPositiveButton("সংরক্ষণ") { _, _ ->
-                val txt = input.text.toString().trim()
-                if (txt.isNotEmpty()) {
-                    lifecycleScope.launch {
-                        store.addPageNote(d.id, currentPage, txt)
-                        store.saveDeskNote(
-                            ArtefactDeskNote(
-                                docId = d.id,
-                                title = "${d.title} (পৃ. ${currentPage + 1})",
-                                body = txt
-                            )
-                        )
-                        renderPageNotes()
-                        Toast.makeText(this@ArtefactPdfReaderActivity, "নোট সংরক্ষিত", Toast.LENGTH_SHORT).show()
+            .setPositiveButton("Search") { _, _ ->
+                val query = input.text.toString().trim()
+                if (query.isEmpty()) return@setPositiveButton
+                lifecycleScope.launch {
+                    val res = withContext(Dispatchers.IO) {
+                        DockyardReaderBridge.searchDocument(handle, query)
+                    }
+                    res.onSuccess { hits ->
+                        if (hits.isEmpty()) {
+                            Toast.makeText(this@ArtefactPdfReaderActivity, "No matches found.", Toast.LENGTH_SHORT).show()
+                            return@onSuccess
+                        }
+                        val labels = hits.map { "Page ${it.pageIndex.toInt() + 1}: ${it.snippet}" }.toTypedArray()
+                        AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                            .setTitle("${hits.size} result(s)")
+                            .setItems(labels) { _, i ->
+                                currentPage = hits[i].pageIndex.toInt()
+                                liquidModeActive = false
+                                renderCurrentPage()
+                            }
+                            .show()
+                    }.onFailure { err ->
+                        showBanner(err.message ?: "Search unavailable.")
                     }
                 }
-            }
-            .setNegativeButton("বাতিল", null)
-            .show()
-    }
-
-    // ── 2-COLUMN PAGES THUMBNAIL GRID (Matches Screenshot 3!) ──
-    private fun showPagesGridDialog() {
-        val file = pdfFile ?: return
-        val dialog = Dialog(this, android.R.style.Theme_Light_NoTitleBar_Fullscreen)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F5F7FB"))
-        }
-
-        root.addView(LiquidGlass.headerBar(this, "Pages", "$pageCount টি পৃষ্ঠা", onBack = { dialog.dismiss() }))
-
-        val scroll = ScrollView(this).apply {
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
-        }
-        val grid = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(12), dp(8), dp(12), dp(18))
-        }
-        scroll.addView(grid)
-        root.addView(scroll)
-
-        // Bottom dock: Edit PDF + Crop pages (matches Screenshot 3!)
-        val bottom = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = LiquidGlass.dock(this@ArtefactPdfReaderActivity, cornerRadiusDp = 24f)
-            setPadding(dp(16), dp(10), dp(16), dp(10))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins(dp(12), dp(4), dp(12), dp(12)) }
-        }
-        bottom.addView(dockToolBtn("✎", "Edit PDF") {
-            dialog.dismiss()
-            startActivity(
-                Intent(this, ArtefactPdfToolsActivity::class.java)
-                    .putExtra(ArtefactPdfToolsActivity.EXTRA_DOC_ID, doc?.id)
-            )
-        })
-        bottom.addView(dockToolBtn("⬚", "Crop pages") {
-            dialog.dismiss()
-            showCropDialog()
-        })
-        root.addView(bottom)
-
-        dialog.setContentView(root)
-        dialog.show()
-
-        val maxPreview = minOf(pageCount, 40)
-        lifecycleScope.launch {
-            var row: LinearLayout? = null
-            for (i in 0 until maxPreview) {
-                if (i % 2 == 0) {
-                    row = LinearLayout(this@ArtefactPdfReaderActivity).apply {
-                        orientation = LinearLayout.HORIZONTAL
-                        setPadding(0, 0, 0, dp(12))
-                    }
-                    grid.addView(row)
-                }
-                val isCurrent = (i == currentPage)
-                val cell = LinearLayout(this@ArtefactPdfReaderActivity).apply {
-                    orientation = LinearLayout.VERTICAL
-                    gravity = Gravity.CENTER
-                    setPadding(dp(6), dp(6), dp(6), dp(6))
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-                        marginStart = dp(4)
-                        marginEnd = dp(4)
-                    }
-                }
-                val card = FrameLayout(this@ArtefactPdfReaderActivity).apply {
-                    setPadding(dp(8), dp(8), dp(8), dp(8))
-                    background = GradientDrawable().apply {
-                        setColor(Color.WHITE)
-                        cornerRadius = dp(16).toFloat()
-                        setStroke(
-                            if (isCurrent) dp(2) else 1,
-                            if (isCurrent) Candy.Sky else Color.argb(28, 15, 23, 42)
-                        )
-                    }
-                    elevation = dp(2).toFloat()
-                }
-                val img = ImageView(this@ArtefactPdfReaderActivity).apply {
-                    scaleType = ImageView.ScaleType.FIT_CENTER
-                    layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, dp(190))
-                }
-                card.addView(img)
-                cell.addView(card, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-                cell.addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                    text = "${i + 1}"
-                    setTextColor(if (isCurrent) Candy.InkBlue else AppColors.muted)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
-                    typeface = if (isCurrent) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-                    setPadding(0, dp(6), 0, 0)
-                })
-                cell.setOnClickListener {
-                    dialog.dismiss()
-                    loadPage(i)
-                }
-                row?.addView(cell)
-
-                val thumb = ArtefactPdfEngine.renderThumbnail(file, i, 260)
-                if (thumb != null) img.setImageBitmap(thumb)
-            }
-            if (maxPreview % 2 == 1) {
-                row?.addView(View(this@ArtefactPdfReaderActivity).apply {
-                    layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
-                })
-            }
-        }
-    }
-
-    private fun showCropDialog() {
-        val bar = SeekBar(this).apply {
-            max = 36
-            progress = cropMarginDp
-        }
-        AlertDialog.Builder(this)
-            .setTitle("Crop pages margin")
-            .setView(bar)
-            .setPositiveButton("Apply") { _, _ ->
-                cropMarginDp = bar.progress
-                centerBox.setPadding(dp(cropMarginDp), dp(8), dp(cropMarginDp), dp(16))
-                applyZoomWidth()
             }
             .setNegativeButton("Cancel", null)
             .show()
     }
 
-    // ── FULL MORE OPTIONS BOTTOM SHEET (Matches Screenshots 4 & 5!) ──
-    private fun showMoreSheet() {
+    private fun showBookmarksDialog() {
         val d = doc ?: return
-        val dialog = Dialog(this)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.window?.apply {
-            setBackgroundDrawableResource(android.R.color.transparent)
-            setGravity(Gravity.BOTTOM)
-            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        }
-
-        val sheet = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            background = GradientDrawable().apply {
-                setColor(Color.parseColor("#F8FAFD"))
-                cornerRadii = floatArrayOf(
-                    dp(28).toFloat(), dp(28).toFloat(),
-                    dp(28).toFloat(), dp(28).toFloat(),
-                    0f, 0f, 0f, 0f
-                )
-            }
-            setPadding(dp(16), dp(10), dp(16), dp(18))
-        }
-
-        // Grab handle
-        sheet.addView(View(this).apply {
-            background = GradientDrawable().apply {
-                setColor(Color.argb(48, 15, 23, 42))
-                cornerRadius = dp(2).toFloat()
-            }
-            layoutParams = LinearLayout.LayoutParams(dp(40), dp(4)).apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-                bottomMargin = dp(12)
-            }
-        })
-
-        // Header: Title + Metadata + Print/Share + Star
-        val dateStr = SimpleDateFormat("MMM d, yyyy", Locale.US).format(Date(d.createdAt))
-        val hdr = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(4), 0, dp(4), dp(12))
-        }
-        hdr.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                text = d.title
-                setTextColor(AppColors.ivory)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-                typeface = Typeface.DEFAULT_BOLD
-                maxLines = 1
-            })
-            addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                text = "${d.format.badge} · $dateStr · ${ArtefactPdfEngine.formatBytes(d.sizeBytes)}"
-                setTextColor(AppColors.muted)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            })
-        })
-        hdr.addView(iconChip("↗") { dialog.dismiss(); shareCurrentPdf() })
-        hdr.addView(iconChip(if (d.isFavorite) "★" else "☆") {
-            val nextFav = !d.isFavorite
-            doc = d.copy(isFavorite = nextFav)
-            lifecycleScope.launch { store.toggleFavorite(d.id, nextFav) }
-            dialog.dismiss()
-            Toast.makeText(this, if (nextFav) "Starred" else "Removed star", Toast.LENGTH_SHORT).show()
-        })
-        sheet.addView(hdr)
-        sheet.addView(
-            View(this).apply { background = LiquidGlass.divider() },
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)).apply { bottomMargin = dp(6) }
-        )
-
-        val menuScroll = ScrollView(this)
-        val menuList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        menuScroll.addView(menuList)
-
-        fun addRow(icon: String, label: String, onClick: () -> Unit) {
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(10), dp(12), dp(10), dp(12))
-                LiquidGlass.attachPressFeedback(this)
-                addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                    text = icon
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                    layoutParams = LinearLayout.LayoutParams(dp(30), LinearLayout.LayoutParams.WRAP_CONTENT)
-                })
-                addView(TextView(this@ArtefactPdfReaderActivity).apply {
-                    text = label
-                    setTextColor(AppColors.ivory)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                })
-                setOnClickListener {
-                    dialog.dismiss()
-                    onClick()
+        lifecycleScope.launch {
+            val bookmarks = store.getBookmarks(d.id)
+            val labels = bookmarks.map { "Page ${it.pageIndex + 1} — ${it.label}" }.toMutableList()
+            labels.add(0, "+ Bookmark current page (${currentPage + 1})")
+            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                .setTitle("Bookmarks")
+                .setItems(labels.toTypedArray()) { _, idx ->
+                    if (idx == 0) {
+                        showAddBookmarkDialog()
+                    } else {
+                        val bm = bookmarks[idx - 1]
+                        currentPage = bm.pageIndex.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
+                        liquidModeActive = false
+                        renderCurrentPage()
+                    }
                 }
-            }
-            menuList.addView(row)
+                .show()
         }
-
-        addRow("👓", "View settings") { showViewSettingsSheet() }
-        addRow("⊞", "Pages") { showPagesGridDialog() }
-        addRow("🔖", "Bookmarks (${bookmarkedPages.size})") { showBookmarksList() }
-        addRow("💬", "Comment List") { showCommentsList() }
-        addRow("⊕", if (currentPage in bookmarkedPages) "Remove bookmark" else "Add bookmark") { toggleBookmarkCurrent() }
-        addRow("✎", "Edit PDF (Merge/Split/Rotate)") {
-            startActivity(Intent(this, ArtefactPdfToolsActivity::class.java).putExtra(ArtefactPdfToolsActivity.EXTRA_DOC_ID, d.id))
-        }
-        addRow("✒", "Export annotated / signed PDF") { pickSignatureAndExport() }
-        addRow("📖", "Create a Study guide") { createStudyGuideFromDoc() }
-        addRow(if (isSpeaking) "⏹" else "🔊", if (isSpeaking) "Stop Read aloud" else "Read aloud") { toggleReadAloud() }
-        addRow("📄", "Save a copy") { saveCopyToShelf() }
-        addRow("✦", "Liquid Glass & Motion") { ArtefactGlassSettings.showSettingsDialog(this) { recreate() } }
-
-        sheet.addView(menuScroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (resources.displayMetrics.heightPixels * 0.56f).toInt()))
-        dialog.setContentView(sheet)
-        dialog.show()
     }
 
-    private fun showViewSettingsSheet() {
-        val options = arrayOf("দিন (Pure White Day)", "সেপিয়া (Warm Paper)", "রাত (Inverted Night)")
+    private fun showAddBookmarkDialog() {
+        val d = doc ?: return
+        val input = EditText(this).apply {
+            setText("Page ${currentPage + 1}")
+        }
         AlertDialog.Builder(this)
-            .setTitle("View settings")
-            .setItems(options) { _, which ->
-                themeMode = when (which) {
-                    1 -> ArtefactReadingTheme.SEPIA
-                    2 -> ArtefactReadingTheme.NIGHT
-                    else -> ArtefactReadingTheme.DAY
+            .setTitle("Add Bookmark")
+            .setView(input)
+            .setPositiveButton("Save") { _, _ ->
+                lifecycleScope.launch {
+                    store.toggleBookmark(d.id, currentPage, input.text.toString().trim().ifBlank { "Page ${currentPage + 1}" })
+                    Toast.makeText(this@ArtefactPdfReaderActivity, "Bookmark updated.", Toast.LENGTH_SHORT).show()
                 }
-                ArtefactEnvironment.setReadingTheme(this, themeMode)
-                applyThemeFilter()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showOutlineDialog() {
+        val handle = activeHandle ?: return
+        lifecycleScope.launch {
+            val res = withContext(Dispatchers.IO) { DockyardReaderBridge.getOutline(handle) }
+            res.onSuccess { nodes ->
+                if (nodes.isEmpty()) {
+                    Toast.makeText(this@ArtefactPdfReaderActivity, "No outline in this PDF.", Toast.LENGTH_SHORT).show()
+                    return@onSuccess
+                }
+                val labels = nodes.map { "${"  ".repeat(it.depth.toInt())}${it.title}" }.toTypedArray()
+                AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                    .setTitle("Outline")
+                    .setItems(labels) { _, i ->
+                        nodes[i].pageIndex?.let { target ->
+                            currentPage = target.toInt()
+                            liquidModeActive = false
+                            renderCurrentPage()
+                        }
+                    }
+                    .show()
+            }.onFailure { err -> showBanner(err.message ?: "Outline unavailable.") }
+        }
+    }
+
+    private fun showAddHighlightDialog() {
+        val d = doc ?: return
+        val colors = DockyardReaderBridge.accessibleAnnotationColors()
+        val noteInput = EditText(this).apply { hint = "Optional note for this highlight" }
+        AlertDialog.Builder(this)
+            .setTitle("Add Highlight (Page ${currentPage + 1})")
+            .setView(noteInput)
+            .setPositiveButton("Save Highlight") { _, _ ->
+                lifecycleScope.launch {
+                    val text = noteInput.text.toString().trim().ifBlank { "Highlight on page ${currentPage + 1}" }
+                    store.addPageNote(d.id, currentPage, "[Highlight $highlightColorHex] $text")
+                    activeHandle?.let { handle ->
+                        val rec = AnnotationRecord(
+                            id = UUID.randomUUID().toString(),
+                            pageIndex = currentPage.toUInt(),
+                            kind = AnnotationKind.HIGHLIGHT,
+                            rectLeft = 0.08f,
+                            rectTop = 0.14f,
+                            rectRight = 0.92f,
+                            rectBottom = 0.20f,
+                            colorHex = colors.firstOrNull() ?: highlightColorHex,
+                            text = text,
+                            author = "Reader",
+                            createdAtMs = System.currentTimeMillis(),
+                            updatedAtMs = System.currentTimeMillis(),
+                            isUserOwned = true
+                        )
+                        DockyardReaderBridge.addAnnotation(handle, rec)
+                    }
+                    Toast.makeText(
+                        this@ArtefactPdfReaderActivity,
+                        "Saved in durable local sidecar. Use Save a copy to export a PDF.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showAddCommentDialog() {
+        val d = doc ?: return
+        val input = EditText(this).apply { hint = "Write sticky-note comment…" }
+        AlertDialog.Builder(this)
+            .setTitle("Add Comment (Page ${currentPage + 1})")
+            .setView(input)
+            .setPositiveButton("Save") { _, _ ->
+                val text = input.text.toString().trim()
+                if (text.isEmpty()) return@setPositiveButton
+                lifecycleScope.launch {
+                    store.addPageNote(d.id, currentPage, text)
+                    Toast.makeText(
+                        this@ArtefactPdfReaderActivity,
+                        "Comment saved locally. Use Save a copy to embed in a PDF copy.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showCommentsDialog() {
+        val d = doc ?: return
+        lifecycleScope.launch {
+            val notes = store.getPageNotes(d.id)
+            if (notes.isEmpty()) {
+                Toast.makeText(this@ArtefactPdfReaderActivity, "No comments or highlights yet.", Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            val labels = notes.map { "Page ${it.pageIndex + 1}: ${it.text}" }.toTypedArray()
+            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                .setTitle("Comments & Highlights")
+                .setItems(labels) { _, i ->
+                    val note = notes[i]
+                    currentPage = note.pageIndex.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
+                    AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                        .setTitle("Page ${note.pageIndex + 1}")
+                        .setMessage(note.text)
+                        .setPositiveButton("Go to page") { _, _ ->
+                            liquidModeActive = false
+                            renderCurrentPage()
+                        }
+                        .setNeutralButton("Copy") { _, _ ->
+                            val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            cm.setPrimaryClip(ClipData.newPlainText("Comment", note.text))
+                        }
+                        .setNegativeButton("Delete") { _, _ ->
+                            lifecycleScope.launch { store.deletePageNote(note.id) }
+                        }
+                        .show()
+                }
+                .show()
+        }
+    }
+
+    private fun showFillAndSignSheet() {
+        val items = arrayOf("Fill AcroForm Fields", "Draw / Reuse Electronic Signature")
+        AlertDialog.Builder(this)
+            .setTitle("Fill & Sign")
+            .setItems(items) { _, idx ->
+                if (idx == 0) showFormFieldsDialog() else showSignatureCaptureDialog()
             }
             .show()
     }
 
-    private fun showBookmarksList() {
-        val d = doc ?: return
+    private fun showFormFieldsDialog() {
+        val handle = activeHandle ?: run {
+            Toast.makeText(this, "Form inspection requires the native PDF backend.", Toast.LENGTH_SHORT).show()
+            return
+        }
         lifecycleScope.launch {
-            val list = store.getBookmarks(d.id)
-            if (list.isEmpty()) {
-                Toast.makeText(this@ArtefactPdfReaderActivity, "কোনো বুকমার্ক নেই", Toast.LENGTH_SHORT).show()
-                return@launch
-            }
-            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
-                .setTitle("Bookmarks")
-                .setItems(list.map { "পৃষ্ঠা ${it.pageIndex + 1} — ${it.label}" }.toTypedArray()) { _, i ->
-                    loadPage(list[i].pageIndex)
+            val res = withContext(Dispatchers.IO) { DockyardReaderBridge.getFormFields(handle) }
+            res.onSuccess { fields ->
+                if (fields.isEmpty()) {
+                    Toast.makeText(this@ArtefactPdfReaderActivity, "No interactive AcroForm fields found.", Toast.LENGTH_SHORT).show()
+                    return@onSuccess
                 }
-                .show()
-        }
-    }
-
-    private fun showCommentsList() {
-        val d = doc ?: return
-        lifecycleScope.launch {
-            val list = store.getPageNotes(d.id)
-            if (list.isEmpty()) {
-                Toast.makeText(this@ArtefactPdfReaderActivity, "কোনো কমেন্ট নেই", Toast.LENGTH_SHORT).show()
-                return@launch
-            }
-            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
-                .setTitle("Comment List")
-                .setItems(list.map { "পৃ. ${it.pageIndex + 1}: ${it.text}" }.toTypedArray()) { _, i ->
-                    loadPage(list[i].pageIndex)
-                }
-                .show()
-        }
-    }
-
-    private fun createStudyGuideFromDoc() {
-        val d = doc ?: return
-        lifecycleScope.launch {
-            val bms = store.getBookmarks(d.id)
-            val notes = store.getPageNotes(d.id)
-            val body = buildString {
-                appendLine("Bookmarked Pages: ${if (bms.isEmpty()) "None" else bms.joinToString { "p.${it.pageIndex + 1}" }}")
-                appendLine()
-                appendLine("Comments:")
-                if (notes.isEmpty()) appendLine("None")
-                else notes.forEach { appendLine("• p.${it.pageIndex + 1}: ${it.text}") }
-            }
-            store.saveDeskNote(ArtefactDeskNote(docId = d.id, title = "Study Guide: ${d.title}", body = body))
-            Toast.makeText(this@ArtefactPdfReaderActivity, "Study guide saved to Desk!", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun saveCopyToShelf() {
-        val d = doc ?: return
-        val src = pdfFile ?: return
-        lifecycleScope.launch {
-            val copyFile = File(store.docsDir, "copy_${UUID.randomUUID().toString().take(8)}.pdf")
-            runCatching { src.copyTo(copyFile, overwrite = true) }.onSuccess {
-                store.registerGeneratedFile(
-                    file = copyFile,
-                    title = "${d.title} (Copy)",
-                    author = d.author,
-                    shelfId = d.shelfId,
-                    format = ArtefactDocFormat.PDF,
-                    sourceLabel = "Copy"
-                )
-                Toast.makeText(this@ArtefactPdfReaderActivity, "কপি লাইব্রেরিতে সংরক্ষিত!", Toast.LENGTH_SHORT).show()
-            }.onFailure {
-                Toast.makeText(this@ArtefactPdfReaderActivity, "কপি করা যায়নি", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    private fun pickSignatureAndExport() {
-        lifecycleScope.launch {
-            val sigs = store.getSignatures()
-            if (sigs.isEmpty()) {
-                Toast.makeText(
-                    this@ArtefactPdfReaderActivity,
-                    "প্রথমে PDF টুলস থেকে একটি সিগনেচার তৈরি করুন",
-                    Toast.LENGTH_LONG
-                ).show()
-                startActivity(Intent(this@ArtefactPdfReaderActivity, ArtefactPdfToolsActivity::class.java))
-                return@launch
-            }
-            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
-                .setTitle("পৃষ্ঠা ${currentPage + 1}-এ সিগনেচার বাছাই করুন")
-                .setItems(sigs.map { it.name }.toTypedArray()) { _, i -> exportAnnotated(sigs[i]) }
-                .show()
-        }
-    }
-
-    private fun exportAnnotated(signature: ArtefactSignature?) {
-        val d = doc ?: return
-        val file = pdfFile ?: return
-        lifecycleScope.launch {
-            Toast.makeText(this@ArtefactPdfReaderActivity, "PDF এক্সপোর্ট হচ্ছে…", Toast.LENGTH_SHORT).show()
-            val strokes = store.getAllStrokes(d.id)
-            val notes = store.getPageNotes(d.id).groupBy { it.pageIndex }
-            val outFile = File(store.docsDir, "annotated_${UUID.randomUUID().toString().take(8)}.pdf")
-            val stamp = signature?.let {
-                ArtefactPdfEngine.SignatureStamp(File(it.pngPath), currentPage)
-            }
-            val res = ArtefactPdfEngine.exportAnnotatedPdf(file, outFile, strokes, notes, stamp)
-            res.onSuccess {
-                store.registerGeneratedFile(
-                    file = outFile,
-                    title = "${d.title} (Signed/Annotated)",
-                    author = d.author,
-                    shelfId = d.shelfId,
-                    format = ArtefactDocFormat.PDF,
-                    sourceLabel = "Artefact Export"
-                )
-                Toast.makeText(this@ArtefactPdfReaderActivity, "নতুন PDF শেল্ফে সংরক্ষিত!", Toast.LENGTH_LONG).show()
-            }.onFailure { e ->
-                Toast.makeText(this@ArtefactPdfReaderActivity, "এক্সপোর্ট ব্যর্থ: ${e.message}", Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
-    private fun shareCurrentPdf() {
-        val file = pdfFile ?: return
-        runCatching {
-            val uri = store.getShareableUri(file)
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = "application/pdf"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            startActivity(Intent.createChooser(intent, "PDF শেয়ার করুন"))
-        }.onFailure {
-            Toast.makeText(this, "শেয়ার করা যায়নি: ${it.message}", Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun showInPlaceTextEditor() {
-        val d = doc ?: return
-        val file = pdfFile ?: return
-        lifecycleScope.launch {
-            Toast.makeText(this@ArtefactPdfReaderActivity, "পৃষ্ঠার অনুচ্ছেদ লোড হচ্ছে…", Toast.LENGTH_SHORT).show()
-            val extracted = DockyardPdfTextEditorEngine.extractTextBlocks(this@ArtefactPdfReaderActivity, file, currentPage)
-            extracted.onFailure { e ->
-                Toast.makeText(this@ArtefactPdfReaderActivity, "টেক্সট পড়া যায়নি: ${e.message}", Toast.LENGTH_LONG).show()
-                return@launch
-            }
-            val blocks = extracted.getOrNull().orEmpty()
-            if (blocks.isEmpty()) {
-                Toast.makeText(this@ArtefactPdfReaderActivity, "এই পৃষ্ঠায় এডিটযোগ্য টেক্সট পাওয়া যায়নি", Toast.LENGTH_LONG).show()
-                return@launch
-            }
-            val labels = blocks.mapIndexed { idx, b ->
-                val preview = b.text.replace('\n', ' ').take(60)
-                "${idx + 1}. $preview"
-            }.toTypedArray()
-            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
-                .setTitle("এডিট করার অনুচ্ছেদ বেছে নিন (পৃ. ${currentPage + 1})")
-                .setItems(labels) { _, which ->
-                    val target = blocks[which]
-                    val input = EditText(this@ArtefactPdfReaderActivity).apply {
-                        setText(target.text)
-                        minLines = 3
-                        setSelection(text.length)
-                    }
-                    AlertDialog.Builder(this@ArtefactPdfReaderActivity)
-                        .setTitle("অনুচ্ছেদ সম্পাদনা")
-                        .setView(input)
-                        .setNegativeButton("বাতিল", null)
-                        .setPositiveButton("সংরক্ষণ") { _, _ ->
-                            val newText = input.text.toString()
-                            if (newText.isBlank() || newText == target.text) return@setPositiveButton
-                            lifecycleScope.launch {
-                                val outFile = File(store.docsDir, "edited_${UUID.randomUUID().toString().take(8)}.pdf")
-                                val res = DockyardPdfTextEditorEngine.applyParagraphEdits(
-                                    context = this@ArtefactPdfReaderActivity,
-                                    sourcePdf = file,
-                                    edits = listOf(DockyardPdfTextEditorEngine.ParagraphEdit(block = target, newText = newText)),
-                                    outputPdf = outFile
-                                )
-                                res.onSuccess {
-                                    store.registerGeneratedFile(
-                                        file = outFile,
-                                        title = "${d.title} (Edited)",
-                                        author = d.author,
-                                        shelfId = d.shelfId,
-                                        format = ArtefactDocFormat.PDF,
-                                        sourceLabel = "In-Place Edit"
-                                    )
-                                    pdfFile = outFile
-                                    loadPage(currentPage)
-                                    Toast.makeText(this@ArtefactPdfReaderActivity, "সম্পাদিত PDF শেল্ফে সংরক্ষিত!", Toast.LENGTH_LONG).show()
-                                }.onFailure { err ->
-                                    Toast.makeText(this@ArtefactPdfReaderActivity, "সংরক্ষণ ব্যর্থ: ${err.message}", Toast.LENGTH_LONG).show()
-                                }
+                val labels = fields.map { "${it.label.ifBlank { it.fieldName }} (${it.kind.name})" }.toTypedArray()
+                AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                    .setTitle("AcroForm Fields")
+                    .setItems(labels) { _, i ->
+                        val f = fields[i]
+                        if (f.kind == FormFieldKind.CHECKBOX || f.kind == FormFieldKind.RADIO) {
+                            val cb = CheckBox(this@ArtefactPdfReaderActivity).apply {
+                                text = f.label.ifBlank { f.fieldName }
+                                isChecked = f.checked
                             }
+                            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                                .setTitle(f.fieldName)
+                                .setView(cb)
+                                .setPositiveButton("Apply") { _, _ ->
+                                    lifecycleScope.launch {
+                                        DockyardReaderBridge.setFormFieldValue(handle, f.fieldName, "", cb.isChecked)
+                                    }
+                                }
+                                .setNegativeButton("Cancel", null)
+                                .show()
+                        } else {
+                            val edit = EditText(this@ArtefactPdfReaderActivity).apply { setText(f.value) }
+                            AlertDialog.Builder(this@ArtefactPdfReaderActivity)
+                                .setTitle(f.label.ifBlank { f.fieldName })
+                                .setView(edit)
+                                .setPositiveButton("Apply") { _, _ ->
+                                    lifecycleScope.launch {
+                                        DockyardReaderBridge.setFormFieldValue(handle, f.fieldName, edit.text.toString(), false)
+                                    }
+                                }
+                                .setNegativeButton("Cancel", null)
+                                .show()
                         }
-                        .show()
-                }
-                .setNegativeButton("বন্ধ", null)
-                .show()
+                    }
+                    .show()
+            }.onFailure { err -> showBanner(err.message ?: "Unable to read form fields.") }
         }
+    }
+
+    private fun showSignatureCaptureDialog() {
+        val pad = ArtefactSignaturePadView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(180))
+        }
+        val wrap = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            addView(TextView(this@ArtefactPdfReaderActivity).apply {
+                text = DockyardReaderBridge.electronicSignatureDisclaimer()
+                setTextColor(AppColors.muted)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                setPadding(0, 0, 0, dp(8))
+            })
+            addView(pad)
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Electronic Signature Appearance")
+            .setView(wrap)
+            .setPositiveButton("Save Signature") { _, _ ->
+                if (pad.isEmpty()) return@setPositiveButton
+                lifecycleScope.launch {
+                    val sigId = "sig_${UUID.randomUUID().toString().take(10)}"
+                    val out = File(store.signaturesDir, "$sigId.png")
+                    val bmp = pad.renderTransparentBitmap()
+                    val pngBytes = withContext(Dispatchers.IO) {
+                        val baos = java.io.ByteArrayOutputStream()
+                        bmp.compress(Bitmap.CompressFormat.PNG, 100, baos)
+                        val bytes = baos.toByteArray()
+                        out.writeBytes(bytes)
+                        bytes
+                    }
+                    bmp.recycle()
+                    store.saveSignature(ArtefactSignature(sigId, "Saved Signature", out.absolutePath))
+                    activeHandle?.let { handle ->
+                        DockyardReaderBridge.placeSignatureAppearance(
+                            handle,
+                            SignaturePlacement(
+                                pageIndex = currentPage.toUInt(),
+                                xRatio = 0.55f,
+                                yRatio = 0.78f,
+                                widthRatio = 0.35f,
+                                heightRatio = 0.12f,
+                                signatureId = sigId,
+                                isCryptographicPades = false
+                            ),
+                            pngBytes
+                        )
+                    }
+                    Toast.makeText(
+                        this@ArtefactPdfReaderActivity,
+                        "Signature appearance saved privately. Use Save a copy to export.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+            .setNeutralButton("Clear") { _, _ -> pad.clear() }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showPagesNavigationDialog() {
+        if (pageCount <= 0) {
+            Toast.makeText(this, "Pages unavailable until document opens.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val seek = SeekBar(this).apply {
+            max = (pageCount - 1).coerceAtLeast(0)
+            progress = currentPage
+        }
+        val label = TextView(this).apply {
+            text = "Page ${currentPage + 1} of $pageCount"
+            gravity = Gravity.CENTER
+            setPadding(0, dp(10), 0, dp(10))
+        }
+        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                label.text = "Page ${progress + 1} of $pageCount"
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+        val wrap = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(8))
+            addView(label)
+            addView(seek)
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Go to Page")
+            .setView(wrap)
+            .setPositiveButton("Jump") { _, _ ->
+                currentPage = seek.progress
+                liquidModeActive = false
+                renderCurrentPage()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showPageJumpDialog() {
+        if (pageCount <= 0) return
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            hint = "1..$pageCount"
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Jump to Page")
+            .setView(input)
+            .setPositiveButton("Go") { _, _ ->
+                DockyardReaderBridge.parsePageJumpInput(input.text.toString(), pageCount)
+                    .onSuccess { target ->
+                        currentPage = target
+                        liquidModeActive = false
+                        renderCurrentPage()
+                    }
+                    .onFailure {
+                        Toast.makeText(this, "Enter a page between 1 and $pageCount", Toast.LENGTH_SHORT).show()
+                    }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showViewSettingsDialog() {
+        val options = arrayOf(
+            "Reading Theme: ${themeMode.label} (visual only)",
+            "Rotate View +90° (session only)",
+            if (fitWidth) "Fit Mode: Fit Width" else "Fit Mode: Fit Page",
+            if (continuousMode) "Scroll: Continuous Vertical" else "Scroll: Single Page",
+            if (keepScreenOn) "Keep Screen On: ON" else "Keep Screen On: OFF"
+        )
+        AlertDialog.Builder(this)
+            .setTitle("View Settings")
+            .setItems(options) { _, i ->
+                when (i) {
+                    0 -> {
+                        val next = when (themeMode) {
+                            ArtefactReadingTheme.DAY -> ArtefactReadingTheme.SEPIA
+                            ArtefactReadingTheme.SEPIA -> ArtefactReadingTheme.NIGHT
+                            ArtefactReadingTheme.NIGHT -> ArtefactReadingTheme.DAY
+                        }
+                        themeMode = next
+                        ArtefactEnvironment.setReadingTheme(this, next)
+                        applyReadingTheme()
+                    }
+                    1 -> {
+                        viewRotationDeg = (viewRotationDeg + 90) % 360
+                        renderCurrentPage()
+                    }
+                    2 -> {
+                        fitWidth = !fitWidth
+                        ArtefactEnvironment.setFitWidth(this, fitWidth)
+                        renderCurrentPage()
+                    }
+                    3 -> {
+                        continuousMode = !continuousMode
+                        ArtefactEnvironment.setContinuousScroll(this, continuousMode)
+                    }
+                    4 -> {
+                        keepScreenOn = !keepScreenOn
+                        ArtefactEnvironment.setKeepScreenOn(this, keepScreenOn)
+                        if (keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                }
+            }
+            .show()
+    }
+
+    private fun showDocumentInfoDialog() {
+        val d = doc ?: return
+        val backend = DockyardReaderBridge.getBackendInfoOrNull()
+        val msg = buildString {
+            appendLine("Title: ${d.title}")
+            appendLine("Source: ${d.sourceType.name}")
+            appendLine("Pages: ${if (pageCount > 0) pageCount else "Unknown"}")
+            appendLine("Size: ${ArtefactEnvironment.formatBytes(d.sizeBytes)}")
+            if (docInfo != null) {
+                appendLine("Encrypted: ${docInfo!!.isEncrypted}")
+                appendLine("Has AcroForm: ${docInfo!!.hasAcroForm}")
+                appendLine("Has XFA: ${docInfo!!.hasXfa}")
+                appendLine("Signature Status: ${docInfo!!.signatureStatus.name}")
+            }
+            appendLine()
+            appendLine("Engine: ${backend?.engineName ?: "Dockyard Reader Engine"}")
+            appendLine("Backend: ${backend?.backendId ?: "unloaded"}")
+            appendLine("Pure Rust backend: ${backend?.backendIsPureRust ?: false}")
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Document Information")
+            .setMessage(msg.trim())
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
+    private fun launchSaveCopy() {
+        val d = doc ?: return
+        val handle = activeHandle
+        if (handle != null) {
+            val decision = DockyardReaderBridge.decideSaveStrategy(
+                handle = handle,
+                sourceWritable = false,
+                providerSupportsInPlaceWrite = false,
+                userConfirmedOverwrite = false
+            ).getOrNull()
+            if (decision?.requiresSignedPdfWarning == true) {
+                AlertDialog.Builder(this)
+                    .setTitle("Signed PDF Notice")
+                    .setMessage(decision.reason)
+                    .setPositiveButton("Save a Copy") { _, _ -> createCopyLauncher.launch("${d.title}_copy.pdf") }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+                return
+            }
+        }
+        createCopyLauncher.launch("${d.title}_copy.pdf")
+    }
+
+    private fun saveVerifiedCopyToUri(destUri: Uri) {
+        val d = doc ?: return
+        lifecycleScope.launch {
+            val handle = activeHandle
+            val tmpOut = File(ArtefactEnvironment.stagingCacheDir(this@ArtefactPdfReaderActivity), "copy_${System.currentTimeMillis()}.pdf")
+            val result = withContext(Dispatchers.IO) {
+                if (handle != null) {
+                    DockyardReaderBridge.saveDocumentCopy(handle, tmpOut.absolutePath).mapCatching {
+                        contentResolver.openOutputStream(destUri)?.use { out ->
+                            tmpOut.inputStream().use { inp -> inp.copyTo(out) }
+                        } ?: error("Cannot open destination URI")
+                        tmpOut.delete()
+                    }
+                } else {
+                    runCatching {
+                        val srcPath = resolveReadableLocalPath(d) ?: error("Original file unavailable")
+                        File(srcPath).inputStream().use { inp ->
+                            contentResolver.openOutputStream(destUri)?.use { out -> inp.copyTo(out) }
+                                ?: error("Cannot open destination URI")
+                        }
+                    }
+                }
+            }
+            result.onSuccess {
+                Toast.makeText(this@ArtefactPdfReaderActivity, "Saved verified PDF copy. Original unchanged.", Toast.LENGTH_LONG).show()
+            }.onFailure { err ->
+                tmpOut.delete()
+                showBanner("Save failed (original kept intact): ${err.message}")
+            }
+        }
+    }
+
+    private fun sharePdf() {
+        val d = doc ?: return
+        val shareUri = when {
+            !d.sourceUri.isNullOrBlank() && d.sourceType != ArtefactSourceType.APP_MANAGED -> Uri.parse(d.sourceUri)
+            d.offlineCopyPath != null && File(d.offlineCopyPath).exists() -> store.getShareableUri(File(d.offlineCopyPath))
+            d.filePath.isNotBlank() && File(d.filePath).exists() -> store.getShareableUri(File(d.filePath))
+            else -> null
+        }
+        if (shareUri == null) {
+            Toast.makeText(this, "No shareable URI available for this document.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "application/pdf"
+            putExtra(Intent.EXTRA_STREAM, shareUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(intent, "Share PDF"))
+    }
+
+    private fun toggleFavorite() {
+        val d = doc ?: return
+        val next = !d.isFavorite
+        doc = d.copy(isFavorite = next)
+        starBtn.text = if (next) "★" else "☆"
+        lifecycleScope.launch { store.toggleFavorite(d.id, next) }
+    }
+
+    private fun persistProgress() {
+        val d = doc ?: return
+        val scrollRatio = if (pageScroll.height > 0) {
+            (pageScroll.scrollY.toFloat() / pageScroll.height.toFloat()).coerceIn(0f, 1f)
+        } else 0f
+        lifecycleScope.launch {
+            store.updateReadingProgress(d.id, currentPage, if (pageCount > 0) pageCount else null, scrollRatio, zoomScale)
+        }
+    }
+
+    private fun applyReadingTheme() {
+        rootBg.setBackgroundColor(themeMode.bgColor)
+        if (themeMode == ArtefactReadingTheme.NIGHT) {
+            val invert = floatArrayOf(
+                -1f, 0f, 0f, 0f, 255f,
+                0f, -1f, 0f, 0f, 255f,
+                0f, 0f, -1f, 0f, 255f,
+                0f, 0f, 0f, 1f, 0f
+            )
+            pageImage.colorFilter = ColorMatrixColorFilter(ColorMatrix(invert))
+        } else {
+            pageImage.colorFilter = null
+        }
+    }
+
+    private fun showBanner(message: String) {
+        statusBanner.text = message
+        statusBanner.visibility = View.VISIBLE
+    }
+
+    private fun showFatalReaderError(message: String) {
+        showBanner(message)
+        pagePill.text = "—"
+        pageImage.visibility = View.GONE
+        liquidContainer.removeAllViews()
+        liquidContainer.visibility = View.VISIBLE
+        liquidContainer.addView(TextView(this).apply {
+            text = "PDF could not be opened\n\n$message\n\nNote: Swadhyay Reader uses the Rust Dockyard Reader Engine with zero Kotlin/PDFBox fallback."
+            setTextColor(themeMode.textColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setPadding(dp(8), dp(24), dp(8), dp(16))
+        })
+    }
+
+    private fun iconChip(label: String, desc: String, onClick: () -> Unit): TextView = TextView(this).apply {
+        text = label
+        contentDescription = desc
+        gravity = Gravity.CENTER
+        minWidth = dp(42)
+        minHeight = dp(42)
+        setTextColor(AppColors.ivory)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+        LiquidGlass.attachPressFeedback(this)
+        setOnClickListener { onClick() }
+    }
+
+    private fun dockAction(label: String, onClick: () -> Unit): TextView = TextView(this).apply {
+        text = label
+        gravity = Gravity.CENTER
+        setTextColor(AppColors.ivory)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+        typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(12), dp(10), dp(12), dp(10))
+        layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        LiquidGlass.attachPressFeedback(this)
+        setOnClickListener { onClick() }
     }
 
     companion object {
-        const val EXTRA_DOC_ID = "extra_artefact_doc_id"
-        const val EXTRA_EDIT_TEXT_MODE = "extra_edit_text_mode"
+        const val EXTRA_DOC_ID = "extra_doc_id"
     }
 }

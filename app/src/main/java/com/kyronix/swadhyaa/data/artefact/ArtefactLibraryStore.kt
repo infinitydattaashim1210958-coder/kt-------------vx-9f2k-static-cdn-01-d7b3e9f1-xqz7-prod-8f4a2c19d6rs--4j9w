@@ -2,11 +2,13 @@ package com.kyronix.swadhyaa.data.artefact
 
 import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
+import com.kyronix.swadhyaa.data.nativebridge.DockyardReaderBridge
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -62,7 +64,16 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
                 tags TEXT NOT NULL,
                 source_label TEXT NOT NULL,
                 created_at INTEGER NOT NULL,
-                last_opened_at INTEGER NOT NULL
+                last_opened_at INTEGER NOT NULL,
+                source_type TEXT NOT NULL DEFAULT 'APP_MANAGED',
+                source_uri TEXT,
+                provider_authority TEXT,
+                persisted_grant_flags INTEGER NOT NULL DEFAULT 0,
+                offline_copy_path TEXT,
+                content_fingerprint TEXT,
+                last_verified_at INTEGER NOT NULL DEFAULT 0,
+                scroll_y_ratio REAL NOT NULL DEFAULT 0,
+                zoom_scale REAL NOT NULL DEFAULT 1
             )
             """.trimIndent()
         )
@@ -160,11 +171,53 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
             )
             """.trimIndent()
         )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS annotation_sidecars (
+                doc_id TEXT PRIMARY KEY,
+                payload_json TEXT NOT NULL,
+                updated_at INTEGER NOT NULL
+            )
+            """.trimIndent()
+        )
         seedDefaultShelves(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        onCreate(db)
+        db.beginTransaction()
+        try {
+            onCreate(db)
+            if (oldVersion < 2) {
+                ensureColumn(db, "documents", "source_type", "TEXT NOT NULL DEFAULT 'APP_MANAGED'")
+                ensureColumn(db, "documents", "source_uri", "TEXT")
+                ensureColumn(db, "documents", "provider_authority", "TEXT")
+                ensureColumn(db, "documents", "persisted_grant_flags", "INTEGER NOT NULL DEFAULT 0")
+                ensureColumn(db, "documents", "offline_copy_path", "TEXT")
+                ensureColumn(db, "documents", "content_fingerprint", "TEXT")
+                ensureColumn(db, "documents", "last_verified_at", "INTEGER NOT NULL DEFAULT 0")
+                ensureColumn(db, "documents", "scroll_y_ratio", "REAL NOT NULL DEFAULT 0")
+                ensureColumn(db, "documents", "zoom_scale", "REAL NOT NULL DEFAULT 1")
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    private fun ensureColumn(db: SQLiteDatabase, table: String, column: String, definition: String) {
+        var exists = false
+        db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+            val nameIdx = c.getColumnIndex("name")
+            while (c.moveToNext()) {
+                if (nameIdx >= 0 && c.getString(nameIdx) == column) {
+                    exists = true
+                    break
+                }
+            }
+        }
+        if (!exists) {
+            db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
+        }
     }
 
     private fun seedDefaultShelves(db: SQLiteDatabase) {
@@ -244,9 +297,7 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
         }
         val clause = if (where.isEmpty()) "" else "WHERE ${where.joinToString(" AND ")}"
         val sql = """
-            SELECT id, title, author, shelf_id, format, file_path, size_bytes,
-                   page_count, last_page, is_favorite, tags, source_label,
-                   created_at, last_opened_at
+            SELECT $DOC_COLUMNS
             FROM documents
             $clause
             ORDER BY last_opened_at DESC, created_at DESC
@@ -254,55 +305,49 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
         val out = mutableListOf<ArtefactDocument>()
         readableDatabase.rawQuery(sql, args.toTypedArray()).use { c ->
             while (c.moveToNext()) {
-                val doc = ArtefactDocument(
-                    id = c.getString(0),
-                    title = c.getString(1),
-                    author = c.getString(2),
-                    shelfId = c.getString(3),
-                    format = ArtefactDocFormat.fromStored(c.getString(4)),
-                    filePath = c.getString(5),
-                    sizeBytes = c.getLong(6),
-                    pageCount = c.getInt(7),
-                    lastPage = c.getInt(8),
-                    isFavorite = c.getInt(9) == 1,
-                    tags = c.getString(10),
-                    sourceLabel = c.getString(11),
-                    createdAt = c.getLong(12),
-                    lastOpenedAt = c.getLong(13)
-                )
-                if (File(doc.filePath).exists()) out += doc
+                val doc = readDocumentRow(c)
+                // Keep external SAF/provider entries visible even if grant was revoked
+                // so the Library can offer a Reconnect/Reselect action instead of losing history.
+                val available = doc.sourceType != ArtefactSourceType.APP_MANAGED || File(doc.filePath).exists()
+                if (available) out += doc
             }
         }
         out
     }
 
     suspend fun getDocumentById(id: String): ArtefactDocument? = withContext(Dispatchers.IO) {
-        val sql = """
-            SELECT id, title, author, shelf_id, format, file_path, size_bytes,
-                   page_count, last_page, is_favorite, tags, source_label,
-                   created_at, last_opened_at
-            FROM documents WHERE id = ? LIMIT 1
-        """.trimIndent()
+        val sql = "SELECT $DOC_COLUMNS FROM documents WHERE id = ? LIMIT 1"
         readableDatabase.rawQuery(sql, arrayOf(id)).use { c ->
             if (!c.moveToFirst()) return@withContext null
-            ArtefactDocument(
-                id = c.getString(0),
-                title = c.getString(1),
-                author = c.getString(2),
-                shelfId = c.getString(3),
-                format = ArtefactDocFormat.fromStored(c.getString(4)),
-                filePath = c.getString(5),
-                sizeBytes = c.getLong(6),
-                pageCount = c.getInt(7),
-                lastPage = c.getInt(8),
-                isFavorite = c.getInt(9) == 1,
-                tags = c.getString(10),
-                sourceLabel = c.getString(11),
-                createdAt = c.getLong(12),
-                lastOpenedAt = c.getLong(13)
-            )
+            readDocumentRow(c)
         }
     }
+
+    private fun readDocumentRow(c: android.database.Cursor): ArtefactDocument = ArtefactDocument(
+        id = c.getString(0),
+        title = c.getString(1),
+        author = c.getString(2),
+        shelfId = c.getString(3),
+        format = ArtefactDocFormat.fromStored(c.getString(4)),
+        filePath = c.getString(5),
+        sizeBytes = c.getLong(6),
+        pageCount = c.getInt(7),
+        lastPage = c.getInt(8),
+        isFavorite = c.getInt(9) == 1,
+        tags = c.getString(10),
+        sourceLabel = c.getString(11),
+        createdAt = c.getLong(12),
+        lastOpenedAt = c.getLong(13),
+        sourceType = ArtefactSourceType.fromStored(c.getString(14)),
+        sourceUri = c.getString(15),
+        providerAuthority = c.getString(16),
+        persistedGrantFlags = c.getInt(17),
+        offlineCopyPath = c.getString(18),
+        contentFingerprint = c.getString(19),
+        lastVerifiedAt = c.getLong(20),
+        scrollYRatio = c.getFloat(21),
+        zoomScale = c.getFloat(22)
+    )
 
     suspend fun insertDocument(doc: ArtefactDocument): ArtefactDocument = withContext(Dispatchers.IO) {
         val cv = ContentValues().apply {
@@ -320,15 +365,112 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
             put("source_label", doc.sourceLabel)
             put("created_at", doc.createdAt)
             put("last_opened_at", doc.lastOpenedAt)
+            put("source_type", doc.sourceType.name)
+            put("source_uri", doc.sourceUri)
+            put("provider_authority", doc.providerAuthority)
+            put("persisted_grant_flags", doc.persistedGrantFlags)
+            put("offline_copy_path", doc.offlineCopyPath)
+            put("content_fingerprint", doc.contentFingerprint)
+            put("last_verified_at", doc.lastVerifiedAt)
+            put("scroll_y_ratio", doc.scrollYRatio)
+            put("zoom_scale", doc.zoomScale)
         }
         writableDatabase.insertWithOnConflict("documents", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
         doc
     }
 
+    /**
+     * Registers a SAF/provider PDF or document WITHOUT silently duplicating the
+     * file into app-private storage. Attempts to persist the granted read/write flags.
+     */
+    suspend fun registerSafUriReference(
+        uri: Uri,
+        intentFlags: Int,
+        shelfId: String = ArtefactDocument.DEFAULT_SHELF_ID,
+        sourceLabel: String = "Device / Provider"
+    ): Result<ArtefactDocument> = withContext(Dispatchers.IO) {
+        runCatching {
+            val displayName = resolveDisplayName(uri) ?: "Document_${System.currentTimeMillis()}"
+            val mimeType = appContext.contentResolver.getType(uri)
+            val format = ArtefactDocFormat.fromFilenameOrMime(displayName, mimeType)
+
+            if (format == ArtefactDocFormat.PDF) {
+                val prefix = ByteArray(1024)
+                val readBytes = appContext.contentResolver.openInputStream(uri)?.use { it.read(prefix) } ?: 0
+                if (readBytes <= 0 || !DockyardReaderBridge.validatePdfHeaderBytes(prefix.copyOf(readBytes))) {
+                    error("Selected file is not a valid PDF document.")
+                }
+            }
+
+            val grantMask = intentFlags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            val persistedFlags = if (grantMask != 0) {
+                runCatching {
+                    appContext.contentResolver.takePersistableUriPermission(uri, grantMask)
+                    grantMask
+                }.getOrDefault(0)
+            } else {
+                0
+            }
+
+            val authority = uri.authority.orEmpty()
+            val isCloud = authority.contains("docs.storage") ||
+                authority.contains("onedrive") ||
+                authority.contains("dropbox") ||
+                authority.contains("drive")
+            val sourceType = if (isCloud) ArtefactSourceType.CLOUD_PROVIDER else ArtefactSourceType.EXTERNAL_SAF
+
+            val sizeBytes = resolveFileSize(uri)
+            val title = displayName.substringBeforeLast('.').ifBlank { displayName }
+            val doc = ArtefactDocument(
+                id = "doc_${UUID.randomUUID().toString().take(12)}",
+                title = title,
+                shelfId = shelfId,
+                format = format,
+                filePath = "",
+                sizeBytes = sizeBytes,
+                pageCount = 0,
+                sourceLabel = if (isCloud) "Cloud Provider" else sourceLabel,
+                sourceType = sourceType,
+                sourceUri = uri.toString(),
+                providerAuthority = authority.ifBlank { null },
+                persistedGrantFlags = persistedFlags,
+                lastVerifiedAt = System.currentTimeMillis()
+            )
+            insertDocument(doc)
+        }
+    }
+
+    /**
+     * Explicit user-initiated offline copy into app-private storage.
+     * Uninstalling the app removes this private copy.
+     */
+    suspend fun makeOfflineCopy(docId: String): Result<ArtefactDocument> = withContext(Dispatchers.IO) {
+        runCatching {
+            val doc = getDocumentById(docId) ?: error("Document not found")
+            val uriStr = doc.sourceUri ?: error("Document has no external source URI")
+            val uri = Uri.parse(uriStr)
+            val dest = File(docsDir, "${doc.id}.${doc.format.ext}")
+            appContext.contentResolver.openInputStream(uri)?.use { input ->
+                dest.outputStream().use { output -> input.copyTo(output) }
+            } ?: error("Unable to read source URI")
+            val updated = doc.copy(
+                offlineCopyPath = dest.absolutePath,
+                sizeBytes = dest.length(),
+                lastVerifiedAt = System.currentTimeMillis()
+            )
+            insertDocument(updated)
+        }
+    }
+
+    /**
+     * Copies a URI into app-private storage when the user explicitly chooses
+     * offline import (e.g. non-PDF TXT/MD/DOCX or explicit offline save).
+     * Does NOT invoke Kotlin PDF parsing.
+     */
     suspend fun importFromUri(
         uri: Uri,
         shelfId: String = ArtefactDocument.DEFAULT_SHELF_ID,
-        sourceLabel: String = "Imported"
+        sourceLabel: String = "Offline Copy"
     ): Result<ArtefactDocument> = withContext(Dispatchers.IO) {
         runCatching {
             val displayName = resolveDisplayName(uri) ?: "Document_${System.currentTimeMillis()}"
@@ -344,8 +486,16 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
                 dest.outputStream().use { output -> input.copyTo(output) }
             } ?: error("ফাইল খোলা যায়নি")
 
+            if (format == ArtefactDocFormat.PDF) {
+                val prefix = ByteArray(1024)
+                val readBytes = dest.inputStream().use { it.read(prefix) }.coerceAtLeast(0)
+                if (!DockyardReaderBridge.validatePdfHeaderBytes(prefix.copyOf(readBytes))) {
+                    dest.delete()
+                    error("Selected file is not a valid PDF document.")
+                }
+            }
+
             val title = displayName.substringBeforeLast('.').ifBlank { displayName }
-            val pages = if (format == ArtefactDocFormat.PDF) ArtefactPdfEngine.getPageCount(dest).coerceAtLeast(1) else 1
             val doc = ArtefactDocument(
                 id = id,
                 title = title,
@@ -353,8 +503,11 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
                 format = format,
                 filePath = dest.absolutePath,
                 sizeBytes = dest.length(),
-                pageCount = pages,
-                sourceLabel = sourceLabel
+                pageCount = if (format == ArtefactDocFormat.PDF) 0 else 1,
+                sourceLabel = sourceLabel,
+                sourceType = ArtefactSourceType.APP_MANAGED,
+                offlineCopyPath = dest.absolutePath,
+                lastVerifiedAt = System.currentTimeMillis()
             )
             insertDocument(doc)
         }
@@ -366,10 +519,10 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
         author: String = "",
         shelfId: String = ArtefactDocument.DEFAULT_SHELF_ID,
         format: ArtefactDocFormat = ArtefactDocFormat.fromFilenameOrMime(file.name, null),
-        sourceLabel: String = "Artefact",
-        tags: String = ""
+        sourceLabel: String = "Local",
+        tags: String = "",
+        knownPageCount: Int = 0
     ): ArtefactDocument = withContext(Dispatchers.IO) {
-        val pages = if (format == ArtefactDocFormat.PDF) ArtefactPdfEngine.getPageCount(file).coerceAtLeast(1) else 1
         val doc = ArtefactDocument(
             id = "doc_${UUID.randomUUID().toString().take(12)}",
             title = title.trim().ifBlank { file.nameWithoutExtension },
@@ -378,22 +531,32 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
             format = format,
             filePath = file.absolutePath,
             sizeBytes = file.length(),
-            pageCount = pages,
+            pageCount = if (format == ArtefactDocFormat.PDF) knownPageCount.coerceAtLeast(0) else 1,
             sourceLabel = sourceLabel,
-            tags = tags
+            tags = tags,
+            sourceType = ArtefactSourceType.APP_MANAGED,
+            offlineCopyPath = file.absolutePath,
+            lastVerifiedAt = System.currentTimeMillis()
         )
         insertDocument(doc)
     }
 
-    suspend fun updateReadingProgress(docId: String, lastPage: Int, pageCount: Int? = null) =
-        withContext(Dispatchers.IO) {
-            val cv = ContentValues().apply {
-                put("last_page", lastPage.coerceAtLeast(0))
-                put("last_opened_at", System.currentTimeMillis())
-                if (pageCount != null && pageCount > 0) put("page_count", pageCount)
-            }
-            writableDatabase.update("documents", cv, "id = ?", arrayOf(docId))
+    suspend fun updateReadingProgress(
+        docId: String,
+        lastPage: Int,
+        pageCount: Int? = null,
+        scrollYRatio: Float = 0f,
+        zoomScale: Float = 1f
+    ) = withContext(Dispatchers.IO) {
+        val cv = ContentValues().apply {
+            put("last_page", lastPage.coerceAtLeast(0))
+            put("last_opened_at", System.currentTimeMillis())
+            put("scroll_y_ratio", scrollYRatio.coerceIn(0f, 1f))
+            put("zoom_scale", zoomScale.coerceIn(0.5f, 5f))
+            if (pageCount != null && pageCount > 0) put("page_count", pageCount)
         }
+        writableDatabase.update("documents", cv, "id = ?", arrayOf(docId))
+    }
 
     suspend fun toggleFavorite(docId: String, favorite: Boolean) = withContext(Dispatchers.IO) {
         val cv = ContentValues().apply { put("is_favorite", if (favorite) 1 else 0) }
@@ -411,14 +574,29 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
             writableDatabase.update("documents", cv, "id = ?", arrayOf(docId))
         }
 
-    suspend fun deleteDocument(docId: String) = withContext(Dispatchers.IO) {
-        val existing = getDocumentById(docId)
+    /** Removes the library entry and metadata sidecars WITHOUT deleting any external source file. */
+    suspend fun removeFromLibraryOnly(docId: String) = withContext(Dispatchers.IO) {
         writableDatabase.delete("documents", "id = ?", arrayOf(docId))
         writableDatabase.delete("page_bookmarks", "doc_id = ?", arrayOf(docId))
         writableDatabase.delete("page_annotations", "doc_id = ?", arrayOf(docId))
         writableDatabase.delete("page_notes", "doc_id = ?", arrayOf(docId))
-        existing?.let { runCatching { File(it.filePath).delete() } }
+        writableDatabase.delete("annotation_sidecars", "doc_id = ?", arrayOf(docId))
     }
+
+    /** Explicitly deletes an app-managed offline copy (never touches external SAF provider files). */
+    suspend fun deleteOfflineCopy(docId: String) = withContext(Dispatchers.IO) {
+        val existing = getDocumentById(docId) ?: return@withContext
+        existing.offlineCopyPath?.let { path -> runCatching { File(path).delete() } }
+        if (existing.sourceType == ArtefactSourceType.APP_MANAGED) {
+            if (existing.filePath.isNotBlank()) runCatching { File(existing.filePath).delete() }
+            removeFromLibraryOnly(docId)
+        } else {
+            val cv = ContentValues().apply { putNull("offline_copy_path") }
+            writableDatabase.update("documents", cv, "id = ?", arrayOf(docId))
+        }
+    }
+
+    suspend fun deleteDocument(docId: String) = deleteOfflineCopy(docId)
 
     // ── Bookmarks ──────────────────────────────────────────────────────────────
 
@@ -465,6 +643,35 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
                 true
             }
         }
+
+    suspend fun renameBookmark(bookmarkId: Long, newLabel: String) = withContext(Dispatchers.IO) {
+        val clean = newLabel.trim().take(120)
+        if (clean.isEmpty()) return@withContext
+        val cv = ContentValues().apply { put("label", clean) }
+        writableDatabase.update("page_bookmarks", cv, "id = ?", arrayOf(bookmarkId.toString()))
+    }
+
+    suspend fun deleteBookmark(bookmarkId: Long) = withContext(Dispatchers.IO) {
+        writableDatabase.delete("page_bookmarks", "id = ?", arrayOf(bookmarkId.toString()))
+    }
+
+    // ── Annotation Sidecars (durable fallback for read-only/signed PDFs) ──────
+
+    suspend fun saveAnnotationSidecar(docId: String, payloadJson: String) = withContext(Dispatchers.IO) {
+        val cv = ContentValues().apply {
+            put("doc_id", docId)
+            put("payload_json", payloadJson)
+            put("updated_at", System.currentTimeMillis())
+        }
+        writableDatabase.insertWithOnConflict("annotation_sidecars", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    suspend fun getAnnotationSidecar(docId: String): String? = withContext(Dispatchers.IO) {
+        readableDatabase.rawQuery(
+            "SELECT payload_json FROM annotation_sidecars WHERE doc_id = ? LIMIT 1",
+            arrayOf(docId)
+        ).use { if (it.moveToFirst()) it.getString(0) else null }
+    }
 
     // ── Annotations (Normalized Strokes per Page) ─────────────────────────────
 
@@ -543,6 +750,11 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
             put("created_at", System.currentTimeMillis())
         }
         writableDatabase.insert("page_notes", null, cv)
+    }
+
+    suspend fun updatePageNote(id: Long, newText: String) = withContext(Dispatchers.IO) {
+        val cv = ContentValues().apply { put("text", newText.trim()) }
+        writableDatabase.update("page_notes", cv, "id = ?", arrayOf(id.toString()))
     }
 
     suspend fun deletePageNote(id: Long) = withContext(Dispatchers.IO) {
@@ -764,6 +976,16 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
         return uri.lastPathSegment?.substringAfterLast('/')
     }
 
+    fun resolveFileSize(uri: Uri): Long {
+        runCatching {
+            appContext.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)
+                ?.use { c ->
+                    if (c.moveToFirst() && !c.isNull(0)) return c.getLong(0).coerceAtLeast(0L)
+                }
+        }
+        return 0L
+    }
+
     private fun encodeStrokes(strokes: List<ArtefactStroke>): String {
         val arr = JSONArray()
         strokes.forEach { s ->
@@ -806,7 +1028,13 @@ class ArtefactLibraryStore private constructor(private val appContext: Context) 
 
     companion object {
         private const val DB_NAME = "artefact_library.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
+        private const val DOC_COLUMNS =
+            "id, title, author, shelf_id, format, file_path, size_bytes, " +
+                "page_count, last_page, is_favorite, tags, source_label, " +
+                "created_at, last_opened_at, source_type, source_uri, " +
+                "provider_authority, persisted_grant_flags, offline_copy_path, " +
+                "content_fingerprint, last_verified_at, scroll_y_ratio, zoom_scale"
 
         @Volatile
         private var INSTANCE: ArtefactLibraryStore? = null

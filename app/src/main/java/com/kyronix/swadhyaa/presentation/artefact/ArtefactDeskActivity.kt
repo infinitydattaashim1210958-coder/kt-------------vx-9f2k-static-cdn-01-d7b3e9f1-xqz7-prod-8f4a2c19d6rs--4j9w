@@ -32,7 +32,6 @@ import androidx.lifecycle.lifecycleScope
 import com.kyronix.swadhyaa.data.artefact.ArtefactDeskNote
 import com.kyronix.swadhyaa.data.artefact.ArtefactDocFormat
 import com.kyronix.swadhyaa.data.artefact.ArtefactLibraryStore
-import com.kyronix.swadhyaa.data.artefact.ArtefactPdfEngine
 import com.kyronix.swadhyaa.data.artefact.ArtefactPhotoNote
 import com.kyronix.swadhyaa.data.artefact.ArtefactVoiceMemo
 import com.kyronix.swadhyaa.ui.glass.Candy
@@ -48,10 +47,10 @@ import java.util.UUID
 
 /**
  * Artefact Study Desk & Productivity Workspace:
- * 1. Quick Notes (create, pin, edit, search, export to PDF)
+ * 1. Quick Notes (create, pin, edit, search)
  * 2. Reading To-Do & Study Checklists
  * 3. Voice Memos with live amplitude waveform & playback
- * 4. Photo Notes with caption, rotate 90°, grayscale filter, and export to PDF
+ * 4. Photo Notes with caption, rotate 90°, and grayscale filter
  */
 class ArtefactDeskActivity : AppCompatActivity() {
 
@@ -224,15 +223,6 @@ class ArtefactDeskActivity : AppCompatActivity() {
                         lifecycleScope.launch {
                             store.saveDeskNote(n.copy(isPinned = !n.isPinned))
                             renderCurrentTab()
-                        }
-                    })
-                    row.addView(chipBtn("PDF", false) {
-                        lifecycleScope.launch {
-                            val out = File(store.docsDir, "dnote_${UUID.randomUUID().toString().take(8)}.pdf")
-                            ArtefactPdfEngine.textToPdf(n.title, n.body, out).onSuccess {
-                                store.registerGeneratedFile(out, n.title, format = ArtefactDocFormat.PDF, sourceLabel = "Desk Note")
-                                Toast.makeText(this@ArtefactDeskActivity, "PDF শেল্ফে সেভ হয়েছে!", Toast.LENGTH_SHORT).show()
-                            }
                         }
                     })
                     row.addView(chipBtn("মুছুন", false) {
@@ -545,15 +535,6 @@ class ArtefactDeskActivity : AppCompatActivity() {
                         lifecycleScope.launch {
                             store.savePhotoNote(p.copy(grayscale = !p.grayscale))
                             renderCurrentTab()
-                        }
-                    })
-                    row.addView(chipBtn("PDF", false) {
-                        lifecycleScope.launch {
-                            val out = File(store.docsDir, "photo_${UUID.randomUUID().toString().take(8)}.pdf")
-                            ArtefactPdfEngine.imagesToPdf(listOf(File(p.filePath)), out, p.grayscale).onSuccess {
-                                store.registerGeneratedFile(out, p.title, format = ArtefactDocFormat.PDF, sourceLabel = "Photo Note")
-                                Toast.makeText(this@ArtefactDeskActivity, "PDF শেল্ফে সেভ হয়েছে!", Toast.LENGTH_SHORT).show()
-                            }
                         }
                     })
                     row.addView(chipBtn("মুছুন", false) {

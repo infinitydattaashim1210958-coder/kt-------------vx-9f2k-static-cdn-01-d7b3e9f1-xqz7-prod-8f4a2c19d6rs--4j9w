@@ -40,7 +40,7 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             rust/target
-          key: rust-android-prod-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
+          key: rust-android-prod-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/dockyard_reader_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
           restore-keys: |
             rust-android-prod-${{ runner.os }}-
 
@@ -108,6 +108,8 @@ jobs:
           test -f "$APK"
           unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
           unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
+          unzip -l "$APK" | grep "lib/arm64-v8a/libdockyard_reader_core.so"
+          unzip -l "$APK" | grep "lib/armeabi-v7a/libdockyard_reader_core.so"
 
       - name: Verify release APK alignment, signature & manifest
         run: |

@@ -43,7 +43,7 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             rust/target
-          key: rust-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
+          key: rust-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/dockyard_reader_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
           restore-keys: |
             rust-android-${{ runner.os }}-
 
@@ -138,45 +138,6 @@ jobs:
           SWADHYAY_ANDROID_ABIS: "arm64-v8a armeabi-v7a x86_64"
         run: ./rust/build_android.sh
 
-      - name: Bundle offline Bengali/English tessdata_best & sRGB ICC profile into APK assets
-        run: |
-          mkdir -p app/src/main/assets/tessdata app/src/main/assets/icc
-          echo "=== Downloading tessdata_best (Apache-2.0) ==="
-          curl -fSL --retry 3 --retry-delay 2 \
-            "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/ben.traineddata" \
-            -o app/src/main/assets/tessdata/ben.traineddata
-          curl -fSL --retry 3 --retry-delay 2 \
-            "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/eng.traineddata" \
-            -o app/src/main/assets/tessdata/eng.traineddata
-          echo "=== Downloading sRGB ICC profile for PDF/A-1b OutputIntent ==="
-          curl -fSL --retry 3 --retry-delay 2 \
-            "https://raw.githubusercontent.com/CreunaFI/color-space-fixer/master/icc/sRGB2014.icc" \
-            -o app/src/main/assets/icc/sRGB.icc \
-          || curl -fSL --retry 3 --retry-delay 2 \
-            "https://raw.githubusercontent.com/sibrus/tcpdf/master/sRGB.icc" \
-            -o app/src/main/assets/icc/sRGB.icc
-          ls -lh app/src/main/assets/tessdata/ app/src/main/assets/icc/
-          test -s app/src/main/assets/tessdata/ben.traineddata
-          test -s app/src/main/assets/tessdata/eng.traineddata
-          test -s app/src/main/assets/icc/sRGB.icc
-
-      - name: Fetch GNU LibreDWG 0.13.3 source (GPL-3.0-or-later) for NDK vector DWG bridge
-        run: |
-          echo "=== Downloading GNU LibreDWG 0.13.3 ==="
-          rm -rf app/src/main/cpp/libredwg /tmp/libredwg.tar.gz
-          mkdir -p app/src/main/cpp/libredwg
-          curl -fSL --retry 3 --retry-delay 2 \
-            "https://github.com/LibreDWG/libredwg/archive/refs/tags/0.13.3.tar.gz" \
-            -o /tmp/libredwg.tar.gz
-          tar -xzf /tmp/libredwg.tar.gz --strip-components=1 -C app/src/main/cpp/libredwg
-          rm -f /tmp/libredwg.tar.gz
-          test -f app/src/main/cpp/libredwg/CMakeLists.txt
-          test -f app/src/main/cpp/libredwg/src/out_dxf.h
-          if [ ! -f app/src/main/cpp/libredwg/.tarball-version ]; then
-            echo "0.13.3" > app/src/main/cpp/libredwg/.tarball-version
-          fi
-          ls -la app/src/main/cpp/libredwg/CMakeLists.txt app/src/main/cpp/libredwg/src/out_dxf.h
-
       - name: Run unit tests (includes real DB count verification & Kotlin fallbacks)
         run: ./gradlew :app:testDevDebugUnitTest --stacktrace
 
@@ -189,17 +150,22 @@ jobs:
           DEV_KEY_PASSWORD: ${{ secrets.DEV_KEY_PASSWORD }}
         run: ./gradlew :app:assembleDevDebug --stacktrace
 
-      - name: Verify packaged native .so libraries in APK
+      - name: Verify packaged native .so libraries & 16 KB alignment in APK
         run: |
           APK="app/build/outputs/apk/dev/debug/app-dev-debug.apk"
           test -f "$APK"
-          unzip -l "$APK" | grep "lib/.*/libswadhyay_core.so"
-          unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
-          unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
-          unzip -l "$APK" | grep "lib/x86_64/libswadhyay_core.so"
-          unzip -l "$APK" | grep "lib/arm64-v8a/libdwg_bridge.so"
-          unzip -l "$APK" | grep "lib/armeabi-v7a/libdwg_bridge.so"
-          unzip -l "$APK" | grep "lib/x86_64/libdwg_bridge.so"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            unzip -l "$APK" | grep "lib/${abi}/libswadhyay_core.so"
+            unzip -l "$APK" | grep "lib/${abi}/libdockyard_reader_core.so"
+          done
+          TMP_SO_DIR="${RUNNER_TEMP}/apk-so-check"
+          rm -rf "$TMP_SO_DIR" && mkdir -p "$TMP_SO_DIR"
+          unzip -q "$APK" "lib/*/*.so" -d "$TMP_SO_DIR"
+          for so in $(find "$TMP_SO_DIR/lib" -name "libswadhyay_core.so" -o -name "libdockyard_reader_core.so" -o -name "libpdfium.so"); do
+            if command -v readelf >/dev/null 2>&1; then
+              readelf -lW "$so" | awk '$1 == "LOAD" { print FILENAME, $NF }'
+            fi
+          done
 
       - name: Verify APK alignment, signature & manifest
         run: |

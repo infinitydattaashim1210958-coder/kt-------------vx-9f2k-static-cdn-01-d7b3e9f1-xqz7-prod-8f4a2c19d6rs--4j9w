@@ -48,6 +48,17 @@ data class ArtefactShelf(
     val createdAt: Long = System.currentTimeMillis()
 )
 
+enum class ArtefactSourceType {
+    APP_MANAGED,
+    EXTERNAL_SAF,
+    CLOUD_PROVIDER;
+
+    companion object {
+        fun fromStored(value: String?): ArtefactSourceType =
+            entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: APP_MANAGED
+    }
+}
+
 data class ArtefactDocument(
     val id: String,
     val title: String,
@@ -62,10 +73,22 @@ data class ArtefactDocument(
     val tags: String = "",
     val sourceLabel: String = "Local",
     val createdAt: Long = System.currentTimeMillis(),
-    val lastOpenedAt: Long = 0L
+    val lastOpenedAt: Long = 0L,
+    val sourceType: ArtefactSourceType = ArtefactSourceType.APP_MANAGED,
+    val sourceUri: String? = null,
+    val providerAuthority: String? = null,
+    val persistedGrantFlags: Int = 0,
+    val offlineCopyPath: String? = null,
+    val contentFingerprint: String? = null,
+    val lastVerifiedAt: Long = 0L,
+    val scrollYRatio: Float = 0f,
+    val zoomScale: Float = 1f
 ) {
     val progressPercent: Int
         get() = if (pageCount <= 0) 0 else (((lastPage + 1).coerceIn(1, pageCount)) * 100 / pageCount)
+
+    val hasOfflineCopy: Boolean
+        get() = !offlineCopyPath.isNullOrBlank() || (sourceType == ArtefactSourceType.APP_MANAGED && filePath.isNotBlank())
 
     companion object {
         const val DEFAULT_SHELF_ID = "shelf_general"

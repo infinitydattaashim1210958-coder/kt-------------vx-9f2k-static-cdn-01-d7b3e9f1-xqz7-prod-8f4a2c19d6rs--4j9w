@@ -14,9 +14,11 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * Artefact Workspace Environment — single source of truth for the Digital PDF
- * Library filesystem layout, thumbnail disk + memory LRU cache, reader
- * preferences, reading history, storage metrics, and ZIP workspace backup.
+ * Reader workspace environment: filesystem layout, bounded regenerable
+ * thumbnail cache, reader view preferences, storage stats, and metadata ZIP backup.
+ *
+ * PDF rendering is strictly owned by Rust (`DockyardReaderBridge`).
+ * This helper caches pre-rendered bitmaps only and never invokes a Kotlin PDF engine.
  */
 object ArtefactEnvironment {
 
@@ -26,8 +28,12 @@ object ArtefactEnvironment {
     private const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
     private const val KEY_THEME = "reading_theme"
     private const val KEY_DOC_FONT_SP = "doc_font_sp"
+    private const val KEY_SCROLL_CONTINUOUS = "reader_scroll_continuous"
+    private const val KEY_FIT_WIDTH = "reader_fit_width"
+    private const val KEY_PAGE_SPACING_DP = "reader_page_spacing_dp"
+    private const val KEY_LIQUID_FONT_SP = "reader_liquid_font_sp"
 
-    // In-memory LRU cache (~16 MB max) for crisp, zero-jank PDF cover thumbs & pages
+    // Bounded in-memory LRU cache (~16 MB max) for regenerable cover thumbs.
     private val thumbMemCache: LruCache<String, Bitmap> = object : LruCache<String, Bitmap>(16 * 1024) {
         override fun sizeOf(key: String, value: Bitmap): Int = (value.byteCount / 1024).coerceAtLeast(1)
     }
@@ -45,7 +51,7 @@ object ArtefactEnvironment {
 
     fun rootDir(context: Context): File = File(context.filesDir, "artefact_library").apply { mkdirs() }
     fun thumbsCacheDir(context: Context): File = File(context.cacheDir, "artefact_thumbs").apply { mkdirs() }
-    fun exportsDir(context: Context): File = File(rootDir(context), "exports").apply { mkdirs() }
+    fun stagingCacheDir(context: Context): File = File(context.cacheDir, "dockyard_staging").apply { mkdirs() }
     fun backupsDir(context: Context): File = File(rootDir(context), "backups").apply { mkdirs() }
 
     // ── Reader & Desk Preferences ────────────────────────────────────────────
@@ -73,6 +79,30 @@ object ArtefactEnvironment {
             .edit().putBoolean(KEY_KEEP_SCREEN_ON, keepOn).apply()
     }
 
+    fun isContinuousScroll(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SCROLL_CONTINUOUS, true)
+
+    fun setContinuousScroll(context: Context, continuous: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_SCROLL_CONTINUOUS, continuous).apply()
+    }
+
+    fun isFitWidth(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_FIT_WIDTH, true)
+
+    fun setFitWidth(context: Context, fitWidth: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_FIT_WIDTH, fitWidth).apply()
+    }
+
+    fun getPageSpacingDp(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_PAGE_SPACING_DP, 10)
+
+    fun setPageSpacingDp(context: Context, spacingDp: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putInt(KEY_PAGE_SPACING_DP, spacingDp.coerceIn(0, 32)).apply()
+    }
+
     fun getReadingTheme(context: Context): ArtefactReadingTheme {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_THEME, ArtefactReadingTheme.DAY.name)
         return runCatching { ArtefactReadingTheme.valueOf(raw ?: ArtefactReadingTheme.DAY.name) }
@@ -92,8 +122,27 @@ object ArtefactEnvironment {
             .edit().putFloat(KEY_DOC_FONT_SP, sizeSp.coerceIn(11f, 30f)).apply()
     }
 
-    // ── PDF Cover Thumbnail Cache (Memory LRU + Disk JPEG) ───────────────────
-    suspend fun getOrRenderCoverThumb(
+    fun getLiquidFontSp(context: Context): Float =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getFloat(KEY_LIQUID_FONT_SP, 16f)
+
+    fun setLiquidFontSp(context: Context, sizeSp: Float) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putFloat(KEY_LIQUID_FONT_SP, sizeSp.coerceIn(12f, 28f)).apply()
+    }
+
+    // ── Regenerable Thumbnail Cache (Memory LRU + Disk JPEG) ─────────────────
+    fun cacheCoverThumb(context: Context, docId: String, targetWidthPx: Int, bitmap: Bitmap) {
+        val key = "${docId}_p0_$targetWidthPx"
+        thumbMemCache.put(key, bitmap)
+        val cacheFile = File(thumbsCacheDir(context), "$key.jpg")
+        runCatching {
+            FileOutputStream(cacheFile).use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 82, out)
+            }
+        }
+    }
+
+    suspend fun getCachedCoverThumb(
         context: Context,
         doc: ArtefactDocument,
         targetWidthPx: Int = 280
@@ -110,23 +159,17 @@ object ArtefactEnvironment {
                 return@withContext decoded
             }
         }
-
-        val src = File(doc.filePath)
-        if (!src.exists()) return@withContext null
-        val rendered = ArtefactPdfEngine.renderPage(src, 0, targetWidthPx) ?: return@withContext null
-        runCatching {
-            FileOutputStream(cacheFile).use { out ->
-                rendered.compress(Bitmap.CompressFormat.JPEG, 82, out)
-            }
-        }
-        thumbMemCache.put(key, rendered)
-        rendered
+        null
     }
 
     fun clearThumbCache(context: Context): Long {
         thumbMemCache.evictAll()
         var freed = 0L
         thumbsCacheDir(context).listFiles()?.forEach { f ->
+            freed += f.length()
+            f.delete()
+        }
+        stagingCacheDir(context).listFiles()?.forEach { f ->
             freed += f.length()
             f.delete()
         }
@@ -143,7 +186,7 @@ object ArtefactEnvironment {
             docCount = docs.size,
             pdfCount = docs.count { it.format == ArtefactDocFormat.PDF },
             totalBytes = dirSize(rootDir(context)),
-            cacheBytes = dirSize(thumbsCacheDir(context)),
+            cacheBytes = dirSize(thumbsCacheDir(context)) + dirSize(stagingCacheDir(context)),
             backupCount = backupsDir(context).listFiles()?.count { it.extension.equals("zip", true) } ?: 0
         )
     }
@@ -170,6 +213,15 @@ object ArtefactEnvironment {
         zos.putNextEntry(ZipEntry(entryName))
         FileInputStream(file).use { it.copyTo(zos) }
         zos.closeEntry()
+    }
+
+    fun formatBytes(bytes: Long): String {
+        if (bytes < 1024L) return "$bytes B"
+        val kb = bytes / 1024.0
+        if (kb < 1024.0) return String.format("%.1f KB", kb)
+        val mb = kb / 1024.0
+        if (mb < 1024.0) return String.format("%.1f MB", mb)
+        return String.format("%.2f GB", mb / 1024.0)
     }
 
     /** Return a FileProvider content:// [Uri] for a backup ZIP inside `artefact_library/backups/`. */
