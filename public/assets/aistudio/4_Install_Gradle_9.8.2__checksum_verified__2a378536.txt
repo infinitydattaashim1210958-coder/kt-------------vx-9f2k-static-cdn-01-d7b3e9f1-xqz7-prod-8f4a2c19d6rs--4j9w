@@ -1,0 +1,18 @@
+﻿2026-12-28T11:49:51.4068165Z ##[group]Run props=gradle/wrapper/gradle-wrapper.properties
+2026-12-28T11:49:51.4069046Z [36;1mprops=gradle/wrapper/gradle-wrapper.properties[0m
+2026-12-28T11:49:51.4069715Z [36;1mversion="$(sed -n 's/^distributionUrl=.*gradle-\([0-9.]*\)-bin\.zip$/\1/p' "$props")"[0m
+2026-12-28T11:49:51.4070600Z [36;1msum="$(sed -n 's/^distributionSha256Sum=//p' "$props")"[0m
+2026-12-28T11:49:51.4071241Z [36;1mzip="$RUNNER_TEMP/gradle-$version-bin.zip"[0m
+2026-12-28T11:49:51.4072081Z [36;1mcurl -fsSL --retry 4 -o "$zip" "https://github.com/gradle/gradle-distributions/releases/download/v$version/gradle-$version-bin.zip" \[0m
+2026-12-28T11:49:51.4072940Z [36;1m  || curl -fsSL --retry 4 -o "$zip" "https://services.gradle.org/distributions/gradle-$version-bin.zip"[0m
+2026-12-28T11:49:51.4073499Z [36;1mecho "$sum  $zip" | sha256sum -c -[0m
+2026-12-28T11:49:51.4073886Z [36;1munzip -q "$zip" -d "$RUNNER_TEMP"[0m
+2026-12-28T11:49:51.4074305Z [36;1mecho "$RUNNER_TEMP/gradle-$version/bin" >>"$GITHUB_PATH"[0m
+2026-12-28T11:49:51.4074894Z [36;1m"$RUNNER_TEMP/gradle-$version/bin/gradle" --version | sed -n 's/^Gradle //p'[0m
+2026-12-28T11:49:51.4138204Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:49:51.4139045Z env:
+2026-12-28T11:49:51.4139653Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:51.4140542Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:51.4141257Z ##[endgroup]
+2026-12-28T11:49:52.1984599Z /home/runner/work/_temp/gradle-9.8.2-bin.zip: OK
+2026-12-28T11:49:53.7695824Z 9.8.2

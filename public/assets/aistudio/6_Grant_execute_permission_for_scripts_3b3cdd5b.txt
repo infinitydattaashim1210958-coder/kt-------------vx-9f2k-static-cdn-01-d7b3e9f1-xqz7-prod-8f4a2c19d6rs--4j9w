@@ -1,0 +1,10 @@
+﻿2026-12-28T11:50:07.0306336Z ##[group]Run chmod +x gradlew rust/build_android.sh scripts/fetch_artefact.sh
+2026-12-28T11:50:07.0306952Z [36;1mchmod +x gradlew rust/build_android.sh scripts/fetch_artefact.sh[0m
+2026-12-28T11:50:07.0344739Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:50:07.0344947Z env:
+2026-12-28T11:50:07.0345191Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:07.0345581Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:07.0345905Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:07.0346109Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:07.0346293Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:07.0346480Z ##[endgroup]

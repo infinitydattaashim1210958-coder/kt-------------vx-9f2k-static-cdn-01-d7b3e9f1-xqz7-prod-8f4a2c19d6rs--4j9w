@@ -1,0 +1,558 @@
+﻿2026-12-28T11:50:38.1283459Z ##[group]Run ./rust/build_android.sh
+2026-12-28T11:50:38.1283878Z [36;1m./rust/build_android.sh[0m
+2026-12-28T11:50:38.1323715Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:50:38.1323933Z env:
+2026-12-28T11:50:38.1324187Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:38.1324587Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:38.1324904Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:38.1325111Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:38.1325299Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:38.1325547Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:50:38.1325867Z   ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:50:38.1326166Z   SWADHYAY_ANDROID_ABIS: arm64-v8a armeabi-v7a x86_64
+2026-12-28T11:50:38.1326407Z ##[endgroup]
+2026-12-28T11:50:38.1417662Z === 1. Cargo fmt, clippy, and swadhyay_core unit tests ===
+2026-12-28T11:50:38.2449139Z [1m[92m    Updating[0m crates.io index
+2026-12-28T11:50:38.7710358Z [1m[92m     Locking[0m 126 packages to highest compatible versions
+2026-12-28T11:50:38.7825375Z [1m[92m      Adding[0m fancy-regex v0.14.0 [1m[33m(available: v0.22.0)[0m
+2026-12-28T11:50:38.7827539Z [1m[92m      Adding[0m generic-array v0.14.7 [1m[33m(available: v0.14.9)[0m
+2026-12-28T11:50:38.7876327Z [1m[92m      Adding[0m rusqlite v0.32.1 [1m[33m(available: v0.44.0)[0m
+2026-12-28T11:50:38.7898477Z [1m[92m      Adding[0m sha2 v0.10.9 [1m[33m(available: v0.11.3)[0m
+2026-12-28T11:50:38.7988618Z [1m[92m      Adding[0m uniffi v0.28.3 [1m[33m(available: v0.33.0)[0m
+2026-12-28T11:50:38.8082284Z [1m[92m Downloading[0m crates ...
+2026-12-28T11:50:38.8854998Z [1m[92m  Downloaded[0m askama v0.12.1
+2026-12-28T11:50:38.8916523Z [1m[92m  Downloaded[0m ahash v0.8.17
+2026-12-28T11:50:38.8939430Z [1m[92m  Downloaded[0m anyhow v1.0.105
+2026-12-28T11:50:38.8976185Z [1m[92m  Downloaded[0m askama_derive v0.12.5
+2026-12-28T11:50:38.9050999Z [1m[92m  Downloaded[0m fallible-streaming-iterator v0.1.9
+2026-12-28T11:50:38.9093652Z [1m[92m  Downloaded[0m cfg-if v1.0.5
+2026-12-28T11:50:38.9105561Z [1m[92m  Downloaded[0m itoa v1.0.19
+2026-12-28T11:50:38.9118126Z [1m[92m  Downloaded[0m uniffi_meta v0.28.3
+2026-12-28T11:50:38.9166129Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-28T11:50:38.9182788Z [1m[92m  Downloaded[0m fallible-iterator v0.3.0
+2026-12-28T11:50:38.9193466Z [1m[92m  Downloaded[0m askama_parser v0.2.1
+2026-12-28T11:50:38.9204233Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-28T11:50:38.9212393Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-28T11:50:38.9219647Z [1m[92m  Downloaded[0m scroll_derive v0.12.1
+2026-12-28T11:50:38.9225353Z [1m[92m  Downloaded[0m uniffi_checksum_derive v0.28.3
+2026-12-28T11:50:38.9230729Z [1m[92m  Downloaded[0m hex v0.4.3
+2026-12-28T11:50:38.9245427Z [1m[92m  Downloaded[0m bit-set v0.8.0
+2026-12-28T11:50:38.9259027Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-28T11:50:38.9271817Z [1m[92m  Downloaded[0m siphasher v0.3.11
+2026-12-28T11:50:38.9281494Z [1m[92m  Downloaded[0m cargo-platform v0.1.9
+2026-12-28T11:50:38.9312324Z [1m[92m  Downloaded[0m uniffi v0.28.3
+2026-12-28T11:50:38.9326097Z [1m[92m  Downloaded[0m uniffi_testing v0.28.3
+2026-12-28T11:50:38.9331958Z [1m[92m  Downloaded[0m equivalent v1.0.3
+2026-12-28T11:50:38.9342514Z [1m[92m  Downloaded[0m askama_escape v0.10.3
+2026-12-28T11:50:38.9349378Z [1m[92m  Downloaded[0m thiserror-impl v2.0.27
+2026-12-28T11:50:38.9365315Z [1m[92m  Downloaded[0m aho-corasick v1.1.5
+2026-12-28T11:50:38.9416278Z [1m[92m  Downloaded[0m glob v0.3.4
+2026-12-28T11:50:38.9427376Z [1m[92m  Downloaded[0m smawk v0.3.3
+2026-12-28T11:50:38.9440969Z [1m[92m  Downloaded[0m weedle2 v5.0.0
+2026-12-28T11:50:38.9457784Z [1m[92m  Downloaded[0m autocfg v1.5.2
+2026-12-28T11:50:38.9475740Z [1m[92m  Downloaded[0m foldhash v0.2.0
+2026-12-28T11:50:38.9491545Z [1m[92m  Downloaded[0m hashlink v0.9.1
+2026-12-28T11:50:38.9509110Z [1m[92m  Downloaded[0m plain v0.2.3
+2026-12-28T11:50:38.9519796Z [1m[92m  Downloaded[0m fs-err v2.11.0
+2026-12-28T11:50:38.9542828Z [1m[92m  Downloaded[0m paste v1.0.15
+2026-12-28T11:50:38.9576092Z [1m[92m  Downloaded[0m pkg-config v0.3.34
+2026-12-28T11:50:38.9588541Z [1m[92m  Downloaded[0m scroll v0.12.0
+2026-12-28T11:50:38.9600707Z [1m[92m  Downloaded[0m unicase v2.10.0
+2026-12-28T11:50:38.9611741Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-28T11:50:38.9631050Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-28T11:50:38.9641841Z [1m[92m  Downloaded[0m static_assertions v1.1.0
+2026-12-28T11:50:38.9652750Z [1m[92m  Downloaded[0m bit-vec v0.8.0
+2026-12-28T11:50:38.9665148Z [1m[92m  Downloaded[0m mime v0.3.18
+2026-12-28T11:50:38.9677555Z [1m[92m  Downloaded[0m quote v1.0.47
+2026-12-28T11:50:38.9698226Z [1m[92m  Downloaded[0m camino v1.2.6
+2026-12-28T11:50:38.9712407Z [1m[92m  Downloaded[0m proc-macro2 v1.0.113
+2026-12-28T11:50:38.9735583Z [1m[92m  Downloaded[0m semver v1.0.28
+2026-12-28T11:50:38.9753509Z [1m[92m  Downloaded[0m unicode-ident v1.0.27
+2026-12-28T11:50:38.9774538Z [1m[92m  Downloaded[0m uniffi_macros v0.28.3
+2026-12-28T11:50:38.9790845Z [1m[92m  Downloaded[0m mime_guess v2.0.5
+2026-12-28T11:50:38.9803597Z [1m[92m  Downloaded[0m cargo_metadata v0.15.4
+2026-12-28T11:50:38.9815386Z [1m[92m  Downloaded[0m thiserror v2.0.27
+2026-12-28T11:50:38.9865014Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-28T11:50:38.9884392Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2026-12-28T11:50:38.9903437Z [1m[92m  Downloaded[0m smallvec v1.16.7
+2026-12-28T11:50:38.9914331Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.18
+2026-12-28T11:50:38.9927138Z [1m[92m  Downloaded[0m uniffi_core v0.28.3
+2026-12-28T11:50:38.9943733Z [1m[92m  Downloaded[0m bincode v1.3.3
+2026-12-28T11:50:38.9960119Z [1m[92m  Downloaded[0m tinyvec v1.13.3
+2026-12-28T11:50:38.9987013Z [1m[92m  Downloaded[0m log v0.4.35
+2026-12-28T11:50:39.0006728Z [1m[92m  Downloaded[0m serde_derive v1.0.230
+2026-12-28T11:50:39.0030260Z [1m[92m  Downloaded[0m zmij v1.0.23
+2026-12-28T11:50:39.0043380Z [1m[92m  Downloaded[0m basic-toml v0.1.10
+2026-12-28T11:50:39.0125654Z [1m[92m  Downloaded[0m textwrap v0.16.4
+2026-12-28T11:50:39.0145504Z [1m[92m  Downloaded[0m serde_core v1.0.230
+2026-12-28T11:50:39.0168019Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-12-28T11:50:39.0202010Z [1m[92m  Downloaded[0m toml v0.5.11
+2026-12-28T11:50:39.0219296Z [1m[92m  Downloaded[0m bytes v1.12.2
+2026-12-28T11:50:39.0247157Z [1m[92m  Downloaded[0m serde v1.0.230
+2026-12-28T11:50:39.0274532Z [1m[92m  Downloaded[0m fancy-regex v0.14.0
+2026-12-28T11:50:39.0301547Z [1m[92m  Downloaded[0m memchr v2.8.4
+2026-12-28T11:50:39.0344556Z [1m[92m  Downloaded[0m minimal-lexical v0.2.1
+2026-12-28T11:50:39.0380182Z [1m[92m  Downloaded[0m typenum v1.20.1
+2026-12-28T11:50:39.0408657Z [1m[92m  Downloaded[0m indexmap v2.15.0
+2026-12-28T11:50:39.0442035Z [1m[92m  Downloaded[0m nom v7.1.3
+2026-12-28T11:50:39.0481792Z [1m[92m  Downloaded[0m unicode-normalization v0.1.26
+2026-12-28T11:50:39.0509858Z [1m[92m  Downloaded[0m hashbrown v0.14.5
+2026-12-28T11:50:39.0547178Z [1m[92m  Downloaded[0m uniffi_bindgen v0.28.3
+2026-12-28T11:50:39.0660195Z [1m[92m  Downloaded[0m cc v1.16.0
+2026-12-28T11:50:39.0695185Z [1m[92m  Downloaded[0m hashbrown v0.17.2
+2026-12-28T11:50:39.0738034Z [1m[92m  Downloaded[0m regex v1.13.2
+2026-12-28T11:50:39.0784280Z [1m[92m  Downloaded[0m rusqlite v0.32.1
+2026-12-28T11:50:39.0832627Z [1m[92m  Downloaded[0m serde_json v1.0.157
+2026-12-28T11:50:39.0890776Z [1m[92m  Downloaded[0m goblin v0.8.2
+2026-12-28T11:50:39.0936672Z [1m[92m  Downloaded[0m unicode-width v0.2.3
+2026-12-28T11:50:39.0975214Z [1m[92m  Downloaded[0m vcpkg v0.2.15
+2026-12-28T11:50:39.1400880Z [1m[92m  Downloaded[0m syn v2.0.119
+2026-12-28T11:50:39.1485494Z [1m[92m  Downloaded[0m syn v3.0.12
+2026-12-28T11:50:39.1571981Z [1m[92m  Downloaded[0m regex-syntax v0.8.12
+2026-12-28T11:50:39.1628449Z [1m[92m  Downloaded[0m zerocopy v0.8.66
+2026-12-28T11:50:39.1850120Z [1m[92m  Downloaded[0m regex-automata v0.4.19
+2026-12-28T11:50:39.1965666Z [1m[92m  Downloaded[0m libsqlite3-sys v0.30.1
+2026-12-28T11:50:39.2487021Z [1m[92m  Downloaded[0m uniffi_udl v0.28.3
+2026-12-28T11:50:39.3109616Z [1m[92m   Compiling[0m proc-macro2 v1.0.113
+2026-12-28T11:50:39.3110289Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-28T11:50:39.3111068Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-28T11:50:39.3111747Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-28T11:50:39.3641406Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T11:50:39.4464513Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-28T11:50:39.4810937Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-28T11:50:39.6248076Z [1m[92m    Checking[0m memchr v2.8.4
+2026-12-28T11:50:39.7328586Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-28T11:50:39.8232451Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-28T11:50:40.0236354Z [1m[92m    Checking[0m once_cell v1.21.4
+2026-12-28T11:50:40.0591683Z [1m[92m   Compiling[0m syn v3.0.12
+2026-12-28T11:50:40.0998247Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-28T11:50:41.2828434Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-28T11:50:41.3826938Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-28T11:50:41.4729406Z [1m[92m   Compiling[0m find-msvc-tools v0.1.18
+2026-12-28T11:50:41.6198527Z [1m[92m    Checking[0m cfg-if v1.0.5
+2026-12-28T11:50:41.6438447Z [1m[92m   Compiling[0m autocfg v1.5.2
+2026-12-28T11:50:41.8978202Z [1m[92m    Checking[0m typenum v1.20.1
+2026-12-28T11:50:42.0671254Z [1m[92m   Compiling[0m serde_derive v1.0.230
+2026-12-28T11:50:42.1639101Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:50:42.3118159Z [1m[92m   Compiling[0m fs-err v2.11.0
+2026-12-28T11:50:42.3983040Z [1m[92m   Compiling[0m cc v1.16.0
+2026-12-28T11:50:43.4628278Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T11:50:43.6178463Z [1m[92m   Compiling[0m paste v1.0.15
+2026-12-28T11:50:43.8918849Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-28T11:50:43.9065083Z [1m[92m   Compiling[0m vcpkg v0.2.15
+2026-12-28T11:50:44.0048322Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-28T11:50:44.3902569Z [1m[92m    Checking[0m hashbrown v0.17.2
+2026-12-28T11:50:44.4113226Z [1m[92m    Checking[0m equivalent v1.0.3
+2026-12-28T11:50:44.4389845Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:50:44.6438448Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-28T11:50:44.8188274Z [1m[92m    Checking[0m indexmap v2.15.0
+2026-12-28T11:50:45.1969208Z [1m[92m   Compiling[0m uniffi_checksum_derive v0.28.3
+2026-12-28T11:50:45.2086164Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-28T11:50:45.4143010Z [1m[92m    Checking[0m aho-corasick v1.1.5
+2026-12-28T11:50:45.7738212Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-28T11:50:46.0488220Z [1m[92m   Compiling[0m siphasher v0.3.11
+2026-12-28T11:50:46.0754363Z [1m[92m    Checking[0m foldhash v0.2.0
+2026-12-28T11:50:46.1428268Z [1m[92m    Checking[0m regex-syntax v0.8.12
+2026-12-28T11:50:46.1578068Z [1m[92m    Checking[0m itoa v1.0.19
+2026-12-28T11:50:46.2585853Z [1m[92m   Compiling[0m uniffi_meta v0.28.3
+2026-12-28T11:50:46.3252935Z [1m[92m    Checking[0m hashbrown v0.14.5
+2026-12-28T11:50:47.0018589Z [1m[92m    Checking[0m cargo-platform v0.1.9
+2026-12-28T11:50:47.1028094Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-28T11:50:47.1559706Z [1m[92m   Compiling[0m toml v0.5.11
+2026-12-28T11:50:47.3989240Z [1m[92m    Checking[0m block-buffer v0.10.4
+2026-12-28T11:50:47.4498310Z [1m[92m    Checking[0m crypto-common v0.1.7
+2026-12-28T11:50:47.4554884Z [1m[92m    Checking[0m regex-automata v0.4.19
+2026-12-28T11:50:47.4918804Z [1m[92m    Checking[0m semver v1.0.28
+2026-12-28T11:50:47.7288244Z [1m[92m    Checking[0m static_assertions v1.1.0
+2026-12-28T11:50:47.7578594Z [1m[92m    Checking[0m bit-vec v0.8.0
+2026-12-28T11:50:47.8968488Z [1m[92m    Checking[0m log v0.4.35
+2026-12-28T11:50:48.1558534Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T11:50:48.3658708Z [1m[92m    Checking[0m uniffi_core v0.28.3
+2026-12-28T11:50:48.4558911Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-28T11:50:48.6511044Z [1m[92m    Checking[0m bit-set v0.8.0
+2026-12-28T11:50:48.7292345Z [1m[92m    Checking[0m cargo_metadata v0.15.4
+2026-12-28T11:50:49.3648228Z [1m[92m    Checking[0m digest v0.10.7
+2026-12-28T11:50:49.5405910Z [1m[92m    Checking[0m hashlink v0.9.1
+2026-12-28T11:50:49.5567457Z [1m[92m   Compiling[0m thiserror-impl v2.0.27
+2026-12-28T11:50:49.7318090Z [1m[92m    Checking[0m tinyvec v1.13.3
+2026-12-28T11:50:49.9868138Z [1m[92m    Checking[0m smallvec v1.16.7
+2026-12-28T11:50:50.1288339Z [1m[92m    Checking[0m fallible-streaming-iterator v0.1.9
+2026-12-28T11:50:50.1968285Z [1m[92m    Checking[0m cpufeatures v0.2.17
+2026-12-28T11:50:50.2468271Z [1m[92m    Checking[0m fallible-iterator v0.3.0
+2026-12-28T11:50:50.4818329Z [1m[92m    Checking[0m bitflags v2.13.2
+2026-12-28T11:50:50.5708204Z [1m[92m    Checking[0m sha2 v0.10.9
+2026-12-28T11:50:50.7603796Z [1m[92m    Checking[0m unicode-normalization v0.1.26
+2026-12-28T11:50:50.8277903Z [1m[92m    Checking[0m regex v1.13.2
+2026-12-28T11:50:51.0448650Z [1m[92m    Checking[0m fancy-regex v0.14.0
+2026-12-28T11:50:51.0978343Z [1m[92m    Checking[0m hex v0.4.3
+2026-12-28T11:50:51.3671901Z [1m[92m    Checking[0m uniffi v0.28.3
+2026-12-28T11:50:55.3521406Z [1m[92m    Checking[0m rusqlite v0.32.1
+2026-12-28T11:50:55.7332608Z [1m[92m    Checking[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-28T11:50:56.6897170Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 18.46s
+2026-12-28T11:50:56.8090260Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-28T11:50:56.8091031Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T11:50:56.8091915Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-28T11:50:56.8092329Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T11:50:56.9404792Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T11:50:56.9668180Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T11:50:57.4188327Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-28T11:50:57.4338127Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-28T11:50:57.5002270Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-28T11:50:57.6895555Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-28T11:50:57.9988493Z [1m[92m   Compiling[0m hashbrown v0.17.2
+2026-12-28T11:50:58.2238463Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-28T11:50:58.2478424Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T11:50:58.5033999Z [1m[92m   Compiling[0m indexmap v2.15.0
+2026-12-28T11:50:59.0761767Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:50:59.3310165Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-28T11:50:59.3358693Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T11:50:59.4258372Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-28T11:50:59.5320753Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-28T11:51:00.2558252Z [1m[92m   Compiling[0m uniffi_meta v0.28.3
+2026-12-28T11:51:00.7112005Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:51:00.7478444Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-28T11:51:00.8758271Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T11:51:00.9187200Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-28T11:51:01.0543023Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T11:51:01.0795753Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-28T11:51:01.2038226Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-28T11:51:01.4539222Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-28T11:51:01.5151742Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-28T11:51:01.5197940Z [1m[92m   Compiling[0m toml v0.5.11
+2026-12-28T11:51:01.5608330Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-28T11:51:01.8759866Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-28T11:51:01.9968403Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T11:51:02.1446959Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T11:51:02.1472967Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T11:51:02.1707767Z [1m[92m   Compiling[0m uniffi_core v0.28.3
+2026-12-28T11:51:02.2309023Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-28T11:51:02.3499345Z [1m[92m   Compiling[0m hashlink v0.9.1
+2026-12-28T11:51:02.5086742Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-28T11:51:02.5798652Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-28T11:51:02.6788515Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-28T11:51:02.6817985Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-28T11:51:02.7032486Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T11:51:02.9928278Z [1m[92m   Compiling[0m smallvec v1.16.7
+2026-12-28T11:51:03.1436383Z [1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+2026-12-28T11:51:03.2268488Z [1m[92m   Compiling[0m fallible-iterator v0.3.0
+2026-12-28T11:51:03.4918366Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T11:51:03.6314463Z [1m[92m   Compiling[0m rusqlite v0.32.1
+2026-12-28T11:51:03.8828387Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T11:51:04.8028658Z [1m[92m   Compiling[0m regex v1.13.2
+2026-12-28T11:51:04.8390006Z [1m[92m   Compiling[0m unicode-normalization v0.1.26
+2026-12-28T11:51:05.1768237Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-28T11:51:05.2157348Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T11:51:05.2558316Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-28T11:51:05.3788308Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-28T11:51:05.7971598Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-28T11:51:08.3578929Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 11.61s
+2026-12-28T11:51:08.3638699Z [1m[92m     Running[0m unittests src/lib.rs (rust/target/debug/deps/swadhyay_core-a003eec0cb9b038e)
+2026-12-28T11:51:08.3649956Z 
+2026-12-28T11:51:08.3650089Z running 0 tests
+2026-12-28T11:51:08.3650264Z 
+2026-12-28T11:51:08.3650579Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T11:51:08.3651010Z 
+2026-12-28T11:51:08.3652843Z [1m[92m     Running[0m tests/database_tests.rs (rust/target/debug/deps/database_tests-e2b2e3aa2446ab36)
+2026-12-28T11:51:08.3663950Z 
+2026-12-28T11:51:08.3664163Z running 1 test
+2026-12-28T11:51:08.3689796Z test verify_production_databases_when_assets_present ... ok
+2026-12-28T11:51:08.3690145Z 
+2026-12-28T11:51:08.3690487Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T11:51:08.3690954Z 
+2026-12-28T11:51:08.3693041Z [1m[92m     Running[0m tests/domain_tests.rs (rust/target/debug/deps/domain_tests-f228dda9d4885ee7)
+2026-12-28T11:51:08.3705011Z 
+2026-12-28T11:51:08.3705190Z running 4 tests
+2026-12-28T11:51:08.3717606Z test backup_rejects_unsupported_schema_and_empty_account ... ok
+2026-12-28T11:51:08.3718296Z test backup_sign_and_tamper_detection ... ok
+2026-12-28T11:51:08.3735704Z test footnote_marker_inserter_preserves_utf16_spans_and_bengali_digit_guard ... ok
+2026-12-28T11:51:08.3754467Z test legacy_migration_parsers_and_id_maps ... ok
+2026-12-28T11:51:08.3754755Z 
+2026-12-28T11:51:08.3755060Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T11:51:08.3755377Z 
+2026-12-28T11:51:08.3759307Z [1m[92m     Running[0m tests/retrieval_tests.rs (rust/target/debug/deps/retrieval_tests-3ecb7c31a787f7a1)
+2026-12-28T11:51:08.3769500Z 
+2026-12-28T11:51:08.3769645Z running 3 tests
+2026-12-28T11:51:08.3822967Z test fallback_terms_and_window_are_unicode_safe ... ok
+2026-12-28T11:51:08.3858022Z test verify_claims_rejects_hallucinated_citations_quotes_and_numbers ... ok
+2026-12-28T11:51:08.3936595Z test gita_ref_parser_handles_bengali_and_english ... ok
+2026-12-28T11:51:08.3937036Z 
+2026-12-28T11:51:08.3937393Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-28T11:51:08.3937813Z 
+2026-12-28T11:51:08.3941957Z [1m[92m     Running[0m tests/search_tests.rs (rust/target/debug/deps/search_tests-9333a1a578ee325d)
+2026-12-28T11:51:08.3953907Z 
+2026-12-28T11:51:08.3954022Z running 3 tests
+2026-12-28T11:51:08.3963011Z test escape_like_matches_literal_percent_with_escape_clause ... ok
+2026-12-28T11:51:08.3977550Z test escape_fts_query_matches_english_bengali_and_devanagari ... ok
+2026-12-28T11:51:08.3978222Z test escape_fts_query_never_throws_on_previously_crashing_inputs ... ok
+2026-12-28T11:51:08.3978632Z 
+2026-12-28T11:51:08.3978947Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T11:51:08.3979325Z 
+2026-12-28T11:51:08.4017008Z === 2. Build unstripped host debug cdylib & generate UniFFI Kotlin bindings ===
+2026-12-28T11:51:08.4525850Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+2026-12-28T11:51:08.5173184Z info: syncing channel updates for 1.99.0-x86_64-unknown-linux-gnu
+2026-12-28T11:51:08.7756618Z info: latest update on 2026-10-01 for version 1.99.0 (b940084d7 2026-09-28)
+2026-12-28T11:51:08.7881567Z info: component clippy is up to date
+2026-12-28T11:51:08.7882009Z info: component rust-std for target aarch64-linux-android is up to date
+2026-12-28T11:51:08.7882405Z info: component rust-std for target armv7-linux-androideabi is up to date
+2026-12-28T11:51:08.7882817Z info: component rust-std for target x86_64-linux-android is up to date
+2026-12-28T11:51:08.7883124Z info: component rustfmt is up to date
+2026-12-28T11:51:08.7885848Z info: downloading component rust-std
+2026-12-28T11:51:11.1025819Z [1m[92m Downloading[0m crates ...
+2026-12-28T11:51:11.3025028Z [1m[92m  Downloaded[0m anstyle v1.0.15
+2026-12-28T11:51:11.3259961Z [1m[92m  Downloaded[0m anstyle-query v1.1.6
+2026-12-28T11:51:11.3271724Z [1m[92m  Downloaded[0m colorchoice v1.0.6
+2026-12-28T11:51:11.3289976Z [1m[92m  Downloaded[0m anstream v1.0.1
+2026-12-28T11:51:11.3315499Z [1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+2026-12-28T11:51:11.3323839Z [1m[92m  Downloaded[0m clap_lex v1.1.2
+2026-12-28T11:51:11.3334313Z [1m[92m  Downloaded[0m anstyle-parse v1.0.1
+2026-12-28T11:51:11.3388848Z [1m[92m  Downloaded[0m clap v4.6.10
+2026-12-28T11:51:11.3473285Z [1m[92m  Downloaded[0m clap_derive v4.6.9
+2026-12-28T11:51:11.3491601Z [1m[92m  Downloaded[0m clap_builder v4.6.10
+2026-12-28T11:51:11.3707221Z [1m[92m   Compiling[0m syn v3.0.12
+2026-12-28T11:51:11.3721420Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-28T11:51:11.3727896Z [1m[92m   Compiling[0m fs-err v2.11.0
+2026-12-28T11:51:11.3747585Z [1m[92m   Compiling[0m minimal-lexical v0.2.1
+2026-12-28T11:51:11.4108302Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-28T11:51:11.4722187Z [1m[92m   Compiling[0m mime_guess v2.0.5
+2026-12-28T11:51:11.6938365Z [1m[92m   Compiling[0m mime v0.3.18
+2026-12-28T11:51:11.8258659Z [1m[92m   Compiling[0m nom v7.1.3
+2026-12-28T11:51:11.8872706Z [1m[92m   Compiling[0m utf8parse v0.2.2
+2026-12-28T11:51:11.9318722Z [1m[92m   Compiling[0m siphasher v0.3.11
+2026-12-28T11:51:12.0548310Z [1m[92m   Compiling[0m uniffi_meta v0.28.3
+2026-12-28T11:51:12.9828183Z [1m[92m   Compiling[0m anstyle-parse v1.0.1
+2026-12-28T11:51:13.2058180Z [1m[92m   Compiling[0m askama_parser v0.2.1
+2026-12-28T11:51:13.4313750Z [1m[92m   Compiling[0m scroll_derive v0.12.1
+2026-12-28T11:51:13.4668477Z [1m[92m   Compiling[0m anstyle-query v1.1.6
+2026-12-28T11:51:13.5053278Z [1m[92m   Compiling[0m anstyle v1.0.15
+2026-12-28T11:51:13.6368177Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-28T11:51:13.8028356Z [1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+2026-12-28T11:51:13.8278287Z [1m[92m   Compiling[0m colorchoice v1.0.6
+2026-12-28T11:51:13.8337235Z [1m[92m   Compiling[0m smawk v0.3.3
+2026-12-28T11:51:13.8718202Z [1m[92m   Compiling[0m anstream v1.0.1
+2026-12-28T11:51:13.8844795Z [1m[92m   Compiling[0m textwrap v0.16.4
+2026-12-28T11:51:14.0813199Z [1m[92m   Compiling[0m scroll v0.12.0
+2026-12-28T11:51:14.2618242Z [1m[92m   Compiling[0m weedle2 v5.0.0
+2026-12-28T11:51:14.2818301Z [1m[92m   Compiling[0m strsim v0.11.1
+2026-12-28T11:51:14.5668280Z [1m[92m   Compiling[0m plain v0.2.3
+2026-12-28T11:51:14.6118240Z [1m[92m   Compiling[0m clap_lex v1.1.2
+2026-12-28T11:51:14.6318334Z [1m[92m   Compiling[0m serde_derive v1.0.230
+2026-12-28T11:51:14.7534078Z [1m[92m   Compiling[0m askama_escape v0.10.3
+2026-12-28T11:51:14.7957928Z [1m[92m   Compiling[0m clap_builder v4.6.10
+2026-12-28T11:51:14.8443832Z [1m[92m   Compiling[0m clap_derive v4.6.9
+2026-12-28T11:51:16.3578420Z [1m[92m   Compiling[0m goblin v0.8.2
+2026-12-28T11:51:16.7348370Z [1m[92m   Compiling[0m glob v0.3.4
+2026-12-28T11:51:17.0748663Z [1m[92m   Compiling[0m clap v4.6.10
+2026-12-28T11:51:17.1058159Z [1m[92m   Compiling[0m thiserror-impl v2.0.27
+2026-12-28T11:51:17.2531722Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T11:51:18.1158553Z [1m[92m   Compiling[0m basic-toml v0.1.10
+2026-12-28T11:51:18.1870734Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-28T11:51:18.3678417Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-28T11:51:18.5750720Z [1m[92m   Compiling[0m toml v0.5.11
+2026-12-28T11:51:18.6358548Z [1m[92m   Compiling[0m askama_derive v0.12.5
+2026-12-28T11:51:19.6209728Z [1m[92m   Compiling[0m uniffi_testing v0.28.3
+2026-12-28T11:51:19.8928177Z [1m[92m   Compiling[0m askama v0.12.1
+2026-12-28T11:51:19.9698349Z [1m[92m   Compiling[0m uniffi_udl v0.28.3
+2026-12-28T11:51:19.9818350Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-28T11:51:20.4196719Z [1m[92m   Compiling[0m uniffi_bindgen v0.28.3
+2026-12-28T11:51:20.6591950Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T11:51:21.1870221Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-28T11:51:24.1663761Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-28T11:51:25.8583663Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-28T11:51:29.1981196Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 18.11s
+2026-12-28T11:51:29.2051203Z [1m[92m     Running[0m `target/debug/uniffi-bindgen generate --library /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/target/debug/libswadhyay_core.so --language kotlin --out-dir /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin`
+2026-12-28T11:51:29.6144615Z Warning: Unable to auto-format swadhyay_core.kt using ktlint: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-12-28T11:51:29.6168579Z === 3. Cross-compile Android JNI .so targets via cargo-ndk (arm64-v8a armeabi-v7a x86_64) ===
+2026-12-28T11:51:29.6976220Z     Building arm64-v8a (aarch64-linux-android)
+2026-12-28T11:51:29.7553857Z [1m[92m   Compiling[0m proc-macro2 v1.0.113
+2026-12-28T11:51:29.7554470Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-28T11:51:29.7554922Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-28T11:51:29.7555444Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-28T11:51:29.8108528Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T11:51:29.8793027Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-28T11:51:29.9257444Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-28T11:51:29.9358574Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-28T11:51:30.1918217Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-28T11:51:30.2575119Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T11:51:30.4438272Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-28T11:51:30.5258425Z [1m[92m   Compiling[0m syn v3.0.12
+2026-12-28T11:51:30.5588235Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-28T11:51:32.1098581Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-28T11:51:32.1974911Z [1m[92m   Compiling[0m autocfg v1.5.2
+2026-12-28T11:51:32.4594607Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-28T11:51:32.5465412Z [1m[92m   Compiling[0m serde_derive v1.0.230
+2026-12-28T11:51:32.5518287Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T11:51:32.6287955Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:51:32.7409987Z [1m[92m   Compiling[0m find-msvc-tools v0.1.18
+2026-12-28T11:51:32.8608641Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T11:51:32.8836120Z [1m[92m   Compiling[0m cc v1.16.0
+2026-12-28T11:51:33.7288092Z [1m[92m   Compiling[0m fs-err v2.11.0
+2026-12-28T11:51:33.9408532Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-28T11:51:34.3148505Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-28T11:51:34.3742721Z [1m[92m   Compiling[0m hashbrown v0.17.2
+2026-12-28T11:51:34.4212727Z [1m[92m   Compiling[0m vcpkg v0.2.15
+2026-12-28T11:51:34.8828231Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-28T11:51:34.8948705Z [1m[92m   Compiling[0m libc v0.2.192
+2026-12-28T11:51:34.9138302Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:51:35.0371251Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T11:51:35.1658073Z [1m[92m   Compiling[0m paste v1.0.15
+2026-12-28T11:51:35.3128069Z [1m[92m   Compiling[0m indexmap v2.15.0
+2026-12-28T11:51:35.4718295Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-28T11:51:35.8438888Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-28T11:51:35.8509252Z [1m[92m   Compiling[0m uniffi_checksum_derive v0.28.3
+2026-12-28T11:51:36.0387918Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T11:51:36.1638097Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-28T11:51:36.6509472Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T11:51:36.6538655Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-28T11:51:36.7548369Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-28T11:51:36.8850607Z [1m[92m   Compiling[0m siphasher v0.3.11
+2026-12-28T11:51:36.9838347Z [1m[92m   Compiling[0m uniffi_meta v0.28.3
+2026-12-28T11:51:37.5619616Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T11:51:38.5158204Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-28T11:51:39.0208135Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-28T11:51:39.4026230Z [1m[92m   Compiling[0m toml v0.5.11
+2026-12-28T11:51:40.2980426Z [1m[92m   Compiling[0m bincode v1.3.3
+2026-12-28T11:51:41.2452884Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-28T11:51:41.2907598Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-28T11:51:41.3260088Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-28T11:51:41.5622770Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T11:51:41.5796129Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-28T11:51:41.7728324Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T11:51:41.8791738Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T11:51:41.8982224Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T11:51:41.9563708Z [1m[92m   Compiling[0m uniffi_macros v0.28.3
+2026-12-28T11:51:42.3465945Z [1m[92m   Compiling[0m uniffi_core v0.28.3
+2026-12-28T11:51:42.7406743Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-28T11:51:44.1172533Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-28T11:51:44.2288525Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-28T11:51:44.2608301Z [1m[92m   Compiling[0m hashlink v0.9.1
+2026-12-28T11:51:44.4362424Z [1m[92m   Compiling[0m thiserror-impl v2.0.27
+2026-12-28T11:51:44.4468547Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T11:51:44.6051770Z [1m[92m   Compiling[0m smallvec v1.16.7
+2026-12-28T11:51:44.7207452Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T11:51:44.9508237Z [1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+2026-12-28T11:51:45.0084416Z [1m[92m   Compiling[0m fallible-iterator v0.3.0
+2026-12-28T11:51:45.2057858Z [1m[92m   Compiling[0m unicode-normalization v0.1.26
+2026-12-28T11:51:45.3437293Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-28T11:51:45.5130558Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-28T11:51:45.5329688Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T11:51:45.9457121Z [1m[92m   Compiling[0m regex v1.13.2
+2026-12-28T11:51:46.5974957Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-28T11:52:05.7314751Z [1m[92m   Compiling[0m rusqlite v0.32.1
+2026-12-28T11:52:06.8082235Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-28T11:52:14.7240890Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 45.02s
+2026-12-28T11:52:14.7335333Z     Building armeabi-v7a (armv7-linux-androideabi)
+2026-12-28T11:52:14.7911959Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-28T11:52:14.7912713Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-28T11:52:14.7942764Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T11:52:14.7967927Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-28T11:52:14.8138360Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-28T11:52:14.8194976Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T11:52:14.9353521Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T11:52:14.9708362Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:52:14.9829856Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-28T11:52:15.2558812Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T11:52:15.2728901Z [1m[92m   Compiling[0m hashbrown v0.17.2
+2026-12-28T11:52:15.8149353Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-28T11:52:15.8508385Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T11:52:15.8658091Z [1m[92m   Compiling[0m indexmap v2.15.0
+2026-12-28T11:52:16.0278774Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:52:16.0578467Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-28T11:52:16.0638054Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T11:52:16.6398376Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-28T11:52:16.6858240Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T11:52:16.7958071Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-28T11:52:16.9388561Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-28T11:52:17.5964329Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-28T11:52:17.8408373Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-28T11:52:18.7676226Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-28T11:52:18.8438896Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T11:52:19.7842706Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-28T11:52:19.8410698Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-28T11:52:19.9158466Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-28T11:52:19.9712734Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-28T11:52:20.0909008Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T11:52:20.2488323Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-28T11:52:20.8946481Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T11:52:20.9288931Z [1m[92m   Compiling[0m uniffi_core v0.28.3
+2026-12-28T11:52:21.2489802Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T11:52:21.3404295Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T11:52:21.3538445Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-28T11:52:21.3788387Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-28T11:52:21.4718378Z [1m[92m   Compiling[0m hashlink v0.9.1
+2026-12-28T11:52:21.7113515Z [1m[92m   Compiling[0m fallible-iterator v0.3.0
+2026-12-28T11:52:21.9948338Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T11:52:22.2201502Z [1m[92m   Compiling[0m smallvec v1.16.7
+2026-12-28T11:52:22.3766997Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T11:52:22.6968232Z [1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+2026-12-28T11:52:22.7798597Z [1m[92m   Compiling[0m unicode-normalization v0.1.26
+2026-12-28T11:52:23.2173776Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-28T11:52:23.2959312Z [1m[92m   Compiling[0m regex v1.13.2
+2026-12-28T11:52:23.5983176Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T11:52:23.9338433Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-28T11:52:24.5698173Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-28T11:52:32.9867303Z [1m[92m   Compiling[0m rusqlite v0.32.1
+2026-12-28T11:52:33.9935057Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-28T11:52:38.9448683Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 24.20s
+2026-12-28T11:52:38.9542120Z     Building x86_64 (x86_64-linux-android)
+2026-12-28T11:52:39.0112521Z [1m[92m   Compiling[0m serde_core v1.0.230
+2026-12-28T11:52:39.0113692Z [1m[92m   Compiling[0m memchr v2.8.4
+2026-12-28T11:52:39.0127494Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T11:52:39.0157991Z [1m[92m   Compiling[0m zerocopy v0.8.66
+2026-12-28T11:52:39.0318464Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-28T11:52:39.0406730Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T11:52:39.1483538Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T11:52:39.1771335Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:52:39.1968041Z [1m[92m   Compiling[0m ahash v0.8.17
+2026-12-28T11:52:39.9180630Z [1m[92m   Compiling[0m serde v1.0.230
+2026-12-28T11:52:39.9358461Z [1m[92m   Compiling[0m hashbrown v0.17.2
+2026-12-28T11:52:40.3428653Z [1m[92m   Compiling[0m equivalent v1.0.3
+2026-12-28T11:52:40.3788483Z [1m[92m   Compiling[0m serde_json v1.0.157
+2026-12-28T11:52:40.3878029Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T11:52:40.4088180Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:52:40.4358676Z [1m[92m   Compiling[0m indexmap v2.15.0
+2026-12-28T11:52:40.4628360Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T11:52:41.3159589Z [1m[92m   Compiling[0m anyhow v1.0.105
+2026-12-28T11:52:41.3558505Z [1m[92m   Compiling[0m regex-syntax v0.8.12
+2026-12-28T11:52:41.7558031Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T11:52:41.8739973Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-28T11:52:43.2668145Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T11:52:43.7079508Z [1m[92m   Compiling[0m regex-automata v0.4.19
+2026-12-28T11:52:43.7958472Z [1m[92m   Compiling[0m cargo-platform v0.1.9
+2026-12-28T11:52:44.1428217Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-28T11:52:44.4989132Z [1m[92m   Compiling[0m libsqlite3-sys v0.30.1
+2026-12-28T11:52:44.8211544Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-28T11:52:44.8968379Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-28T11:52:44.9448132Z [1m[92m   Compiling[0m log v0.4.35
+2026-12-28T11:52:45.0722823Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-28T11:52:45.6515980Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T11:52:45.7318267Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T11:52:45.7647966Z [1m[92m   Compiling[0m uniffi_core v0.28.3
+2026-12-28T11:52:45.8208414Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T11:52:45.9092646Z [1m[92m   Compiling[0m thiserror v2.0.27
+2026-12-28T11:52:45.9478221Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-28T11:52:46.0604662Z [1m[92m   Compiling[0m cargo_metadata v0.15.4
+2026-12-28T11:52:46.1848229Z [1m[92m   Compiling[0m hashlink v0.9.1
+2026-12-28T11:52:46.4328713Z [1m[92m   Compiling[0m smallvec v1.16.7
+2026-12-28T11:52:46.5958420Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T11:52:46.8609455Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-28T11:52:46.8872711Z [1m[92m   Compiling[0m fallible-streaming-iterator v0.1.9
+2026-12-28T11:52:46.9648378Z [1m[92m   Compiling[0m fallible-iterator v0.3.0
+2026-12-28T11:52:47.1998203Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T11:52:47.4098276Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-28T11:52:48.1520138Z [1m[92m   Compiling[0m uniffi v0.28.3
+2026-12-28T11:52:48.1819342Z [1m[92m   Compiling[0m unicode-normalization v0.1.26
+2026-12-28T11:52:48.2683961Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T11:52:48.6588218Z [1m[92m   Compiling[0m regex v1.13.2
+2026-12-28T11:52:49.2909893Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-28T11:52:57.7165072Z [1m[92m   Compiling[0m rusqlite v0.32.1
+2026-12-28T11:52:58.6712139Z [1m[92m   Compiling[0m swadhyay_core v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/rust/swadhyay_core)
+2026-12-28T11:53:03.4228120Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 24.46s
+2026-12-28T11:53:03.4325124Z      Copying libraries to /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs
+2026-12-28T11:53:03.6113859Z OK 16KB ELF LOAD alignment: /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/arm64-v8a/libswadhyay_core.so
+2026-12-28T11:53:03.6141107Z WARN: /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/armeabi-v7a/libswadhyay_core.so has LOAD alignment 0x1000 (< 0x4000 / 16 KB)
+2026-12-28T11:53:03.6167292Z OK 16KB ELF LOAD alignment: /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/x86_64/libswadhyay_core.so
+2026-12-28T11:53:03.6168164Z === Generated swadhyay_core native artifacts ===
+2026-12-28T11:53:03.6189957Z -rwxr-xr-x 1 runner runner 3.1M Dec 28 11:53 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/arm64-v8a/libswadhyay_core.so
+2026-12-28T11:53:03.6192219Z -rwxr-xr-x 1 runner runner 2.4M Dec 28 11:53 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/armeabi-v7a/libswadhyay_core.so
+2026-12-28T11:53:03.6194177Z -rwxr-xr-x 1 runner runner 3.2M Dec 28 11:53 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/jniLibs/x86_64/libswadhyay_core.so
+2026-12-28T11:53:03.6214501Z -rw-r--r-- 1 runner runner 125K Dec 28 11:51 /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/swadhyay_core/swadhyay_core.kt

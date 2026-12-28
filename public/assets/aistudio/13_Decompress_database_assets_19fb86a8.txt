@@ -1,0 +1,25 @@
+﻿2026-12-28T11:50:37.9033226Z ##[group]Run echo "=== Decompressing .db.gz assets ==="
+2026-12-28T11:50:37.9033594Z [36;1mecho "=== Decompressing .db.gz assets ==="[0m
+2026-12-28T11:50:37.9033873Z [36;1mcd app/src/main/assets/databases[0m
+2026-12-28T11:50:37.9034125Z [36;1mgunzip -k -f core.db.gz[0m
+2026-12-28T11:50:37.9034357Z [36;1mgunzip -k -f ramayana_core.db.gz[0m
+2026-12-28T11:50:37.9034600Z [36;1mrm -f core.db.gz ramayana_core.db.gz[0m
+2026-12-28T11:50:37.9034832Z [36;1mls -lh[0m
+2026-12-28T11:50:37.9035014Z [36;1mtest -f core.db[0m
+2026-12-28T11:50:37.9035398Z [36;1mtest -f ramayana_core.db[0m
+2026-12-28T11:50:37.9035627Z [36;1mecho "Decompression successful"[0m
+2026-12-28T11:50:37.9075205Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:50:37.9075428Z env:
+2026-12-28T11:50:37.9075687Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:37.9076093Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:37.9076414Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:37.9076667Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:37.9077059Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:37.9077314Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:50:37.9077643Z   ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:50:37.9077907Z ##[endgroup]
+2026-12-28T11:50:37.9136219Z === Decompressing .db.gz assets ===
+2026-12-28T11:50:38.1250518Z total 40M
+2026-12-28T11:50:38.1250957Z -rw-r--r-- 1 runner runner  32M Dec 28 11:50 core.db
+2026-12-28T11:50:38.1251482Z -rw-r--r-- 1 runner runner 7.7M Dec 28 11:50 ramayana_core.db
+2026-12-28T11:50:38.1251894Z Decompression successful

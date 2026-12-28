@@ -1,0 +1,1442 @@
+﻿2026-12-28T11:53:03.6248027Z ##[group]Run cargo fmt -p artefact-mobile -- --check
+2026-12-28T11:53:03.6248374Z [36;1mcargo fmt -p artefact-mobile -- --check[0m
+2026-12-28T11:53:03.6248738Z [36;1mcargo clippy -p artefact-mobile --all-targets --locked -- -D warnings[0m
+2026-12-28T11:53:03.6249078Z [36;1mcargo test -p artefact-mobile --locked[0m
+2026-12-28T11:53:03.6288137Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:53:03.6288364Z env:
+2026-12-28T11:53:03.6288610Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:53:03.6289004Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:53:03.6289316Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:53:03.6289521Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:53:03.6289714Z   CARGO_TERM_COLOR: always
+2026-12-28T11:53:03.6289962Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:53:03.6290280Z   ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:53:03.6290535Z ##[endgroup]
+2026-12-28T11:53:03.8571105Z [1m[92m    Updating[0m git repository `https://github.com/storytold/craft-libs`
+2026-12-28T11:53:04.8483215Z [1m[92m    Updating[0m crates.io index
+2026-12-28T11:53:04.9423106Z [1m[92m    Updating[0m git repository `https://github.com/storytold/deckcraft`
+2026-12-28T11:53:06.5752216Z [1m[92m    Updating[0m git repository `https://github.com/storytold/gridcraft`
+2026-12-28T11:53:08.9612034Z [1m[92m    Updating[0m git repository `https://github.com/storytold/lightcraft`
+2026-12-28T11:53:17.5028326Z [1m[92m    Updating[0m git repository `https://github.com/storytold/winprint.rs`
+2026-12-28T11:53:17.8031593Z [1m[92m    Updating[0m git repository `https://github.com/storytold/wordcraft`
+2026-12-28T11:53:24.8599628Z [1m[92m    Updating[0m git repository `https://github.com/storytold/craft-libs`
+2026-12-28T11:53:26.3202401Z [1m[92m Downloading[0m crates ...
+2026-12-28T11:53:26.4369210Z [1m[92m  Downloaded[0m equator-macro v0.4.2
+2026-12-28T11:53:26.4385836Z [1m[92m  Downloaded[0m equator v0.4.2
+2026-12-28T11:53:26.4404830Z [1m[92m  Downloaded[0m errno v0.3.14
+2026-12-28T11:53:26.4526058Z [1m[92m  Downloaded[0m adler2 v2.0.1
+2026-12-28T11:53:26.4584182Z [1m[92m  Downloaded[0m euclid v0.22.14
+2026-12-28T11:53:26.4613227Z [1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+2026-12-28T11:53:26.4620598Z [1m[92m  Downloaded[0m event-listener v5.4.2
+2026-12-28T11:53:26.4635182Z [1m[92m  Downloaded[0m flatbuffers v24.12.23
+2026-12-28T11:53:26.4648831Z [1m[92m  Downloaded[0m stringprep v0.1.5
+2026-12-28T11:53:26.4661684Z [1m[92m  Downloaded[0m fdeflate v0.3.7
+2026-12-28T11:53:26.4675579Z [1m[92m  Downloaded[0m float-cmp v0.9.0
+2026-12-28T11:53:26.4686251Z [1m[92m  Downloaded[0m form_urlencoded v1.2.2
+2026-12-28T11:53:26.4693306Z [1m[92m  Downloaded[0m getrandom v0.4.3
+2026-12-28T11:53:26.4726929Z [1m[92m  Downloaded[0m sponge-cursor v0.1.0
+2026-12-28T11:53:26.4737656Z [1m[92m  Downloaded[0m num_threads v0.1.7
+2026-12-28T11:53:26.4746035Z [1m[92m  Downloaded[0m strict-num v0.1.1
+2026-12-28T11:53:26.4754275Z [1m[92m  Downloaded[0m futures-io v0.3.34
+2026-12-28T11:53:26.4761840Z [1m[92m  Downloaded[0m fnv v1.0.7
+2026-12-28T11:53:26.4769657Z [1m[92m  Downloaded[0m time-core v0.1.9
+2026-12-28T11:53:26.4779648Z [1m[92m  Downloaded[0m futures-core v0.3.34
+2026-12-28T11:53:26.4801388Z [1m[92m  Downloaded[0m inout v0.2.2
+2026-12-28T11:53:26.4812515Z [1m[92m  Downloaded[0m jxl-bitstream v1.1.0
+2026-12-28T11:53:26.4823730Z [1m[92m  Downloaded[0m linebender_resource_handle v0.1.1
+2026-12-28T11:53:26.4833411Z [1m[92m  Downloaded[0m num-conv v0.2.2
+2026-12-28T11:53:26.4845636Z [1m[92m  Downloaded[0m idna_adapter v1.2.2
+2026-12-28T11:53:26.4854031Z [1m[92m  Downloaded[0m event-listener-strategy v0.5.4
+2026-12-28T11:53:26.4866290Z [1m[92m  Downloaded[0m jxl-threadpool v1.0.0
+2026-12-28T11:53:26.4875022Z [1m[92m  Downloaded[0m siphasher v1.0.4
+2026-12-28T11:53:26.4888577Z [1m[92m  Downloaded[0m toml_writer v1.1.2+spec-1.1.0
+2026-12-28T11:53:26.4901464Z [1m[92m  Downloaded[0m multiversion_no_op v1.0.0
+2026-12-28T11:53:26.4910360Z [1m[92m  Downloaded[0m itoa v1.0.18
+2026-12-28T11:53:26.4923116Z [1m[92m  Downloaded[0m time-macros v0.2.32
+2026-12-28T11:53:26.4946649Z [1m[92m  Downloaded[0m tinystr v0.8.4
+2026-12-28T11:53:26.4967512Z [1m[92m  Downloaded[0m tiny-skia-path v0.12.0
+2026-12-28T11:53:26.4986368Z [1m[92m  Downloaded[0m toml_parser v1.1.3+spec-1.1.0
+2026-12-28T11:53:26.5010094Z [1m[92m  Downloaded[0m hayro-ccitt v0.3.0
+2026-12-28T11:53:26.5020196Z [1m[92m  Downloaded[0m num_cpus v1.17.0
+2026-12-28T11:53:26.5052156Z [1m[92m  Downloaded[0m utf16_iter v1.0.5
+2026-12-28T11:53:26.5087560Z [1m[92m  Downloaded[0m font-types v0.12.5
+2026-12-28T11:53:26.5097793Z [1m[92m  Downloaded[0m fs_extra v1.3.0
+2026-12-28T11:53:26.5100694Z [1m[92m  Downloaded[0m jxl-image v0.13.0
+2026-12-28T11:53:26.5109343Z [1m[92m  Downloaded[0m jxl-oxide-common v1.0.0
+2026-12-28T11:53:26.5118721Z [1m[92m  Downloaded[0m phf_generator v0.11.3
+2026-12-28T11:53:26.5130279Z [1m[92m  Downloaded[0m quick-error v2.0.1
+2026-12-28T11:53:26.5145252Z [1m[92m  Downloaded[0m unicode-bidi-mirroring v0.4.0
+2026-12-28T11:53:26.5155421Z [1m[92m  Downloaded[0m unicode-linebreak v0.1.5
+2026-12-28T11:53:26.5165478Z [1m[92m  Downloaded[0m fastrand v2.5.0
+2026-12-28T11:53:26.5178739Z [1m[92m  Downloaded[0m fax v0.2.7
+2026-12-28T11:53:26.5200453Z [1m[92m  Downloaded[0m fixedbitset v0.5.7
+2026-12-28T11:53:26.5219602Z [1m[92m  Downloaded[0m font-types v0.11.3
+2026-12-28T11:53:26.5250578Z [1m[92m  Downloaded[0m fs-err v3.3.2
+2026-12-28T11:53:26.5296266Z [1m[92m  Downloaded[0m num_enum_derive v0.7.6
+2026-12-28T11:53:26.5316053Z [1m[92m  Downloaded[0m slab v0.4.12
+2026-12-28T11:53:26.5333827Z [1m[92m  Downloaded[0m zerofrom v0.1.8
+2026-12-28T11:53:26.5345728Z [1m[92m  Downloaded[0m aligned-vec v0.6.4
+2026-12-28T11:53:26.5363010Z [1m[92m  Downloaded[0m fast-float2 v0.2.4
+2026-12-28T11:53:26.5398473Z [1m[92m  Downloaded[0m ff v0.14.0
+2026-12-28T11:53:26.5417231Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.14
+2026-12-28T11:53:26.5432620Z [1m[92m  Downloaded[0m gif v0.14.2
+2026-12-28T11:53:26.5452134Z [1m[92m  Downloaded[0m group v0.14.0
+2026-12-28T11:53:26.5470152Z [1m[92m  Downloaded[0m guillotiere v0.7.0
+2026-12-28T11:53:26.5486011Z [1m[92m  Downloaded[0m imagesize v0.14.0
+2026-12-28T11:53:26.5511953Z [1m[92m  Downloaded[0m jobserver v0.1.35
+2026-12-28T11:53:26.5532030Z [1m[92m  Downloaded[0m jxl-coding v1.0.1
+2026-12-28T11:53:26.5544525Z [1m[92m  Downloaded[0m jxl-grid v0.6.2
+2026-12-28T11:53:26.5568499Z [1m[92m  Downloaded[0m jxl-jbr v0.2.1
+2026-12-28T11:53:26.5582093Z [1m[92m  Downloaded[0m jxl-oxide v0.12.6
+2026-12-28T11:53:26.5601610Z [1m[92m  Downloaded[0m jxl-vardct v0.11.1
+2026-12-28T11:53:26.5615255Z [1m[92m  Downloaded[0m keccak v0.2.2
+2026-12-28T11:53:26.5635080Z [1m[92m  Downloaded[0m lock_api v0.4.14
+2026-12-28T11:53:26.5648758Z [1m[92m  Downloaded[0m num-integer v0.1.47
+2026-12-28T11:53:26.5666991Z [1m[92m  Downloaded[0m num_enum v0.7.6
+2026-12-28T11:53:26.5720496Z [1m[92m  Downloaded[0m signal-hook-registry v1.4.8
+2026-12-28T11:53:26.5730984Z [1m[92m  Downloaded[0m unicode-ccc v0.4.0
+2026-12-28T11:53:26.5737654Z [1m[92m  Downloaded[0m uniffi_internal_macros v0.32.2
+2026-12-28T11:53:26.5748886Z [1m[92m  Downloaded[0m zerofrom-derive v0.1.8
+2026-12-28T11:53:26.5758040Z [1m[92m  Downloaded[0m tag_ptr v0.1.0
+2026-12-28T11:53:26.5764562Z [1m[92m  Downloaded[0m uniffi_pipeline v0.32.2
+2026-12-28T11:53:26.5773523Z [1m[92m  Downloaded[0m untrusted v0.7.1
+2026-12-28T11:53:26.5782597Z [1m[92m  Downloaded[0m subtle v2.6.1
+2026-12-28T11:53:26.5792227Z [1m[92m  Downloaded[0m phf_macros v0.13.1
+2026-12-28T11:53:26.5800516Z [1m[92m  Downloaded[0m pin-project-lite v0.2.17
+2026-12-28T11:53:26.5850184Z [1m[92m  Downloaded[0m proc-macro-crate v3.5.0
+2026-12-28T11:53:26.5861453Z [1m[92m  Downloaded[0m hybrid-array v0.4.15
+2026-12-28T11:53:26.5879666Z [1m[92m  Downloaded[0m jxl-frame v0.13.3
+2026-12-28T11:53:26.5893846Z [1m[92m  Downloaded[0m rfc6979 v0.6.0
+2026-12-28T11:53:26.5903378Z [1m[92m  Downloaded[0m write16 v1.0.0
+2026-12-28T11:53:26.5910613Z [1m[92m  Downloaded[0m yoke-derive v0.8.4
+2026-12-28T11:53:26.5919814Z [1m[92m  Downloaded[0m alloc-no-stdlib v2.0.4
+2026-12-28T11:53:26.5933905Z [1m[92m  Downloaded[0m futures-lite v2.6.1
+2026-12-28T11:53:26.5947784Z [1m[92m  Downloaded[0m iana-time-zone v0.1.65
+2026-12-28T11:53:26.5970943Z [1m[92m  Downloaded[0m jxl-color v0.11.0
+2026-12-28T11:53:26.5995390Z [1m[92m  Downloaded[0m thread_local v1.1.10
+2026-12-28T11:53:26.6005774Z [1m[92m  Downloaded[0m toml_edit v0.25.15+spec-1.1.0
+2026-12-28T11:53:26.6039687Z [1m[92m  Downloaded[0m uniffi v0.32.2
+2026-12-28T11:53:26.6052940Z [1m[92m  Downloaded[0m zcheapstr v1.1.0
+2026-12-28T11:53:26.6067000Z [1m[92m  Downloaded[0m getrandom v0.3.4
+2026-12-28T11:53:26.6095689Z [1m[92m  Downloaded[0m glifo v0.3.0
+2026-12-28T11:53:26.6113521Z [1m[92m  Downloaded[0m half v2.7.1
+2026-12-28T11:53:26.6135476Z [1m[92m  Downloaded[0m hmac v0.13.0
+2026-12-28T11:53:26.6152993Z [1m[92m  Downloaded[0m icu_provider v2.3.1
+2026-12-28T11:53:26.6175122Z [1m[92m  Downloaded[0m jpeg-encoder v0.7.1
+2026-12-28T11:53:26.6192241Z [1m[92m  Downloaded[0m jxl-modular v0.11.3
+2026-12-28T11:53:26.6206132Z [1m[92m  Downloaded[0m litemap v0.8.3
+2026-12-28T11:53:26.6225008Z [1m[92m  Downloaded[0m log v0.4.34
+2026-12-28T11:53:26.6245497Z [1m[92m  Downloaded[0m md-5 v0.11.0
+2026-12-28T11:53:26.6258880Z [1m[92m  Downloaded[0m miniz_oxide v0.9.1
+2026-12-28T11:53:26.6279224Z [1m[92m  Downloaded[0m scopeguard v1.2.0
+2026-12-28T11:53:26.6289165Z [1m[92m  Downloaded[0m signature v3.0.0
+2026-12-28T11:53:26.6299642Z [1m[92m  Downloaded[0m strum v0.28.0
+2026-12-28T11:53:26.6306565Z [1m[92m  Downloaded[0m synstructure v0.14.0
+2026-12-28T11:53:26.6314909Z [1m[92m  Downloaded[0m tap v1.0.1
+2026-12-28T11:53:26.6322463Z [1m[92m  Downloaded[0m unicode-script v0.5.9
+2026-12-28T11:53:26.6336713Z [1m[92m  Downloaded[0m uniffi_meta v0.32.2
+2026-12-28T11:53:26.6345813Z [1m[92m  Downloaded[0m web-time v1.1.0
+2026-12-28T11:53:26.6359874Z [1m[92m  Downloaded[0m wnaf v0.14.1
+2026-12-28T11:53:26.6370576Z [1m[92m  Downloaded[0m wuff v0.2.10
+2026-12-28T11:53:26.6384871Z [1m[92m  Downloaded[0m xmp-writer v0.3.3
+2026-12-28T11:53:26.6396356Z [1m[92m  Downloaded[0m zbus_names v4.3.4
+2026-12-28T11:53:26.6409010Z [1m[92m  Downloaded[0m zeroize v1.9.0
+2026-12-28T11:53:26.6421817Z [1m[92m  Downloaded[0m zeroize_derive v1.5.0
+2026-12-28T11:53:26.6430099Z [1m[92m  Downloaded[0m zerovec-derive v0.11.6
+2026-12-28T11:53:26.6444332Z [1m[92m  Downloaded[0m zune-core v0.5.3
+2026-12-28T11:53:26.6463106Z [1m[92m  Downloaded[0m zvariant_derive v5.15.0
+2026-12-28T11:53:26.6472328Z [1m[92m  Downloaded[0m alloc-no-stdlib v3.0.0
+2026-12-28T11:53:26.6486338Z [1m[92m  Downloaded[0m alloc-stdlib v0.2.4
+2026-12-28T11:53:26.6495566Z [1m[92m  Downloaded[0m arrayref v0.3.9
+2026-12-28T11:53:26.6505770Z [1m[92m  Downloaded[0m async-broadcast v0.7.2
+2026-12-28T11:53:26.6519333Z [1m[92m  Downloaded[0m async-channel v2.5.0
+2026-12-28T11:53:26.6529086Z [1m[92m  Downloaded[0m async-executor v1.14.0
+2026-12-28T11:53:26.6544664Z [1m[92m  Downloaded[0m base16ct v1.0.0
+2026-12-28T11:53:26.6556530Z [1m[92m  Downloaded[0m block-buffer v0.12.1
+2026-12-28T11:53:26.6566531Z [1m[92m  Downloaded[0m flate2 v1.1.10
+2026-12-28T11:53:26.6607060Z [1m[92m  Downloaded[0m futures-concurrency v7.7.1
+2026-12-28T11:53:26.6677007Z [1m[92m  Downloaded[0m glifo v0.1.1
+2026-12-28T11:53:26.6694380Z [1m[92m  Downloaded[0m hayro-jpeg2000 v0.3.5
+2026-12-28T11:53:26.6724180Z [1m[92m  Downloaded[0m icu_collections v2.3.0
+2026-12-28T11:53:26.6776675Z [1m[92m  Downloaded[0m icu_locale_core v2.3.0
+2026-12-28T11:53:26.6836168Z [1m[92m  Downloaded[0m icu_normalizer_data v2.3.0
+2026-12-28T11:53:26.6854300Z [1m[92m  Downloaded[0m image-webp v0.2.4
+2026-12-28T11:53:26.6872686Z [1m[92m  Downloaded[0m intrusive-collections v0.10.3
+2026-12-28T11:53:26.6891409Z [1m[92m  Downloaded[0m jxl-render v0.12.4
+2026-12-28T11:53:26.6929281Z [1m[92m  Downloaded[0m memchr v2.8.3
+2026-12-28T11:53:26.6974058Z [1m[92m  Downloaded[0m miniz_oxide v0.8.9
+2026-12-28T11:53:26.6994636Z [1m[92m  Downloaded[0m num-bigint v0.5.1
+2026-12-28T11:53:26.7035076Z [1m[92m  Downloaded[0m phf_shared v0.14.0
+2026-12-28T11:53:26.7043596Z [1m[92m  Downloaded[0m png v0.18.1
+2026-12-28T11:53:26.7077334Z [1m[92m  Downloaded[0m rand v0.8.8
+2026-12-28T11:53:26.7104397Z [1m[92m  Downloaded[0m rten-tensor v0.26.0
+2026-12-28T11:53:26.7127177Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2026-12-28T11:53:26.7149468Z [1m[92m  Downloaded[0m serdect v0.4.3
+2026-12-28T11:53:26.7161901Z [1m[92m  Downloaded[0m smallvec v1.16.2
+2026-12-28T11:53:26.7172892Z [1m[92m  Downloaded[0m spki v0.8.1
+2026-12-28T11:53:26.7188912Z [1m[92m  Downloaded[0m strum_macros v0.28.0
+2026-12-28T11:53:26.7208434Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-28T11:53:26.7260313Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-28T11:53:26.7272131Z [1m[92m  Downloaded[0m tiff v0.11.3
+2026-12-28T11:53:26.7307444Z [1m[92m  Downloaded[0m toml_datetime v1.1.1+spec-1.1.0
+2026-12-28T11:53:26.7317879Z [1m[92m  Downloaded[0m tracing-attributes v0.1.31
+2026-12-28T11:53:26.7339437Z [1m[92m  Downloaded[0m tracing-core v0.1.36
+2026-12-28T11:53:26.7361607Z [1m[92m  Downloaded[0m unicode-bidi v0.3.18
+2026-12-28T11:53:26.7381736Z [1m[92m  Downloaded[0m unicode-ident v1.0.26
+2026-12-28T11:53:26.7404483Z [1m[92m  Downloaded[0m unicode-properties v0.1.4
+2026-12-28T11:53:26.7420148Z [1m[92m  Downloaded[0m weezl v0.1.12
+2026-12-28T11:53:26.7440246Z [1m[92m  Downloaded[0m writeable v0.6.4
+2026-12-28T11:53:26.7457508Z [1m[92m  Downloaded[0m yoke v0.8.3
+2026-12-28T11:53:26.7472548Z [1m[92m  Downloaded[0m zbus_macros v5.19.0
+2026-12-28T11:53:26.7485676Z [1m[92m  Downloaded[0m zopfli v0.8.4
+2026-12-28T11:53:26.7505015Z [1m[92m  Downloaded[0m zvariant_utils v4.2.0
+2026-12-28T11:53:26.7520712Z [1m[92m  Downloaded[0m anyhow v1.0.104
+2026-12-28T11:53:26.7553637Z [1m[92m  Downloaded[0m base64ct v1.8.3
+2026-12-28T11:53:26.7574575Z [1m[92m  Downloaded[0m bitflags v1.3.2
+2026-12-28T11:53:26.7601241Z [1m[92m  Downloaded[0m boa_string v0.22.0
+2026-12-28T11:53:26.7618527Z [1m[92m  Downloaded[0m hashbrown v0.17.1
+2026-12-28T11:53:26.7663475Z [1m[92m  Downloaded[0m icu_properties v2.3.0
+2026-12-28T11:53:26.7691031Z [1m[92m  Downloaded[0m icu_properties_data v2.3.0
+2026-12-28T11:53:26.7783572Z [1m[92m  Downloaded[0m idna v1.1.0
+2026-12-28T11:53:26.7813964Z [1m[92m  Downloaded[0m indexmap v2.14.2
+2026-12-28T11:53:26.7850246Z [1m[92m  Downloaded[0m itertools v0.15.0
+2026-12-28T11:53:26.7911878Z [1m[92m  Downloaded[0m kurbo v0.13.1
+2026-12-28T11:53:26.7955736Z [1m[92m  Downloaded[0m libm v0.2.16
+2026-12-28T11:53:26.8047630Z [1m[92m  Downloaded[0m moxcms v0.8.1
+2026-12-28T11:53:26.8133259Z [1m[92m  Downloaded[0m moxcms v0.9.1
+2026-12-28T11:53:26.8222813Z [1m[92m  Downloaded[0m nom v8.0.0
+2026-12-28T11:53:26.8267395Z [1m[92m  Downloaded[0m quick-xml v0.41.0
+2026-12-28T11:53:26.8318705Z [1m[92m  Downloaded[0m rten-model-file v0.26.0
+2026-12-28T11:53:26.8332408Z [1m[92m  Downloaded[0m skrifa v0.42.1
+2026-12-28T11:53:26.8411341Z [1m[92m  Downloaded[0m subsetter v0.2.6
+2026-12-28T11:53:26.8436052Z [1m[92m  Downloaded[0m tempfile v3.27.0
+2026-12-28T11:53:26.8457344Z [1m[92m  Downloaded[0m thin-vec v0.2.20
+2026-12-28T11:53:26.8470040Z [1m[92m  Downloaded[0m toml v1.1.6+spec-1.1.0
+2026-12-28T11:53:26.8504268Z [1m[92m  Downloaded[0m uniffi_core v0.32.2
+2026-12-28T11:53:26.8523631Z [1m[92m  Downloaded[0m uniffi_macros v0.32.2
+2026-12-28T11:53:26.8542960Z [1m[92m  Downloaded[0m url v2.5.8
+2026-12-28T11:53:26.8565072Z [1m[92m  Downloaded[0m uuid v1.26.1
+2026-12-28T11:53:26.8591519Z [1m[92m  Downloaded[0m weezl v0.2.1
+2026-12-28T11:53:26.8619180Z [1m[92m  Downloaded[0m zerotrie v0.2.5
+2026-12-28T11:53:26.8652820Z [1m[92m  Downloaded[0m zune-jpeg v0.5.15
+2026-12-28T11:53:26.8682349Z [1m[92m  Downloaded[0m zvariant v5.15.0
+2026-12-28T11:53:26.8741874Z [1m[92m  Downloaded[0m aes v0.9.3
+2026-12-28T11:53:26.8774084Z [1m[92m  Downloaded[0m allocator-api2 v0.2.21
+2026-12-28T11:53:26.8795433Z [1m[92m  Downloaded[0m arrayvec v0.7.8
+2026-12-28T11:53:26.8812552Z [1m[92m  Downloaded[0m async-io v2.6.0
+2026-12-28T11:53:26.8837018Z [1m[92m  Downloaded[0m async-recursion v1.1.1
+2026-12-28T11:53:26.8868725Z [1m[92m  Downloaded[0m bytes v1.12.1
+2026-12-28T11:53:26.8898761Z [1m[92m  Downloaded[0m cbc v0.2.1
+2026-12-28T11:53:26.8912419Z [1m[92m  Downloaded[0m cmov v0.5.4
+2026-12-28T11:53:26.8927267Z [1m[92m  Downloaded[0m color_quant v1.1.0
+2026-12-28T11:53:26.8935675Z [1m[92m  Downloaded[0m cow-utils v0.1.3
+2026-12-28T11:53:26.8944485Z [1m[92m  Downloaded[0m crossbeam-deque v0.8.8
+2026-12-28T11:53:26.8957148Z [1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
+2026-12-28T11:53:26.8977560Z [1m[92m  Downloaded[0m des v0.9.0
+2026-12-28T11:53:26.8993673Z [1m[92m  Downloaded[0m digest v0.11.3
+2026-12-28T11:53:26.9013658Z [1m[92m  Downloaded[0m either v1.18.0
+2026-12-28T11:53:26.9026257Z [1m[92m  Downloaded[0m elliptic-curve v0.14.1
+2026-12-28T11:53:26.9053321Z [1m[92m  Downloaded[0m endi v1.1.1
+2026-12-28T11:53:26.9062722Z [1m[92m  Downloaded[0m fearless_simd v0.4.1
+2026-12-28T11:53:26.9122032Z [1m[92m  Downloaded[0m harfrust v0.12.0
+2026-12-28T11:53:26.9197687Z [1m[92m  Downloaded[0m harfrust v0.13.3
+2026-12-28T11:53:26.9278123Z [1m[92m  Downloaded[0m image v0.25.10
+2026-12-28T11:53:26.9358114Z [1m[92m  Downloaded[0m rten v0.26.0
+2026-12-28T11:53:26.9458632Z [1m[92m  Downloaded[0m rustix v1.1.5
+2026-12-28T11:53:26.9686315Z [1m[92m  Downloaded[0m unicode-normalization v0.1.25
+2026-12-28T11:53:26.9715817Z [1m[92m  Downloaded[0m unicode-segmentation v1.13.3
+2026-12-28T11:53:26.9740798Z [1m[92m  Downloaded[0m vello_common v0.0.9
+2026-12-28T11:53:26.9776416Z [1m[92m  Downloaded[0m vello_common v0.2.0
+2026-12-28T11:53:26.9811795Z [1m[92m  Downloaded[0m vello_cpu v0.2.0
+2026-12-28T11:53:26.9854545Z [1m[92m  Downloaded[0m zerocopy-derive v0.8.59
+2026-12-28T11:53:26.9960778Z [1m[92m  Downloaded[0m zerovec v0.11.8
+2026-12-28T11:53:27.0011612Z [1m[92m  Downloaded[0m zip v3.0.0
+2026-12-28T11:53:27.0047038Z [1m[92m  Downloaded[0m async-lock v3.4.2
+2026-12-28T11:53:27.0065519Z [1m[92m  Downloaded[0m async-process v2.5.0
+2026-12-28T11:53:27.0080413Z [1m[92m  Downloaded[0m base64 v0.22.1
+2026-12-28T11:53:27.0112057Z [1m[92m  Downloaded[0m boa_parser v0.22.0
+2026-12-28T11:53:27.0204621Z [1m[92m  Downloaded[0m cc v1.5.1
+2026-12-28T11:53:27.0232636Z [1m[92m  Downloaded[0m color v0.3.3
+2026-12-28T11:53:27.0256662Z [1m[92m  Downloaded[0m deranged v0.5.8
+2026-12-28T11:53:27.0268925Z [1m[92m  Downloaded[0m ed25519 v3.0.0
+2026-12-28T11:53:27.0283339Z [1m[92m  Downloaded[0m icu_normalizer v2.3.0
+2026-12-28T11:53:27.0370130Z [1m[92m  Downloaded[0m ocrs v0.13.1
+2026-12-28T11:53:27.0396908Z [1m[92m  Downloaded[0m oneshot v0.2.1
+2026-12-28T11:53:27.0426230Z [1m[92m  Downloaded[0m ordered-channel v1.2.0
+2026-12-28T11:53:27.0433430Z [1m[92m  Downloaded[0m ordered-stream v0.2.0
+2026-12-28T11:53:27.0442739Z [1m[92m  Downloaded[0m p256 v0.14.0
+2026-12-28T11:53:27.0475674Z [1m[92m  Downloaded[0m p384 v0.14.0
+2026-12-28T11:53:27.0498149Z [1m[92m  Downloaded[0m percent-encoding v2.3.2
+2026-12-28T11:53:27.0505078Z [1m[92m  Downloaded[0m phf v0.11.3
+2026-12-28T11:53:27.0515073Z [1m[92m  Downloaded[0m phf v0.13.1
+2026-12-28T11:53:27.0525016Z [1m[92m  Downloaded[0m phf_macros v0.14.0
+2026-12-28T11:53:27.0534026Z [1m[92m  Downloaded[0m phf_shared v0.11.3
+2026-12-28T11:53:27.0541451Z [1m[92m  Downloaded[0m pkcs1 v0.8.0
+2026-12-28T11:53:27.0562752Z [1m[92m  Downloaded[0m portable-atomic v1.15.0
+2026-12-28T11:53:27.0689845Z [1m[92m  Downloaded[0m rayon v1.12.0
+2026-12-28T11:53:27.0770629Z [1m[92m  Downloaded[0m simd-adler32 v0.3.10
+2026-12-28T11:53:27.0785928Z [1m[92m  Downloaded[0m time v0.3.55
+2026-12-28T11:53:27.0909742Z [1m[92m  Downloaded[0m ttf-parser v0.25.1
+2026-12-28T11:53:27.0990122Z [1m[92m  Downloaded[0m winnow v1.0.4
+2026-12-28T11:53:27.1071919Z [1m[92m  Downloaded[0m zbus v5.19.0
+2026-12-28T11:53:27.1153764Z [1m[92m  Downloaded[0m zlib-rs v0.6.8
+2026-12-28T11:53:27.1200381Z [1m[92m  Downloaded[0m ed25519-dalek v3.0.0
+2026-12-28T11:53:27.1228048Z [1m[92m  Downloaded[0m jpeg-decoder v0.3.2
+2026-12-28T11:53:27.1276709Z [1m[92m  Downloaded[0m libc v0.2.189
+2026-12-28T11:53:27.1639810Z [1m[92m  Downloaded[0m peniko v0.6.1
+2026-12-28T11:53:27.1651494Z [1m[92m  Downloaded[0m phf v0.14.0
+2026-12-28T11:53:27.1662163Z [1m[92m  Downloaded[0m phf_generator v0.13.1
+2026-12-28T11:53:27.1671602Z [1m[92m  Downloaded[0m phf_generator v0.14.0
+2026-12-28T11:53:27.1681698Z [1m[92m  Downloaded[0m phf_macros v0.11.3
+2026-12-28T11:53:27.1689875Z [1m[92m  Downloaded[0m phf_shared v0.13.1
+2026-12-28T11:53:27.1697503Z [1m[92m  Downloaded[0m pin-project v1.1.13
+2026-12-28T11:53:27.1828478Z [1m[92m  Downloaded[0m pin-project-internal v1.1.13
+2026-12-28T11:53:27.1830435Z [1m[92m  Downloaded[0m piper v0.2.5
+2026-12-28T11:53:27.1840965Z [1m[92m  Downloaded[0m pkcs8 v0.11.0
+2026-12-28T11:53:27.1867734Z [1m[92m  Downloaded[0m syn v3.0.6
+2026-12-28T11:53:27.1961406Z [1m[92m  Downloaded[0m tracing v0.1.44
+2026-12-28T11:53:27.2100720Z [1m[92m  Downloaded[0m write-fonts v0.48.1
+2026-12-28T11:53:27.2190784Z [1m[92m  Downloaded[0m zerocopy v0.8.59
+2026-12-28T11:53:27.2369212Z [1m[92m  Downloaded[0m aws-lc-rs v1.18.1
+2026-12-28T11:53:27.2460208Z [1m[92m  Downloaded[0m pic-scale v0.7.12
+2026-12-28T11:53:27.2605344Z [1m[92m  Downloaded[0m read-fonts v0.41.0
+2026-12-28T11:53:27.2768967Z [1m[92m  Downloaded[0m regex-automata v0.4.18
+2026-12-28T11:53:27.2893576Z [1m[92m  Downloaded[0m crypto-bigint v0.7.12
+2026-12-28T11:53:27.3040452Z [1m[92m  Downloaded[0m crypto-common v0.2.2
+2026-12-28T11:53:27.3049924Z [1m[92m  Downloaded[0m dynify-macros v0.1.2
+2026-12-28T11:53:27.3078762Z [1m[92m  Downloaded[0m ecb v0.2.1
+2026-12-28T11:53:27.3091203Z [1m[92m  Downloaded[0m ecdsa v0.17.0
+2026-12-28T11:53:27.3108435Z [1m[92m  Downloaded[0m encoding_rs v0.8.42
+2026-12-28T11:53:27.3195757Z [1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+2026-12-28T11:53:27.3743093Z [1m[92m  Downloaded[0m parking v2.2.1
+2026-12-28T11:53:27.3752236Z [1m[92m  Downloaded[0m parking_lot_core v0.9.12
+2026-12-28T11:53:27.3769881Z [1m[92m  Downloaded[0m rten-gemm v0.26.0
+2026-12-28T11:53:27.3791130Z [1m[92m  Downloaded[0m rten-imageproc v0.26.0
+2026-12-28T11:53:27.3802104Z [1m[92m  Downloaded[0m rten-parallel v0.26.0
+2026-12-28T11:53:27.3807707Z [1m[92m  Downloaded[0m crypto-primes v0.7.2
+2026-12-28T11:53:27.3848061Z [1m[92m  Downloaded[0m p521 v0.14.0
+2026-12-28T11:53:27.3876859Z [1m[92m  Downloaded[0m read-fonts v0.39.2
+2026-12-28T11:53:27.4031916Z [1m[92m  Downloaded[0m regex v1.13.1
+2026-12-28T11:53:27.4078374Z [1m[92m  Downloaded[0m regex-lite v0.1.9
+2026-12-28T11:53:27.4100014Z [1m[92m  Downloaded[0m ripemd v0.2.0
+2026-12-28T11:53:27.4116368Z [1m[92m  Downloaded[0m roxmltree v0.20.0
+2026-12-28T11:53:27.4223665Z [1m[92m  Downloaded[0m rten-base v0.26.0
+2026-12-28T11:53:27.4233632Z [1m[92m  Downloaded[0m rten-shape-inference v0.26.0
+2026-12-28T11:53:27.4257667Z [1m[92m  Downloaded[0m simdutf8 v0.1.5
+2026-12-28T11:53:27.4276619Z [1m[92m  Downloaded[0m async-signal v0.2.14
+2026-12-28T11:53:27.4288509Z [1m[92m  Downloaded[0m async-task v4.7.1
+2026-12-28T11:53:27.4309778Z [1m[92m  Downloaded[0m regex-syntax v0.8.11
+2026-12-28T11:53:27.4368849Z [1m[92m  Downloaded[0m rsa v0.10.0
+2026-12-28T11:53:27.4434831Z [1m[92m  Downloaded[0m sec1 v0.8.1
+2026-12-28T11:53:27.4448987Z [1m[92m  Downloaded[0m atomic-waker v1.1.2
+2026-12-28T11:53:27.4458940Z [1m[92m  Downloaded[0m autocfg v1.5.1
+2026-12-28T11:53:27.4474386Z [1m[92m  Downloaded[0m bytemuck v1.25.2
+2026-12-28T11:53:27.4501199Z [1m[92m  Downloaded[0m byteorder-lite v0.1.0
+2026-12-28T11:53:27.4510260Z [1m[92m  Downloaded[0m read-fonts v0.43.3
+2026-12-28T11:53:27.4680306Z [1m[92m  Downloaded[0m regress v0.12.0
+2026-12-28T11:53:27.4753298Z [1m[92m  Downloaded[0m base64 v0.23.1
+2026-12-28T11:53:27.4787297Z [1m[92m  Downloaded[0m blocking v1.7.0
+2026-12-28T11:53:27.4797215Z [1m[92m  Downloaded[0m brotli-decompressor v5.0.3
+2026-12-28T11:53:27.4847650Z [1m[92m  Downloaded[0m bytemuck_derive v1.12.1
+2026-12-28T11:53:27.4859294Z [1m[92m  Downloaded[0m cfb v0.15.0
+2026-12-28T11:53:27.4900690Z [1m[92m  Downloaded[0m pastey v0.2.3
+2026-12-28T11:53:27.4911243Z [1m[92m  Downloaded[0m pbkdf2 v0.13.0
+2026-12-28T11:53:27.4924421Z [1m[92m  Downloaded[0m pem-rfc7468 v1.0.0
+2026-12-28T11:53:27.4941753Z [1m[92m  Downloaded[0m polling v3.11.0
+2026-12-28T11:53:27.4967802Z [1m[92m  Downloaded[0m polycool v0.4.0
+2026-12-28T11:53:27.4981781Z [1m[92m  Downloaded[0m potential_utf v0.1.6
+2026-12-28T11:53:27.4990953Z [1m[92m  Downloaded[0m powerfmt v0.2.0
+2026-12-28T11:53:27.5000808Z [1m[92m  Downloaded[0m primefield v0.14.0
+2026-12-28T11:53:27.5013229Z [1m[92m  Downloaded[0m primeorder v0.14.0
+2026-12-28T11:53:27.5028279Z [1m[92m  Downloaded[0m proc-macro2 v1.0.107
+2026-12-28T11:53:27.5053352Z [1m[92m  Downloaded[0m rand v0.10.3
+2026-12-28T11:53:27.5085560Z [1m[92m  Downloaded[0m read-fonts v0.44.0
+2026-12-28T11:53:27.5255462Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2026-12-28T11:53:27.5281259Z [1m[92m  Downloaded[0m sha1 v0.11.0
+2026-12-28T11:53:27.5295851Z [1m[92m  Downloaded[0m async-trait v0.1.92
+2026-12-28T11:53:27.5327570Z [1m[92m  Downloaded[0m block-padding v0.4.2
+2026-12-28T11:53:27.5334797Z [1m[92m  Downloaded[0m boa_gc v0.22.0
+2026-12-28T11:53:27.5354316Z [1m[92m  Downloaded[0m boa_interner v0.22.0
+2026-12-28T11:53:27.5364640Z [1m[92m  Downloaded[0m boa_macros v0.22.0
+2026-12-28T11:53:27.5376167Z [1m[92m  Downloaded[0m bp256 v0.14.0
+2026-12-28T11:53:27.5406248Z [1m[92m  Downloaded[0m bumpalo v3.20.3
+2026-12-28T11:53:27.5429355Z [1m[92m  Downloaded[0m pulldown-cmark v0.13.6
+2026-12-28T11:53:27.5473003Z [1m[92m  Downloaded[0m rand_core v0.6.4
+2026-12-28T11:53:27.5484326Z [1m[92m  Downloaded[0m rand_core v0.10.1
+2026-12-28T11:53:27.5497600Z [1m[92m  Downloaded[0m rten-vecmath v0.26.0
+2026-12-28T11:53:27.5511340Z [1m[92m  Downloaded[0m boa_ast v0.22.0
+2026-12-28T11:53:27.5570121Z [1m[92m  Downloaded[0m chacha20 v0.10.2
+2026-12-28T11:53:27.5590168Z [1m[92m  Downloaded[0m chardetng v1.0.0
+2026-12-28T11:53:27.5605172Z [1m[92m  Downloaded[0m bp384 v0.14.0
+2026-12-28T11:53:27.5645159Z [1m[92m  Downloaded[0m brotli-decompressor v6.3.0
+2026-12-28T11:53:27.5709992Z [1m[92m  Downloaded[0m chrono v0.4.45
+2026-12-28T11:53:27.5767040Z [1m[92m  Downloaded[0m pxfm v0.1.30
+2026-12-28T11:53:27.5978769Z [1m[92m  Downloaded[0m ratex-types v0.1.14
+2026-12-28T11:53:27.5986138Z [1m[92m  Downloaded[0m boa_engine v0.22.0
+2026-12-28T11:53:27.6336445Z [1m[92m  Downloaded[0m pdf-writer v0.15.0
+2026-12-28T11:53:27.6427685Z [1m[92m  Downloaded[0m rangemap v1.8.0
+2026-12-28T11:53:27.6447158Z [1m[92m  Downloaded[0m ratex-font v0.1.14
+2026-12-28T11:53:27.6459113Z [1m[92m  Downloaded[0m ratex-layout v0.1.14
+2026-12-28T11:53:27.6481191Z [1m[92m  Downloaded[0m ratex-lexer v0.1.14
+2026-12-28T11:53:27.6489818Z [1m[92m  Downloaded[0m ratex-parser v0.1.14
+2026-12-28T11:53:27.6534027Z [1m[92m  Downloaded[0m rayon-core v1.13.0
+2026-12-28T11:53:27.6566123Z [1m[92m  Downloaded[0m rc2 v0.9.0
+2026-12-28T11:53:27.6586640Z [1m[92m  Downloaded[0m rustc-hash v2.1.3
+2026-12-28T11:53:27.6597388Z [1m[92m  Downloaded[0m rustc_version v0.4.1
+2026-12-28T11:53:27.6607813Z [1m[92m  Downloaded[0m skrifa v0.44.0
+2026-12-28T11:53:27.6689020Z [1m[92m  Downloaded[0m cpubits v0.1.1
+2026-12-28T11:53:27.6696443Z [1m[92m  Downloaded[0m enumflags2_derive v0.7.12
+2026-12-28T11:53:27.6703281Z [1m[92m  Downloaded[0m rten-simd v0.26.0
+2026-12-28T11:53:27.6722230Z [1m[92m  Downloaded[0m cipher v0.5.2
+2026-12-28T11:53:27.6741810Z [1m[92m  Downloaded[0m core_maths v0.1.1
+2026-12-28T11:53:27.6748832Z [1m[92m  Downloaded[0m cpufeatures v0.3.1
+2026-12-28T11:53:27.6760677Z [1m[92m  Downloaded[0m crc32fast v1.5.2
+2026-12-28T11:53:27.6778245Z [1m[92m  Downloaded[0m rustybuzz v0.20.1
+2026-12-28T11:53:27.6861528Z [1m[92m  Downloaded[0m brotli v8.0.4
+2026-12-28T11:53:27.6991867Z [1m[92m  Downloaded[0m concurrent-queue v2.5.0
+2026-12-28T11:53:27.7017349Z [1m[92m  Downloaded[0m ryu-js v1.0.3
+2026-12-28T11:53:27.7045109Z [1m[92m  Downloaded[0m serde v1.0.229
+2026-12-28T11:53:27.7074762Z [1m[92m  Downloaded[0m cmake v0.1.58
+2026-12-28T11:53:27.7086533Z [1m[92m  Downloaded[0m core_detect v1.0.0
+2026-12-28T11:53:27.7100747Z [1m[92m  Downloaded[0m serde_json v1.0.151
+2026-12-28T11:53:27.7163178Z [1m[92m  Downloaded[0m serde_repr v0.1.21
+2026-12-28T11:53:27.7180864Z [1m[92m  Downloaded[0m serde_spanned v1.1.1
+2026-12-28T11:53:27.7190707Z [1m[92m  Downloaded[0m sha2 v0.11.0
+2026-12-28T11:53:27.7222020Z [1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+2026-12-28T11:53:27.7244983Z [1m[92m  Downloaded[0m curve25519-dalek-derive v0.1.1
+2026-12-28T11:53:27.7253471Z [1m[92m  Downloaded[0m const-oid v0.10.2
+2026-12-28T11:53:27.7273352Z [1m[92m  Downloaded[0m ctutils v0.4.9
+2026-12-28T11:53:27.7292626Z [1m[92m  Downloaded[0m enumflags2 v0.7.12
+2026-12-28T11:53:27.7304121Z [1m[92m  Downloaded[0m der v0.8.2
+2026-12-28T11:53:27.7355802Z [1m[92m  Downloaded[0m dashmap v6.2.1
+2026-12-28T11:53:27.7376989Z [1m[92m  Downloaded[0m displaydoc v0.2.7
+2026-12-28T11:53:27.7394090Z [1m[92m  Downloaded[0m crossbeam-channel v0.5.17
+2026-12-28T11:53:27.7429066Z [1m[92m  Downloaded[0m skrifa v0.47.0
+2026-12-28T11:53:27.7510587Z [1m[92m  Downloaded[0m dynify v0.1.2
+2026-12-28T11:53:27.7546000Z [1m[92m  Downloaded[0m epaint_default_fonts v0.37.0
+2026-12-28T11:53:27.7619877Z [1m[92m  Downloaded[0m ryu v1.0.23
+2026-12-28T11:53:27.7647063Z [1m[92m  Downloaded[0m small_btree v0.1.0
+2026-12-28T11:53:27.7655217Z [1m[92m  Downloaded[0m sha3 v0.12.0
+2026-12-28T11:53:27.7679647Z [1m[92m  Downloaded[0m curve25519-dalek v5.0.0
+2026-12-28T11:53:27.7773915Z [1m[92m  Downloaded[0m aws-lc-sys v0.45.0
+2026-12-28T11:53:28.1718889Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-12-28T11:53:28.1719575Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-28T11:53:28.1720015Z [1m[92m   Compiling[0m unicode-ident v1.0.26
+2026-12-28T11:53:28.1720474Z [1m[92m    Checking[0m cfg-if v1.0.5
+2026-12-28T11:53:28.2289030Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-28T11:53:28.2585266Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-28T11:53:28.4868377Z [1m[92m   Compiling[0m libc v0.2.189
+2026-12-28T11:53:28.7168541Z [1m[92m   Compiling[0m autocfg v1.5.1
+2026-12-28T11:53:29.7538364Z [1m[92m   Compiling[0m syn v3.0.6
+2026-12-28T11:53:29.8548208Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-28T11:53:30.3498189Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-28T11:53:31.1149128Z [1m[92m    Checking[0m rand_core v0.10.1
+2026-12-28T11:53:31.1974821Z [1m[92m    Checking[0m zeroize v1.9.0
+2026-12-28T11:53:31.2599281Z [1m[92m    Checking[0m subtle v2.6.1
+2026-12-28T11:53:31.2928090Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-28T11:53:31.3558168Z [1m[92m    Checking[0m typenum v1.20.1
+2026-12-28T11:53:31.5640798Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-28T11:53:32.1443170Z [1m[92m    Checking[0m once_cell v1.21.4
+2026-12-28T11:53:32.1745636Z [1m[92m    Checking[0m hybrid-array v0.4.15
+2026-12-28T11:53:32.2696559Z [1m[92m    Checking[0m simd-adler32 v0.3.10
+2026-12-28T11:53:32.3628112Z [1m[92m    Checking[0m adler2 v2.0.1
+2026-12-28T11:53:32.4168320Z [1m[92m    Checking[0m bitflags v2.13.2
+2026-12-28T11:53:32.5238347Z [1m[92m    Checking[0m memchr v2.8.3
+2026-12-28T11:53:32.6448241Z [1m[92m    Checking[0m crypto-common v0.2.2
+2026-12-28T11:53:32.9038034Z [1m[92m    Checking[0m miniz_oxide v0.9.1
+2026-12-28T11:53:33.2519037Z [1m[92m    Checking[0m cmov v0.5.4
+2026-12-28T11:53:33.3165651Z [1m[92m   Compiling[0m crc32fast v1.5.2
+2026-12-28T11:53:33.3865423Z [1m[92m    Checking[0m ctutils v0.4.9
+2026-12-28T11:53:33.5528854Z [1m[92m    Checking[0m zlib-rs v0.6.8
+2026-12-28T11:53:33.7298205Z [1m[92m    Checking[0m const-oid v0.10.2
+2026-12-28T11:53:33.8418186Z [1m[92m    Checking[0m block-buffer v0.12.1
+2026-12-28T11:53:33.9338356Z [1m[92m    Checking[0m digest v0.11.3
+2026-12-28T11:53:34.0428507Z [1m[92m    Checking[0m cpufeatures v0.3.1
+2026-12-28T11:53:34.0810002Z [1m[92m   Compiling[0m crossbeam-utils v0.8.23
+2026-12-28T11:53:34.4138268Z [1m[92m    Checking[0m arrayvec v0.7.8
+2026-12-28T11:53:34.5628316Z [1m[92m    Checking[0m iana-time-zone v0.1.65
+2026-12-28T11:53:34.6498376Z [1m[92m    Checking[0m chrono v0.4.45
+2026-12-28T11:53:34.7218296Z [1m[92m    Checking[0m flate2 v1.1.10
+2026-12-28T11:53:35.0328574Z [1m[92m    Checking[0m cpubits v0.1.1
+2026-12-28T11:53:35.3928924Z [1m[92m    Checking[0m tinyvec v1.13.3
+2026-12-28T11:53:35.6289142Z [1m[92m    Checking[0m zune-core v0.5.3
+2026-12-28T11:53:35.6598337Z [1m[92m    Checking[0m unicode-normalization v0.1.25
+2026-12-28T11:53:35.7858319Z [1m[92m    Checking[0m zune-jpeg v0.5.15
+2026-12-28T11:53:36.0038403Z [1m[92m    Checking[0m unicode-bidi v0.3.18
+2026-12-28T11:53:36.2964250Z [1m[92m    Checking[0m itoa v1.0.18
+2026-12-28T11:53:36.3136537Z [1m[92m    Checking[0m polycool v0.4.0
+2026-12-28T11:53:36.4038459Z [1m[92m    Checking[0m sha2 v0.11.0
+2026-12-28T11:53:36.4655731Z [1m[92m    Checking[0m block-padding v0.4.2
+2026-12-28T11:53:36.5490312Z [1m[92m    Checking[0m log v0.4.34
+2026-12-28T11:53:36.6532817Z [1m[92m    Checking[0m rustc-hash v2.1.3
+2026-12-28T11:53:36.7259046Z [1m[92m    Checking[0m inout v0.2.2
+2026-12-28T11:53:36.8087902Z [1m[92m    Checking[0m cipher v0.5.2
+2026-12-28T11:53:36.9818911Z [1m[92m    Checking[0m unicode-properties v0.1.4
+2026-12-28T11:53:37.0870126Z [1m[92m    Checking[0m foldhash v0.2.0
+2026-12-28T11:53:37.1304766Z [1m[92m   Compiling[0m siphasher v1.0.4
+2026-12-28T11:53:37.1988502Z [1m[92m    Checking[0m pin-project-lite v0.2.17
+2026-12-28T11:53:37.2578089Z [1m[92m    Checking[0m equivalent v1.0.2
+2026-12-28T11:53:37.3108163Z [1m[92m    Checking[0m allocator-api2 v0.2.21
+2026-12-28T11:53:37.3115102Z [1m[92m   Compiling[0m synstructure v0.14.0
+2026-12-28T11:53:37.5618996Z [1m[92m    Checking[0m hashbrown v0.17.1
+2026-12-28T11:53:38.1087248Z [1m[92m    Checking[0m miniz_oxide v0.8.9
+2026-12-28T11:53:38.5748417Z [1m[92m    Checking[0m fdeflate v0.3.7
+2026-12-28T11:53:38.8778444Z [1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+2026-12-28T11:53:39.2115243Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:53:39.6048759Z [1m[92m    Checking[0m png v0.18.1
+2026-12-28T11:53:40.3355401Z [1m[92m    Checking[0m aes v0.9.3
+2026-12-28T11:53:40.7248233Z [1m[92m   Compiling[0m serde_json v1.0.151
+2026-12-28T11:53:40.8408137Z [1m[92m    Checking[0m either v1.18.0
+2026-12-28T11:53:40.9688518Z [1m[92m    Checking[0m fearless_simd v0.4.1
+2026-12-28T11:53:44.1408566Z [1m[92m   Compiling[0m crossbeam-deque v0.8.8
+2026-12-28T11:53:44.4918195Z [1m[92m   Compiling[0m rayon-core v1.13.0
+2026-12-28T11:53:44.7478308Z [1m[92m    Checking[0m stringprep v0.1.5
+2026-12-28T11:53:45.1888446Z [1m[92m    Checking[0m quick-error v2.0.1
+2026-12-28T11:53:45.2413779Z [1m[92m    Checking[0m weezl v0.1.12
+2026-12-28T11:53:45.4447926Z [1m[92m    Checking[0m pxfm v0.1.30
+2026-12-28T11:53:45.4578313Z [1m[92m   Compiling[0m zerocopy v0.8.59
+2026-12-28T11:53:46.7036225Z [1m[92m    Checking[0m stable_deref_trait v1.2.1
+2026-12-28T11:53:46.8128179Z [1m[92m    Checking[0m rayon v1.12.0
+2026-12-28T11:53:47.6388376Z [1m[92m    Checking[0m byteorder-lite v0.1.0
+2026-12-28T11:53:47.8231648Z [1m[92m    Checking[0m color_quant v1.1.0
+2026-12-28T11:53:47.9116475Z [1m[92m    Checking[0m gif v0.14.2
+2026-12-28T11:53:48.2509292Z [1m[92m    Checking[0m image-webp v0.2.4
+2026-12-28T11:53:49.1007991Z [1m[92m    Checking[0m indexmap v2.14.2
+2026-12-28T11:53:49.6194397Z [1m[92m    Checking[0m md-5 v0.11.0
+2026-12-28T11:53:49.7258415Z [1m[92m    Checking[0m moxcms v0.8.1
+2026-12-28T11:53:50.7698782Z [1m[92m    Checking[0m fax v0.2.7
+2026-12-28T11:53:52.4008439Z [1m[92m   Compiling[0m fastrand v2.5.0
+2026-12-28T11:53:52.6394579Z [1m[92m   Compiling[0m winnow v1.0.4
+2026-12-28T11:53:52.6528144Z [1m[92m    Checking[0m hayro-ccitt v0.3.0
+2026-12-28T11:53:52.7678341Z [1m[92m    Checking[0m alloc-no-stdlib v2.0.4
+2026-12-28T11:53:52.8408234Z [1m[92m    Checking[0m alloc-stdlib v0.2.4
+2026-12-28T11:53:52.9049922Z [1m[92m    Checking[0m hayro-jbig2 v0.3.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-jbig2)
+2026-12-28T11:53:53.4941556Z [1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+2026-12-28T11:53:53.8388568Z [1m[92m   Compiling[0m toml_parser v1.1.3+spec-1.1.0
+2026-12-28T11:53:54.1208144Z [1m[92m    Checking[0m hayro-jpeg2000 v0.3.5
+2026-12-28T11:53:54.7568254Z [1m[92m    Checking[0m tracing-core v0.1.36
+2026-12-28T11:53:55.0608215Z [1m[92m    Checking[0m brotli-decompressor v5.0.3
+2026-12-28T11:53:55.1658406Z [1m[92m    Checking[0m parking v2.2.1
+2026-12-28T11:53:55.2329078Z [1m[92m   Compiling[0m pdfcraft-fonts v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/fonts)
+2026-12-28T11:53:55.9038399Z [1m[92m    Checking[0m crypto-bigint v0.7.12
+2026-12-28T11:53:56.6288419Z [1m[92m   Compiling[0m zerocopy-derive v0.8.59
+2026-12-28T11:53:56.9578618Z [1m[92m   Compiling[0m tracing-attributes v0.1.31
+2026-12-28T11:53:58.3648633Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-12-28T11:53:58.5268312Z [1m[92m   Compiling[0m bytemuck_derive v1.12.1
+2026-12-28T11:54:07.7079081Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-28T11:54:09.2703439Z [1m[92m    Checking[0m bytemuck v1.25.2
+2026-12-28T11:54:09.4438144Z [1m[92m    Checking[0m font-types v0.12.5
+2026-12-28T11:54:09.7278460Z [1m[92m   Compiling[0m zerofrom-derive v0.1.8
+2026-12-28T11:54:11.8168503Z [1m[92m   Compiling[0m yoke-derive v0.8.4
+2026-12-28T11:54:16.0152831Z [1m[92m    Checking[0m smallvec v1.16.2
+2026-12-28T11:54:16.1658554Z [1m[92m    Checking[0m kurbo v0.13.1
+2026-12-28T11:54:20.7393102Z [1m[92m    Checking[0m read-fonts v0.41.0
+2026-12-28T11:54:20.8698173Z [1m[92m    Checking[0m half v2.7.1
+2026-12-28T11:54:21.1058099Z [1m[92m    Checking[0m tiff v0.11.3
+2026-12-28T11:54:22.0197618Z [1m[92m    Checking[0m pdfcraft-filters v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/filters)
+2026-12-28T11:54:22.1929955Z [1m[92m    Checking[0m pdfcraft-crypt v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/crypt)
+2026-12-28T11:54:22.3689456Z [1m[92m    Checking[0m pdfcraft-cos v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/cos)
+2026-12-28T11:54:23.0338531Z [1m[92m    Checking[0m image v0.25.10
+2026-12-28T11:54:24.5689362Z [1m[92m    Checking[0m hayro-syntax v0.7.2 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-syntax)
+2026-12-28T11:54:24.7508275Z [1m[92m    Checking[0m read-fonts v0.44.0
+2026-12-28T11:54:24.9558235Z [1m[92m    Checking[0m zerofrom v0.1.8
+2026-12-28T11:54:25.0238081Z [1m[92m    Checking[0m yoke v0.8.3
+2026-12-28T11:54:25.1338093Z [1m[92m    Checking[0m tracing v0.1.44
+2026-12-28T11:54:25.2478370Z [1m[92m   Compiling[0m zerovec-derive v0.11.6
+2026-12-28T11:54:25.8898862Z [1m[92m    Checking[0m unicode-segmentation v1.13.3
+2026-12-28T11:54:26.1958504Z [1m[92m   Compiling[0m rustversion v1.0.23
+2026-12-28T11:54:26.5522176Z [1m[92m    Checking[0m skrifa v0.44.0
+2026-12-28T11:54:26.6474285Z [1m[92m    Checking[0m harfrust v0.12.0
+2026-12-28T11:54:28.5898018Z [1m[92m    Checking[0m futures-core v0.3.34
+2026-12-28T11:54:28.7059378Z [1m[92m    Checking[0m pdfcraft-model v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/model)
+2026-12-28T11:54:28.7948311Z [1m[92m   Compiling[0m displaydoc v0.2.7
+2026-12-28T11:54:29.8008861Z [1m[92m   Compiling[0m toml_edit v0.25.15+spec-1.1.0
+2026-12-28T11:54:30.7158280Z [1m[92m    Checking[0m skrifa v0.47.0
+2026-12-28T11:54:32.3408301Z [1m[92m    Checking[0m zerovec v0.11.8
+2026-12-28T11:54:32.7731201Z [1m[92m    Checking[0m hmac v0.13.0
+2026-12-28T11:54:32.8239489Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-28T11:54:32.8748342Z [1m[92m   Compiling[0m proc-macro-crate v3.5.0
+2026-12-28T11:54:33.3488355Z [1m[92m   Compiling[0m rustc_version v0.4.1
+2026-12-28T11:54:34.5878256Z [1m[92m    Checking[0m color v0.3.3
+2026-12-28T11:54:34.7738754Z [1m[92m    Checking[0m ff v0.14.0
+2026-12-28T11:54:34.8469561Z [1m[92m    Checking[0m euclid v0.22.14
+2026-12-28T11:54:34.9488530Z [1m[92m    Checking[0m futures-io v0.3.34
+2026-12-28T11:54:34.9730282Z [1m[92m    Checking[0m linebender_resource_handle v0.1.1
+2026-12-28T11:54:35.0217639Z [1m[92m   Compiling[0m anyhow v1.0.104
+2026-12-28T11:54:35.0326452Z [1m[92m    Checking[0m peniko v0.6.1
+2026-12-28T11:54:35.1563248Z [1m[92m    Checking[0m pdfcraft-content v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/content)
+2026-12-28T11:54:35.1708226Z [1m[92m    Checking[0m der v0.8.2
+2026-12-28T11:54:35.2977208Z [1m[92m    Checking[0m aho-corasick v1.1.5
+2026-12-28T11:54:35.3418295Z [1m[92m    Checking[0m guillotiere v0.7.0
+2026-12-28T11:54:35.4728129Z [1m[92m    Checking[0m regex-syntax v0.8.11
+2026-12-28T11:54:36.0608209Z [1m[92m    Checking[0m scopeguard v1.2.0
+2026-12-28T11:54:36.1108258Z [1m[92m   Compiling[0m rand_core v0.6.4
+2026-12-28T11:54:36.1308326Z [1m[92m    Checking[0m futures-lite v2.6.1
+2026-12-28T11:54:36.2328446Z [1m[92m   Compiling[0m rand v0.8.8
+2026-12-28T11:54:36.4053499Z [1m[92m    Checking[0m tinystr v0.8.4
+2026-12-28T11:54:36.5336028Z [1m[92m    Checking[0m group v0.14.0
+2026-12-28T11:54:36.6298428Z [1m[92m    Checking[0m jxl-bitstream v1.1.0
+2026-12-28T11:54:36.7368420Z [1m[92m    Checking[0m event-listener v5.4.2
+2026-12-28T11:54:36.7698188Z [1m[92m   Compiling[0m phf_shared v0.11.3
+2026-12-28T11:54:36.7888183Z [1m[92m    Checking[0m concurrent-queue v2.5.0
+2026-12-28T11:54:36.8899357Z [1m[92m    Checking[0m signature v3.0.0
+2026-12-28T11:54:36.9141388Z [1m[92m   Compiling[0m rustix v1.1.5
+2026-12-28T11:54:36.9248122Z [1m[92m    Checking[0m base16ct v1.0.0
+2026-12-28T11:54:36.9718091Z [1m[92m    Checking[0m bumpalo v3.20.3
+2026-12-28T11:54:37.0058263Z [1m[92m    Checking[0m writeable v0.6.4
+2026-12-28T11:54:37.0233363Z [1m[92m    Checking[0m regex-automata v0.4.18
+2026-12-28T11:54:37.1378303Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-28T11:54:37.1558092Z [1m[92m    Checking[0m litemap v0.8.3
+2026-12-28T11:54:37.2838860Z [1m[92m    Checking[0m rten-base v0.26.0
+2026-12-28T11:54:37.3778360Z [1m[92m    Checking[0m icu_locale_core v2.3.0
+2026-12-28T11:54:37.5098165Z [1m[92m    Checking[0m sec1 v0.8.1
+2026-12-28T11:54:37.6368883Z [1m[92m    Checking[0m event-listener-strategy v0.5.4
+2026-12-28T11:54:37.7099019Z [1m[92m   Compiling[0m phf_generator v0.11.3
+2026-12-28T11:54:37.7678331Z [1m[92m    Checking[0m zerotrie v0.2.5
+2026-12-28T11:54:37.9638478Z [1m[92m    Checking[0m potential_utf v0.1.6
+2026-12-28T11:54:38.0393226Z [1m[92m    Checking[0m font-types v0.11.3
+2026-12-28T11:54:38.0798545Z [1m[92m    Checking[0m static_assertions v1.1.0
+2026-12-28T11:54:38.1198684Z [1m[92m   Compiling[0m icu_properties_data v2.3.0
+2026-12-28T11:54:38.1977614Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:54:38.2398339Z [1m[92m    Checking[0m linux-raw-sys v0.12.1
+2026-12-28T11:54:38.2928841Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-28T11:54:38.5388455Z [1m[92m    Checking[0m utf8_iter v1.0.4
+2026-12-28T11:54:38.6108496Z [1m[92m    Checking[0m icu_collections v2.3.0
+2026-12-28T11:54:38.6438356Z [1m[92m    Checking[0m read-fonts v0.39.2
+2026-12-28T11:54:38.8969031Z [1m[92m    Checking[0m icu_provider v2.3.1
+2026-12-28T11:54:39.0708098Z [1m[92m   Compiling[0m phf_macros v0.11.3
+2026-12-28T11:54:39.5248678Z [1m[92m    Checking[0m regex v1.13.1
+2026-12-28T11:54:39.8138997Z [1m[92m    Checking[0m elliptic-curve v0.14.1
+2026-12-28T11:54:40.0928351Z [1m[92m    Checking[0m jxl-oxide-common v1.0.0
+2026-12-28T11:54:40.1528422Z [1m[92m   Compiling[0m encoding_rs v0.8.42
+2026-12-28T11:54:40.2518233Z [1m[92m    Checking[0m primefield v0.14.0
+2026-12-28T11:54:40.3758218Z [1m[92m    Checking[0m jxl-grid v0.6.2
+2026-12-28T11:54:40.5318716Z [1m[92m    Checking[0m ratex-types v0.1.14
+2026-12-28T11:54:40.8119260Z [1m[92m    Checking[0m read-fonts v0.43.3
+2026-12-28T11:54:42.5538224Z [1m[92m   Compiling[0m enumflags2_derive v0.7.12
+2026-12-28T11:54:44.1098449Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-28T11:54:44.5588562Z [1m[92m   Compiling[0m jobserver v0.1.35
+2026-12-28T11:54:45.4607058Z [1m[92m   Compiling[0m phf_shared v0.14.0
+2026-12-28T11:54:45.7768272Z [1m[92m   Compiling[0m find-msvc-tools v0.1.14
+2026-12-28T11:54:46.1888299Z [1m[92m    Checking[0m bit-vec v0.8.0
+2026-12-28T11:54:46.3358316Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-28T11:54:46.4415845Z [1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+2026-12-28T11:54:46.5650041Z [1m[92m   Compiling[0m libm v0.2.16
+2026-12-28T11:54:46.5760821Z [1m[92m    Checking[0m base64 v0.22.1
+2026-12-28T11:54:46.8148485Z [1m[92m   Compiling[0m cc v1.5.1
+2026-12-28T11:54:46.9669045Z [1m[92m    Checking[0m bit-set v0.8.0
+2026-12-28T11:54:47.0698429Z [1m[92m   Compiling[0m phf_generator v0.14.0
+2026-12-28T11:54:47.4308198Z [1m[92m    Checking[0m phf v0.11.3
+2026-12-28T11:54:47.4428231Z [1m[92m    Checking[0m harfrust v0.13.3
+2026-12-28T11:54:47.5238992Z [1m[92m    Checking[0m wnaf v0.14.1
+2026-12-28T11:54:47.8108355Z [1m[92m    Checking[0m rten-parallel v0.26.0
+2026-12-28T11:54:47.8588074Z [1m[92m    Checking[0m jxl-coding v1.0.1
+2026-12-28T11:54:48.1078384Z [1m[92m    Checking[0m spki v0.8.1
+2026-12-28T11:54:48.2108342Z [1m[92m   Compiling[0m zvariant_utils v4.2.0
+2026-12-28T11:54:50.3918408Z [1m[92m    Checking[0m rfc6979 v0.6.0
+2026-12-28T11:54:50.4695885Z [1m[92m    Checking[0m pdfcraft-annot v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/annot)
+2026-12-28T11:54:51.4098507Z [1m[92m    Checking[0m jxl-threadpool v1.0.0
+2026-12-28T11:54:51.4708220Z [1m[92m   Compiling[0m phf_shared v0.13.1
+2026-12-28T11:54:51.7208270Z [1m[92m    Checking[0m sha1 v0.11.0
+2026-12-28T11:54:51.8708243Z [1m[92m    Checking[0m quick-xml v0.41.0
+2026-12-28T11:54:52.5088125Z [1m[92m    Checking[0m core_detect v1.0.0
+2026-12-28T11:54:52.5868359Z [1m[92m   Compiling[0m cow-utils v0.1.3
+2026-12-28T11:54:52.7918897Z [1m[92m    Checking[0m simdutf8 v0.1.5
+2026-12-28T11:54:52.9168292Z [1m[92m    Checking[0m fast-float2 v0.2.4
+2026-12-28T11:54:53.0558290Z [1m[92m   Compiling[0m pastey v0.2.3
+2026-12-28T11:54:53.7888390Z [1m[92m    Checking[0m ryu-js v1.0.3
+2026-12-28T11:54:53.9318411Z [1m[92m   Compiling[0m multiversion_no_op v1.0.0
+2026-12-28T11:54:54.1064947Z [1m[92m    Checking[0m unicode-script v0.5.9
+2026-12-28T11:54:54.4458031Z [1m[92m    Checking[0m boa_string v0.22.0
+2026-12-28T11:54:54.5758187Z [1m[92m    Checking[0m ratex-lexer v0.1.14
+2026-12-28T11:54:54.6768182Z [1m[92m   Compiling[0m boa_macros v0.22.0
+2026-12-28T11:54:55.1758118Z [1m[92m   Compiling[0m phf_generator v0.13.1
+2026-12-28T11:54:55.5344661Z [1m[92m    Checking[0m ecdsa v0.17.0
+2026-12-28T11:54:55.5512320Z [1m[92m   Compiling[0m cmake v0.1.58
+2026-12-28T11:54:55.8888526Z [1m[92m    Checking[0m rten-tensor v0.26.0
+2026-12-28T11:54:56.7248775Z [1m[92m    Checking[0m icu_properties v2.3.0
+2026-12-28T11:54:57.2038478Z [1m[92m    Checking[0m primeorder v0.14.0
+2026-12-28T11:54:57.5118420Z [1m[92m    Checking[0m ratex-font v0.1.14
+2026-12-28T11:54:57.7468785Z [1m[92m   Compiling[0m phf_macros v0.14.0
+2026-12-28T11:54:57.7598531Z [1m[92m    Checking[0m fancy-regex v0.14.0
+2026-12-28T11:54:59.2278465Z [1m[92m    Checking[0m skrifa v0.42.1
+2026-12-28T11:54:59.7988367Z [1m[92m   Compiling[0m zvariant_derive v5.15.0
+2026-12-28T11:55:01.3813143Z [1m[92m    Checking[0m write-fonts v0.48.1
+2026-12-28T11:55:02.3500432Z [1m[92m    Checking[0m async-channel v2.5.0
+2026-12-28T11:55:02.5158990Z [1m[92m   Compiling[0m flatbuffers v24.12.23
+2026-12-28T11:55:02.6519063Z [1m[92m    Checking[0m wordcraft-geom v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:55:02.9588758Z [1m[92m    Checking[0m gridcraft-core v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:55:03.5700104Z [1m[92m    Checking[0m uuid v1.26.1
+2026-12-28T11:55:03.8548949Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-28T11:55:04.1168301Z [1m[92m    Checking[0m thin-vec v0.2.20
+2026-12-28T11:55:04.3248292Z [1m[92m   Compiling[0m fs_extra v1.3.0
+2026-12-28T11:55:04.6428531Z [1m[92m    Checking[0m regex-lite v0.1.9
+2026-12-28T11:55:05.1435241Z [1m[92m    Checking[0m write16 v1.0.0
+2026-12-28T11:55:05.1918394Z [1m[92m   Compiling[0m dunce v1.0.5
+2026-12-28T11:55:05.2518824Z [1m[92m    Checking[0m bytes v1.12.1
+2026-12-28T11:55:05.5768295Z [1m[92m    Checking[0m base64 v0.23.1
+2026-12-28T11:55:05.7128381Z [1m[92m    Checking[0m utf16_iter v1.0.5
+2026-12-28T11:55:05.7788459Z [1m[92m    Checking[0m icu_normalizer v2.3.0
+2026-12-28T11:55:05.8229023Z [1m[92m    Checking[0m wordcraft-doc v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:55:06.1338985Z [1m[92m   Compiling[0m aws-lc-sys v0.45.0
+2026-12-28T11:55:06.1568319Z [1m[92m    Checking[0m subsetter v0.2.6
+2026-12-28T11:55:06.6558264Z [1m[92m    Checking[0m ratex-parser v0.1.14
+2026-12-28T11:55:08.9798507Z [1m[92m    Checking[0m phf v0.14.0
+2026-12-28T11:55:09.1218478Z [1m[92m    Checking[0m core_maths v0.1.1
+2026-12-28T11:55:09.1818320Z [1m[92m   Compiling[0m phf_macros v0.13.1
+2026-12-28T11:55:10.4448278Z [1m[92m    Checking[0m boa_gc v0.22.0
+2026-12-28T11:55:11.0418906Z [1m[92m    Checking[0m jxl-modular v0.11.3
+2026-12-28T11:55:11.7158345Z [1m[92m    Checking[0m jxl-image v0.13.0
+2026-12-28T11:55:11.9149409Z [1m[92m   Compiling[0m strum_macros v0.28.0
+2026-12-28T11:55:13.2098371Z [1m[92m    Checking[0m zopfli v0.8.4
+2026-12-28T11:55:13.7648920Z [1m[92m    Checking[0m lightcraft-geom v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:55:14.0447208Z [1m[92m    Checking[0m brotli v8.0.4
+2026-12-28T11:55:14.2468628Z [1m[92m    Checking[0m chacha20 v0.10.2
+2026-12-28T11:55:14.4101005Z [1m[92m    Checking[0m num-integer v0.1.47
+2026-12-28T11:55:14.6289428Z [1m[92m   Compiling[0m async-io v2.6.0
+2026-12-28T11:55:14.7768976Z [1m[92m    Checking[0m slab v0.4.12
+2026-12-28T11:55:15.1839027Z [1m[92m    Checking[0m alloc-no-stdlib v3.0.0
+2026-12-28T11:55:15.4109560Z [1m[92m    Checking[0m hayro-postscript v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-postscript)
+2026-12-28T11:55:15.4825058Z [1m[92m    Checking[0m unicode-linebreak v0.1.5
+2026-12-28T11:55:15.5608299Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-28T11:55:15.6508239Z [1m[92m    Checking[0m roxmltree v0.20.0
+2026-12-28T11:55:15.7378419Z [1m[92m    Checking[0m bitflags v1.3.2
+2026-12-28T11:55:15.7828248Z [1m[92m    Checking[0m rten-simd v0.26.0
+2026-12-28T11:55:16.3592145Z [1m[92m    Checking[0m brotli-decompressor v6.3.0
+2026-12-28T11:55:16.3738575Z [1m[92m    Checking[0m phf v0.13.1
+2026-12-28T11:55:16.5168966Z [1m[92m    Checking[0m num-bigint v0.5.1
+2026-12-28T11:55:16.8480066Z [1m[92m    Checking[0m hayro-cmap v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-cmap)
+2026-12-28T11:55:17.0868122Z [1m[92m    Checking[0m rand v0.10.3
+2026-12-28T11:55:17.2318087Z [1m[92m    Checking[0m zip v3.0.0
+2026-12-28T11:55:17.6088373Z [1m[92m    Checking[0m jxl-vardct v0.11.1
+2026-12-28T11:55:18.0241479Z [1m[92m    Checking[0m boa_interner v0.22.0
+2026-12-28T11:55:18.1758228Z [1m[92m    Checking[0m ttf-parser v0.25.1
+2026-12-28T11:55:20.0009392Z [1m[92m    Checking[0m ratex-layout v0.1.14
+2026-12-28T11:55:20.2979156Z [1m[92m   Compiling[0m enumflags2 v0.7.12
+2026-12-28T11:55:20.4251121Z [1m[92m    Checking[0m polling v3.11.0
+2026-12-28T11:55:20.7446532Z [1m[92m    Checking[0m vello_common v0.2.0
+2026-12-28T11:55:21.1379991Z [1m[92m   Compiling[0m zcheapstr v1.1.0
+2026-12-28T11:55:21.2905076Z [1m[92m   Compiling[0m curve25519-dalek v5.0.0
+2026-12-28T11:55:21.4887416Z [1m[92m    Checking[0m deckcraft-geom v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:55:21.5077120Z [1m[92m    Checking[0m deckcraft-color v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:55:21.6584342Z [1m[92m   Compiling[0m equator-macro v0.4.2
+2026-12-28T11:55:22.0467088Z [1m[92m   Compiling[0m pin-project-internal v1.1.13
+2026-12-28T11:55:26.1451076Z [1m[92m    Checking[0m crossbeam-channel v0.5.17
+2026-12-28T11:55:26.4155568Z [1m[92m    Checking[0m errno v0.3.14
+2026-12-28T11:55:26.6438407Z [1m[92m    Checking[0m serde_spanned v1.1.1
+2026-12-28T11:55:26.7208419Z [1m[92m    Checking[0m async-task v4.7.1
+2026-12-28T11:55:26.8463519Z [1m[92m   Compiling[0m portable-atomic v1.15.0
+2026-12-28T11:55:27.7247458Z [1m[92m    Checking[0m strum v0.28.0
+2026-12-28T11:55:27.7809056Z [1m[92m   Compiling[0m wordcraft-fonts v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-fonts)
+2026-12-28T11:55:27.7911594Z [1m[92m   Compiling[0m endi v1.1.1
+2026-12-28T11:55:27.8989002Z [1m[92m    Checking[0m arrayref v0.3.9
+2026-12-28T11:55:27.9384146Z [1m[92m    Checking[0m strict-num v0.1.1
+2026-12-28T11:55:28.0119179Z [1m[92m    Checking[0m web-time v1.1.0
+2026-12-28T11:55:28.0528584Z [1m[92m   Compiling[0m craft-proof v0.1.0 (https://github.com/storytold/craft-libs?rev=01315d9c92b5b0e69082d35ca56099461a1efd45#01315d9c)
+2026-12-28T11:55:28.2628050Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-28T11:55:28.6887409Z [1m[92m    Checking[0m unicode-ccc v0.4.0
+2026-12-28T11:55:28.9249903Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-28T11:55:29.0343189Z [1m[92m    Checking[0m unicode-bidi-mirroring v0.4.0
+2026-12-28T11:55:29.0655077Z [1m[92m    Checking[0m ryu v1.0.23
+2026-12-28T11:55:29.0855762Z [1m[92m    Checking[0m rustybuzz v0.20.1
+2026-12-28T11:55:29.1588406Z [1m[92m    Checking[0m pdf-writer v0.15.0
+2026-12-28T11:55:30.8019201Z [1m[92m   Compiling[0m time-macros v0.2.32
+2026-12-28T11:55:32.8882319Z [1m[92m    Checking[0m pin-project v1.1.13
+2026-12-28T11:55:32.9596302Z [1m[92m    Checking[0m tiny-skia-path v0.12.0
+2026-12-28T11:55:33.2497147Z [1m[92m   Compiling[0m zvariant v5.15.0
+2026-12-28T11:55:33.3798244Z [1m[92m    Checking[0m boa_ast v0.22.0
+2026-12-28T11:55:34.9485862Z [1m[92m    Checking[0m toml v1.1.6+spec-1.1.0
+2026-12-28T11:55:35.1799072Z [1m[92m    Checking[0m signal-hook-registry v1.4.8
+2026-12-28T11:55:35.2968297Z [1m[92m    Checking[0m ordered-channel v1.2.0
+2026-12-28T11:55:35.3583951Z [1m[92m    Checking[0m equator v0.4.2
+2026-12-28T11:55:35.4239670Z [1m[92m    Checking[0m deckcraft-model v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:55:35.5035114Z [1m[92m    Checking[0m glifo v0.3.0
+2026-12-28T11:55:35.8658250Z [1m[92m   Compiling[0m uniffi_internal_macros v0.32.2
+2026-12-28T11:55:38.2019755Z [1m[92m    Checking[0m gridcraft-math v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:55:38.8558318Z [1m[92m    Checking[0m jxl-frame v0.13.3
+2026-12-28T11:55:39.0328926Z [1m[92m    Checking[0m wuff v0.2.10
+2026-12-28T11:55:39.2510506Z [1m[92m    Checking[0m hayro-interpret v0.7.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-interpret)
+2026-12-28T11:55:39.5192241Z [1m[92m    Checking[0m rten-model-file v0.26.0
+2026-12-28T11:55:40.5418232Z [1m[92m    Checking[0m rten-gemm v0.26.0
+2026-12-28T11:55:41.1628442Z [1m[92m    Checking[0m rten-vecmath v0.26.0
+2026-12-28T11:55:41.2778891Z [1m[92m    Checking[0m lightcraft-color v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:55:41.4175689Z [1m[92m    Checking[0m gridcraft-formula v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:55:41.4568460Z [1m[92m    Checking[0m rten-shape-inference v0.26.0
+2026-12-28T11:55:42.0540181Z [1m[92m    Checking[0m lock_api v0.4.14
+2026-12-28T11:55:42.1360240Z [1m[92m    Checking[0m vello_common v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_common)
+2026-12-28T11:55:42.1725030Z [1m[92m   Compiling[0m num_enum_derive v0.7.6
+2026-12-28T11:55:42.8838932Z [1m[92m    Checking[0m wordcraft-metafile v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:55:43.2888421Z [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+2026-12-28T11:55:45.0468312Z [1m[92m   Compiling[0m dynify-macros v0.1.2
+2026-12-28T11:55:49.8130502Z [1m[92m    Checking[0m cbc v0.2.1
+2026-12-28T11:55:49.8818123Z [1m[92m    Checking[0m regress v0.12.0
+2026-12-28T11:55:50.6591144Z [1m[92m    Checking[0m num_cpus v1.17.0
+2026-12-28T11:55:50.7590562Z [1m[92m    Checking[0m float-cmp v0.9.0
+2026-12-28T11:55:50.8222229Z [1m[92m    Checking[0m thread_local v1.1.10
+2026-12-28T11:55:50.9296361Z [1m[92m    Checking[0m atomic-waker v1.1.2
+2026-12-28T11:55:50.9848922Z [1m[92m    Checking[0m hashbrown v0.14.5
+2026-12-28T11:55:51.4563727Z [1m[92m    Checking[0m xmp-writer v0.3.3
+2026-12-28T11:55:51.5502342Z [1m[92m    Checking[0m fixedbitset v0.5.7
+2026-12-28T11:55:51.5595959Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-28T11:55:51.6597841Z [1m[92m    Checking[0m imagesize v0.14.0
+2026-12-28T11:55:51.6825725Z [1m[92m    Checking[0m fnv v1.0.7
+2026-12-28T11:55:51.7235150Z [1m[92m    Checking[0m deranged v0.5.8
+2026-12-28T11:55:51.9169891Z [1m[92m   Compiling[0m deckcraft-fonts v0.15.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/deckcraft-fonts)
+2026-12-28T11:55:51.9417625Z [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+2026-12-28T11:55:52.2767194Z [1m[92m    Checking[0m powerfmt v0.2.0
+2026-12-28T11:55:52.5171032Z [1m[92m    Checking[0m num_threads v0.1.7
+2026-12-28T11:55:52.5628367Z [1m[92m   Compiling[0m tempfile v3.27.0
+2026-12-28T11:55:52.6099741Z [1m[92m    Checking[0m time v0.3.55
+2026-12-28T11:55:53.4389345Z [1m[92m    Checking[0m krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T11:55:54.2778485Z [1m[92m    Checking[0m cfb v0.15.0
+2026-12-28T11:55:54.3048898Z [1m[92m    Checking[0m futures-concurrency v7.7.1
+2026-12-28T11:55:54.8098247Z [1m[92m    Checking[0m boa_parser v0.22.0
+2026-12-28T11:55:55.5178334Z [1m[92m    Checking[0m dynify v0.1.2
+2026-12-28T11:55:55.6648152Z [1m[92m    Checking[0m dashmap v6.2.1
+2026-12-28T11:55:55.8868364Z [1m[92m    Checking[0m piper v0.2.5
+2026-12-28T11:55:55.9828071Z [1m[92m    Checking[0m vello_cpu v0.2.0
+2026-12-28T11:55:56.0131955Z [1m[92m    Checking[0m rten v0.26.0
+2026-12-28T11:55:56.8618355Z [1m[92m    Checking[0m num_enum v0.7.6
+2026-12-28T11:55:57.5569329Z [1m[92m    Checking[0m vello_cpu v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_cpu)
+2026-12-28T11:55:58.1519803Z [1m[92m    Checking[0m gridcraft-model v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:55:59.1888318Z [1m[92m    Checking[0m async-signal v0.2.14
+2026-12-28T11:55:59.2798910Z [1m[92m    Checking[0m aligned-vec v0.6.4
+2026-12-28T11:56:00.1628388Z [1m[92m   Compiling[0m zbus_names v4.3.4
+2026-12-28T11:56:01.4929681Z [1m[92m    Checking[0m jxl-color v0.11.0
+2026-12-28T11:56:01.6369315Z [1m[92m    Checking[0m idna_adapter v1.2.2
+2026-12-28T11:56:01.6738398Z [1m[92m    Checking[0m rten-imageproc v0.26.0
+2026-12-28T11:56:01.7079277Z [1m[92m    Checking[0m pdfcraft-edit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/edit)
+2026-12-28T11:56:01.8718172Z [1m[92m    Checking[0m async-lock v3.4.2
+2026-12-28T11:56:01.9958936Z [1m[92m    Checking[0m ed25519 v3.0.0
+2026-12-28T11:56:02.0736161Z [1m[92m    Checking[0m pdfcraft-forms v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/forms)
+2026-12-28T11:56:02.2118839Z [1m[92m    Checking[0m crypto-primes v0.7.2
+2026-12-28T11:56:03.5618270Z [1m[92m    Checking[0m pic-scale v0.7.12
+2026-12-28T11:56:03.6388629Z [1m[92m    Checking[0m itertools v0.15.0
+2026-12-28T11:56:03.7408128Z [1m[92m    Checking[0m ecb v0.2.1
+2026-12-28T11:56:03.8008147Z [1m[92m    Checking[0m small_btree v0.1.0
+2026-12-28T11:56:03.9118145Z [1m[92m    Checking[0m nom v8.0.0
+2026-12-28T11:56:04.6980812Z [1m[92m   Compiling[0m fs-err v3.3.2
+2026-12-28T11:56:04.8448341Z [1m[92m    Checking[0m keccak v0.2.2
+2026-12-28T11:56:04.9108061Z [1m[92m    Checking[0m tag_ptr v0.1.0
+2026-12-28T11:56:04.9618244Z [1m[92m    Checking[0m oneshot v0.2.1
+2026-12-28T11:56:05.0387945Z [1m[92m    Checking[0m intrusive-collections v0.10.3
+2026-12-28T11:56:05.3799711Z [1m[92m    Checking[0m epaint_default_fonts v0.37.0
+2026-12-28T11:56:05.3930015Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T11:56:05.4373288Z [1m[92m    Checking[0m sponge-cursor v0.1.0
+2026-12-28T11:56:05.5676072Z [1m[92m    Checking[0m weezl v0.2.1
+2026-12-28T11:56:05.6776926Z [1m[92m    Checking[0m rangemap v1.8.0
+2026-12-28T11:56:05.7928829Z [1m[92m    Checking[0m tap v1.0.1
+2026-12-28T11:56:05.8185028Z [1m[92m    Checking[0m percent-encoding v2.3.2
+2026-12-28T11:56:05.8461260Z [1m[92m    Checking[0m boa_engine v0.22.0
+2026-12-28T11:56:05.8924645Z [1m[92m    Checking[0m form_urlencoded v1.2.2
+2026-12-28T11:56:05.9630299Z [1m[92m    Checking[0m lopdf v0.45.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/lopdf)
+2026-12-28T11:56:05.9778152Z [1m[92m    Checking[0m sha3 v0.12.0
+2026-12-28T11:56:06.6259230Z [1m[92m    Checking[0m hayro v0.7.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro)
+2026-12-28T11:56:06.9268270Z [1m[92m    Checking[0m rsa v0.10.0
+2026-12-28T11:56:07.2376605Z [1m[92m    Checking[0m async-process v2.5.0
+2026-12-28T11:56:07.4188892Z [1m[92m    Checking[0m ed25519-dalek v3.0.0
+2026-12-28T11:56:07.5383537Z [1m[92m    Checking[0m jxl-render v0.12.4
+2026-12-28T11:56:08.5323384Z [1m[92m    Checking[0m ocrs v0.13.1
+2026-12-28T11:56:08.8098789Z [1m[92m    Checking[0m idna v1.1.0
+2026-12-28T11:56:09.0659617Z [1m[92m    Checking[0m wordcraft-layout v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:56:09.5759650Z [1m[92m   Compiling[0m zbus_macros v5.19.0
+2026-12-28T11:56:12.0379425Z [1m[92m    Checking[0m blocking v1.7.0
+2026-12-28T11:56:12.1729202Z [1m[92m    Checking[0m craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T11:56:12.7769212Z [1m[92m   Compiling[0m uniffi_pipeline v0.32.2
+2026-12-28T11:56:13.1258890Z [1m[92m    Checking[0m lightcraft-raster v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:13.3273768Z [1m[92m    Checking[0m jxl-jbr v0.2.1
+2026-12-28T11:56:13.6768130Z [1m[92m    Checking[0m async-executor v1.14.0
+2026-12-28T11:56:13.8209592Z [1m[92m    Checking[0m pdfcraft-xfa v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfa)
+2026-12-28T11:56:15.1939475Z [1m[92m    Checking[0m gridcraft-numfmt v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:56:15.4699103Z [1m[92m    Checking[0m gridcraft-functions v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:56:16.2263933Z [1m[92m    Checking[0m p384 v0.14.0
+2026-12-28T11:56:16.8224522Z [1m[92m    Checking[0m bp256 v0.14.0
+2026-12-28T11:56:18.7598691Z [1m[92m    Checking[0m bp384 v0.14.0
+2026-12-28T11:56:18.8449417Z [1m[92m    Checking[0m p521 v0.14.0
+2026-12-28T11:56:22.4138306Z [1m[92m    Checking[0m p256 v0.14.0
+2026-12-28T11:56:23.1962036Z [1m[92m    Checking[0m async-broadcast v0.7.2
+2026-12-28T11:56:23.2361840Z [1m[92m    Checking[0m pbkdf2 v0.13.0
+2026-12-28T11:56:23.2998435Z [1m[92m    Checking[0m ordered-stream v0.2.0
+2026-12-28T11:56:23.3178730Z [1m[92m    Checking[0m lightcraft-tiff v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:23.5041031Z [1m[92m   Compiling[0m serde_repr v0.1.21
+2026-12-28T11:56:23.8468694Z [1m[92m   Compiling[0m async-trait v0.1.92
+2026-12-28T11:56:27.4758259Z [1m[92m   Compiling[0m async-recursion v1.1.1
+2026-12-28T11:56:29.5018983Z [1m[92m    Checking[0m des v0.9.0
+2026-12-28T11:56:29.6000246Z [1m[92m    Checking[0m rc2 v0.9.0
+2026-12-28T11:56:29.6888702Z [1m[92m    Checking[0m ripemd v0.2.0
+2026-12-28T11:56:30.3819442Z [1m[92m   Compiling[0m toml_writer v1.1.2+spec-1.1.0
+2026-12-28T11:56:30.5217300Z [1m[92m    Checking[0m jpeg-encoder v0.7.1
+2026-12-28T11:56:30.7715170Z [1m[92m    Checking[0m hex v0.4.3
+2026-12-28T11:56:30.9358836Z [1m[92m    Checking[0m craft-print v0.1.0 (https://github.com/storytold/craft-libs?rev=666c358065261a2816b376fa3bb10538dbf53040#666c3580)
+2026-12-28T11:56:31.0587677Z [1m[92m    Checking[0m pdfcraft-print v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/print)
+2026-12-28T11:56:32.7914881Z [1m[92m    Checking[0m lightcraft-meta v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:33.9048780Z [1m[92m    Checking[0m gridcraft-calc v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:56:34.5654708Z [1m[92m    Checking[0m pdfcraft-js v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/js)
+2026-12-28T11:56:35.2083066Z [1m[92m    Checking[0m pdfcraft-redact v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/redact)
+2026-12-28T11:56:35.2284074Z [1m[92m    Checking[0m zbus v5.19.0
+2026-12-28T11:56:35.6288875Z [1m[92m    Checking[0m jxl-oxide v0.12.6
+2026-12-28T11:56:35.8978697Z [1m[92m   Compiling[0m uniffi_meta v0.32.2
+2026-12-28T11:56:35.9116170Z [1m[92m    Checking[0m pdfcraft-render v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/render)
+2026-12-28T11:56:36.9348436Z [1m[92m    Checking[0m url v2.5.8
+2026-12-28T11:56:37.4159844Z [1m[92m    Checking[0m pdfcraft-ocr v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/ocr)
+2026-12-28T11:56:37.8582608Z [1m[92m    Checking[0m deckcraft-text v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:56:38.9151572Z [1m[92m    Checking[0m pdfcraft-audit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/audit)
+2026-12-28T11:56:38.9329510Z [1m[92m    Checking[0m pdfcraft-xfdf v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfdf)
+2026-12-28T11:56:39.0870909Z [1m[92m    Checking[0m pdfcraft-create v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/create)
+2026-12-28T11:56:39.3088339Z [1m[92m    Checking[0m deckcraft-anim v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:56:39.8110124Z [1m[92m    Checking[0m pdfcraft-preflight v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/preflight)
+2026-12-28T11:56:40.0412985Z [1m[92m    Checking[0m chardetng v1.0.0
+2026-12-28T11:56:40.0549581Z [1m[92m    Checking[0m pdfcraft-optimize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/optimize)
+2026-12-28T11:56:40.2688302Z [1m[92m    Checking[0m pdfcraft-measure v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/measure)
+2026-12-28T11:56:40.4690621Z [1m[92m    Checking[0m pdfcraft-a11y v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/a11y)
+2026-12-28T11:56:40.5115221Z [1m[92m    Checking[0m pdfcraft-organize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/organize)
+2026-12-28T11:56:40.5678897Z [1m[92m    Checking[0m deckcraft-metafile v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:56:41.0739015Z [1m[92m    Checking[0m craft-crw v0.1.0 (https://github.com/storytold/craft-libs?rev=f3b62ec61f45534392376492fc5ad33047375205#f3b62ec6)
+2026-12-28T11:56:41.1296106Z [1m[92m    Checking[0m pdfcraft-export v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/export)
+2026-12-28T11:56:41.2880639Z [1m[92m    Checking[0m pdfcraft-geom v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/geom)
+2026-12-28T11:56:41.3778844Z [1m[92m   Compiling[0m pulldown-cmark v0.13.6
+2026-12-28T11:56:41.4086965Z [1m[92m    Checking[0m craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82a24b006eefa036b43c09a67fb9a3fbd17ffe63#82a24b00)
+2026-12-28T11:56:41.4995883Z [1m[92m    Checking[0m pdfcraft-compare v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/compare)
+2026-12-28T11:56:41.5523602Z [1m[92m    Checking[0m lightcraft-raw v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:41.6082666Z [1m[92m    Checking[0m deckcraft-render v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:56:41.6489377Z [1m[92m    Checking[0m wordcraft-formats v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:56:42.9775064Z [1m[92m    Checking[0m pdfcraft-platform v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/platform)
+2026-12-28T11:56:43.1248065Z [1m[92m   Compiling[0m uniffi_macros v0.32.2
+2026-12-28T11:56:45.4954508Z [1m[92m    Checking[0m gridcraft-chart v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:56:45.5757247Z [1m[92m    Checking[0m wordcraft-docx v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:56:46.3290118Z [1m[92m    Checking[0m wordcraft-pdf v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:56:46.7338487Z [1m[92m    Checking[0m wordcraft-render v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:56:47.1718763Z [1m[92m    Checking[0m gridcraft-xlsx v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:56:48.6603988Z [1m[92m    Checking[0m wordcraft-docbin v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:56:49.2549826Z [1m[92m    Checking[0m lightcraft-develop v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:49.8749637Z [1m[92m    Checking[0m uniffi_core v0.32.2
+2026-12-28T11:56:50.1593886Z [1m[92m    Checking[0m gridcraft-pdf v0.16.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/gridcraft-pdf)
+2026-12-28T11:56:50.4379844Z [1m[92m    Checking[0m jpeg-decoder v0.3.2
+2026-12-28T11:56:50.5775403Z [1m[92m    Checking[0m lightcraft-inpaint v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:50.7199979Z [1m[92m    Checking[0m moxcms v0.9.1
+2026-12-28T11:56:50.9693717Z [1m[92m    Checking[0m unicase v2.10.0
+2026-12-28T11:56:52.0509775Z [1m[92m    Checking[0m lightcraft-pipeline v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:52.1128804Z [1m[92m    Checking[0m lightcraft-codecs v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:56:53.6196611Z [1m[92m    Checking[0m gridcraft-engine v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:56:53.9249596Z [1m[92m    Checking[0m wordcraft-engine v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-engine)
+2026-12-28T11:56:57.9839567Z [1m[92m    Checking[0m pdfcraft-sign v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/sign)
+2026-12-28T11:56:59.3719278Z [1m[92m    Checking[0m pdfcraft-engine v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/engine)
+2026-12-28T11:57:01.5289126Z [1m[92m    Checking[0m deckcraft-pdf v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:57:01.7939113Z [1m[92m    Checking[0m pdfcraft-automation v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/automation)
+2026-12-28T11:57:01.8058999Z [1m[92m    Checking[0m deckcraft-pptx v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:57:04.0469357Z [1m[92m    Checking[0m uniffi v0.32.2
+2026-12-28T11:57:04.9122501Z [1m[92m    Checking[0m artefact-mobile v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/mobile)
+2026-12-28T11:57:07.0043966Z [1m[92m    Finished[0m `dev` profile [optimized + debuginfo] target(s) in 4m 03s
+2026-12-28T11:57:07.5428469Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-28T11:57:07.5429259Z [1m[92m   Compiling[0m rand_core v0.10.1
+2026-12-28T11:57:07.5430363Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-28T11:57:07.5477878Z [1m[92m   Compiling[0m zeroize v1.9.0
+2026-12-28T11:57:07.6528531Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-12-28T11:57:07.6748002Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-28T11:57:07.7565600Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T11:57:07.8528416Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-12-28T11:57:08.1038135Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-28T11:57:08.1534272Z [1m[92m   Compiling[0m simd-adler32 v0.3.10
+2026-12-28T11:57:08.3306082Z [1m[92m   Compiling[0m adler2 v2.0.1
+2026-12-28T11:57:08.4208472Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-12-28T11:57:08.4378518Z [1m[92m   Compiling[0m miniz_oxide v0.9.1
+2026-12-28T11:57:08.7248306Z [1m[92m   Compiling[0m hybrid-array v0.4.15
+2026-12-28T11:57:09.2498369Z [1m[92m   Compiling[0m crypto-common v0.2.2
+2026-12-28T11:57:09.6888858Z [1m[92m   Compiling[0m cmov v0.5.4
+2026-12-28T11:57:09.8442081Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-28T11:57:09.8542607Z [1m[92m   Compiling[0m ctutils v0.4.9
+2026-12-28T11:57:09.9548221Z [1m[92m   Compiling[0m crc32fast v1.5.2
+2026-12-28T11:57:10.0648811Z [1m[92m   Compiling[0m const-oid v0.10.2
+2026-12-28T11:57:10.1848206Z [1m[92m   Compiling[0m zlib-rs v0.6.8
+2026-12-28T11:57:10.2748246Z [1m[92m   Compiling[0m block-buffer v0.12.1
+2026-12-28T11:57:10.3968431Z [1m[92m   Compiling[0m smallvec v1.16.2
+2026-12-28T11:57:10.4638555Z [1m[92m   Compiling[0m digest v0.11.3
+2026-12-28T11:57:10.5998323Z [1m[92m   Compiling[0m cpufeatures v0.3.1
+2026-12-28T11:57:10.6061122Z [1m[92m   Compiling[0m arrayvec v0.7.8
+2026-12-28T11:57:10.6398986Z [1m[92m   Compiling[0m iana-time-zone v0.1.65
+2026-12-28T11:57:10.6624259Z [1m[92m   Compiling[0m cpubits v0.1.1
+2026-12-28T11:57:10.7011163Z [1m[92m   Compiling[0m crossbeam-utils v0.8.23
+2026-12-28T11:57:10.7788682Z [1m[92m   Compiling[0m chrono v0.4.45
+2026-12-28T11:57:11.0941062Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T11:57:11.2968394Z [1m[92m   Compiling[0m zune-core v0.5.3
+2026-12-28T11:57:11.4743924Z [1m[92m   Compiling[0m unicode-normalization v0.1.25
+2026-12-28T11:57:11.5188314Z [1m[92m   Compiling[0m zune-jpeg v0.5.15
+2026-12-28T11:57:11.9568364Z [1m[92m   Compiling[0m font-types v0.12.5
+2026-12-28T11:57:12.3308917Z [1m[92m   Compiling[0m itoa v1.0.18
+2026-12-28T11:57:12.5068334Z [1m[92m   Compiling[0m unicode-bidi v0.3.18
+2026-12-28T11:57:13.0668486Z [1m[92m   Compiling[0m polycool v0.4.0
+2026-12-28T11:57:13.6278264Z [1m[92m   Compiling[0m sha2 v0.11.0
+2026-12-28T11:57:13.9838675Z [1m[92m   Compiling[0m kurbo v0.13.1
+2026-12-28T11:57:13.9888639Z [1m[92m   Compiling[0m block-padding v0.4.2
+2026-12-28T11:57:14.0678497Z [1m[92m   Compiling[0m log v0.4.34
+2026-12-28T11:57:14.1959623Z [1m[92m   Compiling[0m rustc-hash v2.1.3
+2026-12-28T11:57:14.2608369Z [1m[92m   Compiling[0m flate2 v1.1.10
+2026-12-28T11:57:14.7298497Z [1m[92m   Compiling[0m inout v0.2.2
+2026-12-28T11:57:14.8375598Z [1m[92m   Compiling[0m cipher v0.5.2
+2026-12-28T11:57:15.0558388Z [1m[92m   Compiling[0m pin-project-lite v0.2.17
+2026-12-28T11:57:15.1058263Z [1m[92m   Compiling[0m allocator-api2 v0.2.21
+2026-12-28T11:57:15.2068416Z [1m[92m   Compiling[0m unicode-properties v0.1.4
+2026-12-28T11:57:15.3818288Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T11:57:15.4287561Z [1m[92m   Compiling[0m miniz_oxide v0.8.9
+2026-12-28T11:57:15.5458393Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-12-28T11:57:16.2658307Z [1m[92m   Compiling[0m fdeflate v0.3.7
+2026-12-28T11:57:16.5128206Z [1m[92m   Compiling[0m aes v0.9.3
+2026-12-28T11:57:16.9048285Z [1m[92m   Compiling[0m png v0.18.1
+2026-12-28T11:57:17.0238838Z [1m[92m   Compiling[0m fearless_simd v0.4.1
+2026-12-28T11:57:17.0718342Z [1m[92m   Compiling[0m either v1.18.0
+2026-12-28T11:57:17.2148926Z [1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+2026-12-28T11:57:17.4228944Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T11:57:17.5448326Z [1m[92m   Compiling[0m crossbeam-deque v0.8.8
+2026-12-28T11:57:17.6928283Z [1m[92m   Compiling[0m serde_json v1.0.151
+2026-12-28T11:57:17.7568068Z [1m[92m   Compiling[0m stringprep v0.1.5
+2026-12-28T11:57:19.5008984Z [1m[92m   Compiling[0m zerofrom v0.1.8
+2026-12-28T11:57:19.5838067Z [1m[92m   Compiling[0m rayon-core v1.13.0
+2026-12-28T11:57:19.6858107Z [1m[92m   Compiling[0m pxfm v0.1.30
+2026-12-28T11:57:20.9208193Z [1m[92m   Compiling[0m quick-error v2.0.1
+2026-12-28T11:57:20.9718313Z [1m[92m   Compiling[0m stable_deref_trait v1.2.1
+2026-12-28T11:57:21.0078328Z [1m[92m   Compiling[0m weezl v0.1.12
+2026-12-28T11:57:21.0808154Z [1m[92m   Compiling[0m yoke v0.8.3
+2026-12-28T11:57:21.1401555Z [1m[92m   Compiling[0m rayon v1.12.0
+2026-12-28T11:57:21.2328153Z [1m[92m   Compiling[0m color_quant v1.1.0
+2026-12-28T11:57:21.4867765Z [1m[92m   Compiling[0m byteorder-lite v0.1.0
+2026-12-28T11:57:21.7015451Z [1m[92m   Compiling[0m image-webp v0.2.4
+2026-12-28T11:57:22.0167485Z [1m[92m   Compiling[0m gif v0.14.2
+2026-12-28T11:57:23.5808438Z [1m[92m   Compiling[0m zerocopy v0.8.59
+2026-12-28T11:57:23.9259006Z [1m[92m   Compiling[0m indexmap v2.14.2
+2026-12-28T11:57:24.7898530Z [1m[92m   Compiling[0m read-fonts v0.41.0
+2026-12-28T11:57:25.1188139Z [1m[92m   Compiling[0m md-5 v0.11.0
+2026-12-28T11:57:25.3198360Z [1m[92m   Compiling[0m moxcms v0.8.1
+2026-12-28T11:57:27.7848918Z [1m[92m   Compiling[0m half v2.7.1
+2026-12-28T11:57:28.2138677Z [1m[92m   Compiling[0m fax v0.2.7
+2026-12-28T11:57:28.5128397Z [1m[92m   Compiling[0m tiff v0.11.3
+2026-12-28T11:57:28.9864222Z [1m[92m   Compiling[0m pdfcraft-crypt v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/crypt)
+2026-12-28T11:57:30.6199214Z [1m[92m   Compiling[0m pdfcraft-filters v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/filters)
+2026-12-28T11:57:31.6269509Z [1m[92m   Compiling[0m pdfcraft-cos v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/cos)
+2026-12-28T11:57:31.9618526Z [1m[92m   Compiling[0m image v0.25.10
+2026-12-28T11:57:41.0838261Z [1m[92m   Compiling[0m skrifa v0.44.0
+2026-12-28T11:57:44.6928938Z [1m[92m   Compiling[0m hayro-ccitt v0.3.0
+2026-12-28T11:57:44.8548872Z [1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
+2026-12-28T11:57:44.9268355Z [1m[92m   Compiling[0m alloc-stdlib v0.2.4
+2026-12-28T11:57:45.0059691Z [1m[92m   Compiling[0m hayro-jbig2 v0.3.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-jbig2)
+2026-12-28T11:57:45.3388234Z [1m[92m   Compiling[0m hayro-jpeg2000 v0.3.5
+2026-12-28T11:57:53.2288892Z [1m[92m   Compiling[0m tracing-core v0.1.36
+2026-12-28T11:57:54.0908331Z [1m[92m   Compiling[0m tracing v0.1.44
+2026-12-28T11:57:54.3609061Z [1m[92m   Compiling[0m hayro-syntax v0.7.2 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-syntax)
+2026-12-28T11:57:54.4198555Z [1m[92m   Compiling[0m brotli-decompressor v5.0.3
+2026-12-28T11:57:57.4138435Z [1m[92m   Compiling[0m read-fonts v0.44.0
+2026-12-28T11:57:57.6659618Z [1m[92m   Compiling[0m pdfcraft-fonts v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/fonts)
+2026-12-28T11:57:57.8575752Z [1m[92m   Compiling[0m parking v2.2.1
+2026-12-28T11:57:57.9728344Z [1m[92m   Compiling[0m harfrust v0.12.0
+2026-12-28T11:58:08.8728284Z [1m[92m   Compiling[0m skrifa v0.47.0
+2026-12-28T11:58:11.8458433Z [1m[92m   Compiling[0m crypto-bigint v0.7.12
+2026-12-28T11:58:13.1988613Z [1m[92m   Compiling[0m unicode-segmentation v1.13.3
+2026-12-28T11:58:13.7688738Z [1m[92m   Compiling[0m futures-core v0.3.34
+2026-12-28T11:58:13.8568365Z [1m[92m   Compiling[0m zerovec v0.11.8
+2026-12-28T11:58:14.4740146Z [1m[92m   Compiling[0m pdfcraft-model v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/model)
+2026-12-28T11:58:14.8213687Z [1m[92m   Compiling[0m hmac v0.13.0
+2026-12-28T11:58:14.9418475Z [1m[92m   Compiling[0m euclid v0.22.14
+2026-12-28T11:58:15.5828843Z [1m[92m   Compiling[0m color v0.3.3
+2026-12-28T11:58:16.9788841Z [1m[92m   Compiling[0m ff v0.14.0
+2026-12-28T11:58:17.0689117Z [1m[92m   Compiling[0m linebender_resource_handle v0.1.1
+2026-12-28T11:58:17.1318333Z [1m[92m   Compiling[0m futures-io v0.3.34
+2026-12-28T11:58:17.2608496Z [1m[92m   Compiling[0m peniko v0.6.1
+2026-12-28T11:58:17.3758348Z [1m[92m   Compiling[0m guillotiere v0.7.0
+2026-12-28T11:58:17.6829666Z [1m[92m   Compiling[0m pdfcraft-content v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/content)
+2026-12-28T11:58:18.0208445Z [1m[92m   Compiling[0m der v0.8.2
+2026-12-28T11:58:18.6228198Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T11:58:20.5868351Z [1m[92m   Compiling[0m regex-syntax v0.8.11
+2026-12-28T11:58:20.7778957Z [1m[92m   Compiling[0m scopeguard v1.2.0
+2026-12-28T11:58:20.8278371Z [1m[92m   Compiling[0m futures-lite v2.6.1
+2026-12-28T11:58:21.6248483Z [1m[92m   Compiling[0m group v0.14.0
+2026-12-28T11:58:21.7538916Z [1m[92m   Compiling[0m tinystr v0.8.4
+2026-12-28T11:58:21.9028510Z [1m[92m   Compiling[0m event-listener v5.4.2
+2026-12-28T11:58:22.1158896Z [1m[92m   Compiling[0m jxl-bitstream v1.1.0
+2026-12-28T11:58:22.4698454Z [1m[92m   Compiling[0m regex-automata v0.4.18
+2026-12-28T11:58:24.4398254Z [1m[92m   Compiling[0m concurrent-queue v2.5.0
+2026-12-28T11:58:24.5985747Z [1m[92m   Compiling[0m signature v3.0.0
+2026-12-28T11:58:24.6968069Z [1m[92m   Compiling[0m writeable v0.6.4
+2026-12-28T11:58:24.9188351Z [1m[92m   Compiling[0m litemap v0.8.3
+2026-12-28T11:58:25.0798469Z [1m[92m   Compiling[0m bumpalo v3.20.3
+2026-12-28T11:58:25.2828635Z [1m[92m   Compiling[0m base16ct v1.0.0
+2026-12-28T11:58:25.3069247Z [1m[92m   Compiling[0m rten-base v0.26.0
+2026-12-28T11:58:25.4258260Z [1m[92m   Compiling[0m sec1 v0.8.1
+2026-12-28T11:58:25.4427723Z [1m[92m   Compiling[0m icu_locale_core v2.3.0
+2026-12-28T11:58:26.0748451Z [1m[92m   Compiling[0m event-listener-strategy v0.5.4
+2026-12-28T11:58:26.1558442Z [1m[92m   Compiling[0m zerotrie v0.2.5
+2026-12-28T11:58:26.5222059Z [1m[92m   Compiling[0m potential_utf v0.1.6
+2026-12-28T11:58:26.6358503Z [1m[92m   Compiling[0m font-types v0.11.3
+2026-12-28T11:58:27.0019092Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T11:58:27.0438406Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2026-12-28T11:58:28.1766695Z [1m[92m   Compiling[0m utf8_iter v1.0.4
+2026-12-28T11:58:28.2776740Z [1m[92m   Compiling[0m icu_collections v2.3.0
+2026-12-28T11:58:28.3580674Z [1m[92m   Compiling[0m read-fonts v0.39.2
+2026-12-28T11:58:28.4968417Z [1m[92m   Compiling[0m rustix v1.1.5
+2026-12-28T11:58:28.9118689Z [1m[92m   Compiling[0m icu_provider v2.3.1
+2026-12-28T11:58:29.4273029Z [1m[92m   Compiling[0m regex v1.13.1
+2026-12-28T11:58:30.9057363Z [1m[92m   Compiling[0m elliptic-curve v0.14.1
+2026-12-28T11:58:31.3073749Z [1m[92m   Compiling[0m jxl-oxide-common v1.0.0
+2026-12-28T11:58:31.3708244Z [1m[92m   Compiling[0m primefield v0.14.0
+2026-12-28T11:58:31.5352283Z [1m[92m   Compiling[0m jxl-grid v0.6.2
+2026-12-28T11:58:31.7568354Z [1m[92m   Compiling[0m read-fonts v0.43.3
+2026-12-28T11:58:35.1881783Z [1m[92m   Compiling[0m phf_shared v0.11.3
+2026-12-28T11:58:35.3608414Z [1m[92m   Compiling[0m ratex-types v0.1.14
+2026-12-28T11:58:35.9945805Z [1m[92m   Compiling[0m base64 v0.22.1
+2026-12-28T11:58:36.4348733Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T11:58:36.6608504Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T11:58:36.7848676Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T11:58:36.8358492Z [1m[92m   Compiling[0m phf v0.11.3
+2026-12-28T11:58:36.9608742Z [1m[92m   Compiling[0m wnaf v0.14.1
+2026-12-28T11:58:37.1078545Z [1m[92m   Compiling[0m icu_properties_data v2.3.0
+2026-12-28T11:58:37.2180373Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-28T11:58:37.2779425Z [1m[92m   Compiling[0m rten-parallel v0.26.0
+2026-12-28T11:58:37.3388724Z [1m[92m   Compiling[0m jxl-coding v1.0.1
+2026-12-28T11:58:39.2018470Z [1m[92m   Compiling[0m spki v0.8.1
+2026-12-28T11:58:39.4064859Z [1m[92m   Compiling[0m rfc6979 v0.6.0
+2026-12-28T11:58:39.5040468Z [1m[92m   Compiling[0m pdfcraft-annot v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/annot)
+2026-12-28T11:58:39.5938468Z [1m[92m   Compiling[0m jxl-threadpool v1.0.0
+2026-12-28T11:58:39.6509476Z [1m[92m   Compiling[0m harfrust v0.13.3
+2026-12-28T11:58:47.4588276Z [1m[92m   Compiling[0m sha1 v0.11.0
+2026-12-28T11:58:47.8288349Z [1m[92m   Compiling[0m quick-xml v0.41.0
+2026-12-28T11:58:48.3558221Z [1m[92m   Compiling[0m fast-float2 v0.2.4
+2026-12-28T11:58:48.5405257Z [1m[92m   Compiling[0m ryu-js v1.0.3
+2026-12-28T11:58:48.9923768Z [1m[92m   Compiling[0m core_detect v1.0.0
+2026-12-28T11:58:49.1109038Z [1m[92m   Compiling[0m unicode-script v0.5.9
+2026-12-28T11:58:49.5498297Z [1m[92m   Compiling[0m simdutf8 v0.1.5
+2026-12-28T11:58:49.7268344Z [1m[92m   Compiling[0m encoding_rs v0.8.42
+2026-12-28T11:58:50.2118514Z [1m[92m   Compiling[0m boa_string v0.22.0
+2026-12-28T11:58:51.5218973Z [1m[92m   Compiling[0m ecdsa v0.17.0
+2026-12-28T11:58:52.1248429Z [1m[92m   Compiling[0m rten-tensor v0.26.0
+2026-12-28T11:58:53.7988575Z [1m[92m   Compiling[0m icu_properties v2.3.0
+2026-12-28T11:58:54.8968394Z [1m[92m   Compiling[0m primeorder v0.14.0
+2026-12-28T11:58:54.9458261Z [1m[92m   Compiling[0m ratex-font v0.1.14
+2026-12-28T11:58:55.2959095Z [1m[92m   Compiling[0m ratex-lexer v0.1.14
+2026-12-28T11:58:55.4708355Z [1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+2026-12-28T11:58:55.5208699Z [1m[92m   Compiling[0m libm v0.2.16
+2026-12-28T11:58:55.5273621Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T11:58:55.5818246Z [1m[92m   Compiling[0m write-fonts v0.48.1
+2026-12-28T11:58:56.9478493Z [1m[92m   Compiling[0m skrifa v0.42.1
+2026-12-28T11:58:57.4408421Z [1m[92m   Compiling[0m async-channel v2.5.0
+2026-12-28T11:58:57.5848760Z [1m[92m   Compiling[0m wordcraft-geom v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:58:59.0538878Z [1m[92m   Compiling[0m gridcraft-core v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T11:59:00.7638154Z [1m[92m   Compiling[0m uuid v1.26.1
+2026-12-28T11:59:01.3188577Z [1m[92m   Compiling[0m base64 v0.23.1
+2026-12-28T11:59:02.0028377Z [1m[92m   Compiling[0m utf16_iter v1.0.5
+2026-12-28T11:59:02.0808363Z [1m[92m   Compiling[0m bytes v1.12.1
+2026-12-28T11:59:02.9526146Z [1m[92m   Compiling[0m regex-lite v0.1.9
+2026-12-28T11:59:05.5975245Z [1m[92m   Compiling[0m write16 v1.0.0
+2026-12-28T11:59:05.6478409Z [1m[92m   Compiling[0m thin-vec v0.2.20
+2026-12-28T11:59:05.9128393Z [1m[92m   Compiling[0m boa_gc v0.22.0
+2026-12-28T11:59:06.2888294Z [1m[92m   Compiling[0m icu_normalizer v2.3.0
+2026-12-28T11:59:06.7846321Z [1m[92m   Compiling[0m ratex-parser v0.1.14
+2026-12-28T11:59:08.0229792Z [1m[92m   Compiling[0m subsetter v0.2.6
+2026-12-28T11:59:12.9159426Z [1m[92m   Compiling[0m wordcraft-doc v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T11:59:13.9268505Z [1m[92m   Compiling[0m core_maths v0.1.1
+2026-12-28T11:59:13.9868802Z [1m[92m   Compiling[0m phf v0.14.0
+2026-12-28T11:59:14.0976099Z [1m[92m   Compiling[0m jxl-modular v0.11.3
+2026-12-28T11:59:16.9588445Z [1m[92m   Compiling[0m jxl-image v0.13.0
+2026-12-28T11:59:17.2008347Z [1m[92m   Compiling[0m zopfli v0.8.4
+2026-12-28T11:59:19.0478881Z [1m[92m   Compiling[0m brotli v8.0.4
+2026-12-28T11:59:22.1788565Z [1m[92m   Compiling[0m chacha20 v0.10.2
+2026-12-28T11:59:22.4039030Z [1m[92m   Compiling[0m lightcraft-geom v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T11:59:23.2048289Z [1m[92m   Compiling[0m num-integer v0.1.47
+2026-12-28T11:59:23.6329443Z [1m[92m   Compiling[0m hayro-postscript v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-postscript)
+2026-12-28T11:59:23.6958400Z [1m[92m   Compiling[0m alloc-no-stdlib v3.0.0
+2026-12-28T11:59:23.7578432Z [1m[92m   Compiling[0m unicode-linebreak v0.1.5
+2026-12-28T11:59:23.9438388Z [1m[92m   Compiling[0m roxmltree v0.20.0
+2026-12-28T11:59:24.0938316Z [1m[92m   Compiling[0m slab v0.4.12
+2026-12-28T11:59:24.2188393Z [1m[92m   Compiling[0m bitflags v1.3.2
+2026-12-28T11:59:24.2677320Z [1m[92m   Compiling[0m rten-simd v0.26.0
+2026-12-28T11:59:25.0175999Z [1m[92m   Compiling[0m flatbuffers v24.12.23
+2026-12-28T11:59:25.4239816Z [1m[92m   Compiling[0m hayro-cmap v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-cmap)
+2026-12-28T11:59:25.8088416Z [1m[92m   Compiling[0m brotli-decompressor v6.3.0
+2026-12-28T11:59:26.9648511Z [1m[92m   Compiling[0m num-bigint v0.5.1
+2026-12-28T11:59:29.1118350Z [1m[92m   Compiling[0m rand v0.10.3
+2026-12-28T11:59:29.8038439Z [1m[92m   Compiling[0m strum v0.28.0
+2026-12-28T11:59:29.8638418Z [1m[92m   Compiling[0m zip v3.0.0
+2026-12-28T11:59:31.5929508Z [1m[92m   Compiling[0m jxl-vardct v0.11.1
+2026-12-28T11:59:31.9418162Z [1m[92m   Compiling[0m phf v0.13.1
+2026-12-28T11:59:32.0568340Z [1m[92m   Compiling[0m boa_interner v0.22.0
+2026-12-28T11:59:32.9328482Z [1m[92m   Compiling[0m ttf-parser v0.25.1
+2026-12-28T11:59:37.8338366Z [1m[92m   Compiling[0m ratex-layout v0.1.14
+2026-12-28T11:59:38.5338820Z [1m[92m   Compiling[0m polling v3.11.0
+2026-12-28T11:59:38.8738409Z [1m[92m   Compiling[0m vello_common v0.2.0
+2026-12-28T11:59:40.9708747Z [1m[92m   Compiling[0m toml_parser v1.1.3+spec-1.1.0
+2026-12-28T11:59:42.3909574Z [1m[92m   Compiling[0m deckcraft-geom v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:59:43.6758555Z [1m[92m   Compiling[0m crossbeam-channel v0.5.17
+2026-12-28T11:59:44.2848875Z [1m[92m   Compiling[0m deckcraft-color v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T11:59:44.7636282Z [1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+2026-12-28T11:59:45.1198202Z [1m[92m   Compiling[0m serde_spanned v1.1.1
+2026-12-28T11:59:45.2008330Z [1m[92m   Compiling[0m errno v0.3.14
+2026-12-28T11:59:45.3048336Z [1m[92m   Compiling[0m syn v3.0.6
+2026-12-28T11:59:46.0358333Z [1m[92m   Compiling[0m unicode-ccc v0.4.0
+2026-12-28T11:59:46.1536556Z [1m[92m   Compiling[0m async-task v4.7.1
+2026-12-28T11:59:46.3378414Z [1m[92m   Compiling[0m web-time v1.1.0
+2026-12-28T11:59:46.3838291Z [1m[92m   Compiling[0m unicode-bidi-mirroring v0.4.0
+2026-12-28T11:59:46.4579935Z [1m[92m   Compiling[0m ryu v1.0.23
+2026-12-28T11:59:46.7688807Z [1m[92m   Compiling[0m arrayref v0.3.9
+2026-12-28T11:59:46.8098562Z [1m[92m   Compiling[0m strict-num v0.1.1
+2026-12-28T11:59:46.8960297Z [1m[92m   Compiling[0m tiny-skia-path v0.12.0
+2026-12-28T11:59:46.9668192Z [1m[92m   Compiling[0m pdf-writer v0.15.0
+2026-12-28T11:59:48.4328921Z [1m[92m   Compiling[0m rustybuzz v0.20.1
+2026-12-28T11:59:52.4408710Z [1m[92m   Compiling[0m zvariant_utils v4.2.0
+2026-12-28T11:59:58.5238758Z [1m[92m   Compiling[0m equator v0.4.2
+2026-12-28T11:59:58.7518476Z [1m[92m   Compiling[0m pin-project v1.1.13
+2026-12-28T11:59:58.7988472Z [1m[92m   Compiling[0m signal-hook-registry v1.4.8
+2026-12-28T11:59:59.1618355Z [1m[92m   Compiling[0m toml v1.1.6+spec-1.1.0
+2026-12-28T12:00:02.5799226Z [1m[92m   Compiling[0m deckcraft-model v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:00:04.5458745Z [1m[92m   Compiling[0m ordered-channel v1.2.0
+2026-12-28T12:00:04.6208950Z [1m[92m   Compiling[0m glifo v0.3.0
+2026-12-28T12:00:08.5748342Z [1m[92m   Compiling[0m gridcraft-math v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:00:09.8798422Z [1m[92m   Compiling[0m async-io v2.6.0
+2026-12-28T12:00:10.2678308Z [1m[92m   Compiling[0m jxl-frame v0.13.3
+2026-12-28T12:00:11.5378611Z [1m[92m   Compiling[0m boa_ast v0.22.0
+2026-12-28T12:00:15.2499437Z [1m[92m   Compiling[0m hayro-interpret v0.7.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-interpret)
+2026-12-28T12:00:16.6079786Z [1m[92m   Compiling[0m wuff v0.2.10
+2026-12-28T12:00:20.4028992Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-28T12:00:20.6818379Z [1m[92m   Compiling[0m rten-model-file v0.26.0
+2026-12-28T12:00:20.8558401Z [1m[92m   Compiling[0m rten-gemm v0.26.0
+2026-12-28T12:00:22.4388383Z [1m[92m   Compiling[0m rten-vecmath v0.26.0
+2026-12-28T12:00:22.6268708Z [1m[92m   Compiling[0m lightcraft-color v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:00:23.4998946Z [1m[92m   Compiling[0m gridcraft-formula v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:00:26.9638419Z [1m[92m   Compiling[0m rten-shape-inference v0.26.0
+2026-12-28T12:00:28.9943408Z [1m[92m   Compiling[0m enumflags2 v0.7.12
+2026-12-28T12:00:29.1258576Z [1m[92m   Compiling[0m lock_api v0.4.14
+2026-12-28T12:00:29.3179637Z [1m[92m   Compiling[0m vello_common v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_common)
+2026-12-28T12:00:29.4978934Z [1m[92m   Compiling[0m wordcraft-metafile v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:00:31.9958422Z [1m[92m   Compiling[0m cbc v0.2.1
+2026-12-28T12:00:32.0818115Z [1m[92m   Compiling[0m zcheapstr v1.1.0
+2026-12-28T12:00:32.2148383Z [1m[92m   Compiling[0m regress v0.12.0
+2026-12-28T12:00:32.8568350Z [1m[92m   Compiling[0m float-cmp v0.9.0
+2026-12-28T12:00:32.9248371Z [1m[92m   Compiling[0m num_cpus v1.17.0
+2026-12-28T12:00:33.7668477Z [1m[92m   Compiling[0m thread_local v1.1.10
+2026-12-28T12:00:33.9947448Z [1m[92m   Compiling[0m imagesize v0.14.0
+2026-12-28T12:00:34.3078838Z [1m[92m   Compiling[0m powerfmt v0.2.0
+2026-12-28T12:00:34.4978366Z [1m[92m   Compiling[0m fixedbitset v0.5.7
+2026-12-28T12:00:34.8948522Z [1m[92m   Compiling[0m num_threads v0.1.7
+2026-12-28T12:00:34.9042079Z [1m[92m   Compiling[0m fnv v1.0.7
+2026-12-28T12:00:34.9493012Z [1m[92m   Compiling[0m atomic-waker v1.1.2
+2026-12-28T12:00:35.0198732Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-28T12:00:35.0338201Z [1m[92m   Compiling[0m deranged v0.5.8
+2026-12-28T12:00:35.1728832Z [1m[92m   Compiling[0m xmp-writer v0.3.3
+2026-12-28T12:00:36.1398353Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T12:00:36.2008863Z [1m[92m   Compiling[0m time v0.3.55
+2026-12-28T12:00:36.6488879Z [1m[92m   Compiling[0m krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:00:36.7878455Z [1m[92m   Compiling[0m dashmap v6.2.1
+2026-12-28T12:00:37.2838947Z [1m[92m   Compiling[0m piper v0.2.5
+2026-12-28T12:00:37.5138429Z [1m[92m   Compiling[0m cfb v0.15.0
+2026-12-28T12:00:38.9438981Z [1m[92m   Compiling[0m futures-concurrency v7.7.1
+2026-12-28T12:00:39.5558136Z [1m[92m   Compiling[0m boa_parser v0.22.0
+2026-12-28T12:00:40.7788243Z [1m[92m   Compiling[0m vello_cpu v0.2.0
+2026-12-28T12:00:44.1768178Z [1m[92m   Compiling[0m dynify v0.1.2
+2026-12-28T12:00:44.3582933Z [1m[92m   Compiling[0m curve25519-dalek v5.0.0
+2026-12-28T12:00:44.9558298Z [1m[92m   Compiling[0m rten v0.26.0
+2026-12-28T12:00:46.6748171Z [1m[92m   Compiling[0m zvariant v5.15.0
+2026-12-28T12:00:51.5539711Z [1m[92m   Compiling[0m vello_cpu v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_cpu)
+2026-12-28T12:00:59.3128550Z [1m[92m   Compiling[0m num_enum v0.7.6
+2026-12-28T12:00:59.3719227Z [1m[92m   Compiling[0m gridcraft-model v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:01:12.8700124Z [1m[92m   Compiling[0m wordcraft-fonts v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-fonts)
+2026-12-28T12:01:13.2711620Z [1m[92m   Compiling[0m async-signal v0.2.14
+2026-12-28T12:01:13.5228760Z [1m[92m   Compiling[0m craft-proof v0.1.0 (https://github.com/storytold/craft-libs?rev=01315d9c92b5b0e69082d35ca56099461a1efd45#01315d9c)
+2026-12-28T12:01:18.9518535Z [1m[92m   Compiling[0m aligned-vec v0.6.4
+2026-12-28T12:01:19.1408404Z [1m[92m   Compiling[0m portable-atomic v1.15.0
+2026-12-28T12:01:19.8988241Z [1m[92m   Compiling[0m aws-lc-sys v0.45.0
+2026-12-28T12:01:20.5658391Z [1m[92m   Compiling[0m jxl-color v0.11.0
+2026-12-28T12:01:23.6738405Z [1m[92m   Compiling[0m idna_adapter v1.2.2
+2026-12-28T12:01:23.7518372Z [1m[92m   Compiling[0m rten-imageproc v0.26.0
+2026-12-28T12:01:25.4590147Z [1m[92m   Compiling[0m pdfcraft-edit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/edit)
+2026-12-28T12:01:30.9108431Z [1m[92m   Compiling[0m async-lock v3.4.2
+2026-12-28T12:01:31.5921687Z [1m[92m   Compiling[0m ed25519 v3.0.0
+2026-12-28T12:01:31.7450308Z [1m[92m   Compiling[0m pdfcraft-forms v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/forms)
+2026-12-28T12:01:44.4389005Z [1m[92m   Compiling[0m crypto-primes v0.7.2
+2026-12-28T12:01:46.0778506Z [1m[92m   Compiling[0m pic-scale v0.7.12
+2026-12-28T12:01:50.1549377Z [1m[92m   Compiling[0m itertools v0.15.0
+2026-12-28T12:01:51.7928748Z [1m[92m   Compiling[0m ecb v0.2.1
+2026-12-28T12:01:51.8568534Z [1m[92m   Compiling[0m small_btree v0.1.0
+2026-12-28T12:01:52.0098554Z [1m[92m   Compiling[0m nom v8.0.0
+2026-12-28T12:01:54.1168834Z [1m[92m   Compiling[0m keccak v0.2.2
+2026-12-28T12:01:54.1658301Z [1m[92m   Compiling[0m sponge-cursor v0.1.0
+2026-12-28T12:01:54.1781890Z [1m[92m   Compiling[0m intrusive-collections v0.10.3
+2026-12-28T12:01:54.2508350Z [1m[92m   Compiling[0m tap v1.0.1
+2026-12-28T12:01:54.3148332Z [1m[92m   Compiling[0m weezl v0.2.1
+2026-12-28T12:01:54.6088438Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-12-28T12:01:54.8058362Z [1m[92m   Compiling[0m epaint_default_fonts v0.37.0
+2026-12-28T12:01:54.8738242Z [1m[92m   Compiling[0m rangemap v1.8.0
+2026-12-28T12:01:55.0898525Z [1m[92m   Compiling[0m tag_ptr v0.1.0
+2026-12-28T12:01:55.1590082Z [1m[92m   Compiling[0m oneshot v0.2.1
+2026-12-28T12:01:55.1819907Z [1m[92m   Compiling[0m lopdf v0.45.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/lopdf)
+2026-12-28T12:01:55.2538441Z [1m[92m   Compiling[0m boa_engine v0.22.0
+2026-12-28T12:01:55.4396737Z [1m[92m   Compiling[0m deckcraft-fonts v0.15.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/deckcraft-fonts)
+2026-12-28T12:02:05.3678440Z [1m[92m   Compiling[0m form_urlencoded v1.2.2
+2026-12-28T12:02:05.5358118Z [1m[92m   Compiling[0m sha3 v0.12.0
+2026-12-28T12:02:05.8828214Z [1m[92m   Compiling[0m ocrs v0.13.1
+2026-12-28T12:02:07.2449300Z [1m[92m   Compiling[0m hayro v0.7.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro)
+2026-12-28T12:02:13.4038394Z [1m[92m   Compiling[0m rsa v0.10.0
+2026-12-28T12:02:13.8558085Z [1m[92m   Compiling[0m ed25519-dalek v3.0.0
+2026-12-28T12:02:14.1469070Z [1m[92m   Compiling[0m async-process v2.5.0
+2026-12-28T12:02:15.8565447Z [1m[92m   Compiling[0m idna v1.1.0
+2026-12-28T12:02:15.8738363Z [1m[92m   Compiling[0m jxl-render v0.12.4
+2026-12-28T12:02:18.4355857Z [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+2026-12-28T12:02:21.2818106Z [1m[92m   Compiling[0m wordcraft-layout v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:02:33.7768329Z [1m[92m   Compiling[0m zbus_names v4.3.4
+2026-12-28T12:02:34.5289011Z [1m[92m   Compiling[0m craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:02:34.7058126Z [1m[92m   Compiling[0m blocking v1.7.0
+2026-12-28T12:02:35.0768693Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-28T12:02:35.2172069Z [1m[92m   Compiling[0m lightcraft-raster v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:02:35.6858421Z [1m[92m   Compiling[0m jxl-jbr v0.2.1
+2026-12-28T12:02:36.8068321Z [1m[92m   Compiling[0m async-executor v1.14.0
+2026-12-28T12:02:37.3149937Z [1m[92m   Compiling[0m pdfcraft-xfa v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfa)
+2026-12-28T12:02:44.0205110Z [1m[92m   Compiling[0m gridcraft-numfmt v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:02:46.2568903Z [1m[92m   Compiling[0m gridcraft-functions v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:03:00.2508820Z [1m[92m   Compiling[0m bp384 v0.14.0
+2026-12-28T12:03:04.4526584Z [1m[92m   Compiling[0m p521 v0.14.0
+2026-12-28T12:03:06.2538853Z [1m[92m   Compiling[0m p256 v0.14.0
+2026-12-28T12:03:07.1318392Z [1m[92m   Compiling[0m p384 v0.14.0
+2026-12-28T12:03:08.2608279Z [1m[92m   Compiling[0m bp256 v0.14.0
+2026-12-28T12:03:09.8108150Z [1m[92m   Compiling[0m tempfile v3.27.0
+2026-12-28T12:03:10.6178340Z [1m[92m   Compiling[0m async-broadcast v0.7.2
+2026-12-28T12:03:10.7941845Z [1m[92m   Compiling[0m pbkdf2 v0.13.0
+2026-12-28T12:03:10.8648254Z [1m[92m   Compiling[0m ordered-stream v0.2.0
+2026-12-28T12:03:11.0308476Z [1m[92m   Compiling[0m rc2 v0.9.0
+2026-12-28T12:03:11.1051711Z [1m[92m   Compiling[0m des v0.9.0
+2026-12-28T12:03:11.1398301Z [1m[92m   Compiling[0m ripemd v0.2.0
+2026-12-28T12:03:11.2459702Z [1m[92m   Compiling[0m lightcraft-tiff v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:03:11.9914953Z [1m[92m   Compiling[0m craft-print v0.1.0 (https://github.com/storytold/craft-libs?rev=666c358065261a2816b376fa3bb10538dbf53040#666c3580)
+2026-12-28T12:03:12.2869227Z [1m[92m   Compiling[0m hex v0.4.3
+2026-12-28T12:03:12.4988269Z [1m[92m   Compiling[0m jpeg-encoder v0.7.1
+2026-12-28T12:03:12.9778182Z [1m[92m   Compiling[0m zbus v5.19.0
+2026-12-28T12:03:13.2628967Z [1m[92m   Compiling[0m pdfcraft-print v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/print)
+2026-12-28T12:03:13.9969277Z [1m[92m   Compiling[0m pdfcraft-sign v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/sign)
+2026-12-28T12:03:16.6510896Z [1m[92m   Compiling[0m lightcraft-meta v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:03:25.5339013Z [1m[92m   Compiling[0m gridcraft-calc v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:03:32.2839529Z [1m[92m   Compiling[0m pdfcraft-redact v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/redact)
+2026-12-28T12:03:35.9578413Z [1m[92m   Compiling[0m jxl-oxide v0.12.6
+2026-12-28T12:03:39.1642055Z [1m[92m   Compiling[0m url v2.5.8
+2026-12-28T12:03:39.6981890Z [1m[92m   Compiling[0m pdfcraft-ocr v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/ocr)
+2026-12-28T12:03:40.7309705Z [1m[92m   Compiling[0m pdfcraft-render v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/render)
+2026-12-28T12:03:40.8568717Z [1m[92m   Compiling[0m deckcraft-text v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:03:41.5439630Z [1m[92m   Compiling[0m pdfcraft-xfdf v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfdf)
+2026-12-28T12:03:45.9618336Z [1m[92m   Compiling[0m pdfcraft-audit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/audit)
+2026-12-28T12:03:46.8778231Z [1m[92m   Compiling[0m pdfcraft-create v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/create)
+2026-12-28T12:03:48.0029581Z [1m[92m   Compiling[0m pdfcraft-js v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/js)
+2026-12-28T12:03:49.3968673Z [1m[92m   Compiling[0m deckcraft-anim v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:03:58.1179847Z [1m[92m   Compiling[0m pdfcraft-preflight v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/preflight)
+2026-12-28T12:04:00.1498276Z [1m[92m   Compiling[0m chardetng v1.0.0
+2026-12-28T12:04:00.5599694Z [1m[92m   Compiling[0m pdfcraft-optimize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/optimize)
+2026-12-28T12:04:01.0979665Z [1m[92m   Compiling[0m pdfcraft-measure v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/measure)
+2026-12-28T12:04:02.7686112Z [1m[92m   Compiling[0m pdfcraft-a11y v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/a11y)
+2026-12-28T12:04:06.3545769Z [1m[92m   Compiling[0m pdfcraft-organize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/organize)
+2026-12-28T12:04:10.4239370Z [1m[92m   Compiling[0m deckcraft-metafile v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:04:11.6660067Z [1m[92m   Compiling[0m pdfcraft-export v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/export)
+2026-12-28T12:04:17.1160180Z [1m[92m   Compiling[0m craft-crw v0.1.0 (https://github.com/storytold/craft-libs?rev=f3b62ec61f45534392376492fc5ad33047375205#f3b62ec6)
+2026-12-28T12:04:17.1550277Z [1m[92m   Compiling[0m craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82a24b006eefa036b43c09a67fb9a3fbd17ffe63#82a24b00)
+2026-12-28T12:04:17.5969376Z [1m[92m   Compiling[0m pdfcraft-compare v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/compare)
+2026-12-28T12:04:18.0629650Z [1m[92m   Compiling[0m pdfcraft-geom v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/geom)
+2026-12-28T12:04:18.0948817Z [1m[92m   Compiling[0m lightcraft-raw v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:04:18.5079270Z [1m[92m   Compiling[0m pdfcraft-engine v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/engine)
+2026-12-28T12:04:18.7798846Z [1m[92m   Compiling[0m deckcraft-render v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:04:23.8458907Z [1m[92m   Compiling[0m wordcraft-formats v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:04:45.3186187Z [1m[92m   Compiling[0m gridcraft-chart v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:04:46.7579282Z [1m[92m   Compiling[0m pdfcraft-platform v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/platform)
+2026-12-28T12:04:48.4158504Z [1m[92m   Compiling[0m uniffi_pipeline v0.32.2
+2026-12-28T12:04:48.7578318Z [1m[92m   Compiling[0m wordcraft-docx v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:04:53.2258599Z [1m[92m   Compiling[0m wordcraft-pdf v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:05:07.2182867Z [1m[92m   Compiling[0m wordcraft-render v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:05:09.1558648Z [1m[92m   Compiling[0m gridcraft-xlsx v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:05:23.4119431Z [1m[92m   Compiling[0m wordcraft-docbin v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:05:38.7238920Z [1m[92m   Compiling[0m lightcraft-develop v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:05:40.3150179Z [1m[92m   Compiling[0m gridcraft-pdf v0.16.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/gridcraft-pdf)
+2026-12-28T12:05:42.3418265Z [1m[92m   Compiling[0m uniffi_core v0.32.2
+2026-12-28T12:05:42.8408386Z [1m[92m   Compiling[0m lightcraft-inpaint v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:05:45.1508433Z [1m[92m   Compiling[0m jpeg-decoder v0.3.2
+2026-12-28T12:05:48.1305937Z [1m[92m   Compiling[0m moxcms v0.9.1
+2026-12-28T12:05:48.5598298Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-28T12:05:48.7739627Z [1m[92m   Compiling[0m pulldown-cmark v0.13.6
+2026-12-28T12:05:49.0988752Z [1m[92m   Compiling[0m lightcraft-pipeline v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:05:49.9368220Z [1m[92m   Compiling[0m uniffi v0.32.2
+2026-12-28T12:05:49.9818425Z [1m[92m   Compiling[0m gridcraft-engine v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:05:52.9719208Z [1m[92m   Compiling[0m lightcraft-codecs v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:05:59.1159355Z [1m[92m   Compiling[0m wordcraft-engine v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-engine)
+2026-12-28T12:06:13.7732567Z [1m[92m   Compiling[0m pdfcraft-automation v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/automation)
+2026-12-28T12:06:17.0191696Z [1m[92m   Compiling[0m deckcraft-pdf v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:06:21.1369506Z [1m[92m   Compiling[0m deckcraft-pptx v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:07:52.2602901Z [1m[92m   Compiling[0m artefact-mobile v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/mobile)
+2026-12-28T12:08:09.0042209Z [1m[92m    Finished[0m `test` profile [optimized + debuginfo] target(s) in 11m 01s
+2026-12-28T12:08:09.0463041Z [1m[92m     Running[0m unittests src/lib.rs (target/debug/deps/artefact-7aee2440a4135546)
+2026-12-28T12:08:09.0513797Z 
+2026-12-28T12:08:09.0514226Z running 67 tests
+2026-12-28T12:08:09.0526368Z test markdown::tests::loose_items_and_their_later_paragraphs ... ok
+2026-12-28T12:08:09.0527144Z test markdown::tests::empty_items_and_headings_can_be_written_into ... ok
+2026-12-28T12:08:09.0527881Z test markdown::tests::nested_and_crlf_edits_keep_their_indent_and_line_endings ... ok
+2026-12-28T12:08:09.0528567Z test markdown::tests::adds_items_written_like_their_neighbours ... ok
+2026-12-28T12:08:09.0542584Z test markdown::tests::pictures_in_text_and_on_their_own ... ok
+2026-12-28T12:08:09.0543116Z test markdown::tests::opening_changes_nothing ... ok
+2026-12-28T12:08:09.0543613Z test markdown::tests::reads_every_kind_of_block ... ok
+2026-12-28T12:08:09.0544100Z test markdown::tests::no_edit_panics_on_any_block_of_odd_input ... ok
+2026-12-28T12:08:09.0544800Z test markdown::tests::removes_and_inserts_blocks ... ok
+2026-12-28T12:08:09.0545252Z test office::tests::a_glyph_box_follows_its_transform ... ok
+2026-12-28T12:08:09.0545810Z test markdown::tests::writing_markdown_into_a_block_makes_it_that_block ... ok
+2026-12-28T12:08:09.0546408Z test markdown::tests::editing_a_block_leaves_the_rest_byte_for_byte ... ok
+2026-12-28T12:08:09.0547204Z test office::tests::an_encrypted_package_is_what_its_name_says ... ok
+2026-12-28T12:08:09.0547710Z test ppt::tests::a_damaged_record_stream_ends_quietly ... ok
+2026-12-28T12:08:09.0548174Z test markdown::tests::ticking_a_task_changes_one_byte ... ok
+2026-12-28T12:08:09.0548702Z test office::tests::office_documents_are_told_from_pdfs_by_their_bytes ... ok
+2026-12-28T12:08:09.0549247Z test ppt::tests::reads_the_slides_text_and_size ... ok
+2026-12-28T12:08:09.0585698Z test tests::a_deck_font_missing_on_a_phone_gets_a_stand_in_of_its_kind ... ok
+2026-12-28T12:08:09.0590595Z test tests::a_selection_is_summed_and_counted ... ok
+2026-12-28T12:08:09.0644344Z test tests::a_sheet_with_cyrillic_text_exports_to_a_pdf_that_shows_it ... ok
+2026-12-28T12:08:09.0919954Z test tests::a_slide_reports_its_speaker_notes ... ok
+2026-12-28T12:08:09.0964628Z test tests::a_voice_comment_keeps_its_recording ... ok
+2026-12-28T12:08:09.1158173Z test tests::a_word_document_is_told_by_its_bytes_not_its_name ... ok
+2026-12-28T12:08:09.1159395Z test ppt::tests::a_slide_of_free_text_boxes_and_pictures_is_not_blank ... ok
+2026-12-28T12:08:09.1170269Z test tests::a_powerpoint_97_2003_file_opens_with_its_slides_text ... ok
+2026-12-28T12:08:09.1171174Z test tests::a_word_document_lists_its_headings_with_their_pages ... ok
+2026-12-28T12:08:09.1217803Z test tests::a_word_page_can_be_searched_selected_and_read ... ok
+2026-12-28T12:08:09.1248405Z test tests::a_word_document_is_typed_in_formatted_undone_and_saved ... ok
+2026-12-28T12:08:09.1249502Z test tests::a_word_paragraph_is_edited_in_place ... ok
+2026-12-28T12:08:09.1251677Z test tests::an_untouched_picture_keeps_its_colours ... ok
+2026-12-28T12:08:09.1252561Z test tests::a_workbook_is_edited_recalculated_undone_and_saved ... ok
+2026-12-28T12:08:09.1253402Z test tests::a_word_thumbnail_fits_the_size_asked ... ok
+2026-12-28T12:08:09.1287787Z test tests::closing_refuses_to_lose_edits ... ok
+2026-12-28T12:08:09.1288570Z test tests::charts_and_pictures_of_xlsx_and_xls_are_shown ... ok
+2026-12-28T12:08:09.1289449Z test tests::dump_sheet_sample ... ignored, prints what the workbook in ARTEFACT_SAMPLE holds, for a look
+2026-12-28T12:08:09.1317870Z test tests::develops_a_photo_and_saves_it ... ok
+2026-12-28T12:08:09.1325925Z test tests::export_highlights_from_external_and_artefact_markup ... ok
+2026-12-28T12:08:09.1378434Z test tests::flattens_the_outline ... ok
+2026-12-28T12:08:09.1808471Z test tests::form_scripts_run_when_fields_are_filled_and_buttons_pressed ... ok
+2026-12-28T12:08:09.2049631Z test tests::a_password_protected_presentation_asks_for_its_password ... ok
+2026-12-28T12:08:09.2063850Z test tests::links_are_found_in_every_kind_of_document ... ok
+2026-12-28T12:08:09.2118090Z test tests::lists_comments_links_widgets_and_thumbnails ... ok
+2026-12-28T12:08:09.2127985Z test tests::open_failures_are_told_apart ... ok
+2026-12-28T12:08:09.2157498Z test tests::opens_a_document_and_describes_its_pages ... ok
+2026-12-28T12:08:09.2349250Z test tests::opens_a_presentation_as_slides ... ok
+2026-12-28T12:08:09.2438768Z test tests::opens_a_word_document_beside_the_pdfs ... ok
+2026-12-28T12:08:09.2497661Z test tests::opens_a_workbook_and_serves_its_cells ... ok
+2026-12-28T12:08:09.2504876Z test tests::reading_blocks_split_paragraphs_and_map_characters_to_glyphs ... ok
+2026-12-28T12:08:09.2827144Z test tests::export_highlights_respects_copy_permissions_and_empty_documents ... ok
+2026-12-28T12:08:09.2835933Z test tests::render_sample ... ignored, renders the file in ARTEFACT_SAMPLE to raw RGBA beside it, for a look
+2026-12-28T12:08:09.2847692Z test tests::renders_a_page_and_a_tile ... ok
+2026-12-28T12:08:09.3008056Z test tests::renders_a_word_page_and_a_tile_with_its_text ... ok
+2026-12-28T12:08:09.3033333Z test tests::reports_tool_errors_instead_of_failing_hard ... ok
+2026-12-28T12:08:09.3117783Z test tests::resized_sheet_headers_survive_save_and_reopen ... ok
+2026-12-28T12:08:09.3215784Z test tests::runs_tools_and_tracks_undo ... ok
+2026-12-28T12:08:09.3216446Z test tests::search_options_and_fresh_text_after_an_edit ... ok
+2026-12-28T12:08:09.3317947Z test tests::selects_words_and_reads_their_text ... ok
+2026-12-28T12:08:09.3351844Z test tests::asks_for_a_password_and_opens_with_the_right_one ... ok
+2026-12-28T12:08:09.3377677Z test tests::tells_document_attachments_from_comment_attachments ... ok
+2026-12-28T12:08:09.3378370Z test tests::the_photo_editors_tools_are_settings_lightcraft_reads ... ok
+2026-12-28T12:08:09.3407672Z test word::tests::glyph_texts_follow_the_byte_ranges ... ok
+2026-12-28T12:08:09.3417713Z test word::tests::spaces_are_left_to_the_gaps ... ok
+2026-12-28T12:08:09.3418559Z test xls_art::tests::a_chart_reference_names_its_sheet_and_cells ... ok
+2026-12-28T12:08:09.3434100Z test xls_art::tests::column_names_go_past_z ... ok
+2026-12-28T12:08:09.3619315Z test tests::office_documents_export_to_pdf_and_their_own_formats ... ok
+2026-12-28T12:08:09.5792905Z test tests::refuses_bad_render_requests ... ok
+2026-12-28T12:08:10.8764157Z test tests::signs_with_a_digital_id_and_trusts_its_signer ... ok
+2026-12-28T12:08:10.8765891Z 
+2026-12-28T12:08:10.8766300Z test result: ok. 65 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.82s
+2026-12-28T12:08:10.8766893Z 
+2026-12-28T12:08:10.8839325Z [1m[92m   Doc-tests[0m artefact
+2026-12-28T12:08:11.1078055Z 
+2026-12-28T12:08:11.1078593Z running 0 tests
+2026-12-28T12:08:11.1078790Z 
+2026-12-28T12:08:11.1079057Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-28T12:08:11.1079364Z 

@@ -14,6 +14,7 @@ apply_overlay() {
   cp "${OVERLAY_DIR}/AndroidManifest.xml" "${ROOT_DIR}/artefact/src/main/AndroidManifest.xml"
   cp "${OVERLAY_DIR}/ArtefactHost.kt" "${ROOT_DIR}/artefact/src/main/java/com/chethan616/clearpdf/ArtefactHost.kt"
   cp "${OVERLAY_DIR}/ArtefactApplication.kt" "${ROOT_DIR}/artefact/src/main/java/com/chethan616/clearpdf/ArtefactApplication.kt"
+  cp "${OVERLAY_DIR}/ArtefactFileProvider.kt" "${ROOT_DIR}/artefact/src/main/java/com/chethan616/clearpdf/ArtefactFileProvider.kt"
 
   if [[ -f "${ROOT_DIR}/artefact/src/main/res/xml/file_paths.xml" ]]; then
     mv "${ROOT_DIR}/artefact/src/main/res/xml/file_paths.xml" "${ROOT_DIR}/artefact/src/main/res/xml/artefact_file_paths.xml"
@@ -40,7 +41,10 @@ replace_once(qp, "val eng = app.engine.await().getOrNull() ?: run {", "val eng =
 
 avm = root / "artefact/src/main/java/com/chethan616/clearpdf/ui/AppViewModel.kt"
 replace_once(avm, "import com.chethan616.clearpdf.ArtefactApplication", "import com.chethan616.clearpdf.ArtefactHost")
-replace_once(avm, "private val application = app as ArtefactApplication", "private val appEngine get() = ArtefactHost.engine(app)")
+replace_once(avm, "private val application = app as ArtefactApplication", "private val appEngine get() = ArtefactHost.engine(getApplication<Application>())")
+replace_once(avm, "val mime = runCatching { application.contentResolver.getType(uri) }.getOrNull()", "val mime = runCatching { getApplication<Application>().contentResolver.getType(uri) }.getOrNull()")
+replace_once(avm, "val intent = Intent(application, WindowActivity::class.java)", "val intent = Intent(getApplication<Application>(), WindowActivity::class.java)")
+replace_once(avm, "if (application.checkUriPermission(uri, android.os.Process.myPid(), android.os.Process.myUid(), flag)", "if (getApplication<Application>().checkUriPermission(uri, android.os.Process.myPid(), android.os.Process.myUid(), flag)")
 replace_once(avm, "val eng = engine ?: application.engine.await().getOrNull() ?: run {", "val eng = engine ?: appEngine.await().getOrNull() ?: run {")
 replace_once(avm, "val found = (engine ?: application.engine.await().getOrNull())?.let", "val found = (engine ?: appEngine.await().getOrNull())?.let")
 replace_once(avm, "application.engine.await().onSuccess { engine = it }.onFailure { engineProblem = it.userMessage }", "appEngine.await().onSuccess { engine = it }.onFailure { engineProblem = it.userMessage }")

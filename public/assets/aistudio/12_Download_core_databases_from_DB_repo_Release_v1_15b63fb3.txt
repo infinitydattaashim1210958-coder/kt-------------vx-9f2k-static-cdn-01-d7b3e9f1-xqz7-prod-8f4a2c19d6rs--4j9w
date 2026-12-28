@@ -1,0 +1,21 @@
+﻿2026-12-28T11:50:36.9470426Z ##[group]Run mkdir -p app/src/main/assets/databases
+2026-12-28T11:50:36.9470793Z [36;1mmkdir -p app/src/main/assets/databases[0m
+2026-12-28T11:50:36.9471073Z [36;1mgh release download v1 \[0m
+2026-12-28T11:50:36.9471562Z [36;1m  --repo "infinitydattaashim1210958-coder/-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w" \[0m
+2026-12-28T11:50:36.9472135Z [36;1m  --pattern "core.db.gz" --pattern "ramayana_core.db.gz" \[0m
+2026-12-28T11:50:36.9472468Z [36;1m  --clobber --dir app/src/main/assets/databases[0m
+2026-12-28T11:50:36.9472755Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-28T11:50:36.9512902Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:50:36.9513123Z env:
+2026-12-28T11:50:36.9513407Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:36.9513809Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:36.9514128Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:36.9514341Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:36.9514570Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:36.9514826Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:50:36.9515162Z   ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T11:50:36.9517881Z   GH_TOKEN: ***
+2026-12-28T11:50:36.9518072Z ##[endgroup]
+2026-12-28T11:50:37.9003186Z total 11M
+2026-12-28T11:50:37.9003558Z -rw-r--r-- 1 runner runner 7.9M Dec 28 11:50 core.db.gz
+2026-12-28T11:50:37.9003930Z -rw-r--r-- 1 runner runner 2.6M Dec 28 11:50 ramayana_core.db.gz

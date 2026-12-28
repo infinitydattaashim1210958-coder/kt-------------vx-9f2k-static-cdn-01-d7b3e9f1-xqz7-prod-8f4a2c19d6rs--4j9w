@@ -1,0 +1,211 @@
+﻿2026-12-28T11:49:53.7884932Z ##[group]Run dtolnay/rust-toolchain@1.99.0
+2026-12-28T11:49:53.7885198Z with:
+2026-12-28T11:49:53.7885474Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-28T11:49:53.7885808Z   components: rustfmt,clippy
+2026-12-28T11:49:53.7886012Z env:
+2026-12-28T11:49:53.7886259Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.7886637Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.7887101Z ##[endgroup]
+2026-12-28T11:49:53.7941777Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-28T11:49:53.7980825Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-28T11:49:53.7981157Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-28T11:49:53.7981579Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-28T11:49:53.7982025Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-28T11:49:53.7982326Z [36;1m  exit 1[0m
+2026-12-28T11:49:53.7982598Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-28T11:49:53.7982924Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-28T11:49:53.7983344Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-28T11:49:53.7983748Z [36;1m  else[0m
+2026-12-28T11:49:53.7984080Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-28T11:49:53.7984446Z [36;1m  fi[0m
+2026-12-28T11:49:53.7984696Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-28T11:49:53.7985104Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-28T11:49:53.7985460Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-28T11:49:53.7985857Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-28T11:49:53.7986232Z [36;1melse[0m
+2026-12-28T11:49:53.7986402Z [36;1m  delimiter=EOF[0m
+2026-12-28T11:49:53.7986646Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-28T11:49:53.7987153Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-28T11:49:53.7987477Z [36;1mfi[0m
+2026-12-28T11:49:53.8027542Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:49:53.8027843Z env:
+2026-12-28T11:49:53.8028090Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8028477Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8028824Z   toolchain: 1.99.0
+2026-12-28T11:49:53.8029000Z ##[endgroup]
+2026-12-28T11:49:53.8119506Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=17]
+2026-12-28T11:49:53.8123371Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-28T11:49:53.8141426Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-28T11:49:53.8141825Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-28T11:49:53.8180256Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:49:53.8180527Z env:
+2026-12-28T11:49:53.8180777Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8181166Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8181630Z ##[endgroup]
+2026-12-28T11:49:53.8247368Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=12]
+2026-12-28T11:49:53.8249540Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-28T11:49:53.8270537Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-28T11:49:53.8271043Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-28T11:49:53.8271644Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-28T11:49:53.8272218Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-28T11:49:53.8272447Z [36;1mfi[0m
+2026-12-28T11:49:53.8309964Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:49:53.8310244Z env:
+2026-12-28T11:49:53.8310499Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8310900Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8311212Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:49:53.8311428Z ##[endgroup]
+2026-12-28T11:49:53.8378349Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2026-12-28T11:49:53.8380559Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-28T11:49:53.8386430Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-28T11:49:53.8398555Z ##[start-action display=rustup toolchain install 1.99.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-28T11:49:53.8414193Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-28T11:49:53.8414750Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-28T11:49:53.8415118Z [36;1mflags=()[0m
+2026-12-28T11:49:53.8415419Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-28T11:49:53.8415783Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-28T11:49:53.8416187Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-28T11:49:53.8416534Z [36;1mlog=$(mktemp)[0m
+2026-12-28T11:49:53.8416902Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-28T11:49:53.8417185Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-28T11:49:53.8417637Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-28T11:49:53.8418085Z [36;1m    break[0m
+2026-12-28T11:49:53.8418263Z [36;1m  else[0m
+2026-12-28T11:49:53.8418434Z [36;1m    status=$?[0m
+2026-12-28T11:49:53.8418618Z [36;1m  fi[0m
+2026-12-28T11:49:53.8418866Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-28T11:49:53.8419319Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-28T11:49:53.8419693Z [36;1m    exit "$status"[0m
+2026-12-28T11:49:53.8419883Z [36;1m  fi[0m
+2026-12-28T11:49:53.8420183Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-28T11:49:53.8420519Z [36;1m  sleep 30[0m
+2026-12-28T11:49:53.8420687Z [36;1mdone[0m
+2026-12-28T11:49:53.8459334Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:49:53.8459614Z env:
+2026-12-28T11:49:53.8459862Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8460245Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:49:53.8460548Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:49:53.8460751Z   toolchain: 1.99.0
+2026-12-28T11:49:53.8461033Z   targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+2026-12-28T11:49:53.8461533Z   components: rustfmt,clippy
+2026-12-28T11:49:53.8461745Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-28T11:49:53.8461951Z ##[endgroup]
+2026-12-28T11:49:53.8833163Z info: syncing channel updates for 1.99.0-x86_64-unknown-linux-gnu
+2026-12-28T11:49:54.1129229Z info: latest update on 2026-10-01 for version 1.99.0 (b940084d7 2026-09-28)
+2026-12-28T11:49:54.1129677Z info: downloading 8 components
+2026-12-28T11:50:06.8284071Z 
+2026-12-28T11:50:06.8350089Z   1.99.0-x86_64-unknown-linux-gnu installed - rustc 1.99.0 (b940084d7 2026-09-28)
+2026-12-28T11:50:06.8350495Z 
+2026-12-28T11:50:06.8545144Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=13014]
+2026-12-28T11:50:06.8551054Z ##[start-action display=rustup default 1.99.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-28T11:50:06.8566933Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-28T11:50:06.8567428Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-28T11:50:06.8606275Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:06.8606551Z env:
+2026-12-28T11:50:06.8607186Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.8607589Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.8607919Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:06.8608160Z   toolchain: 1.99.0
+2026-12-28T11:50:06.8608331Z ##[endgroup]
+2026-12-28T11:50:06.8707309Z info: using existing install for 1.99.0-x86_64-unknown-linux-gnu
+2026-12-28T11:50:06.8714126Z info: default toolchain set to 1.99.0-x86_64-unknown-linux-gnu
+2026-12-28T11:50:06.8714493Z 
+2026-12-28T11:50:06.8805691Z   1.99.0-x86_64-unknown-linux-gnu unchanged - rustc 1.99.0 (b940084d7 2026-09-28)
+2026-12-28T11:50:06.8806015Z 
+2026-12-28T11:50:06.8824599Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=27]
+2026-12-28T11:50:06.8828208Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-28T11:50:06.8844303Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-28T11:50:06.8845005Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-28T11:50:06.8845547Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-28T11:50:06.8845954Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-28T11:50:06.8885136Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:06.8885419Z env:
+2026-12-28T11:50:06.8885674Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.8886068Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.8886389Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:06.8886607Z   toolchain: 1.99.0
+2026-12-28T11:50:06.8886917Z ##[endgroup]
+2026-12-28T11:50:06.9195067Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=36]
+2026-12-28T11:50:06.9197904Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-28T11:50:06.9214149Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-28T11:50:06.9214497Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-28T11:50:06.9214771Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-28T11:50:06.9215008Z [36;1mfi[0m
+2026-12-28T11:50:06.9253579Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:06.9253856Z env:
+2026-12-28T11:50:06.9254106Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9254498Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9254814Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:06.9255216Z ##[endgroup]
+2026-12-28T11:50:06.9338793Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=13]
+2026-12-28T11:50:06.9340801Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-28T11:50:06.9355834Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-28T11:50:06.9356317Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-28T11:50:06.9356600Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-28T11:50:06.9357055Z [36;1mfi[0m
+2026-12-28T11:50:06.9393240Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:06.9393513Z env:
+2026-12-28T11:50:06.9393767Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9394158Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9394470Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:06.9394691Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:06.9394881Z ##[endgroup]
+2026-12-28T11:50:06.9456351Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2026-12-28T11:50:06.9459762Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-28T11:50:06.9475087Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-28T11:50:06.9475523Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-28T11:50:06.9476087Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-28T11:50:06.9476695Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-28T11:50:06.9477413Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-28T11:50:06.9477860Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-28T11:50:06.9478292Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-28T11:50:06.9478748Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-28T11:50:06.9479156Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-28T11:50:06.9479441Z [36;1m  fi[0m
+2026-12-28T11:50:06.9479606Z [36;1mfi[0m
+2026-12-28T11:50:06.9514272Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:06.9514548Z env:
+2026-12-28T11:50:06.9514800Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9515199Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9515515Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:06.9515720Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:06.9515904Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:06.9516096Z   toolchain: 1.99.0
+2026-12-28T11:50:06.9516261Z ##[endgroup]
+2026-12-28T11:50:06.9792073Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=33]
+2026-12-28T11:50:06.9795545Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-28T11:50:06.9811299Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-28T11:50:06.9811911Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-28T11:50:06.9812416Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-28T11:50:06.9812787Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-28T11:50:06.9813039Z [36;1mfi[0m
+2026-12-28T11:50:06.9852251Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:06.9852534Z env:
+2026-12-28T11:50:06.9852778Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9853360Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:06.9853680Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:06.9853890Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:06.9854078Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:06.9854268Z   toolchain: 1.99.0
+2026-12-28T11:50:06.9854579Z ##[endgroup]
+2026-12-28T11:50:07.0031373Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=23]
+2026-12-28T11:50:07.0035578Z ##[start-action display=rustc +1.99.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-28T11:50:07.0051036Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-28T11:50:07.0051355Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-28T11:50:07.0089955Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:50:07.0090241Z env:
+2026-12-28T11:50:07.0090490Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:07.0090907Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:07.0091219Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:07.0091430Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:07.0091616Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:07.0091801Z   toolchain: 1.99.0
+2026-12-28T11:50:07.0091973Z ##[endgroup]
+2026-12-28T11:50:07.0242957Z rustc 1.99.0 (b940084d7 2026-09-28)
+2026-12-28T11:50:07.0243372Z binary: rustc
+2026-12-28T11:50:07.0243693Z commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+2026-12-28T11:50:07.0244073Z commit-date: 2026-09-28
+2026-12-28T11:50:07.0244354Z host: x86_64-unknown-linux-gnu
+2026-12-28T11:50:07.0244708Z release: 1.99.0
+2026-12-28T11:50:07.0244950Z LLVM version: 23.1.1
+2026-12-28T11:50:07.0258326Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=22]

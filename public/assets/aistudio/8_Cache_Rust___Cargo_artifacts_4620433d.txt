@@ -1,0 +1,26 @@
+﻿2026-12-28T11:50:10.5575823Z ##[group]Run actions/cache@v4
+2026-12-28T11:50:10.5576104Z with:
+2026-12-28T11:50:10.5576479Z   path: ~/.cargo/bin
+~/.cargo/registry/index
+~/.cargo/registry/cache
+~/.cargo/git/db
+rust/target
+artefact-engine/target
+
+2026-12-28T11:50:10.5577294Z   key: rust-android-Linux-1.99.0-8f69ae0f90a41679da017e875ea8f0071f62dd29a584ed9ee28bb34a6dd750e3
+2026-12-28T11:50:10.5577922Z   restore-keys: rust-android-Linux-1.99.0-
+
+2026-12-28T11:50:10.5578173Z   enableCrossOsArchive: false
+2026-12-28T11:50:10.5578394Z   fail-on-cache-miss: false
+2026-12-28T11:50:10.5578601Z   lookup-only: false
+2026-12-28T11:50:10.5578778Z   save-always: false
+2026-12-28T11:50:10.5578948Z env:
+2026-12-28T11:50:10.5579196Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:10.5579581Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:10.5579893Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:10.5580098Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:10.5580287Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:10.5580516Z ##[endgroup]
+2026-12-28T11:50:10.6501286Z (node:2308) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T11:50:10.6501898Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T11:50:10.7755407Z Cache not found for input keys: rust-android-Linux-1.99.0-8f69ae0f90a41679da017e875ea8f0071f62dd29a584ed9ee28bb34a6dd750e3, rust-android-Linux-1.99.0-

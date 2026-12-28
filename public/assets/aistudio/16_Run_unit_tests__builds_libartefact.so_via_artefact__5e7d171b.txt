@@ -1,0 +1,1841 @@
+﻿2026-12-28T12:08:11.1282345Z ##[group]Run gradle :app:testDevDebugUnitTest -Partefact.abis=arm64-v8a,armeabi-v7a,x86_64 --stacktrace
+2026-12-28T12:08:11.1283038Z [36;1mgradle :app:testDevDebugUnitTest -Partefact.abis=arm64-v8a,armeabi-v7a,x86_64 --stacktrace[0m
+2026-12-28T12:08:11.1325379Z shell: /usr/bin/bash -e {0}
+2026-12-28T12:08:11.1325627Z env:
+2026-12-28T12:08:11.1325928Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T12:08:11.1326346Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T12:08:11.1326680Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T12:08:11.1327097Z   CARGO_INCREMENTAL: 0
+2026-12-28T12:08:11.1327307Z   CARGO_TERM_COLOR: always
+2026-12-28T12:08:11.1327577Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T12:08:11.1327910Z   ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-28T12:08:11.1328219Z   SWADHYAY_ANDROID_ABIS: arm64-v8a armeabi-v7a x86_64
+2026-12-28T12:08:11.1328483Z ##[endgroup]
+2026-12-28T12:08:12.6538405Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-28T12:08:56.7558262Z > Task :artefact:preBuild UP-TO-DATE
+2026-12-28T12:08:56.7588134Z > Task :backdrop:preBuild UP-TO-DATE
+2026-12-28T12:08:56.7606139Z > Task :app:preBuild UP-TO-DATE
+2026-12-28T12:08:56.7647481Z > Task :artefact:preDebugBuild UP-TO-DATE
+2026-12-28T12:08:56.7667538Z > Task :backdrop:preDebugBuild UP-TO-DATE
+2026-12-28T12:08:56.7675036Z > Task :app:preDevDebugBuild UP-TO-DATE
+2026-12-28T12:08:56.9566466Z > Task :backdrop:processDebugNavigationResources
+2026-12-28T12:08:56.9615385Z > Task :artefact:processDebugNavigationResources
+2026-12-28T12:08:56.9616046Z > Task :app:generateDevDebugBuildConfig
+2026-12-28T12:08:56.9616636Z > Task :artefact:generateDebugResources
+2026-12-28T12:08:56.9617665Z > Task :backdrop:generateDebugResources
+2026-12-28T12:08:56.9618115Z > Task :app:generateDevDebugResources
+2026-12-28T12:08:57.0587825Z > Task :backdrop:packageDebugResources
+2026-12-28T12:08:57.0593756Z > Task :app:packageDevDebugResources
+2026-12-28T12:08:57.6517716Z > Task :backdrop:javaPreCompileDebug
+2026-12-28T12:08:57.6547796Z > Task :backdrop:writeDebugAarMetadata
+2026-12-28T12:08:57.6579309Z > Task :backdrop:extractDeepLinksDebug
+2026-12-28T12:08:57.7537862Z > Task :backdrop:parseDebugLocalResources
+2026-12-28T12:08:57.8536598Z > Task :backdrop:processDebugManifest
+2026-12-28T12:08:57.8544484Z > Task :backdrop:mapDebugSourceSetPaths
+2026-12-28T12:08:57.8557432Z > Task :backdrop:generateDebugRFile
+2026-12-28T12:08:58.1557947Z > Task :backdrop:compileDebugLibraryResources
+2026-12-28T12:08:58.2537992Z > Task :artefact:packageDebugResources
+2026-12-28T12:08:58.3537994Z > Task :artefact:lucideIconsDebug
+2026-12-28T12:08:58.3567790Z > Task :artefact:parseDebugLocalResources
+2026-12-28T12:09:00.3552621Z     Building arm64-v8a (aarch64-linux-android)
+2026-12-28T12:09:00.3553020Z 
+2026-12-28T12:09:00.3608957Z [1m[92m Downloading[0m crates ...
+2026-12-28T12:09:00.3609488Z > Task :artefact:cargoBuildDebug
+2026-12-28T12:09:00.3610196Z [1m[92m  Downloaded[0m android_log-sys v0.3.2
+2026-12-28T12:09:00.3610684Z [1m[92m  Downloaded[0m env_filter v0.1.4
+2026-12-28T12:09:00.3628227Z [1m[92m  Downloaded[0m android_logger v0.15.1
+2026-12-28T12:09:00.3642419Z [1m[92m  Downloaded[0m android_system_properties v0.1.6
+2026-12-28T12:09:00.3712856Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-12-28T12:09:00.3737760Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-28T12:09:00.3758065Z [1m[92m   Compiling[0m unicode-ident v1.0.26
+2026-12-28T12:09:00.3768228Z [1m[92m   Compiling[0m libc v0.2.189
+2026-12-28T12:09:00.3769215Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T12:09:00.3769882Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-28T12:09:00.3773290Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-28T12:09:00.3773840Z [1m[92m   Compiling[0m autocfg v1.5.1
+2026-12-28T12:09:00.3774345Z [1m[92m   Compiling[0m syn v3.0.6
+2026-12-28T12:09:00.3774846Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-28T12:09:00.3775760Z [1m[92m   Compiling[0m rand_core v0.10.1
+2026-12-28T12:09:00.3776276Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-12-28T12:09:00.3776963Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-28T12:09:00.4528269Z [1m[92m   Compiling[0m zeroize v1.9.0
+2026-12-28T12:09:00.7538218Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T12:09:01.2528058Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-28T12:09:01.5510186Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-28T12:09:01.8538096Z [1m[92m   Compiling[0m hybrid-array v0.4.15
+2026-12-28T12:09:02.6528506Z [1m[92m   Compiling[0m simd-adler32 v0.3.10
+2026-12-28T12:09:02.6548643Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T12:09:02.8528298Z [1m[92m   Compiling[0m adler2 v2.0.1
+2026-12-28T12:09:02.8557928Z [1m[92m   Compiling[0m crypto-common v0.2.2
+2026-12-28T12:09:02.9538370Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-12-28T12:09:04.1548813Z [1m[92m   Compiling[0m miniz_oxide v0.9.1
+2026-12-28T12:09:04.5538400Z [1m[92m   Compiling[0m crc32fast v1.5.2
+2026-12-28T12:09:04.7525077Z [1m[92m   Compiling[0m cmov v0.5.4
+2026-12-28T12:09:04.9522215Z [1m[92m   Compiling[0m ctutils v0.4.9
+2026-12-28T12:09:05.7528250Z [1m[92m   Compiling[0m zlib-rs v0.6.8
+2026-12-28T12:09:06.2507490Z [1m[92m   Compiling[0m const-oid v0.10.2
+2026-12-28T12:09:06.4507292Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T12:09:06.9506715Z [1m[92m   Compiling[0m block-buffer v0.12.1
+2026-12-28T12:09:07.0518071Z [1m[92m   Compiling[0m digest v0.11.3
+2026-12-28T12:09:07.1548300Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-12-28T12:09:07.1578475Z [1m[92m   Compiling[0m bytemuck_derive v1.12.1
+2026-12-28T12:09:07.5548416Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-28T12:09:08.7528065Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-12-28T12:09:09.2508169Z [1m[92m   Compiling[0m android_system_properties v0.1.6
+2026-12-28T12:09:09.4578360Z [1m[92m   Compiling[0m iana-time-zone v0.1.65
+2026-12-28T12:09:09.6510150Z [1m[92m   Compiling[0m arrayvec v0.7.8
+2026-12-28T12:09:09.7529787Z [1m[92m   Compiling[0m flate2 v1.1.10
+2026-12-28T12:09:10.1508199Z [1m[92m   Compiling[0m chrono v0.4.45
+2026-12-28T12:09:11.3522101Z [1m[92m   Compiling[0m cpubits v0.1.1
+2026-12-28T12:09:11.4528194Z [1m[92m   Compiling[0m cpufeatures v0.3.1
+2026-12-28T12:09:11.5541830Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T12:09:11.7518035Z [1m[92m   Compiling[0m zune-core v0.5.3
+2026-12-28T12:09:12.1528151Z [1m[92m   Compiling[0m zune-jpeg v0.5.15
+2026-12-28T12:09:12.2538062Z [1m[92m   Compiling[0m unicode-normalization v0.1.25
+2026-12-28T12:09:12.7508457Z [1m[92m   Compiling[0m smallvec v1.16.2
+2026-12-28T12:09:13.1507905Z [1m[92m   Compiling[0m font-types v0.12.5
+2026-12-28T12:09:13.3510764Z [1m[92m   Compiling[0m unicode-bidi v0.3.18
+2026-12-28T12:09:13.5527594Z [1m[92m   Compiling[0m crossbeam-utils v0.8.23
+2026-12-28T12:09:13.8508220Z [1m[92m   Compiling[0m log v0.4.34
+2026-12-28T12:09:14.1538102Z [1m[92m   Compiling[0m itoa v1.0.18
+2026-12-28T12:09:14.4528300Z [1m[92m   Compiling[0m sha2 v0.11.0
+2026-12-28T12:09:14.7508082Z [1m[92m   Compiling[0m polycool v0.4.0
+2026-12-28T12:09:16.0518190Z [1m[92m   Compiling[0m kurbo v0.13.1
+2026-12-28T12:09:16.2548229Z [1m[92m   Compiling[0m block-padding v0.4.2
+2026-12-28T12:09:16.3507961Z [1m[92m   Compiling[0m rustc-hash v2.1.3
+2026-12-28T12:09:16.4538373Z [1m[92m   Compiling[0m inout v0.2.2
+2026-12-28T12:09:16.6521137Z [1m[92m   Compiling[0m cipher v0.5.2
+2026-12-28T12:09:16.6547649Z [1m[92m   Compiling[0m equivalent v1.0.2
+2026-12-28T12:09:16.7519059Z [1m[92m   Compiling[0m allocator-api2 v0.2.21
+2026-12-28T12:09:17.0521688Z [1m[92m   Compiling[0m siphasher v1.0.4
+2026-12-28T12:09:17.3522748Z [1m[92m   Compiling[0m unicode-properties v0.1.4
+2026-12-28T12:09:17.4568387Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T12:09:17.4597915Z [1m[92m   Compiling[0m synstructure v0.14.0
+2026-12-28T12:09:17.7507419Z [1m[92m   Compiling[0m miniz_oxide v0.8.9
+2026-12-28T12:09:18.0708216Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-12-28T12:09:18.5507012Z [1m[92m   Compiling[0m fdeflate v0.3.7
+2026-12-28T12:09:19.8566305Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T12:09:19.9538042Z 
+2026-12-28T12:09:19.9553933Z > Task :app:processDevDebugNavigationResources
+2026-12-28T12:09:20.0531015Z > Task :app:parseDevDebugLocalResources
+2026-12-28T12:09:21.8515843Z [1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+2026-12-28T12:09:21.8516262Z 
+2026-12-28T12:09:21.8537783Z [1m[92m   Compiling[0m png v0.18.1
+2026-12-28T12:09:21.8538267Z > Task :artefact:cargoBuildDebug
+2026-12-28T12:09:21.8558107Z [1m[92m   Compiling[0m aes v0.9.3
+2026-12-28T12:09:21.8597735Z [1m[92m   Compiling[0m crossbeam-deque v0.8.8
+2026-12-28T12:09:21.8600221Z [1m[92m   Compiling[0m serde_json v1.0.151
+2026-12-28T12:09:21.8627578Z [1m[92m   Compiling[0m fearless_simd v0.4.1
+2026-12-28T12:09:21.8657441Z [1m[92m   Compiling[0m either v1.18.0
+2026-12-28T12:09:21.8667527Z [1m[92m   Compiling[0m rayon-core v1.13.0
+2026-12-28T12:09:22.3518193Z [1m[92m   Compiling[0m zerofrom-derive v0.1.8
+2026-12-28T12:09:23.0537266Z 
+2026-12-28T12:09:23.0547701Z > Task :app:javaPreCompileDevDebug
+2026-12-28T12:09:23.0597879Z > Task :app:mapDevDebugSourceSetPaths
+2026-12-28T12:09:23.0657667Z > Task :app:generateDevDebugRFile
+2026-12-28T12:09:23.1517644Z > Task :app:compileDevDebugNavigationResources
+2026-12-28T12:09:24.3528138Z [1m[92m   Compiling[0m stringprep v0.1.5
+2026-12-28T12:09:24.3528538Z 
+2026-12-28T12:09:24.3577678Z > Task :artefact:cargoBuildDebug
+2026-12-28T12:09:24.8620022Z [1m[92m   Compiling[0m zerofrom v0.1.8
+2026-12-28T12:09:27.4528095Z [1m[92m   Compiling[0m yoke-derive v0.8.4
+2026-12-28T12:09:28.0527164Z [1m[92m   Compiling[0m zerocopy v0.8.59
+2026-12-28T12:09:28.1511367Z [1m[92m   Compiling[0m stable_deref_trait v1.2.1
+2026-12-28T12:09:28.1511798Z 
+2026-12-28T12:09:28.1558060Z > Task :backdrop:compileDebugKotlin
+2026-12-28T12:09:28.4508449Z > Task :app:createDevDebugCompatibleScreenManifests
+2026-12-28T12:09:28.4537621Z > Task :app:extractDeepLinksDevDebug
+2026-12-28T12:09:28.4567518Z > Task :app:preDevDebugUnitTestBuild UP-TO-DATE
+2026-12-28T12:09:28.4579817Z > Task :app:javaPreCompileDevDebugUnitTest FROM-CACHE
+2026-12-28T12:09:30.1558074Z [1m[92m   Compiling[0m quick-error v2.0.1
+2026-12-28T12:09:30.1558460Z 
+2026-12-28T12:09:30.1587483Z [1m[92m   Compiling[0m weezl v0.1.12
+2026-12-28T12:09:30.1617288Z > Task :artefact:cargoBuildDebug
+2026-12-28T12:09:30.1647464Z [1m[92m   Compiling[0m pxfm v0.1.30
+2026-12-28T12:09:30.1707509Z [1m[92m   Compiling[0m rayon v1.12.0
+2026-12-28T12:09:30.1737394Z [1m[92m   Compiling[0m yoke v0.8.3
+2026-12-28T12:09:30.1767354Z [1m[92m   Compiling[0m zerocopy-derive v0.8.59
+2026-12-28T12:09:30.1767872Z [1m[92m   Compiling[0m color_quant v1.1.0
+2026-12-28T12:09:30.1857934Z [1m[92m   Compiling[0m byteorder-lite v0.1.0
+2026-12-28T12:09:30.7518309Z [1m[92m   Compiling[0m image-webp v0.2.4
+2026-12-28T12:09:32.7537619Z 
+2026-12-28T12:09:32.7598215Z > Task :app:mergeDevDebugResources
+2026-12-28T12:09:34.4518074Z [1m[92m   Compiling[0m gif v0.14.2
+2026-12-28T12:09:34.4518468Z 
+2026-12-28T12:09:34.4527231Z > Task :artefact:cargoBuildDebug
+2026-12-28T12:09:36.0518185Z [1m[92m   Compiling[0m indexmap v2.14.2
+2026-12-28T12:09:36.4508139Z [1m[92m   Compiling[0m read-fonts v0.41.0
+2026-12-28T12:09:37.4518070Z [1m[92m   Compiling[0m md-5 v0.11.0
+2026-12-28T12:09:37.7509336Z [1m[92m   Compiling[0m pin-project-lite v0.2.17
+2026-12-28T12:09:37.8506578Z [1m[92m   Compiling[0m moxcms v0.8.1
+2026-12-28T12:09:38.0528156Z [1m[92m   Compiling[0m half v2.7.1
+2026-12-28T12:09:38.9530230Z [1m[92m   Compiling[0m fax v0.2.7
+2026-12-28T12:09:39.4506433Z [1m[92m   Compiling[0m tiff v0.11.3
+2026-12-28T12:09:40.6509050Z [1m[92m   Compiling[0m pdfcraft-crypt v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/crypt)
+2026-12-28T12:09:43.6525735Z [1m[92m   Compiling[0m pdfcraft-filters v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/filters)
+2026-12-28T12:09:45.3508141Z [1m[92m   Compiling[0m pdfcraft-cos v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/cos)
+2026-12-28T12:09:47.3506980Z [1m[92m   Compiling[0m skrifa v0.44.0
+2026-12-28T12:09:47.6527270Z 
+2026-12-28T12:09:47.6546080Z > Task :backdrop:compileDebugKotlin
+2026-12-28T12:09:47.6559025Z w: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/backdrop/src/main/java/com/kyant/backdrop/highlight/HighlightModifier.kt:192:15 'fun asFrameworkPaint(): Paint' is deprecated. Use platform-specific extension to get platform reference.
+2026-12-28T12:09:47.6589094Z w: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/backdrop/src/main/java/com/kyant/backdrop/shadow/ShadowModifier.kt:138:15 'fun asFrameworkPaint(): Paint' is deprecated. Use platform-specific extension to get platform reference.
+2026-12-28T12:09:47.6617324Z 
+2026-12-28T12:09:47.6647820Z > Task :backdrop:compileDebugJavaWithJavac NO-SOURCE
+2026-12-28T12:09:47.8507800Z > Task :backdrop:processDebugJavaRes
+2026-12-28T12:09:47.8537732Z > Task :backdrop:bundleLibRuntimeToJarDebug
+2026-12-28T12:09:47.8567601Z > Task :backdrop:bundleLibCompileToJarDebug
+2026-12-28T12:09:54.3507763Z [1m[92m   Compiling[0m image v0.25.10
+2026-12-28T12:09:54.3508142Z 
+2026-12-28T12:09:54.3517542Z > Task :artefact:cargoBuildDebug
+2026-12-28T12:09:56.3506463Z [1m[92m   Compiling[0m fastrand v2.5.0
+2026-12-28T12:09:56.4507686Z [1m[92m   Compiling[0m hayro-ccitt v0.3.0
+2026-12-28T12:09:56.6508375Z [1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
+2026-12-28T12:09:56.7518376Z [1m[92m   Compiling[0m alloc-stdlib v0.2.4
+2026-12-28T12:09:56.8519220Z [1m[92m   Compiling[0m hayro-jbig2 v0.3.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-jbig2)
+2026-12-28T12:10:00.5506605Z [1m[92m   Compiling[0m hayro-jpeg2000 v0.3.5
+2026-12-28T12:10:02.8529840Z [1m[92m   Compiling[0m hayro-syntax v0.7.2 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-syntax)
+2026-12-28T12:10:03.0515222Z [1m[92m   Compiling[0m brotli-decompressor v5.0.3
+2026-12-28T12:10:06.4518326Z [1m[92m   Compiling[0m read-fonts v0.44.0
+2026-12-28T12:10:07.1519605Z [1m[92m   Compiling[0m pdfcraft-fonts v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/fonts)
+2026-12-28T12:10:08.3507294Z [1m[92m   Compiling[0m harfrust v0.12.0
+2026-12-28T12:10:16.4558110Z [1m[92m   Compiling[0m skrifa v0.47.0
+2026-12-28T12:10:23.3518492Z [1m[92m   Compiling[0m crypto-bigint v0.7.12
+2026-12-28T12:10:25.6528380Z [1m[92m   Compiling[0m zerovec-derive v0.11.6
+2026-12-28T12:10:26.5514303Z [1m[92m   Compiling[0m tracing-core v0.1.36
+2026-12-28T12:10:27.5528369Z [1m[92m   Compiling[0m unicode-segmentation v1.13.3
+2026-12-28T12:10:27.9518337Z [1m[92m   Compiling[0m rustversion v1.0.23
+2026-12-28T12:10:28.1518242Z [1m[92m   Compiling[0m tracing v0.1.44
+2026-12-28T12:10:28.4507978Z [1m[92m   Compiling[0m zerovec v0.11.8
+2026-12-28T12:10:29.0509474Z [1m[92m   Compiling[0m pdfcraft-model v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/model)
+2026-12-28T12:10:29.6518395Z [1m[92m   Compiling[0m hmac v0.13.0
+2026-12-28T12:10:29.7508086Z [1m[92m   Compiling[0m displaydoc v0.2.7
+2026-12-28T12:10:30.7528285Z [1m[92m   Compiling[0m anyhow v1.0.104
+2026-12-28T12:10:30.8518198Z [1m[92m   Compiling[0m semver v1.0.28
+2026-12-28T12:10:31.0528365Z [1m[92m   Compiling[0m rustc_version v0.4.1
+2026-12-28T12:10:31.5506436Z [1m[92m   Compiling[0m color v0.3.3
+2026-12-28T12:10:31.8508106Z [1m[92m   Compiling[0m euclid v0.22.14
+2026-12-28T12:10:32.4518878Z [1m[92m   Compiling[0m ff v0.14.0
+2026-12-28T12:10:32.4527732Z [1m[92m   Compiling[0m linebender_resource_handle v0.1.1
+2026-12-28T12:10:32.5508195Z [1m[92m   Compiling[0m peniko v0.6.1
+2026-12-28T12:10:32.6508273Z [1m[92m   Compiling[0m guillotiere v0.7.0
+2026-12-28T12:10:32.8519383Z [1m[92m   Compiling[0m pdfcraft-content v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/content)
+2026-12-28T12:10:32.9518095Z [1m[92m   Compiling[0m der v0.8.2
+2026-12-28T12:10:33.1519625Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T12:10:33.2508351Z [1m[92m   Compiling[0m regex-syntax v0.8.11
+2026-12-28T12:10:33.8516691Z [1m[92m   Compiling[0m rand_core v0.6.4
+2026-12-28T12:10:33.9518423Z [1m[92m   Compiling[0m scopeguard v1.2.0
+2026-12-28T12:10:34.0518218Z [1m[92m   Compiling[0m rand v0.8.8
+2026-12-28T12:10:34.4508145Z [1m[92m   Compiling[0m group v0.14.0
+2026-12-28T12:10:34.5538187Z [1m[92m   Compiling[0m tinystr v0.8.4
+2026-12-28T12:10:34.6518426Z [1m[92m   Compiling[0m jxl-bitstream v1.1.0
+2026-12-28T12:10:35.0528188Z [1m[92m   Compiling[0m phf_shared v0.11.3
+2026-12-28T12:10:35.1508741Z [1m[92m   Compiling[0m regex-automata v0.4.18
+2026-12-28T12:10:35.3508829Z [1m[92m   Compiling[0m signature v3.0.0
+2026-12-28T12:10:35.4506710Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-28T12:10:35.5528189Z [1m[92m   Compiling[0m writeable v0.6.4
+2026-12-28T12:10:35.7528281Z [1m[92m   Compiling[0m bumpalo v3.20.3
+2026-12-28T12:10:36.0508288Z [1m[92m   Compiling[0m winnow v1.0.4
+2026-12-28T12:10:36.7508224Z [1m[92m   Compiling[0m litemap v0.8.3
+2026-12-28T12:10:36.9507210Z [1m[92m   Compiling[0m rustix v1.1.5
+2026-12-28T12:10:37.0528127Z [1m[92m   Compiling[0m base16ct v1.0.0
+2026-12-28T12:10:37.0578019Z [1m[92m   Compiling[0m rten-base v0.26.0
+2026-12-28T12:10:37.2548134Z [1m[92m   Compiling[0m sec1 v0.8.1
+2026-12-28T12:10:37.2578040Z [1m[92m   Compiling[0m toml_parser v1.1.3+spec-1.1.0
+2026-12-28T12:10:37.7518371Z [1m[92m   Compiling[0m icu_locale_core v2.3.0
+2026-12-28T12:10:38.0510832Z [1m[92m   Compiling[0m phf_generator v0.11.3
+2026-12-28T12:10:38.1578222Z [1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+2026-12-28T12:10:38.3518128Z [1m[92m   Compiling[0m zerotrie v0.2.5
+2026-12-28T12:10:38.6508346Z [1m[92m   Compiling[0m potential_utf v0.1.6
+2026-12-28T12:10:38.7507018Z [1m[92m   Compiling[0m font-types v0.11.3
+2026-12-28T12:10:39.0506425Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T12:10:39.2506956Z [1m[92m   Compiling[0m icu_properties_data v2.3.0
+2026-12-28T12:10:39.3559375Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T12:10:39.3628259Z [1m[92m   Compiling[0m utf8_iter v1.0.4
+2026-12-28T12:10:39.5506041Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-28T12:10:39.5527957Z [1m[92m   Compiling[0m icu_collections v2.3.0
+2026-12-28T12:10:39.6508148Z [1m[92m   Compiling[0m read-fonts v0.39.2
+2026-12-28T12:10:39.8506725Z [1m[92m   Compiling[0m icu_provider v2.3.1
+2026-12-28T12:10:40.0521803Z [1m[92m   Compiling[0m regex v1.13.1
+2026-12-28T12:10:40.3506740Z [1m[92m   Compiling[0m phf_macros v0.11.3
+2026-12-28T12:10:40.7508307Z [1m[92m   Compiling[0m elliptic-curve v0.14.1
+2026-12-28T12:10:41.0519029Z [1m[92m   Compiling[0m jxl-oxide-common v1.0.0
+2026-12-28T12:10:41.0537423Z [1m[92m   Compiling[0m primefield v0.14.0
+2026-12-28T12:10:41.1518408Z [1m[92m   Compiling[0m encoding_rs v0.8.42
+2026-12-28T12:10:41.1537805Z [1m[92m   Compiling[0m jxl-grid v0.6.2
+2026-12-28T12:10:41.2518140Z [1m[92m   Compiling[0m jobserver v0.1.35
+2026-12-28T12:10:41.4528534Z [1m[92m   Compiling[0m phf_shared v0.14.0
+2026-12-28T12:10:41.5528752Z [1m[92m   Compiling[0m read-fonts v0.43.3
+2026-12-28T12:10:41.6518399Z [1m[92m   Compiling[0m ratex-types v0.1.14
+2026-12-28T12:10:42.2528390Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-28T12:10:43.2528204Z [1m[92m   Compiling[0m base64 v0.22.1
+2026-12-28T12:10:43.6511952Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T12:10:43.8508121Z [1m[92m   Compiling[0m libm v0.2.16
+2026-12-28T12:10:43.9528150Z [1m[92m   Compiling[0m find-msvc-tools v0.1.14
+2026-12-28T12:10:44.1506691Z [1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+2026-12-28T12:10:44.2528350Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-28T12:10:44.3508346Z [1m[92m   Compiling[0m cc v1.5.1
+2026-12-28T12:10:45.9518352Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T12:10:46.0506961Z [1m[92m   Compiling[0m phf_generator v0.14.0
+2026-12-28T12:10:46.1529496Z [1m[92m   Compiling[0m phf v0.11.3
+2026-12-28T12:10:46.2528269Z [1m[92m   Compiling[0m wnaf v0.14.1
+2026-12-28T12:10:46.5507015Z [1m[92m   Compiling[0m rten-parallel v0.26.0
+2026-12-28T12:10:46.6538189Z [1m[92m   Compiling[0m jxl-coding v1.0.1
+2026-12-28T12:10:48.2508321Z [1m[92m   Compiling[0m spki v0.8.1
+2026-12-28T12:10:48.4515789Z [1m[92m   Compiling[0m rfc6979 v0.6.0
+2026-12-28T12:10:48.4538765Z [1m[92m   Compiling[0m pdfcraft-annot v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/annot)
+2026-12-28T12:10:49.6528396Z [1m[92m   Compiling[0m harfrust v0.13.3
+2026-12-28T12:10:56.2508849Z [1m[92m   Compiling[0m jxl-threadpool v1.0.0
+2026-12-28T12:10:56.3518365Z [1m[92m   Compiling[0m phf_shared v0.13.1
+2026-12-28T12:10:56.5528367Z [1m[92m   Compiling[0m sha1 v0.11.0
+2026-12-28T12:10:56.8508359Z [1m[92m   Compiling[0m quick-xml v0.41.0
+2026-12-28T12:10:59.1507019Z [1m[92m   Compiling[0m multiversion_no_op v1.0.0
+2026-12-28T12:10:59.1508144Z [1m[92m   Compiling[0m ryu-js v1.0.3
+2026-12-28T12:10:59.4530234Z [1m[92m   Compiling[0m simdutf8 v0.1.5
+2026-12-28T12:10:59.4557629Z [1m[92m   Compiling[0m unicode-script v0.5.9
+2026-12-28T12:10:59.6528661Z [1m[92m   Compiling[0m cow-utils v0.1.3
+2026-12-28T12:10:59.7518222Z [1m[92m   Compiling[0m fast-float2 v0.2.4
+2026-12-28T12:10:59.8518258Z [1m[92m   Compiling[0m parking v2.2.1
+2026-12-28T12:10:59.9508304Z [1m[92m   Compiling[0m pastey v0.2.3
+2026-12-28T12:10:59.9537588Z [1m[92m   Compiling[0m boa_macros v0.22.0
+2026-12-28T12:11:00.2508167Z [1m[92m   Compiling[0m boa_string v0.22.0
+2026-12-28T12:11:01.5518251Z [1m[92m   Compiling[0m phf_generator v0.13.1
+2026-12-28T12:11:01.6508273Z [1m[92m   Compiling[0m ecdsa v0.17.0
+2026-12-28T12:11:02.1507245Z [1m[92m   Compiling[0m skrifa v0.42.1
+2026-12-28T12:11:03.5508339Z [1m[92m   Compiling[0m write-fonts v0.48.1
+2026-12-28T12:11:05.8518292Z [1m[92m   Compiling[0m rten-tensor v0.26.0
+2026-12-28T12:11:06.8508223Z [1m[92m   Compiling[0m icu_properties v2.3.0
+2026-12-28T12:11:08.4508219Z [1m[92m   Compiling[0m primeorder v0.14.0
+2026-12-28T12:11:08.4538090Z [1m[92m   Compiling[0m ratex-font v0.1.14
+2026-12-28T12:11:08.8506618Z [1m[92m   Compiling[0m phf_macros v0.14.0
+2026-12-28T12:11:09.0507032Z [1m[92m   Compiling[0m ratex-lexer v0.1.14
+2026-12-28T12:11:09.2508179Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T12:11:11.0508264Z [1m[92m   Compiling[0m cmake v0.1.58
+2026-12-28T12:11:11.2538735Z [1m[92m   Compiling[0m flatbuffers v24.12.23
+2026-12-28T12:11:11.4508671Z [1m[92m   Compiling[0m wordcraft-geom v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:11:12.1530834Z [1m[92m   Compiling[0m gridcraft-core v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:11:13.4506518Z [1m[92m   Compiling[0m bytes v1.12.1
+2026-12-28T12:11:14.2518199Z [1m[92m   Compiling[0m dunce v1.0.5
+2026-12-28T12:11:14.2537442Z [1m[92m   Compiling[0m regex-lite v0.1.9
+2026-12-28T12:11:16.3506518Z [1m[92m   Compiling[0m write16 v1.0.0
+2026-12-28T12:11:16.3507594Z [1m[92m   Compiling[0m base64 v0.23.1
+2026-12-28T12:11:16.7508312Z [1m[92m   Compiling[0m thin-vec v0.2.20
+2026-12-28T12:11:16.9528531Z [1m[92m   Compiling[0m pkg-config v0.3.34
+2026-12-28T12:11:17.0515990Z [1m[92m   Compiling[0m fs_extra v1.3.0
+2026-12-28T12:11:17.2506431Z [1m[92m   Compiling[0m utf16_iter v1.0.5
+2026-12-28T12:11:17.3506398Z [1m[92m   Compiling[0m icu_normalizer v2.3.0
+2026-12-28T12:11:17.4518251Z [1m[92m   Compiling[0m aws-lc-sys v0.45.0
+2026-12-28T12:11:18.4506442Z [1m[92m   Compiling[0m boa_gc v0.22.0
+2026-12-28T12:11:18.7508926Z [1m[92m   Compiling[0m wordcraft-doc v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:11:19.3518500Z [1m[92m   Compiling[0m ratex-parser v0.1.14
+2026-12-28T12:11:20.0508140Z [1m[92m   Compiling[0m phf v0.14.0
+2026-12-28T12:11:20.5528426Z [1m[92m   Compiling[0m core_maths v0.1.1
+2026-12-28T12:11:20.6518139Z [1m[92m   Compiling[0m subsetter v0.2.6
+2026-12-28T12:11:26.2506277Z [1m[92m   Compiling[0m phf_macros v0.13.1
+2026-12-28T12:11:26.8518320Z [1m[92m   Compiling[0m jxl-modular v0.11.3
+2026-12-28T12:11:28.6558215Z [1m[92m   Compiling[0m jxl-image v0.13.0
+2026-12-28T12:11:28.9509583Z [1m[92m   Compiling[0m toml_edit v0.25.15+spec-1.1.0
+2026-12-28T12:11:29.7519384Z [1m[92m   Compiling[0m zopfli v0.8.4
+2026-12-28T12:11:31.1510511Z [1m[92m   Compiling[0m strum_macros v0.28.0
+2026-12-28T12:11:31.3538379Z [1m[92m   Compiling[0m brotli v8.0.4
+2026-12-28T12:11:33.1508725Z [1m[92m   Compiling[0m lightcraft-geom v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:11:33.8508300Z [1m[92m   Compiling[0m num-integer v0.1.47
+2026-12-28T12:11:34.3518291Z [1m[92m   Compiling[0m chacha20 v0.10.2
+2026-12-28T12:11:34.5548703Z [1m[92m   Compiling[0m alloc-no-stdlib v3.0.0
+2026-12-28T12:11:34.6507819Z [1m[92m   Compiling[0m roxmltree v0.20.0
+2026-12-28T12:11:35.7506170Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-28T12:11:35.8508431Z [1m[92m   Compiling[0m futures-core v0.3.34
+2026-12-28T12:11:35.9516657Z [1m[92m   Compiling[0m unicode-linebreak v0.1.5
+2026-12-28T12:11:36.3549463Z [1m[92m   Compiling[0m hayro-postscript v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-postscript)
+2026-12-28T12:11:36.5518394Z [1m[92m   Compiling[0m bitflags v1.3.2
+2026-12-28T12:11:36.5547766Z [1m[92m   Compiling[0m rten-simd v0.26.0
+2026-12-28T12:11:36.7507822Z [1m[92m   Compiling[0m hayro-cmap v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-cmap)
+2026-12-28T12:11:38.5508495Z [1m[92m   Compiling[0m brotli-decompressor v6.3.0
+2026-12-28T12:11:38.7518163Z [1m[92m   Compiling[0m rand v0.10.3
+2026-12-28T12:11:39.4508327Z [1m[92m   Compiling[0m num-bigint v0.5.1
+2026-12-28T12:11:43.0506180Z [1m[92m   Compiling[0m phf v0.13.1
+2026-12-28T12:11:43.1506259Z [1m[92m   Compiling[0m strum v0.28.0
+2026-12-28T12:11:43.4518331Z [1m[92m   Compiling[0m zip v3.0.0
+2026-12-28T12:11:43.8518199Z [1m[92m   Compiling[0m proc-macro-crate v3.5.0
+2026-12-28T12:11:44.1508323Z [1m[92m   Compiling[0m jxl-vardct v0.11.1
+2026-12-28T12:11:44.9528169Z [1m[92m   Compiling[0m ratex-layout v0.1.14
+2026-12-28T12:11:45.2528296Z [1m[92m   Compiling[0m ttf-parser v0.25.1
+2026-12-28T12:11:49.0528432Z [1m[92m   Compiling[0m boa_interner v0.22.0
+2026-12-28T12:11:49.8506410Z [1m[92m   Compiling[0m event-listener v5.4.2
+2026-12-28T12:11:50.1518505Z [1m[92m   Compiling[0m vello_common v0.2.0
+2026-12-28T12:11:50.2518642Z [1m[92m   Compiling[0m curve25519-dalek v5.0.0
+2026-12-28T12:11:50.3509367Z [1m[92m   Compiling[0m deckcraft-geom v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:11:53.5568574Z [1m[92m   Compiling[0m crossbeam-channel v0.5.17
+2026-12-28T12:11:53.7519339Z [1m[92m   Compiling[0m deckcraft-color v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:11:54.1531773Z [1m[92m   Compiling[0m pin-project-internal v1.1.13
+2026-12-28T12:11:54.1557962Z [1m[92m   Compiling[0m equator-macro v0.4.2
+2026-12-28T12:11:54.8508864Z [1m[92m   Compiling[0m serde_spanned v1.1.1
+2026-12-28T12:11:54.9513962Z [1m[92m   Compiling[0m unicode-ccc v0.4.0
+2026-12-28T12:11:54.9538274Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-28T12:11:54.9567795Z [1m[92m   Compiling[0m web-time v1.1.0
+2026-12-28T12:11:55.0514811Z [1m[92m   Compiling[0m unicode-bidi-mirroring v0.4.0
+2026-12-28T12:11:55.0516513Z [1m[92m   Compiling[0m ryu v1.0.23
+2026-12-28T12:11:55.0517486Z [1m[92m   Compiling[0m arrayref v0.3.9
+2026-12-28T12:11:55.1506550Z [1m[92m   Compiling[0m portable-atomic v1.15.0
+2026-12-28T12:11:55.3506432Z [1m[92m   Compiling[0m futures-io v0.3.34
+2026-12-28T12:11:55.3539391Z [1m[92m   Compiling[0m wordcraft-fonts v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-fonts)
+2026-12-28T12:11:55.4507166Z [1m[92m   Compiling[0m craft-proof v0.1.0 (https://github.com/storytold/craft-libs?rev=01315d9c92b5b0e69082d35ca56099461a1efd45#01315d9c)
+2026-12-28T12:11:55.5506219Z [1m[92m   Compiling[0m strict-num v0.1.1
+2026-12-28T12:11:55.6508334Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2026-12-28T12:11:55.6527638Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-28T12:11:55.7506228Z [1m[92m   Compiling[0m time-macros v0.2.32
+2026-12-28T12:11:56.8536625Z [1m[92m   Compiling[0m tiny-skia-path v0.12.0
+2026-12-28T12:11:57.4506552Z [1m[92m   Compiling[0m futures-lite v2.6.1
+2026-12-28T12:11:58.0528990Z [1m[92m   Compiling[0m pdf-writer v0.15.0
+2026-12-28T12:11:58.1506252Z [1m[92m   Compiling[0m rustybuzz v0.20.1
+2026-12-28T12:12:02.0529826Z [1m[92m   Compiling[0m toml v1.1.6+spec-1.1.0
+2026-12-28T12:12:04.2507004Z [1m[92m   Compiling[0m pin-project v1.1.13
+2026-12-28T12:12:04.2548211Z [1m[92m   Compiling[0m equator v0.4.2
+2026-12-28T12:12:04.4506996Z [1m[92m   Compiling[0m deckcraft-model v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:12:07.1514125Z [1m[92m   Compiling[0m ordered-channel v1.2.0
+2026-12-28T12:12:07.1537441Z [1m[92m   Compiling[0m glifo v0.3.0
+2026-12-28T12:12:10.7518271Z [1m[92m   Compiling[0m event-listener-strategy v0.5.4
+2026-12-28T12:12:10.8528338Z [1m[92m   Compiling[0m boa_ast v0.22.0
+2026-12-28T12:12:11.3506972Z [1m[92m   Compiling[0m gridcraft-math v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:12:12.5506236Z [1m[92m   Compiling[0m jxl-frame v0.13.3
+2026-12-28T12:12:15.1508900Z [1m[92m   Compiling[0m num_enum_derive v0.7.6
+2026-12-28T12:12:15.7524577Z [1m[92m   Compiling[0m uniffi_internal_macros v0.32.2
+2026-12-28T12:12:16.3507624Z [1m[92m   Compiling[0m hayro-interpret v0.7.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-interpret)
+2026-12-28T12:12:16.9506160Z [1m[92m   Compiling[0m wuff v0.2.10
+2026-12-28T12:12:19.8506230Z [1m[92m   Compiling[0m rten-model-file v0.26.0
+2026-12-28T12:12:20.5508172Z [1m[92m   Compiling[0m rten-gemm v0.26.0
+2026-12-28T12:12:21.5506135Z [1m[92m   Compiling[0m rten-vecmath v0.26.0
+2026-12-28T12:12:21.7508897Z [1m[92m   Compiling[0m lightcraft-color v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:12:22.4524124Z [1m[92m   Compiling[0m gridcraft-formula v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:12:25.1506403Z [1m[92m   Compiling[0m rten-shape-inference v0.26.0
+2026-12-28T12:12:25.8506302Z [1m[92m   Compiling[0m lock_api v0.4.14
+2026-12-28T12:12:26.0507620Z [1m[92m   Compiling[0m vello_common v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_common)
+2026-12-28T12:12:29.1506504Z [1m[92m   Compiling[0m wordcraft-metafile v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:12:29.9548307Z [1m[92m   Compiling[0m cbc v0.2.1
+2026-12-28T12:12:29.9577543Z [1m[92m   Compiling[0m concurrent-queue v2.5.0
+2026-12-28T12:12:30.1528322Z [1m[92m   Compiling[0m dynify-macros v0.1.2
+2026-12-28T12:12:30.6528321Z [1m[92m   Compiling[0m regress v0.12.0
+2026-12-28T12:12:31.1505856Z [1m[92m   Compiling[0m float-cmp v0.9.0
+2026-12-28T12:12:31.1517603Z [1m[92m   Compiling[0m errno v0.3.14
+2026-12-28T12:12:31.2505664Z [1m[92m   Compiling[0m num_cpus v1.17.0
+2026-12-28T12:12:31.3529870Z [1m[92m   Compiling[0m thread_local v1.1.10
+2026-12-28T12:12:31.5518364Z [1m[92m   Compiling[0m powerfmt v0.2.0
+2026-12-28T12:12:32.1506274Z [1m[92m   Compiling[0m num_threads v0.1.7
+2026-12-28T12:12:32.2540894Z [1m[92m   Compiling[0m deckcraft-fonts v0.15.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/deckcraft-fonts)
+2026-12-28T12:12:32.4506184Z [1m[92m   Compiling[0m xmp-writer v0.3.3
+2026-12-28T12:12:33.7518136Z [1m[92m   Compiling[0m fnv v1.0.7
+2026-12-28T12:12:33.7547738Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T12:12:34.3528273Z [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+2026-12-28T12:12:34.5518808Z [1m[92m   Compiling[0m deranged v0.5.8
+2026-12-28T12:12:34.9508299Z [1m[92m   Compiling[0m imagesize v0.14.0
+2026-12-28T12:12:35.7508740Z [1m[92m   Compiling[0m fixedbitset v0.5.7
+2026-12-28T12:12:35.7518022Z [1m[92m   Compiling[0m uuid v1.26.1
+2026-12-28T12:12:35.9505913Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-28T12:12:36.1506650Z [1m[92m   Compiling[0m cfb v0.15.0
+2026-12-28T12:12:36.1507827Z [1m[92m   Compiling[0m futures-concurrency v7.7.1
+2026-12-28T12:12:36.7527525Z [1m[92m   Compiling[0m time v0.3.55
+2026-12-28T12:12:37.2528393Z [1m[92m   Compiling[0m krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:12:39.3506641Z [1m[92m   Compiling[0m dashmap v6.2.1
+2026-12-28T12:12:39.8507302Z [1m[92m   Compiling[0m boa_parser v0.22.0
+2026-12-28T12:12:43.2506297Z [1m[92m   Compiling[0m tempfile v3.27.0
+2026-12-28T12:12:43.2508275Z [1m[92m   Compiling[0m vello_cpu v0.2.0
+2026-12-28T12:12:43.5506244Z [1m[92m   Compiling[0m rten v0.26.0
+2026-12-28T12:12:51.1506437Z [1m[92m   Compiling[0m dynify v0.1.2
+2026-12-28T12:12:51.2505877Z [1m[92m   Compiling[0m async-channel v2.5.0
+2026-12-28T12:12:51.3509558Z [1m[92m   Compiling[0m vello_cpu v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_cpu)
+2026-12-28T12:12:55.8507192Z [1m[92m   Compiling[0m gridcraft-model v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:13:07.3506297Z [1m[92m   Compiling[0m num_enum v0.7.6
+2026-12-28T12:13:08.4507248Z [1m[92m   Compiling[0m aligned-vec v0.6.4
+2026-12-28T12:13:10.3508354Z [1m[92m   Compiling[0m jxl-color v0.11.0
+2026-12-28T12:13:12.3518362Z [1m[92m   Compiling[0m idna_adapter v1.2.2
+2026-12-28T12:13:12.3578174Z [1m[92m   Compiling[0m rten-imageproc v0.26.0
+2026-12-28T12:13:13.6507859Z [1m[92m   Compiling[0m pdfcraft-edit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/edit)
+2026-12-28T12:13:19.4518266Z [1m[92m   Compiling[0m ed25519 v3.0.0
+2026-12-28T12:13:19.6531682Z [1m[92m   Compiling[0m pdfcraft-forms v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/forms)
+2026-12-28T12:13:33.4522771Z [1m[92m   Compiling[0m crypto-primes v0.7.2
+2026-12-28T12:13:34.8508393Z [1m[92m   Compiling[0m pic-scale v0.7.12
+2026-12-28T12:13:36.0508278Z [1m[92m   Compiling[0m itertools v0.15.0
+2026-12-28T12:13:37.5507171Z [1m[92m   Compiling[0m ecb v0.2.1
+2026-12-28T12:13:37.6538064Z [1m[92m   Compiling[0m keccak v0.2.2
+2026-12-28T12:13:37.7506414Z [1m[92m   Compiling[0m small_btree v0.1.0
+2026-12-28T12:13:37.9528065Z [1m[92m   Compiling[0m nom v8.0.0
+2026-12-28T12:13:38.4518782Z [1m[92m   Compiling[0m fs-err v3.3.2
+2026-12-28T12:13:38.7518325Z [1m[92m   Compiling[0m tap v1.0.1
+2026-12-28T12:13:38.8505978Z [1m[92m   Compiling[0m epaint_default_fonts v0.37.0
+2026-12-28T12:13:38.8527819Z [1m[92m   Compiling[0m tag_ptr v0.1.0
+2026-12-28T12:13:38.9521448Z [1m[92m   Compiling[0m sponge-cursor v0.1.0
+2026-12-28T12:13:39.1508328Z [1m[92m   Compiling[0m oneshot v0.2.1
+2026-12-28T12:13:39.2528077Z [1m[92m   Compiling[0m weezl v0.2.1
+2026-12-28T12:13:40.1508377Z [1m[92m   Compiling[0m intrusive-collections v0.10.3
+2026-12-28T12:13:40.7514997Z [1m[92m   Compiling[0m camino v1.2.6
+2026-12-28T12:13:40.8518012Z [1m[92m   Compiling[0m rangemap v1.8.0
+2026-12-28T12:13:40.9506108Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-12-28T12:13:41.0509932Z [1m[92m   Compiling[0m form_urlencoded v1.2.2
+2026-12-28T12:13:41.1507417Z [1m[92m   Compiling[0m lopdf v0.45.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/lopdf)
+2026-12-28T12:13:41.2508091Z [1m[92m   Compiling[0m boa_engine v0.22.0
+2026-12-28T12:13:44.5518294Z [1m[92m   Compiling[0m ocrs v0.13.1
+2026-12-28T12:13:46.0508089Z [1m[92m   Compiling[0m sha3 v0.12.0
+2026-12-28T12:13:50.8529558Z [1m[92m   Compiling[0m hayro v0.7.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro)
+2026-12-28T12:13:54.4505685Z [1m[92m   Compiling[0m rsa v0.10.0
+2026-12-28T12:13:56.6518157Z [1m[92m   Compiling[0m ed25519-dalek v3.0.0
+2026-12-28T12:13:56.8506933Z [1m[92m   Compiling[0m idna v1.1.0
+2026-12-28T12:13:58.6528901Z [1m[92m   Compiling[0m wordcraft-layout v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:13:59.1506252Z [1m[92m   Compiling[0m jxl-render v0.12.4
+2026-12-28T12:14:15.0505964Z [1m[92m   Compiling[0m uniffi_pipeline v0.32.2
+2026-12-28T12:14:15.8508672Z [1m[92m   Compiling[0m craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:14:15.9518737Z [1m[92m   Compiling[0m lightcraft-raster v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:14:16.9528372Z [1m[92m   Compiling[0m jxl-jbr v0.2.1
+2026-12-28T12:14:17.3509240Z [1m[92m   Compiling[0m pdfcraft-xfa v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfa)
+2026-12-28T12:14:23.9528882Z [1m[92m   Compiling[0m gridcraft-numfmt v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:14:25.9528994Z [1m[92m   Compiling[0m gridcraft-functions v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:14:39.2508246Z [1m[92m   Compiling[0m bp256 v0.14.0
+2026-12-28T12:14:41.8518300Z [1m[92m   Compiling[0m bp384 v0.14.0
+2026-12-28T12:14:43.1512687Z [1m[92m   Compiling[0m p521 v0.14.0
+2026-12-28T12:14:44.0505884Z [1m[92m   Compiling[0m p256 v0.14.0
+2026-12-28T12:14:45.9506154Z [1m[92m   Compiling[0m p384 v0.14.0
+2026-12-28T12:14:47.3508172Z [1m[92m   Compiling[0m pbkdf2 v0.13.0
+2026-12-28T12:14:47.3508762Z [1m[92m   Compiling[0m des v0.9.0
+2026-12-28T12:14:47.5508149Z [1m[92m   Compiling[0m rc2 v0.9.0
+2026-12-28T12:14:47.6508551Z [1m[92m   Compiling[0m lightcraft-tiff v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:14:47.9518138Z [1m[92m   Compiling[0m ripemd v0.2.0
+2026-12-28T12:14:48.9508328Z [1m[92m   Compiling[0m toml_writer v1.1.2+spec-1.1.0
+2026-12-28T12:14:49.0528493Z [1m[92m   Compiling[0m craft-print v0.1.0 (https://github.com/storytold/craft-libs?rev=666c358065261a2816b376fa3bb10538dbf53040#666c3580)
+2026-12-28T12:14:49.5505814Z [1m[92m   Compiling[0m jpeg-encoder v0.7.1
+2026-12-28T12:14:49.6507167Z [1m[92m   Compiling[0m pdfcraft-print v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/print)
+2026-12-28T12:14:50.1511838Z [1m[92m   Compiling[0m pdfcraft-sign v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/sign)
+2026-12-28T12:14:51.0509299Z [1m[92m   Compiling[0m lightcraft-meta v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:14:52.7518819Z [1m[92m   Compiling[0m gridcraft-calc v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:14:58.3509523Z [1m[92m   Compiling[0m pdfcraft-redact v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/redact)
+2026-12-28T12:15:01.2505929Z [1m[92m   Compiling[0m jxl-oxide v0.12.6
+2026-12-28T12:15:03.3505668Z [1m[92m   Compiling[0m uniffi_meta v0.32.2
+2026-12-28T12:15:03.9528009Z [1m[92m   Compiling[0m url v2.5.8
+2026-12-28T12:15:05.7509276Z [1m[92m   Compiling[0m pdfcraft-render v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/render)
+2026-12-28T12:15:07.5529359Z [1m[92m   Compiling[0m pdfcraft-ocr v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/ocr)
+2026-12-28T12:15:08.0508868Z [1m[92m   Compiling[0m deckcraft-text v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:15:09.0519358Z [1m[92m   Compiling[0m pdfcraft-xfdf v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfdf)
+2026-12-28T12:15:13.4514087Z [1m[92m   Compiling[0m pdfcraft-audit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/audit)
+2026-12-28T12:15:13.9510433Z [1m[92m   Compiling[0m pdfcraft-create v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/create)
+2026-12-28T12:15:14.5506120Z [1m[92m   Compiling[0m deckcraft-anim v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:15:20.0509012Z [1m[92m   Compiling[0m pdfcraft-js v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/js)
+2026-12-28T12:15:21.1529289Z [1m[92m   Compiling[0m pdfcraft-preflight v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/preflight)
+2026-12-28T12:15:22.7538043Z [1m[92m   Compiling[0m chardetng v1.0.0
+2026-12-28T12:15:23.2507782Z [1m[92m   Compiling[0m pdfcraft-optimize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/optimize)
+2026-12-28T12:15:23.5509263Z [1m[92m   Compiling[0m pdfcraft-measure v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/measure)
+2026-12-28T12:15:25.2507397Z [1m[92m   Compiling[0m pdfcraft-organize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/organize)
+2026-12-28T12:15:28.3507260Z [1m[92m   Compiling[0m pdfcraft-a11y v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/a11y)
+2026-12-28T12:15:35.0528756Z [1m[92m   Compiling[0m deckcraft-metafile v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:15:35.8506729Z [1m[92m   Compiling[0m pdfcraft-export v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/export)
+2026-12-28T12:15:36.2518864Z [1m[92m   Compiling[0m craft-crw v0.1.0 (https://github.com/storytold/craft-libs?rev=f3b62ec61f45534392376492fc5ad33047375205#f3b62ec6)
+2026-12-28T12:15:37.0509740Z [1m[92m   Compiling[0m pdfcraft-geom v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/geom)
+2026-12-28T12:15:37.3518260Z [1m[92m   Compiling[0m pulldown-cmark v0.13.6
+2026-12-28T12:15:37.4518674Z [1m[92m   Compiling[0m craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82a24b006eefa036b43c09a67fb9a3fbd17ffe63#82a24b00)
+2026-12-28T12:15:39.0507404Z [1m[92m   Compiling[0m pdfcraft-compare v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/compare)
+2026-12-28T12:15:39.8519268Z [1m[92m   Compiling[0m pdfcraft-engine v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/engine)
+2026-12-28T12:15:40.5518889Z [1m[92m   Compiling[0m lightcraft-raw v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:15:40.8508769Z [1m[92m   Compiling[0m deckcraft-render v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:15:47.0508710Z [1m[92m   Compiling[0m wordcraft-formats v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:16:03.7508193Z [1m[92m   Compiling[0m uniffi_macros v0.32.2
+2026-12-28T12:16:06.7518862Z [1m[92m   Compiling[0m gridcraft-chart v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:16:12.5528621Z [1m[92m   Compiling[0m wordcraft-pdf v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:16:13.0518827Z [1m[92m   Compiling[0m wordcraft-docx v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:16:18.5518720Z [1m[92m   Compiling[0m wordcraft-render v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:16:26.2528882Z [1m[92m   Compiling[0m gridcraft-xlsx v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:16:31.2518671Z [1m[92m   Compiling[0m wordcraft-docbin v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:16:46.2518924Z [1m[92m   Compiling[0m lightcraft-develop v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:16:58.1529537Z [1m[92m   Compiling[0m gridcraft-pdf v0.16.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/gridcraft-pdf)
+2026-12-28T12:16:59.8528150Z [1m[92m   Compiling[0m uniffi_core v0.32.2
+2026-12-28T12:17:00.3519240Z [1m[92m   Compiling[0m lightcraft-inpaint v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:17:00.6518220Z [1m[92m   Compiling[0m jpeg-decoder v0.3.2
+2026-12-28T12:17:02.1508204Z [1m[92m   Compiling[0m moxcms v0.9.1
+2026-12-28T12:17:02.3528249Z [1m[92m   Compiling[0m env_filter v0.1.4
+2026-12-28T12:17:02.8530712Z [1m[92m   Compiling[0m pdfcraft-platform v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/platform)
+2026-12-28T12:17:02.9506270Z [1m[92m   Compiling[0m android_log-sys v0.3.2
+2026-12-28T12:17:02.9518218Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-28T12:17:03.1519537Z [1m[92m   Compiling[0m pdfcraft-automation v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/automation)
+2026-12-28T12:17:03.2518395Z [1m[92m   Compiling[0m android_logger v0.15.1
+2026-12-28T12:17:03.4507127Z [1m[92m   Compiling[0m lightcraft-pipeline v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:17:07.4509143Z [1m[92m   Compiling[0m lightcraft-codecs v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:17:12.5528459Z [1m[92m   Compiling[0m uniffi v0.32.2
+2026-12-28T12:17:12.5588806Z [1m[92m   Compiling[0m gridcraft-engine v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:17:27.4511489Z [1m[92m   Compiling[0m wordcraft-engine v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-engine)
+2026-12-28T12:17:29.0508852Z [1m[92m   Compiling[0m deckcraft-pdf v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:17:32.4518620Z [1m[92m   Compiling[0m deckcraft-pptx v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:19:53.8506544Z [1m[92m   Compiling[0m artefact-mobile v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/mobile)
+2026-12-28T12:20:13.1505666Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 11m 14s
+2026-12-28T12:20:13.1506118Z     Building armeabi-v7a (armv7-linux-androideabi)
+2026-12-28T12:20:13.5520061Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T12:20:13.5547565Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-28T12:20:13.5577699Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-28T12:20:13.5607443Z [1m[92m   Compiling[0m libc v0.2.189
+2026-12-28T12:20:13.5608082Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-28T12:20:13.5637351Z [1m[92m   Compiling[0m rand_core v0.10.1
+2026-12-28T12:20:13.6518225Z [1m[92m   Compiling[0m zeroize v1.9.0
+2026-12-28T12:20:13.7529339Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-12-28T12:20:13.8528349Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-28T12:20:13.8540292Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T12:20:14.2506071Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-28T12:20:14.2537736Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-12-28T12:20:14.4508307Z [1m[92m   Compiling[0m simd-adler32 v0.3.10
+2026-12-28T12:20:14.4537895Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T12:20:14.5538400Z [1m[92m   Compiling[0m adler2 v2.0.1
+2026-12-28T12:20:14.5567830Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-12-28T12:20:14.6518317Z [1m[92m   Compiling[0m miniz_oxide v0.9.1
+2026-12-28T12:20:14.6547972Z [1m[92m   Compiling[0m hybrid-array v0.4.15
+2026-12-28T12:20:15.1506033Z [1m[92m   Compiling[0m crypto-common v0.2.2
+2026-12-28T12:20:15.1537518Z [1m[92m   Compiling[0m cmov v0.5.4
+2026-12-28T12:20:15.3507375Z [1m[92m   Compiling[0m crc32fast v1.5.2
+2026-12-28T12:20:15.3536252Z [1m[92m   Compiling[0m ctutils v0.4.9
+2026-12-28T12:20:15.6505907Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T12:20:15.7505895Z [1m[92m   Compiling[0m zlib-rs v0.6.8
+2026-12-28T12:20:15.9505902Z [1m[92m   Compiling[0m const-oid v0.10.2
+2026-12-28T12:20:16.0506023Z [1m[92m   Compiling[0m block-buffer v0.12.1
+2026-12-28T12:20:16.1505730Z [1m[92m   Compiling[0m smallvec v1.16.2
+2026-12-28T12:20:16.1527879Z [1m[92m   Compiling[0m digest v0.11.3
+2026-12-28T12:20:16.2518558Z [1m[92m   Compiling[0m android_system_properties v0.1.6
+2026-12-28T12:20:16.3528373Z [1m[92m   Compiling[0m iana-time-zone v0.1.65
+2026-12-28T12:20:16.3529360Z [1m[92m   Compiling[0m arrayvec v0.7.8
+2026-12-28T12:20:16.3557895Z [1m[92m   Compiling[0m cpubits v0.1.1
+2026-12-28T12:20:16.3587913Z [1m[92m   Compiling[0m chrono v0.4.45
+2026-12-28T12:20:16.4548335Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T12:20:16.5518245Z [1m[92m   Compiling[0m zune-core v0.5.3
+2026-12-28T12:20:16.7508169Z [1m[92m   Compiling[0m zune-jpeg v0.5.15
+2026-12-28T12:20:16.7537609Z [1m[92m   Compiling[0m unicode-normalization v0.1.25
+2026-12-28T12:20:17.2508264Z [1m[92m   Compiling[0m flate2 v1.1.10
+2026-12-28T12:20:17.7506519Z [1m[92m   Compiling[0m font-types v0.12.5
+2026-12-28T12:20:17.7529263Z [1m[92m   Compiling[0m unicode-bidi v0.3.18
+2026-12-28T12:20:18.0505734Z [1m[92m   Compiling[0m log v0.4.34
+2026-12-28T12:20:18.1508327Z [1m[92m   Compiling[0m itoa v1.0.18
+2026-12-28T12:20:18.2520828Z [1m[92m   Compiling[0m crossbeam-utils v0.8.23
+2026-12-28T12:20:18.3518126Z [1m[92m   Compiling[0m polycool v0.4.0
+2026-12-28T12:20:18.3547430Z [1m[92m   Compiling[0m sha2 v0.11.0
+2026-12-28T12:20:18.6505873Z [1m[92m   Compiling[0m kurbo v0.13.1
+2026-12-28T12:20:19.4519816Z [1m[92m   Compiling[0m block-padding v0.4.2
+2026-12-28T12:20:19.5508523Z [1m[92m   Compiling[0m rustc-hash v2.1.3
+2026-12-28T12:20:19.5558993Z [1m[92m   Compiling[0m inout v0.2.2
+2026-12-28T12:20:19.6505979Z [1m[92m   Compiling[0m unicode-properties v0.1.4
+2026-12-28T12:20:19.6527669Z [1m[92m   Compiling[0m cipher v0.5.2
+2026-12-28T12:20:19.7513392Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T12:20:19.7527760Z [1m[92m   Compiling[0m equivalent v1.0.2
+2026-12-28T12:20:19.8508598Z [1m[92m   Compiling[0m allocator-api2 v0.2.21
+2026-12-28T12:20:19.8558051Z [1m[92m   Compiling[0m miniz_oxide v0.8.9
+2026-12-28T12:20:19.9507153Z [1m[92m   Compiling[0m fdeflate v0.3.7
+2026-12-28T12:20:20.1518250Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-12-28T12:20:20.6508324Z [1m[92m   Compiling[0m siphasher v1.0.4
+2026-12-28T12:20:20.8508346Z [1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+2026-12-28T12:20:20.8517648Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T12:20:20.8557496Z [1m[92m   Compiling[0m png v0.18.1
+2026-12-28T12:20:20.9518078Z [1m[92m   Compiling[0m aes v0.9.3
+2026-12-28T12:20:21.0518239Z [1m[92m   Compiling[0m fearless_simd v0.4.1
+2026-12-28T12:20:21.2505952Z [1m[92m   Compiling[0m either v1.18.0
+2026-12-28T12:20:21.3508682Z [1m[92m   Compiling[0m crossbeam-deque v0.8.8
+2026-12-28T12:20:21.3547755Z [1m[92m   Compiling[0m serde_json v1.0.151
+2026-12-28T12:20:21.6505894Z [1m[92m   Compiling[0m rayon-core v1.13.0
+2026-12-28T12:20:21.8529200Z [1m[92m   Compiling[0m stringprep v0.1.5
+2026-12-28T12:20:23.0528599Z [1m[92m   Compiling[0m zerofrom v0.1.8
+2026-12-28T12:20:23.3505981Z [1m[92m   Compiling[0m quick-error v2.0.1
+2026-12-28T12:20:23.4518126Z [1m[92m   Compiling[0m weezl v0.1.12
+2026-12-28T12:20:23.6508530Z [1m[92m   Compiling[0m pxfm v0.1.30
+2026-12-28T12:20:24.1506026Z [1m[92m   Compiling[0m stable_deref_trait v1.2.1
+2026-12-28T12:20:24.2521724Z [1m[92m   Compiling[0m zerocopy v0.8.59
+2026-12-28T12:20:24.2567853Z [1m[92m   Compiling[0m yoke v0.8.3
+2026-12-28T12:20:24.2597947Z [1m[92m   Compiling[0m rayon v1.12.0
+2026-12-28T12:20:24.4518091Z [1m[92m   Compiling[0m byteorder-lite v0.1.0
+2026-12-28T12:20:24.5528356Z [1m[92m   Compiling[0m color_quant v1.1.0
+2026-12-28T12:20:24.6505970Z [1m[92m   Compiling[0m image-webp v0.2.4
+2026-12-28T12:20:24.7506258Z [1m[92m   Compiling[0m gif v0.14.2
+2026-12-28T12:20:26.6508294Z [1m[92m   Compiling[0m indexmap v2.14.2
+2026-12-28T12:20:26.9508328Z [1m[92m   Compiling[0m read-fonts v0.41.0
+2026-12-28T12:20:27.4538374Z [1m[92m   Compiling[0m md-5 v0.11.0
+2026-12-28T12:20:27.6528605Z [1m[92m   Compiling[0m pin-project-lite v0.2.17
+2026-12-28T12:20:27.6557980Z [1m[92m   Compiling[0m moxcms v0.8.1
+2026-12-28T12:20:30.4518533Z [1m[92m   Compiling[0m half v2.7.1
+2026-12-28T12:20:30.7508990Z [1m[92m   Compiling[0m fax v0.2.7
+2026-12-28T12:20:31.0518225Z [1m[92m   Compiling[0m tiff v0.11.3
+2026-12-28T12:20:31.8529329Z [1m[92m   Compiling[0m pdfcraft-crypt v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/crypt)
+2026-12-28T12:20:33.2507232Z [1m[92m   Compiling[0m pdfcraft-filters v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/filters)
+2026-12-28T12:20:33.5525780Z [1m[92m   Compiling[0m pdfcraft-cos v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/cos)
+2026-12-28T12:20:34.0508149Z [1m[92m   Compiling[0m skrifa v0.44.0
+2026-12-28T12:20:36.5521463Z [1m[92m   Compiling[0m image v0.25.10
+2026-12-28T12:20:41.2506303Z [1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
+2026-12-28T12:20:41.2527835Z [1m[92m   Compiling[0m hayro-ccitt v0.3.0
+2026-12-28T12:20:41.4506283Z [1m[92m   Compiling[0m hayro-jbig2 v0.3.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-jbig2)
+2026-12-28T12:20:46.5508866Z [1m[92m   Compiling[0m alloc-stdlib v0.2.4
+2026-12-28T12:20:46.5545531Z [1m[92m   Compiling[0m hayro-jpeg2000 v0.3.5
+2026-12-28T12:20:46.9505645Z [1m[92m   Compiling[0m brotli-decompressor v5.0.3
+2026-12-28T12:20:47.2518275Z [1m[92m   Compiling[0m read-fonts v0.44.0
+2026-12-28T12:20:51.8507722Z [1m[92m   Compiling[0m hayro-syntax v0.7.2 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-syntax)
+2026-12-28T12:20:54.3507824Z [1m[92m   Compiling[0m pdfcraft-fonts v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/fonts)
+2026-12-28T12:20:54.3527481Z [1m[92m   Compiling[0m skrifa v0.47.0
+2026-12-28T12:21:01.1518294Z [1m[92m   Compiling[0m harfrust v0.12.0
+2026-12-28T12:21:05.2508322Z [1m[92m   Compiling[0m crypto-bigint v0.7.12
+2026-12-28T12:21:07.1505873Z [1m[92m   Compiling[0m tracing-core v0.1.36
+2026-12-28T12:21:07.8508180Z [1m[92m   Compiling[0m unicode-segmentation v1.13.3
+2026-12-28T12:21:08.3506002Z [1m[92m   Compiling[0m zerovec v0.11.8
+2026-12-28T12:21:08.9505840Z [1m[92m   Compiling[0m tracing v0.1.44
+2026-12-28T12:21:09.3507298Z [1m[92m   Compiling[0m pdfcraft-model v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/model)
+2026-12-28T12:21:09.8505513Z [1m[92m   Compiling[0m hmac v0.13.0
+2026-12-28T12:21:09.9519660Z [1m[92m   Compiling[0m color v0.3.3
+2026-12-28T12:21:11.0528482Z [1m[92m   Compiling[0m euclid v0.22.14
+2026-12-28T12:21:11.6507407Z [1m[92m   Compiling[0m ff v0.14.0
+2026-12-28T12:21:11.7513190Z [1m[92m   Compiling[0m linebender_resource_handle v0.1.1
+2026-12-28T12:21:11.7513802Z [1m[92m   Compiling[0m peniko v0.6.1
+2026-12-28T12:21:11.7514240Z [1m[92m   Compiling[0m guillotiere v0.7.0
+2026-12-28T12:21:12.0509401Z [1m[92m   Compiling[0m pdfcraft-content v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/content)
+2026-12-28T12:21:12.2505865Z [1m[92m   Compiling[0m der v0.8.2
+2026-12-28T12:21:13.2505589Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T12:21:13.6508231Z [1m[92m   Compiling[0m scopeguard v1.2.0
+2026-12-28T12:21:13.7518135Z [1m[92m   Compiling[0m regex-syntax v0.8.11
+2026-12-28T12:21:14.3528275Z [1m[92m   Compiling[0m group v0.14.0
+2026-12-28T12:21:14.5519036Z [1m[92m   Compiling[0m tinystr v0.8.4
+2026-12-28T12:21:14.6505662Z [1m[92m   Compiling[0m jxl-bitstream v1.1.0
+2026-12-28T12:21:14.8508307Z [1m[92m   Compiling[0m signature v3.0.0
+2026-12-28T12:21:14.9526887Z [1m[92m   Compiling[0m bumpalo v3.20.3
+2026-12-28T12:21:14.9547733Z [1m[92m   Compiling[0m writeable v0.6.4
+2026-12-28T12:21:15.1548325Z [1m[92m   Compiling[0m base16ct v1.0.0
+2026-12-28T12:21:15.1609013Z [1m[92m   Compiling[0m rten-base v0.26.0
+2026-12-28T12:21:15.2518269Z [1m[92m   Compiling[0m litemap v0.8.3
+2026-12-28T12:21:15.2548046Z [1m[92m   Compiling[0m sec1 v0.8.1
+2026-12-28T12:21:15.4518265Z [1m[92m   Compiling[0m icu_locale_core v2.3.0
+2026-12-28T12:21:15.9505847Z [1m[92m   Compiling[0m regex-automata v0.4.18
+2026-12-28T12:21:16.0518342Z [1m[92m   Compiling[0m zerotrie v0.2.5
+2026-12-28T12:21:16.3506144Z [1m[92m   Compiling[0m potential_utf v0.1.6
+2026-12-28T12:21:16.4508147Z [1m[92m   Compiling[0m font-types v0.11.3
+2026-12-28T12:21:16.7506228Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T12:21:16.8528393Z [1m[92m   Compiling[0m utf8_iter v1.0.4
+2026-12-28T12:21:16.9508114Z [1m[92m   Compiling[0m icu_collections v2.3.0
+2026-12-28T12:21:17.4518122Z [1m[92m   Compiling[0m icu_properties_data v2.3.0
+2026-12-28T12:21:17.5506075Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-28T12:21:17.5530466Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T12:21:17.5557639Z [1m[92m   Compiling[0m read-fonts v0.39.2
+2026-12-28T12:21:17.5558166Z [1m[92m   Compiling[0m icu_provider v2.3.1
+2026-12-28T12:21:18.0518299Z [1m[92m   Compiling[0m elliptic-curve v0.14.1
+2026-12-28T12:21:18.3508213Z [1m[92m   Compiling[0m jxl-oxide-common v1.0.0
+2026-12-28T12:21:18.4508299Z [1m[92m   Compiling[0m primefield v0.14.0
+2026-12-28T12:21:18.5507493Z [1m[92m   Compiling[0m jxl-grid v0.6.2
+2026-12-28T12:21:18.7510940Z [1m[92m   Compiling[0m phf_shared v0.11.3
+2026-12-28T12:21:18.9518105Z [1m[92m   Compiling[0m read-fonts v0.43.3
+2026-12-28T12:21:19.2508197Z [1m[92m   Compiling[0m regex v1.13.1
+2026-12-28T12:21:20.2506974Z [1m[92m   Compiling[0m ratex-types v0.1.14
+2026-12-28T12:21:20.7518115Z [1m[92m   Compiling[0m base64 v0.22.1
+2026-12-28T12:21:21.1505782Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T12:21:21.3528020Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T12:21:21.4508096Z [1m[92m   Compiling[0m libm v0.2.16
+2026-12-28T12:21:21.4537762Z [1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+2026-12-28T12:21:21.5508020Z [1m[92m   Compiling[0m phf v0.11.3
+2026-12-28T12:21:21.6509882Z [1m[92m   Compiling[0m encoding_rs v0.8.42
+2026-12-28T12:21:21.6528664Z [1m[92m   Compiling[0m wnaf v0.14.1
+2026-12-28T12:21:21.9518282Z [1m[92m   Compiling[0m rten-parallel v0.26.0
+2026-12-28T12:21:21.9547674Z [1m[92m   Compiling[0m jxl-coding v1.0.1
+2026-12-28T12:21:23.4508155Z [1m[92m   Compiling[0m spki v0.8.1
+2026-12-28T12:21:23.5518374Z [1m[92m   Compiling[0m rfc6979 v0.6.0
+2026-12-28T12:21:23.6529289Z [1m[92m   Compiling[0m pdfcraft-annot v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/annot)
+2026-12-28T12:21:28.7505780Z [1m[92m   Compiling[0m harfrust v0.13.3
+2026-12-28T12:21:30.6508192Z [1m[92m   Compiling[0m jxl-threadpool v1.0.0
+2026-12-28T12:21:30.6537899Z [1m[92m   Compiling[0m sha1 v0.11.0
+2026-12-28T12:21:30.9508217Z [1m[92m   Compiling[0m quick-xml v0.41.0
+2026-12-28T12:21:32.7505553Z [1m[92m   Compiling[0m fastrand v2.5.0
+2026-12-28T12:21:32.9506150Z [1m[92m   Compiling[0m fast-float2 v0.2.4
+2026-12-28T12:21:33.1505754Z [1m[92m   Compiling[0m unicode-script v0.5.9
+2026-12-28T12:21:33.5508162Z [1m[92m   Compiling[0m parking v2.2.1
+2026-12-28T12:21:33.5527727Z [1m[92m   Compiling[0m ryu-js v1.0.3
+2026-12-28T12:21:33.8528140Z [1m[92m   Compiling[0m boa_string v0.22.0
+2026-12-28T12:21:35.7505650Z [1m[92m   Compiling[0m skrifa v0.42.1
+2026-12-28T12:21:38.6505993Z [1m[92m   Compiling[0m write-fonts v0.48.1
+2026-12-28T12:21:39.0505575Z [1m[92m   Compiling[0m ecdsa v0.17.0
+2026-12-28T12:21:39.5509890Z [1m[92m   Compiling[0m rten-tensor v0.26.0
+2026-12-28T12:21:42.0518309Z [1m[92m   Compiling[0m icu_properties v2.3.0
+2026-12-28T12:21:43.5508062Z [1m[92m   Compiling[0m primeorder v0.14.0
+2026-12-28T12:21:43.9508242Z [1m[92m   Compiling[0m ratex-font v0.1.14
+2026-12-28T12:21:44.4509819Z [1m[92m   Compiling[0m ratex-lexer v0.1.14
+2026-12-28T12:21:44.6518521Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T12:21:46.0528233Z [1m[92m   Compiling[0m anyhow v1.0.104
+2026-12-28T12:21:46.1508559Z [1m[92m   Compiling[0m wordcraft-geom v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:21:46.9514759Z [1m[92m   Compiling[0m phf_shared v0.14.0
+2026-12-28T12:21:47.2506276Z [1m[92m   Compiling[0m gridcraft-core v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:21:48.4508227Z [1m[92m   Compiling[0m regex-lite v0.1.9
+2026-12-28T12:21:49.2518106Z [1m[92m   Compiling[0m thin-vec v0.2.20
+2026-12-28T12:21:49.4505620Z [1m[92m   Compiling[0m write16 v1.0.0
+2026-12-28T12:21:49.5519317Z [1m[92m   Compiling[0m bytes v1.12.1
+2026-12-28T12:21:50.2508159Z [1m[92m   Compiling[0m base64 v0.23.1
+2026-12-28T12:21:50.3518152Z [1m[92m   Compiling[0m utf16_iter v1.0.5
+2026-12-28T12:21:50.4505954Z [1m[92m   Compiling[0m icu_normalizer v2.3.0
+2026-12-28T12:21:50.5505983Z [1m[92m   Compiling[0m wordcraft-doc v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:21:51.7518077Z [1m[92m   Compiling[0m boa_gc v0.22.0
+2026-12-28T12:21:52.4505524Z [1m[92m   Compiling[0m ratex-parser v0.1.14
+2026-12-28T12:21:53.8508072Z [1m[92m   Compiling[0m phf v0.14.0
+2026-12-28T12:21:54.3508267Z [1m[92m   Compiling[0m flatbuffers v24.12.23
+2026-12-28T12:21:54.4508277Z [1m[92m   Compiling[0m core_maths v0.1.1
+2026-12-28T12:21:54.4527798Z [1m[92m   Compiling[0m subsetter v0.2.6
+2026-12-28T12:21:59.8518182Z [1m[92m   Compiling[0m jxl-modular v0.11.3
+2026-12-28T12:22:01.5508398Z [1m[92m   Compiling[0m jxl-image v0.13.0
+2026-12-28T12:22:01.7528321Z [1m[92m   Compiling[0m zopfli v0.8.4
+2026-12-28T12:22:02.9508620Z [1m[92m   Compiling[0m brotli v8.0.4
+2026-12-28T12:22:03.3505977Z [1m[92m   Compiling[0m phf_shared v0.13.1
+2026-12-28T12:22:03.6508529Z [1m[92m   Compiling[0m lightcraft-geom v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:22:04.3518658Z [1m[92m   Compiling[0m num-integer v0.1.47
+2026-12-28T12:22:04.8518159Z [1m[92m   Compiling[0m chacha20 v0.10.2
+2026-12-28T12:22:05.0506273Z [1m[92m   Compiling[0m unicode-linebreak v0.1.5
+2026-12-28T12:22:05.2505825Z [1m[92m   Compiling[0m alloc-no-stdlib v3.0.0
+2026-12-28T12:22:05.2508005Z [1m[92m   Compiling[0m hayro-postscript v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-postscript)
+2026-12-28T12:22:05.6519184Z [1m[92m   Compiling[0m bitflags v1.3.2
+2026-12-28T12:22:05.6527599Z [1m[92m   Compiling[0m rten-simd v0.26.0
+2026-12-28T12:22:06.1525320Z [1m[92m   Compiling[0m winnow v1.0.4
+2026-12-28T12:22:06.5518386Z [1m[92m   Compiling[0m roxmltree v0.20.0
+2026-12-28T12:22:07.1518619Z [1m[92m   Compiling[0m futures-core v0.3.34
+2026-12-28T12:22:07.2528447Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-28T12:22:07.2587982Z [1m[92m   Compiling[0m toml_parser v1.1.3+spec-1.1.0
+2026-12-28T12:22:08.0518886Z [1m[92m   Compiling[0m hayro-cmap v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-cmap)
+2026-12-28T12:22:08.8508107Z [1m[92m   Compiling[0m brotli-decompressor v6.3.0
+2026-12-28T12:22:09.8519508Z [1m[92m   Compiling[0m rand v0.10.3
+2026-12-28T12:22:10.5528236Z [1m[92m   Compiling[0m num-bigint v0.5.1
+2026-12-28T12:22:13.6505912Z [1m[92m   Compiling[0m phf v0.13.1
+2026-12-28T12:22:13.7505798Z [1m[92m   Compiling[0m zip v3.0.0
+2026-12-28T12:22:15.4513686Z [1m[92m   Compiling[0m strum v0.28.0
+2026-12-28T12:22:15.4527470Z [1m[92m   Compiling[0m jxl-vardct v0.11.1
+2026-12-28T12:22:16.6518084Z [1m[92m   Compiling[0m ratex-layout v0.1.14
+2026-12-28T12:22:18.1505575Z [1m[92m   Compiling[0m ttf-parser v0.25.1
+2026-12-28T12:22:19.8505557Z [1m[92m   Compiling[0m boa_interner v0.22.0
+2026-12-28T12:22:20.4511018Z [1m[92m   Compiling[0m aws-lc-sys v0.45.0
+2026-12-28T12:22:21.1506254Z [1m[92m   Compiling[0m event-listener v5.4.2
+2026-12-28T12:22:21.3506094Z [1m[92m   Compiling[0m vello_common v0.2.0
+2026-12-28T12:22:22.4518718Z [1m[92m   Compiling[0m deckcraft-geom v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:22:24.5506321Z [1m[92m   Compiling[0m crossbeam-channel v0.5.17
+2026-12-28T12:22:25.0507622Z [1m[92m   Compiling[0m deckcraft-color v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:22:25.4506266Z [1m[92m   Compiling[0m serde_spanned v1.1.1
+2026-12-28T12:22:25.4528677Z [1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+2026-12-28T12:22:25.6528264Z [1m[92m   Compiling[0m web-time v1.1.0
+2026-12-28T12:22:25.6537447Z [1m[92m   Compiling[0m futures-io v0.3.34
+2026-12-28T12:22:25.7518284Z [1m[92m   Compiling[0m strict-num v0.1.1
+2026-12-28T12:22:25.7547795Z [1m[92m   Compiling[0m unicode-ccc v0.4.0
+2026-12-28T12:22:25.8528424Z [1m[92m   Compiling[0m unicode-bidi-mirroring v0.4.0
+2026-12-28T12:22:25.8547575Z [1m[92m   Compiling[0m ryu v1.0.23
+2026-12-28T12:22:25.8567752Z [1m[92m   Compiling[0m arrayref v0.3.9
+2026-12-28T12:22:25.9508492Z [1m[92m   Compiling[0m tiny-skia-path v0.12.0
+2026-12-28T12:22:26.0508240Z [1m[92m   Compiling[0m pdf-writer v0.15.0
+2026-12-28T12:22:26.8505319Z [1m[92m   Compiling[0m rustybuzz v0.20.1
+2026-12-28T12:22:29.5508715Z [1m[92m   Compiling[0m craft-proof v0.1.0 (https://github.com/storytold/craft-libs?rev=01315d9c92b5b0e69082d35ca56099461a1efd45#01315d9c)
+2026-12-28T12:22:29.5519527Z [1m[92m   Compiling[0m wordcraft-fonts v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-fonts)
+2026-12-28T12:22:29.5557484Z [1m[92m   Compiling[0m futures-lite v2.6.1
+2026-12-28T12:22:30.3519022Z [1m[92m   Compiling[0m portable-atomic v1.15.0
+2026-12-28T12:22:30.3520669Z [1m[92m   Compiling[0m pin-project v1.1.13
+2026-12-28T12:22:30.4517996Z [1m[92m   Compiling[0m equator v0.4.2
+2026-12-28T12:22:30.5505760Z [1m[92m   Compiling[0m toml v1.1.6+spec-1.1.0
+2026-12-28T12:22:32.7514860Z [1m[92m   Compiling[0m deckcraft-model v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:22:33.8505665Z [1m[92m   Compiling[0m ordered-channel v1.2.0
+2026-12-28T12:22:33.9505304Z [1m[92m   Compiling[0m curve25519-dalek v5.0.0
+2026-12-28T12:22:33.9517392Z [1m[92m   Compiling[0m glifo v0.3.0
+2026-12-28T12:22:36.8522986Z [1m[92m   Compiling[0m event-listener-strategy v0.5.4
+2026-12-28T12:22:36.8549300Z [1m[92m   Compiling[0m boa_ast v0.22.0
+2026-12-28T12:22:39.1569183Z [1m[92m   Compiling[0m gridcraft-math v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:22:40.2518275Z [1m[92m   Compiling[0m jxl-frame v0.13.3
+2026-12-28T12:22:43.9506410Z [1m[92m   Compiling[0m hayro-interpret v0.7.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-interpret)
+2026-12-28T12:22:44.1528305Z [1m[92m   Compiling[0m wuff v0.2.10
+2026-12-28T12:22:45.5518377Z [1m[92m   Compiling[0m rten-model-file v0.26.0
+2026-12-28T12:22:46.5528286Z [1m[92m   Compiling[0m rten-vecmath v0.26.0
+2026-12-28T12:22:46.6518078Z [1m[92m   Compiling[0m rten-gemm v0.26.0
+2026-12-28T12:22:47.0508751Z [1m[92m   Compiling[0m lightcraft-color v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:22:47.6528707Z [1m[92m   Compiling[0m gridcraft-formula v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:22:49.3538351Z [1m[92m   Compiling[0m rten-shape-inference v0.26.0
+2026-12-28T12:22:50.1508513Z [1m[92m   Compiling[0m rustix v1.1.5
+2026-12-28T12:22:50.1517758Z [1m[92m   Compiling[0m lock_api v0.4.14
+2026-12-28T12:22:50.3509221Z [1m[92m   Compiling[0m vello_common v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_common)
+2026-12-28T12:22:53.2508785Z [1m[92m   Compiling[0m wordcraft-metafile v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:22:53.3505860Z [1m[92m   Compiling[0m cbc v0.2.1
+2026-12-28T12:22:53.4538135Z [1m[92m   Compiling[0m concurrent-queue v2.5.0
+2026-12-28T12:22:53.5505784Z [1m[92m   Compiling[0m regress v0.12.0
+2026-12-28T12:22:54.6538442Z [1m[92m   Compiling[0m float-cmp v0.9.0
+2026-12-28T12:22:54.7508313Z [1m[92m   Compiling[0m num_cpus v1.17.0
+2026-12-28T12:22:54.7509094Z [1m[92m   Compiling[0m errno v0.3.14
+2026-12-28T12:22:54.8506048Z [1m[92m   Compiling[0m thread_local v1.1.10
+2026-12-28T12:22:54.9528156Z [1m[92m   Compiling[0m xmp-writer v0.3.3
+2026-12-28T12:22:55.7505880Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-28T12:22:55.8528237Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-28T12:22:55.9505684Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T12:22:56.5505770Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2026-12-28T12:22:56.8528332Z [1m[92m   Compiling[0m imagesize v0.14.0
+2026-12-28T12:22:57.5520396Z [1m[92m   Compiling[0m deranged v0.5.8
+2026-12-28T12:22:58.6505574Z [1m[92m   Compiling[0m fixedbitset v0.5.7
+2026-12-28T12:22:58.9506347Z [1m[92m   Compiling[0m fnv v1.0.7
+2026-12-28T12:22:58.9507055Z [1m[92m   Compiling[0m powerfmt v0.2.0
+2026-12-28T12:22:58.9507460Z [1m[92m   Compiling[0m uuid v1.26.1
+2026-12-28T12:22:59.1508216Z [1m[92m   Compiling[0m num_threads v0.1.7
+2026-12-28T12:22:59.2508158Z [1m[92m   Compiling[0m cfb v0.15.0
+2026-12-28T12:22:59.3508266Z [1m[92m   Compiling[0m time v0.3.55
+2026-12-28T12:23:00.3506283Z [1m[92m   Compiling[0m futures-concurrency v7.7.1
+2026-12-28T12:23:00.5508541Z [1m[92m   Compiling[0m krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:23:04.0506083Z [1m[92m   Compiling[0m dashmap v6.2.1
+2026-12-28T12:23:04.3518389Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-28T12:23:04.3539010Z [1m[92m   Compiling[0m deckcraft-fonts v0.15.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/deckcraft-fonts)
+2026-12-28T12:23:04.3568286Z [1m[92m   Compiling[0m boa_parser v0.22.0
+2026-12-28T12:23:05.2508740Z [1m[92m   Compiling[0m vello_cpu v0.2.0
+2026-12-28T12:23:07.3508768Z [1m[92m   Compiling[0m rten v0.26.0
+2026-12-28T12:23:17.7505768Z [1m[92m   Compiling[0m dynify v0.1.2
+2026-12-28T12:23:17.8518275Z [1m[92m   Compiling[0m async-channel v2.5.0
+2026-12-28T12:23:18.0519287Z [1m[92m   Compiling[0m vello_cpu v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_cpu)
+2026-12-28T12:23:18.3528734Z [1m[92m   Compiling[0m gridcraft-model v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:23:27.5505745Z [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+2026-12-28T12:23:27.5506558Z [1m[92m   Compiling[0m num_enum v0.7.6
+2026-12-28T12:23:29.5508245Z [1m[92m   Compiling[0m aligned-vec v0.6.4
+2026-12-28T12:23:30.1518093Z [1m[92m   Compiling[0m jxl-color v0.11.0
+2026-12-28T12:23:31.5505640Z [1m[92m   Compiling[0m idna_adapter v1.2.2
+2026-12-28T12:23:31.5538092Z [1m[92m   Compiling[0m rten-imageproc v0.26.0
+2026-12-28T12:23:32.6509358Z [1m[92m   Compiling[0m pdfcraft-edit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/edit)
+2026-12-28T12:23:38.7518289Z [1m[92m   Compiling[0m ed25519 v3.0.0
+2026-12-28T12:23:38.8529433Z [1m[92m   Compiling[0m pdfcraft-forms v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/forms)
+2026-12-28T12:23:54.3528348Z [1m[92m   Compiling[0m crypto-primes v0.7.2
+2026-12-28T12:23:54.6506044Z [1m[92m   Compiling[0m pic-scale v0.7.12
+2026-12-28T12:23:56.2506168Z [1m[92m   Compiling[0m itertools v0.15.0
+2026-12-28T12:23:56.9508798Z [1m[92m   Compiling[0m ecb v0.2.1
+2026-12-28T12:23:57.0518145Z [1m[92m   Compiling[0m small_btree v0.1.0
+2026-12-28T12:23:57.2505573Z [1m[92m   Compiling[0m nom v8.0.0
+2026-12-28T12:23:57.7505727Z [1m[92m   Compiling[0m keccak v0.2.2
+2026-12-28T12:23:57.8528127Z [1m[92m   Compiling[0m weezl v0.2.1
+2026-12-28T12:23:58.7508193Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-12-28T12:23:58.8505591Z [1m[92m   Compiling[0m tag_ptr v0.1.0
+2026-12-28T12:23:58.9528397Z [1m[92m   Compiling[0m rangemap v1.8.0
+2026-12-28T12:23:59.2505559Z [1m[92m   Compiling[0m oneshot v0.2.1
+2026-12-28T12:23:59.3518176Z [1m[92m   Compiling[0m intrusive-collections v0.10.3
+2026-12-28T12:23:59.8508921Z [1m[92m   Compiling[0m sponge-cursor v0.1.0
+2026-12-28T12:23:59.9528465Z [1m[92m   Compiling[0m cow-utils v0.1.3
+2026-12-28T12:24:00.1505941Z [1m[92m   Compiling[0m tap v1.0.1
+2026-12-28T12:24:00.1538264Z [1m[92m   Compiling[0m epaint_default_fonts v0.37.0
+2026-12-28T12:24:00.3508182Z [1m[92m   Compiling[0m boa_engine v0.22.0
+2026-12-28T12:24:03.0528134Z [1m[92m   Compiling[0m ocrs v0.13.1
+2026-12-28T12:24:03.4506919Z [1m[92m   Compiling[0m lopdf v0.45.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/lopdf)
+2026-12-28T12:24:08.2519249Z [1m[92m   Compiling[0m sha3 v0.12.0
+2026-12-28T12:24:08.4508289Z [1m[92m   Compiling[0m form_urlencoded v1.2.2
+2026-12-28T12:24:08.6528125Z [1m[92m   Compiling[0m rsa v0.10.0
+2026-12-28T12:24:08.8506321Z [1m[92m   Compiling[0m hayro v0.7.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro)
+2026-12-28T12:24:10.4508286Z [1m[92m   Compiling[0m ed25519-dalek v3.0.0
+2026-12-28T12:24:10.6526279Z [1m[92m   Compiling[0m wordcraft-layout v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:24:14.6508136Z [1m[92m   Compiling[0m idna v1.1.0
+2026-12-28T12:24:16.2508234Z [1m[92m   Compiling[0m jxl-render v0.12.4
+2026-12-28T12:24:35.3519037Z [1m[92m   Compiling[0m craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:24:36.2528270Z [1m[92m   Compiling[0m tempfile v3.27.0
+2026-12-28T12:24:37.0519057Z [1m[92m   Compiling[0m lightcraft-raster v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:24:38.4506555Z [1m[92m   Compiling[0m jxl-jbr v0.2.1
+2026-12-28T12:24:40.1519279Z [1m[92m   Compiling[0m pdfcraft-xfa v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfa)
+2026-12-28T12:24:45.2506330Z [1m[92m   Compiling[0m gridcraft-numfmt v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:24:47.5508942Z [1m[92m   Compiling[0m gridcraft-functions v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:24:55.4518141Z [1m[92m   Compiling[0m p256 v0.14.0
+2026-12-28T12:24:57.7528035Z [1m[92m   Compiling[0m p384 v0.14.0
+2026-12-28T12:25:02.1508338Z [1m[92m   Compiling[0m bp256 v0.14.0
+2026-12-28T12:25:03.2507172Z [1m[92m   Compiling[0m p521 v0.14.0
+2026-12-28T12:25:04.5505875Z [1m[92m   Compiling[0m bp384 v0.14.0
+2026-12-28T12:25:07.0508667Z [1m[92m   Compiling[0m pbkdf2 v0.13.0
+2026-12-28T12:25:07.1514596Z [1m[92m   Compiling[0m rc2 v0.9.0
+2026-12-28T12:25:07.2548003Z [1m[92m   Compiling[0m des v0.9.0
+2026-12-28T12:25:07.4528195Z [1m[92m   Compiling[0m ripemd v0.2.0
+2026-12-28T12:25:08.4518865Z [1m[92m   Compiling[0m lightcraft-tiff v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:25:10.5506200Z [1m[92m   Compiling[0m jpeg-encoder v0.7.1
+2026-12-28T12:25:10.9528437Z [1m[92m   Compiling[0m craft-print v0.1.0 (https://github.com/storytold/craft-libs?rev=666c358065261a2816b376fa3bb10538dbf53040#666c3580)
+2026-12-28T12:25:12.0529220Z [1m[92m   Compiling[0m pdfcraft-print v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/print)
+2026-12-28T12:25:12.4516300Z [1m[92m   Compiling[0m lightcraft-meta v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:25:15.1519485Z [1m[92m   Compiling[0m pdfcraft-sign v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/sign)
+2026-12-28T12:25:15.2506051Z [1m[92m   Compiling[0m gridcraft-calc v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:25:19.6529398Z [1m[92m   Compiling[0m pdfcraft-redact v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/redact)
+2026-12-28T12:25:24.1508264Z [1m[92m   Compiling[0m jxl-oxide v0.12.6
+2026-12-28T12:25:26.2548197Z [1m[92m   Compiling[0m url v2.5.8
+2026-12-28T12:25:28.2539317Z [1m[92m   Compiling[0m pdfcraft-render v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/render)
+2026-12-28T12:25:28.9519317Z [1m[92m   Compiling[0m pdfcraft-ocr v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/ocr)
+2026-12-28T12:25:29.8539025Z [1m[92m   Compiling[0m deckcraft-text v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:25:32.5509795Z [1m[92m   Compiling[0m pdfcraft-xfdf v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfdf)
+2026-12-28T12:25:36.0529506Z [1m[92m   Compiling[0m pdfcraft-audit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/audit)
+2026-12-28T12:25:36.6519568Z [1m[92m   Compiling[0m pdfcraft-js v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/js)
+2026-12-28T12:25:37.0509238Z [1m[92m   Compiling[0m pdfcraft-create v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/create)
+2026-12-28T12:25:37.0548291Z [1m[92m   Compiling[0m deckcraft-anim v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:25:43.3529406Z [1m[92m   Compiling[0m pdfcraft-preflight v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/preflight)
+2026-12-28T12:25:45.7528150Z [1m[92m   Compiling[0m chardetng v1.0.0
+2026-12-28T12:25:46.0549311Z [1m[92m   Compiling[0m pdfcraft-optimize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/optimize)
+2026-12-28T12:25:46.4509258Z [1m[92m   Compiling[0m pdfcraft-measure v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/measure)
+2026-12-28T12:25:48.1529555Z [1m[92m   Compiling[0m pdfcraft-organize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/organize)
+2026-12-28T12:25:51.2508991Z [1m[92m   Compiling[0m pdfcraft-a11y v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/a11y)
+2026-12-28T12:25:56.9528889Z [1m[92m   Compiling[0m deckcraft-metafile v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:25:58.2507482Z [1m[92m   Compiling[0m pdfcraft-export v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/export)
+2026-12-28T12:25:59.7506936Z [1m[92m   Compiling[0m craft-crw v0.1.0 (https://github.com/storytold/craft-libs?rev=f3b62ec61f45534392376492fc5ad33047375205#f3b62ec6)
+2026-12-28T12:25:59.8529567Z [1m[92m   Compiling[0m pdfcraft-geom v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/geom)
+2026-12-28T12:26:00.2528961Z [1m[92m   Compiling[0m craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82a24b006eefa036b43c09a67fb9a3fbd17ffe63#82a24b00)
+2026-12-28T12:26:00.4529699Z [1m[92m   Compiling[0m pdfcraft-compare v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/compare)
+2026-12-28T12:26:01.0505787Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-28T12:26:01.4518257Z [1m[92m   Compiling[0m uniffi_pipeline v0.32.2
+2026-12-28T12:26:01.7508351Z [1m[92m   Compiling[0m pulldown-cmark v0.13.6
+2026-12-28T12:26:01.7559395Z [1m[92m   Compiling[0m pdfcraft-engine v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/engine)
+2026-12-28T12:26:01.8528672Z [1m[92m   Compiling[0m lightcraft-raw v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:26:03.1508648Z [1m[92m   Compiling[0m deckcraft-render v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:26:09.3528893Z [1m[92m   Compiling[0m wordcraft-formats v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:26:25.9518829Z [1m[92m   Compiling[0m gridcraft-chart v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:26:32.6518792Z [1m[92m   Compiling[0m wordcraft-pdf v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:26:35.0508691Z [1m[92m   Compiling[0m wordcraft-docx v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:26:40.6506380Z [1m[92m   Compiling[0m wordcraft-render v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:26:47.0506375Z [1m[92m   Compiling[0m gridcraft-xlsx v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:26:53.2508898Z [1m[92m   Compiling[0m wordcraft-docbin v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:27:08.5509025Z [1m[92m   Compiling[0m lightcraft-develop v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:27:21.7509893Z [1m[92m   Compiling[0m gridcraft-pdf v0.16.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/gridcraft-pdf)
+2026-12-28T12:27:23.1518564Z [1m[92m   Compiling[0m uniffi_core v0.32.2
+2026-12-28T12:27:23.5508132Z [1m[92m   Compiling[0m jpeg-decoder v0.3.2
+2026-12-28T12:27:23.7508518Z [1m[92m   Compiling[0m lightcraft-inpaint v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:27:23.8508550Z [1m[92m   Compiling[0m moxcms v0.9.1
+2026-12-28T12:27:24.2518137Z [1m[92m   Compiling[0m env_filter v0.1.4
+2026-12-28T12:27:24.7508367Z [1m[92m   Compiling[0m android_log-sys v0.3.2
+2026-12-28T12:27:24.8507529Z [1m[92m   Compiling[0m pdfcraft-platform v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/platform)
+2026-12-28T12:27:25.0518382Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-28T12:27:25.3529500Z [1m[92m   Compiling[0m pdfcraft-automation v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/automation)
+2026-12-28T12:27:26.1530064Z [1m[92m   Compiling[0m lightcraft-codecs v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:27:29.0507639Z [1m[92m   Compiling[0m android_logger v0.15.1
+2026-12-28T12:27:29.3506411Z [1m[92m   Compiling[0m lightcraft-pipeline v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:27:33.1518348Z [1m[92m   Compiling[0m uniffi v0.32.2
+2026-12-28T12:27:33.2508640Z [1m[92m   Compiling[0m gridcraft-engine v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:27:46.7519536Z [1m[92m   Compiling[0m wordcraft-engine v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-engine)
+2026-12-28T12:27:50.8506583Z [1m[92m   Compiling[0m deckcraft-pdf v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:27:53.9518687Z [1m[92m   Compiling[0m deckcraft-pptx v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:30:03.3511005Z [1m[92m   Compiling[0m artefact-mobile v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/mobile)
+2026-12-28T12:30:22.9505963Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 10m 09s
+2026-12-28T12:30:23.2505310Z     Building x86_64 (x86_64-linux-android)
+2026-12-28T12:30:23.9509493Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-28T12:30:23.9529291Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-28T12:30:23.9530092Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-28T12:30:24.0518150Z [1m[92m   Compiling[0m libc v0.2.189
+2026-12-28T12:30:24.0547723Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-28T12:30:24.0548583Z [1m[92m   Compiling[0m rand_core v0.10.1
+2026-12-28T12:30:24.1505808Z [1m[92m   Compiling[0m zeroize v1.9.0
+2026-12-28T12:30:24.2505440Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-12-28T12:30:24.3518133Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-28T12:30:24.3527897Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-28T12:30:24.7518583Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-28T12:30:24.8508317Z [1m[92m   Compiling[0m bytemuck v1.25.2
+2026-12-28T12:30:25.0518403Z [1m[92m   Compiling[0m simd-adler32 v0.3.10
+2026-12-28T12:30:25.0527764Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-28T12:30:25.1506000Z [1m[92m   Compiling[0m hybrid-array v0.4.15
+2026-12-28T12:30:25.2528343Z [1m[92m   Compiling[0m adler2 v2.0.1
+2026-12-28T12:30:25.2558147Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-12-28T12:30:25.3508059Z [1m[92m   Compiling[0m miniz_oxide v0.9.1
+2026-12-28T12:30:25.7505883Z [1m[92m   Compiling[0m crypto-common v0.2.2
+2026-12-28T12:30:26.2522213Z [1m[92m   Compiling[0m cmov v0.5.4
+2026-12-28T12:30:26.4508381Z [1m[92m   Compiling[0m ctutils v0.4.9
+2026-12-28T12:30:26.6510435Z [1m[92m   Compiling[0m crc32fast v1.5.2
+2026-12-28T12:30:26.6518201Z [1m[92m   Compiling[0m bitflags v2.13.2
+2026-12-28T12:30:26.7512067Z [1m[92m   Compiling[0m smallvec v1.16.2
+2026-12-28T12:30:26.8538317Z [1m[92m   Compiling[0m zlib-rs v0.6.8
+2026-12-28T12:30:26.9506096Z [1m[92m   Compiling[0m const-oid v0.10.2
+2026-12-28T12:30:26.9517527Z [1m[92m   Compiling[0m block-buffer v0.12.1
+2026-12-28T12:30:26.9547941Z [1m[92m   Compiling[0m android_system_properties v0.1.6
+2026-12-28T12:30:27.0518205Z [1m[92m   Compiling[0m cpufeatures v0.3.1
+2026-12-28T12:30:27.0518708Z [1m[92m   Compiling[0m digest v0.11.3
+2026-12-28T12:30:27.0519033Z [1m[92m   Compiling[0m iana-time-zone v0.1.65
+2026-12-28T12:30:27.0519335Z [1m[92m   Compiling[0m arrayvec v0.7.8
+2026-12-28T12:30:27.1530271Z [1m[92m   Compiling[0m chrono v0.4.45
+2026-12-28T12:30:27.1559773Z [1m[92m   Compiling[0m cpubits v0.1.1
+2026-12-28T12:30:27.2518095Z [1m[92m   Compiling[0m tinyvec v1.13.3
+2026-12-28T12:30:27.2547794Z [1m[92m   Compiling[0m zune-core v0.5.3
+2026-12-28T12:30:27.4508112Z [1m[92m   Compiling[0m zune-jpeg v0.5.15
+2026-12-28T12:30:27.6507280Z [1m[92m   Compiling[0m unicode-normalization v0.1.25
+2026-12-28T12:30:28.0528338Z [1m[92m   Compiling[0m font-types v0.12.5
+2026-12-28T12:30:28.3508269Z [1m[92m   Compiling[0m log v0.4.34
+2026-12-28T12:30:28.5508164Z [1m[92m   Compiling[0m itoa v1.0.18
+2026-12-28T12:30:28.7505683Z [1m[92m   Compiling[0m unicode-bidi v0.3.18
+2026-12-28T12:30:28.8506027Z [1m[92m   Compiling[0m crossbeam-utils v0.8.23
+2026-12-28T12:30:28.8547826Z [1m[92m   Compiling[0m polycool v0.4.0
+2026-12-28T12:30:29.6528028Z [1m[92m   Compiling[0m flate2 v1.1.10
+2026-12-28T12:30:29.6557619Z [1m[92m   Compiling[0m sha2 v0.11.0
+2026-12-28T12:30:30.1528367Z [1m[92m   Compiling[0m kurbo v0.13.1
+2026-12-28T12:30:30.8505813Z [1m[92m   Compiling[0m block-padding v0.4.2
+2026-12-28T12:30:30.9528391Z [1m[92m   Compiling[0m rustc-hash v2.1.3
+2026-12-28T12:30:30.9557936Z [1m[92m   Compiling[0m inout v0.2.2
+2026-12-28T12:30:31.0528052Z [1m[92m   Compiling[0m equivalent v1.0.2
+2026-12-28T12:30:31.0528677Z [1m[92m   Compiling[0m cipher v0.5.2
+2026-12-28T12:30:31.0557857Z [1m[92m   Compiling[0m allocator-api2 v0.2.21
+2026-12-28T12:30:31.2528380Z [1m[92m   Compiling[0m unicode-properties v0.1.4
+2026-12-28T12:30:31.3505625Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-28T12:30:31.4505922Z [1m[92m   Compiling[0m miniz_oxide v0.8.9
+2026-12-28T12:30:31.5505745Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-12-28T12:30:31.5538004Z [1m[92m   Compiling[0m fdeflate v0.3.7
+2026-12-28T12:30:32.2548934Z [1m[92m   Compiling[0m siphasher v1.0.4
+2026-12-28T12:30:32.3518225Z [1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+2026-12-28T12:30:32.3538053Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-28T12:30:32.3577806Z [1m[92m   Compiling[0m png v0.18.1
+2026-12-28T12:30:32.4518222Z [1m[92m   Compiling[0m aes v0.9.3
+2026-12-28T12:30:32.6508759Z [1m[92m   Compiling[0m fearless_simd v0.4.1
+2026-12-28T12:30:33.0509514Z [1m[92m   Compiling[0m either v1.18.0
+2026-12-28T12:30:33.1508376Z [1m[92m   Compiling[0m serde_json v1.0.151
+2026-12-28T12:30:33.1509150Z [1m[92m   Compiling[0m crossbeam-deque v0.8.8
+2026-12-28T12:30:33.5518270Z [1m[92m   Compiling[0m rayon-core v1.13.0
+2026-12-28T12:30:34.0528407Z [1m[92m   Compiling[0m stringprep v0.1.5
+2026-12-28T12:30:34.4518299Z [1m[92m   Compiling[0m zerofrom v0.1.8
+2026-12-28T12:30:35.6528510Z [1m[92m   Compiling[0m stable_deref_trait v1.2.1
+2026-12-28T12:30:35.7506196Z [1m[92m   Compiling[0m quick-error v2.0.1
+2026-12-28T12:30:35.7507399Z [1m[92m   Compiling[0m weezl v0.1.12
+2026-12-28T12:30:35.9518551Z [1m[92m   Compiling[0m pxfm v0.1.30
+2026-12-28T12:30:36.2518112Z [1m[92m   Compiling[0m zerocopy v0.8.59
+2026-12-28T12:30:36.2547463Z [1m[92m   Compiling[0m yoke v0.8.3
+2026-12-28T12:30:36.4508158Z [1m[92m   Compiling[0m rayon v1.12.0
+2026-12-28T12:30:36.5505518Z [1m[92m   Compiling[0m color_quant v1.1.0
+2026-12-28T12:30:36.7505554Z [1m[92m   Compiling[0m byteorder-lite v0.1.0
+2026-12-28T12:30:36.8506074Z [1m[92m   Compiling[0m gif v0.14.2
+2026-12-28T12:30:37.0518172Z [1m[92m   Compiling[0m image-webp v0.2.4
+2026-12-28T12:30:38.8505916Z [1m[92m   Compiling[0m indexmap v2.14.2
+2026-12-28T12:30:39.6518351Z [1m[92m   Compiling[0m read-fonts v0.41.0
+2026-12-28T12:30:39.8528345Z [1m[92m   Compiling[0m md-5 v0.11.0
+2026-12-28T12:30:40.1530056Z [1m[92m   Compiling[0m pin-project-lite v0.2.17
+2026-12-28T12:30:40.1548035Z [1m[92m   Compiling[0m moxcms v0.8.1
+2026-12-28T12:30:42.4508268Z [1m[92m   Compiling[0m half v2.7.1
+2026-12-28T12:30:42.9505972Z [1m[92m   Compiling[0m fax v0.2.7
+2026-12-28T12:30:43.1518236Z [1m[92m   Compiling[0m tiff v0.11.3
+2026-12-28T12:30:45.8509332Z [1m[92m   Compiling[0m pdfcraft-crypt v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/crypt)
+2026-12-28T12:30:47.4528289Z [1m[92m   Compiling[0m skrifa v0.44.0
+2026-12-28T12:30:51.3529576Z [1m[92m   Compiling[0m pdfcraft-filters v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/filters)
+2026-12-28T12:30:52.1507417Z [1m[92m   Compiling[0m pdfcraft-cos v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/cos)
+2026-12-28T12:30:57.5528294Z [1m[92m   Compiling[0m image v0.25.10
+2026-12-28T12:30:59.3518173Z [1m[92m   Compiling[0m hayro-ccitt v0.3.0
+2026-12-28T12:30:59.5513108Z [1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
+2026-12-28T12:30:59.5537746Z [1m[92m   Compiling[0m alloc-stdlib v0.2.4
+2026-12-28T12:30:59.6507728Z [1m[92m   Compiling[0m hayro-jbig2 v0.3.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-jbig2)
+2026-12-28T12:31:00.3505563Z [1m[92m   Compiling[0m hayro-jpeg2000 v0.3.5
+2026-12-28T12:31:01.1518388Z [1m[92m   Compiling[0m brotli-decompressor v5.0.3
+2026-12-28T12:31:05.5507500Z [1m[92m   Compiling[0m hayro-syntax v0.7.2 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-syntax)
+2026-12-28T12:31:06.3508080Z [1m[92m   Compiling[0m read-fonts v0.44.0
+2026-12-28T12:31:07.3521279Z [1m[92m   Compiling[0m pdfcraft-fonts v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/fonts)
+2026-12-28T12:31:07.3542858Z [1m[92m   Compiling[0m harfrust v0.12.0
+2026-12-28T12:31:18.7528362Z [1m[92m   Compiling[0m skrifa v0.47.0
+2026-12-28T12:31:25.2518485Z [1m[92m   Compiling[0m crypto-bigint v0.7.12
+2026-12-28T12:31:25.5508880Z [1m[92m   Compiling[0m tracing-core v0.1.36
+2026-12-28T12:31:26.4505725Z [1m[92m   Compiling[0m unicode-segmentation v1.13.3
+2026-12-28T12:31:26.9506154Z [1m[92m   Compiling[0m zerovec v0.11.8
+2026-12-28T12:31:27.5508350Z [1m[92m   Compiling[0m tracing v0.1.44
+2026-12-28T12:31:27.8519944Z [1m[92m   Compiling[0m pdfcraft-model v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/model)
+2026-12-28T12:31:28.4508150Z [1m[92m   Compiling[0m hmac v0.13.0
+2026-12-28T12:31:28.5505878Z [1m[92m   Compiling[0m color v0.3.3
+2026-12-28T12:31:29.7505898Z [1m[92m   Compiling[0m euclid v0.22.14
+2026-12-28T12:31:30.4518232Z [1m[92m   Compiling[0m ff v0.14.0
+2026-12-28T12:31:30.5538340Z [1m[92m   Compiling[0m linebender_resource_handle v0.1.1
+2026-12-28T12:31:30.6505462Z [1m[92m   Compiling[0m peniko v0.6.1
+2026-12-28T12:31:30.8508168Z [1m[92m   Compiling[0m guillotiere v0.7.0
+2026-12-28T12:31:30.9514507Z [1m[92m   Compiling[0m pdfcraft-content v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/content)
+2026-12-28T12:31:31.2518418Z [1m[92m   Compiling[0m der v0.8.2
+2026-12-28T12:31:32.0508668Z [1m[92m   Compiling[0m aho-corasick v1.1.5
+2026-12-28T12:31:32.6528283Z [1m[92m   Compiling[0m scopeguard v1.2.0
+2026-12-28T12:31:32.6529304Z [1m[92m   Compiling[0m regex-syntax v0.8.11
+2026-12-28T12:31:33.1518410Z [1m[92m   Compiling[0m group v0.14.0
+2026-12-28T12:31:33.2528493Z [1m[92m   Compiling[0m tinystr v0.8.4
+2026-12-28T12:31:33.4508236Z [1m[92m   Compiling[0m jxl-bitstream v1.1.0
+2026-12-28T12:31:33.7528450Z [1m[92m   Compiling[0m signature v3.0.0
+2026-12-28T12:31:33.7529200Z [1m[92m   Compiling[0m litemap v0.8.3
+2026-12-28T12:31:33.8528174Z [1m[92m   Compiling[0m bumpalo v3.20.3
+2026-12-28T12:31:33.8557926Z [1m[92m   Compiling[0m rten-base v0.26.0
+2026-12-28T12:31:33.9505373Z [1m[92m   Compiling[0m writeable v0.6.4
+2026-12-28T12:31:34.0519335Z [1m[92m   Compiling[0m base16ct v1.0.0
+2026-12-28T12:31:34.2506129Z [1m[92m   Compiling[0m sec1 v0.8.1
+2026-12-28T12:31:34.2531063Z [1m[92m   Compiling[0m icu_locale_core v2.3.0
+2026-12-28T12:31:35.1528435Z [1m[92m   Compiling[0m regex-automata v0.4.18
+2026-12-28T12:31:36.6528143Z [1m[92m   Compiling[0m zerotrie v0.2.5
+2026-12-28T12:31:36.6538958Z [1m[92m   Compiling[0m potential_utf v0.1.6
+2026-12-28T12:31:36.7518373Z [1m[92m   Compiling[0m font-types v0.11.3
+2026-12-28T12:31:36.9518069Z [1m[92m   Compiling[0m utf8_iter v1.0.4
+2026-12-28T12:31:37.0518299Z [1m[92m   Compiling[0m static_assertions v1.1.0
+2026-12-28T12:31:37.0530456Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-28T12:31:37.0547646Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-28T12:31:37.0577674Z [1m[92m   Compiling[0m icu_collections v2.3.0
+2026-12-28T12:31:37.0607925Z [1m[92m   Compiling[0m read-fonts v0.39.2
+2026-12-28T12:31:37.7506241Z [1m[92m   Compiling[0m icu_properties_data v2.3.0
+2026-12-28T12:31:37.7527867Z [1m[92m   Compiling[0m icu_provider v2.3.1
+2026-12-28T12:31:38.1505719Z [1m[92m   Compiling[0m elliptic-curve v0.14.1
+2026-12-28T12:31:38.5529463Z [1m[92m   Compiling[0m regex v1.13.1
+2026-12-28T12:31:38.6505783Z [1m[92m   Compiling[0m jxl-oxide-common v1.0.0
+2026-12-28T12:31:38.7518472Z [1m[92m   Compiling[0m primefield v0.14.0
+2026-12-28T12:31:38.9524772Z [1m[92m   Compiling[0m jxl-grid v0.6.2
+2026-12-28T12:31:39.1506084Z [1m[92m   Compiling[0m phf_shared v0.11.3
+2026-12-28T12:31:39.2518350Z [1m[92m   Compiling[0m read-fonts v0.43.3
+2026-12-28T12:31:39.4519482Z [1m[92m   Compiling[0m ratex-types v0.1.14
+2026-12-28T12:31:39.9528304Z [1m[92m   Compiling[0m base64 v0.22.1
+2026-12-28T12:31:40.3528132Z [1m[92m   Compiling[0m bit-vec v0.8.0
+2026-12-28T12:31:40.5529603Z [1m[92m   Compiling[0m bit-set v0.8.0
+2026-12-28T12:31:40.6508236Z [1m[92m   Compiling[0m libm v0.2.16
+2026-12-28T12:31:40.6537927Z [1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+2026-12-28T12:31:40.7518337Z [1m[92m   Compiling[0m phf v0.11.3
+2026-12-28T12:31:40.8508313Z [1m[92m   Compiling[0m encoding_rs v0.8.42
+2026-12-28T12:31:40.8537760Z [1m[92m   Compiling[0m wnaf v0.14.1
+2026-12-28T12:31:41.2528939Z [1m[92m   Compiling[0m rten-parallel v0.26.0
+2026-12-28T12:31:41.2557856Z [1m[92m   Compiling[0m jxl-coding v1.0.1
+2026-12-28T12:31:42.8518438Z [1m[92m   Compiling[0m spki v0.8.1
+2026-12-28T12:31:43.0510779Z [1m[92m   Compiling[0m rfc6979 v0.6.0
+2026-12-28T12:31:43.1509177Z [1m[92m   Compiling[0m pdfcraft-annot v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/annot)
+2026-12-28T12:31:48.1518270Z [1m[92m   Compiling[0m harfrust v0.13.3
+2026-12-28T12:31:50.3512291Z [1m[92m   Compiling[0m jxl-threadpool v1.0.0
+2026-12-28T12:31:50.4528543Z [1m[92m   Compiling[0m sha1 v0.11.0
+2026-12-28T12:31:50.7568342Z [1m[92m   Compiling[0m quick-xml v0.41.0
+2026-12-28T12:31:52.6505677Z [1m[92m   Compiling[0m fastrand v2.5.0
+2026-12-28T12:31:52.8508061Z [1m[92m   Compiling[0m simdutf8 v0.1.5
+2026-12-28T12:31:53.1518206Z [1m[92m   Compiling[0m unicode-script v0.5.9
+2026-12-28T12:31:53.5527975Z [1m[92m   Compiling[0m fast-float2 v0.2.4
+2026-12-28T12:31:53.6508340Z [1m[92m   Compiling[0m parking v2.2.1
+2026-12-28T12:31:53.7505927Z [1m[92m   Compiling[0m ryu-js v1.0.3
+2026-12-28T12:31:54.1506108Z [1m[92m   Compiling[0m core_detect v1.0.0
+2026-12-28T12:31:55.8508510Z [1m[92m   Compiling[0m boa_string v0.22.0
+2026-12-28T12:31:57.1528357Z [1m[92m   Compiling[0m skrifa v0.42.1
+2026-12-28T12:31:58.6518179Z [1m[92m   Compiling[0m write-fonts v0.48.1
+2026-12-28T12:31:59.7518201Z [1m[92m   Compiling[0m ecdsa v0.17.0
+2026-12-28T12:32:00.3508369Z [1m[92m   Compiling[0m rten-tensor v0.26.0
+2026-12-28T12:32:02.8528314Z [1m[92m   Compiling[0m icu_properties v2.3.0
+2026-12-28T12:32:03.5506220Z [1m[92m   Compiling[0m primeorder v0.14.0
+2026-12-28T12:32:03.9505918Z [1m[92m   Compiling[0m ratex-font v0.1.14
+2026-12-28T12:32:04.3528373Z [1m[92m   Compiling[0m ratex-lexer v0.1.14
+2026-12-28T12:32:04.5512654Z [1m[92m   Compiling[0m fancy-regex v0.14.0
+2026-12-28T12:32:06.1516602Z [1m[92m   Compiling[0m anyhow v1.0.104
+2026-12-28T12:32:06.2506538Z [1m[92m   Compiling[0m wordcraft-geom v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:32:06.9505938Z [1m[92m   Compiling[0m phf_shared v0.14.0
+2026-12-28T12:32:07.2528810Z [1m[92m   Compiling[0m gridcraft-core v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:32:08.5528358Z [1m[92m   Compiling[0m thin-vec v0.2.20
+2026-12-28T12:32:08.8528294Z [1m[92m   Compiling[0m base64 v0.23.1
+2026-12-28T12:32:09.3518678Z [1m[92m   Compiling[0m utf16_iter v1.0.5
+2026-12-28T12:32:09.4528126Z [1m[92m   Compiling[0m regex-lite v0.1.9
+2026-12-28T12:32:10.5508249Z [1m[92m   Compiling[0m write16 v1.0.0
+2026-12-28T12:32:10.5537786Z [1m[92m   Compiling[0m bytes v1.12.1
+2026-12-28T12:32:11.2508476Z [1m[92m   Compiling[0m icu_normalizer v2.3.0
+2026-12-28T12:32:11.3508281Z [1m[92m   Compiling[0m ratex-parser v0.1.14
+2026-12-28T12:32:12.6508685Z [1m[92m   Compiling[0m wordcraft-doc v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:32:14.3518145Z [1m[92m   Compiling[0m boa_gc v0.22.0
+2026-12-28T12:32:15.2528361Z [1m[92m   Compiling[0m phf v0.14.0
+2026-12-28T12:32:15.7505989Z [1m[92m   Compiling[0m flatbuffers v24.12.23
+2026-12-28T12:32:15.7528278Z [1m[92m   Compiling[0m subsetter v0.2.6
+2026-12-28T12:32:20.8508722Z [1m[92m   Compiling[0m core_maths v0.1.1
+2026-12-28T12:32:20.9528428Z [1m[92m   Compiling[0m jxl-modular v0.11.3
+2026-12-28T12:32:22.8508404Z [1m[92m   Compiling[0m jxl-image v0.13.0
+2026-12-28T12:32:23.0508320Z [1m[92m   Compiling[0m zopfli v0.8.4
+2026-12-28T12:32:23.1538567Z [1m[92m   Compiling[0m brotli v8.0.4
+2026-12-28T12:32:24.5518610Z [1m[92m   Compiling[0m phf_shared v0.13.1
+2026-12-28T12:32:24.8508284Z [1m[92m   Compiling[0m chacha20 v0.10.2
+2026-12-28T12:32:25.0508785Z [1m[92m   Compiling[0m lightcraft-geom v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:32:25.6528282Z [1m[92m   Compiling[0m num-integer v0.1.47
+2026-12-28T12:32:26.0518315Z [1m[92m   Compiling[0m winnow v1.0.4
+2026-12-28T12:32:26.4519649Z [1m[92m   Compiling[0m hayro-postscript v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-postscript)
+2026-12-28T12:32:26.7508442Z [1m[92m   Compiling[0m unicode-linebreak v0.1.5
+2026-12-28T12:32:27.0508178Z [1m[92m   Compiling[0m bitflags v1.3.2
+2026-12-28T12:32:27.1508337Z [1m[92m   Compiling[0m roxmltree v0.20.0
+2026-12-28T12:32:27.5518313Z [1m[92m   Compiling[0m rten-simd v0.26.0
+2026-12-28T12:32:28.3505525Z [1m[92m   Compiling[0m alloc-no-stdlib v3.0.0
+2026-12-28T12:32:28.4518104Z [1m[92m   Compiling[0m futures-core v0.3.34
+2026-12-28T12:32:28.5506030Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-28T12:32:28.5518362Z [1m[92m   Compiling[0m brotli-decompressor v6.3.0
+2026-12-28T12:32:29.1507357Z [1m[92m   Compiling[0m hayro-cmap v0.1.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-cmap)
+2026-12-28T12:32:30.9506174Z [1m[92m   Compiling[0m toml_parser v1.1.3+spec-1.1.0
+2026-12-28T12:32:32.0508270Z [1m[92m   Compiling[0m num-bigint v0.5.1
+2026-12-28T12:32:34.1508357Z [1m[92m   Compiling[0m rand v0.10.3
+2026-12-28T12:32:34.8508366Z [1m[92m   Compiling[0m phf v0.13.1
+2026-12-28T12:32:34.9510877Z [1m[92m   Compiling[0m zip v3.0.0
+2026-12-28T12:32:35.4528215Z [1m[92m   Compiling[0m strum v0.28.0
+2026-12-28T12:32:35.5518337Z [1m[92m   Compiling[0m jxl-vardct v0.11.1
+2026-12-28T12:32:36.6508275Z [1m[92m   Compiling[0m ttf-parser v0.25.1
+2026-12-28T12:32:40.5518192Z [1m[92m   Compiling[0m boa_interner v0.22.0
+2026-12-28T12:32:40.5527767Z [1m[92m   Compiling[0m ratex-layout v0.1.14
+2026-12-28T12:32:41.1507608Z [1m[92m   Compiling[0m aws-lc-sys v0.45.0
+2026-12-28T12:32:41.6518724Z [1m[92m   Compiling[0m event-listener v5.4.2
+2026-12-28T12:32:41.9528491Z [1m[92m   Compiling[0m vello_common v0.2.0
+2026-12-28T12:32:45.1509259Z [1m[92m   Compiling[0m deckcraft-geom v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:32:46.1538512Z [1m[92m   Compiling[0m crossbeam-channel v0.5.17
+2026-12-28T12:32:46.7509947Z [1m[92m   Compiling[0m deckcraft-color v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:32:47.2518325Z [1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+2026-12-28T12:32:47.5505863Z [1m[92m   Compiling[0m serde_spanned v1.1.1
+2026-12-28T12:32:47.6505985Z [1m[92m   Compiling[0m unicode-ccc v0.4.0
+2026-12-28T12:32:47.6507979Z [1m[92m   Compiling[0m futures-io v0.3.34
+2026-12-28T12:32:47.8508421Z [1m[92m   Compiling[0m unicode-bidi-mirroring v0.4.0
+2026-12-28T12:32:47.8509017Z [1m[92m   Compiling[0m ryu v1.0.23
+2026-12-28T12:32:48.0534731Z [1m[92m   Compiling[0m arrayref v0.3.9
+2026-12-28T12:32:48.1528345Z [1m[92m   Compiling[0m web-time v1.1.0
+2026-12-28T12:32:48.1557597Z [1m[92m   Compiling[0m strict-num v0.1.1
+2026-12-28T12:32:48.1607804Z [1m[92m   Compiling[0m pdf-writer v0.15.0
+2026-12-28T12:32:48.1637994Z [1m[92m   Compiling[0m tiny-skia-path v0.12.0
+2026-12-28T12:32:49.1506536Z [1m[92m   Compiling[0m craft-proof v0.1.0 (https://github.com/storytold/craft-libs?rev=01315d9c92b5b0e69082d35ca56099461a1efd45#01315d9c)
+2026-12-28T12:32:49.1508036Z [1m[92m   Compiling[0m rustybuzz v0.20.1
+2026-12-28T12:32:51.8519488Z [1m[92m   Compiling[0m wordcraft-fonts v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-fonts)
+2026-12-28T12:32:51.8552155Z [1m[92m   Compiling[0m futures-lite v2.6.1
+2026-12-28T12:32:52.6508298Z [1m[92m   Compiling[0m portable-atomic v1.15.0
+2026-12-28T12:32:52.6547841Z [1m[92m   Compiling[0m pin-project v1.1.13
+2026-12-28T12:32:52.7505595Z [1m[92m   Compiling[0m equator v0.4.2
+2026-12-28T12:32:52.9509076Z [1m[92m   Compiling[0m toml v1.1.6+spec-1.1.0
+2026-12-28T12:32:55.0528721Z [1m[92m   Compiling[0m deckcraft-model v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:32:56.8518227Z [1m[92m   Compiling[0m ordered-channel v1.2.0
+2026-12-28T12:32:56.9514473Z [1m[92m   Compiling[0m curve25519-dalek v5.0.0
+2026-12-28T12:32:56.9528244Z [1m[92m   Compiling[0m glifo v0.3.0
+2026-12-28T12:33:00.1514073Z [1m[92m   Compiling[0m event-listener-strategy v0.5.4
+2026-12-28T12:33:00.2528708Z [1m[92m   Compiling[0m gridcraft-math v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:33:01.1505821Z [1m[92m   Compiling[0m boa_ast v0.22.0
+2026-12-28T12:33:04.5508127Z [1m[92m   Compiling[0m jxl-frame v0.13.3
+2026-12-28T12:33:06.1507198Z [1m[92m   Compiling[0m hayro-interpret v0.7.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro-interpret)
+2026-12-28T12:33:08.5507459Z [1m[92m   Compiling[0m wuff v0.2.10
+2026-12-28T12:33:09.8508413Z [1m[92m   Compiling[0m rten-model-file v0.26.0
+2026-12-28T12:33:11.5538836Z [1m[92m   Compiling[0m rten-vecmath v0.26.0
+2026-12-28T12:33:11.5540482Z [1m[92m   Compiling[0m rten-gemm v0.26.0
+2026-12-28T12:33:11.7506347Z [1m[92m   Compiling[0m lightcraft-color v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:33:12.4511245Z [1m[92m   Compiling[0m gridcraft-formula v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:33:14.9506082Z [1m[92m   Compiling[0m rten-shape-inference v0.26.0
+2026-12-28T12:33:17.6508373Z [1m[92m   Compiling[0m rustix v1.1.5
+2026-12-28T12:33:17.7518408Z [1m[92m   Compiling[0m lock_api v0.4.14
+2026-12-28T12:33:17.8509352Z [1m[92m   Compiling[0m vello_common v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_common)
+2026-12-28T12:33:19.3506223Z [1m[92m   Compiling[0m wordcraft-metafile v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:33:21.5505906Z [1m[92m   Compiling[0m cbc v0.2.1
+2026-12-28T12:33:21.6505500Z [1m[92m   Compiling[0m concurrent-queue v2.5.0
+2026-12-28T12:33:21.7528735Z [1m[92m   Compiling[0m regress v0.12.0
+2026-12-28T12:33:21.8519424Z [1m[92m   Compiling[0m float-cmp v0.9.0
+2026-12-28T12:33:21.8528112Z [1m[92m   Compiling[0m errno v0.3.14
+2026-12-28T12:33:21.9528309Z [1m[92m   Compiling[0m num_cpus v1.17.0
+2026-12-28T12:33:22.0508180Z [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+2026-12-28T12:33:22.3518767Z [1m[92m   Compiling[0m thread_local v1.1.10
+2026-12-28T12:33:22.5506410Z [1m[92m   Compiling[0m num_threads v0.1.7
+2026-12-28T12:33:22.5518013Z [1m[92m   Compiling[0m hashbrown v0.14.5
+2026-12-28T12:33:23.0506206Z [1m[92m   Compiling[0m uuid v1.26.1
+2026-12-28T12:33:23.4518523Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-28T12:33:23.5518326Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-28T12:33:23.6508298Z [1m[92m   Compiling[0m fixedbitset v0.5.7
+2026-12-28T12:33:23.8506620Z [1m[92m   Compiling[0m xmp-writer v0.3.3
+2026-12-28T12:33:23.9505982Z [1m[92m   Compiling[0m deranged v0.5.8
+2026-12-28T12:33:24.6508213Z [1m[92m   Compiling[0m fnv v1.0.7
+2026-12-28T12:33:24.6558066Z [1m[92m   Compiling[0m powerfmt v0.2.0
+2026-12-28T12:33:24.8519341Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2026-12-28T12:33:25.1508294Z [1m[92m   Compiling[0m imagesize v0.14.0
+2026-12-28T12:33:25.8528614Z [1m[92m   Compiling[0m krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:33:27.2508251Z [1m[92m   Compiling[0m time v0.3.55
+2026-12-28T12:33:27.9509547Z [1m[92m   Compiling[0m deckcraft-fonts v0.15.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/deckcraft-fonts)
+2026-12-28T12:33:27.9537787Z [1m[92m   Compiling[0m cfb v0.15.0
+2026-12-28T12:33:29.1528408Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-28T12:33:29.1537596Z [1m[92m   Compiling[0m boa_parser v0.22.0
+2026-12-28T12:33:30.1528391Z [1m[92m   Compiling[0m futures-concurrency v7.7.1
+2026-12-28T12:33:32.4506367Z [1m[92m   Compiling[0m dashmap v6.2.1
+2026-12-28T12:33:32.8519790Z [1m[92m   Compiling[0m vello_cpu v0.2.0
+2026-12-28T12:33:35.6528377Z [1m[92m   Compiling[0m dynify v0.1.2
+2026-12-28T12:33:38.7506255Z [1m[92m   Compiling[0m rten v0.26.0
+2026-12-28T12:33:44.9505809Z [1m[92m   Compiling[0m async-channel v2.5.0
+2026-12-28T12:33:45.1507220Z [1m[92m   Compiling[0m vello_cpu v0.0.8 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/vello_cpu)
+2026-12-28T12:34:05.8519491Z [1m[92m   Compiling[0m gridcraft-model v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:34:07.4544003Z [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+2026-12-28T12:34:14.9505975Z [1m[92m   Compiling[0m num_enum v0.7.6
+2026-12-28T12:34:18.4508203Z [1m[92m   Compiling[0m aligned-vec v0.6.4
+2026-12-28T12:34:19.1528580Z [1m[92m   Compiling[0m jxl-color v0.11.0
+2026-12-28T12:34:21.5508163Z [1m[92m   Compiling[0m idna_adapter v1.2.2
+2026-12-28T12:34:21.6518273Z [1m[92m   Compiling[0m rten-imageproc v0.26.0
+2026-12-28T12:34:22.3519386Z [1m[92m   Compiling[0m pdfcraft-edit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/edit)
+2026-12-28T12:34:23.0506082Z [1m[92m   Compiling[0m ed25519 v3.0.0
+2026-12-28T12:34:23.1529583Z [1m[92m   Compiling[0m pdfcraft-forms v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/forms)
+2026-12-28T12:34:40.5508361Z [1m[92m   Compiling[0m crypto-primes v0.7.2
+2026-12-28T12:34:41.6514688Z [1m[92m   Compiling[0m pic-scale v0.7.12
+2026-12-28T12:34:41.9505913Z [1m[92m   Compiling[0m itertools v0.15.0
+2026-12-28T12:34:42.0528194Z [1m[92m   Compiling[0m ecb v0.2.1
+2026-12-28T12:34:42.1529361Z [1m[92m   Compiling[0m small_btree v0.1.0
+2026-12-28T12:34:42.2506340Z [1m[92m   Compiling[0m nom v8.0.0
+2026-12-28T12:34:43.5518290Z [1m[92m   Compiling[0m keccak v0.2.2
+2026-12-28T12:34:43.6506260Z [1m[92m   Compiling[0m tap v1.0.1
+2026-12-28T12:34:43.6537480Z [1m[92m   Compiling[0m weezl v0.2.1
+2026-12-28T12:34:44.5528298Z [1m[92m   Compiling[0m rangemap v1.8.0
+2026-12-28T12:34:44.8505642Z [1m[92m   Compiling[0m tag_ptr v0.1.0
+2026-12-28T12:34:44.9505849Z [1m[92m   Compiling[0m sponge-cursor v0.1.0
+2026-12-28T12:34:45.0528162Z [1m[92m   Compiling[0m oneshot v0.2.1
+2026-12-28T12:34:45.1506126Z [1m[92m   Compiling[0m intrusive-collections v0.10.3
+2026-12-28T12:34:45.3528451Z [1m[92m   Compiling[0m epaint_default_fonts v0.37.0
+2026-12-28T12:34:45.4518342Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-12-28T12:34:45.6506048Z [1m[92m   Compiling[0m cow-utils v0.1.3
+2026-12-28T12:34:45.6532523Z [1m[92m   Compiling[0m form_urlencoded v1.2.2
+2026-12-28T12:34:45.8505576Z [1m[92m   Compiling[0m boa_engine v0.22.0
+2026-12-28T12:34:50.3529553Z [1m[92m   Compiling[0m lopdf v0.45.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/lopdf)
+2026-12-28T12:34:54.0506067Z [1m[92m   Compiling[0m sha3 v0.12.0
+2026-12-28T12:34:54.6529365Z [1m[92m   Compiling[0m hayro v0.7.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/hayro)
+2026-12-28T12:34:55.5528273Z [1m[92m   Compiling[0m rsa v0.10.0
+2026-12-28T12:34:57.6505850Z [1m[92m   Compiling[0m ocrs v0.13.1
+2026-12-28T12:35:00.8506012Z [1m[92m   Compiling[0m ed25519-dalek v3.0.0
+2026-12-28T12:35:01.0505968Z [1m[92m   Compiling[0m idna v1.1.0
+2026-12-28T12:35:02.8507470Z [1m[92m   Compiling[0m jxl-render v0.12.4
+2026-12-28T12:35:03.9506569Z [1m[92m   Compiling[0m wordcraft-layout v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:35:22.1508732Z [1m[92m   Compiling[0m craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=c5a1cbfb5f9049f9270955caffb5bee5997aebf7#c5a1cbfb)
+2026-12-28T12:35:23.1508283Z [1m[92m   Compiling[0m tempfile v3.27.0
+2026-12-28T12:35:23.7507898Z [1m[92m   Compiling[0m lightcraft-raster v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:35:25.1508507Z [1m[92m   Compiling[0m jxl-jbr v0.2.1
+2026-12-28T12:35:26.8509436Z [1m[92m   Compiling[0m pdfcraft-xfa v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfa)
+2026-12-28T12:35:32.1518924Z [1m[92m   Compiling[0m gridcraft-numfmt v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:35:34.1508932Z [1m[92m   Compiling[0m gridcraft-functions v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:35:47.6507972Z [1m[92m   Compiling[0m bp256 v0.14.0
+2026-12-28T12:35:48.6508073Z [1m[92m   Compiling[0m p521 v0.14.0
+2026-12-28T12:35:50.4517991Z [1m[92m   Compiling[0m bp384 v0.14.0
+2026-12-28T12:35:50.5528346Z [1m[92m   Compiling[0m p256 v0.14.0
+2026-12-28T12:35:52.6508349Z [1m[92m   Compiling[0m p384 v0.14.0
+2026-12-28T12:35:54.0508247Z [1m[92m   Compiling[0m pbkdf2 v0.13.0
+2026-12-28T12:35:54.1508414Z [1m[92m   Compiling[0m des v0.9.0
+2026-12-28T12:35:54.3528351Z [1m[92m   Compiling[0m rc2 v0.9.0
+2026-12-28T12:35:54.4518320Z [1m[92m   Compiling[0m ripemd v0.2.0
+2026-12-28T12:35:55.6528593Z [1m[92m   Compiling[0m lightcraft-tiff v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:35:56.2506353Z [1m[92m   Compiling[0m craft-print v0.1.0 (https://github.com/storytold/craft-libs?rev=666c358065261a2816b376fa3bb10538dbf53040#666c3580)
+2026-12-28T12:35:56.7505865Z [1m[92m   Compiling[0m jpeg-encoder v0.7.1
+2026-12-28T12:35:57.2509090Z [1m[92m   Compiling[0m pdfcraft-print v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/print)
+2026-12-28T12:35:57.2538088Z [1m[92m   Compiling[0m lightcraft-meta v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:35:58.0509244Z [1m[92m   Compiling[0m pdfcraft-sign v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/sign)
+2026-12-28T12:36:00.5508540Z [1m[92m   Compiling[0m gridcraft-calc v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:36:04.8509377Z [1m[92m   Compiling[0m pdfcraft-redact v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/redact)
+2026-12-28T12:36:09.6508307Z [1m[92m   Compiling[0m jxl-oxide v0.12.6
+2026-12-28T12:36:11.8506686Z [1m[92m   Compiling[0m pdfcraft-ocr v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/ocr)
+2026-12-28T12:36:13.0512662Z [1m[92m   Compiling[0m url v2.5.8
+2026-12-28T12:36:14.0506948Z [1m[92m   Compiling[0m pdfcraft-render v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/render)
+2026-12-28T12:36:14.9506511Z [1m[92m   Compiling[0m deckcraft-text v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:36:16.9519531Z [1m[92m   Compiling[0m pdfcraft-audit v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/audit)
+2026-12-28T12:36:18.2529515Z [1m[92m   Compiling[0m pdfcraft-xfdf v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/xfdf)
+2026-12-28T12:36:21.3506679Z [1m[92m   Compiling[0m pdfcraft-create v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/create)
+2026-12-28T12:36:22.4523110Z [1m[92m   Compiling[0m pdfcraft-js v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/js)
+2026-12-28T12:36:22.9508867Z [1m[92m   Compiling[0m deckcraft-anim v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:36:29.5529450Z [1m[92m   Compiling[0m pdfcraft-preflight v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/preflight)
+2026-12-28T12:36:31.3528224Z [1m[92m   Compiling[0m chardetng v1.0.0
+2026-12-28T12:36:31.8512836Z [1m[92m   Compiling[0m pdfcraft-optimize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/optimize)
+2026-12-28T12:36:32.1509411Z [1m[92m   Compiling[0m pdfcraft-measure v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/measure)
+2026-12-28T12:36:33.9519801Z [1m[92m   Compiling[0m pdfcraft-organize v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/organize)
+2026-12-28T12:36:37.4507357Z [1m[92m   Compiling[0m pdfcraft-a11y v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/a11y)
+2026-12-28T12:36:42.7510357Z [1m[92m   Compiling[0m deckcraft-metafile v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:36:43.5507479Z [1m[92m   Compiling[0m pdfcraft-export v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/export)
+2026-12-28T12:36:44.3508878Z [1m[92m   Compiling[0m craft-crw v0.1.0 (https://github.com/storytold/craft-libs?rev=f3b62ec61f45534392376492fc5ad33047375205#f3b62ec6)
+2026-12-28T12:36:45.0507104Z [1m[92m   Compiling[0m pdfcraft-geom v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/geom)
+2026-12-28T12:36:45.5505616Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-28T12:36:45.6509653Z [1m[92m   Compiling[0m pdfcraft-compare v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/compare)
+2026-12-28T12:36:46.2508884Z [1m[92m   Compiling[0m craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82a24b006eefa036b43c09a67fb9a3fbd17ffe63#82a24b00)
+2026-12-28T12:36:46.5519319Z [1m[92m   Compiling[0m pdfcraft-engine v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/engine)
+2026-12-28T12:36:47.0505554Z [1m[92m   Compiling[0m uniffi_pipeline v0.32.2
+2026-12-28T12:36:47.3511899Z [1m[92m   Compiling[0m pulldown-cmark v0.13.6
+2026-12-28T12:36:47.3548903Z [1m[92m   Compiling[0m lightcraft-raw v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:36:48.2518872Z [1m[92m   Compiling[0m deckcraft-render v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:36:55.1508304Z [1m[92m   Compiling[0m wordcraft-formats v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:37:11.4506123Z [1m[92m   Compiling[0m gridcraft-chart v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:37:18.6506494Z [1m[92m   Compiling[0m wordcraft-pdf v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:37:20.1528727Z [1m[92m   Compiling[0m wordcraft-docx v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:37:27.4508721Z [1m[92m   Compiling[0m wordcraft-render v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:37:32.8518907Z [1m[92m   Compiling[0m gridcraft-xlsx v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:37:40.6507744Z [1m[92m   Compiling[0m wordcraft-docbin v0.15.1 (https://github.com/storytold/wordcraft?rev=729cd0a5fc953bbedbfdec4f6af18ad6d1780b3b#729cd0a5)
+2026-12-28T12:37:55.2509121Z [1m[92m   Compiling[0m lightcraft-develop v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:38:06.5519415Z [1m[92m   Compiling[0m gridcraft-pdf v0.16.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/gridcraft-pdf)
+2026-12-28T12:38:07.3508297Z [1m[92m   Compiling[0m uniffi_core v0.32.2
+2026-12-28T12:38:07.8508914Z [1m[92m   Compiling[0m lightcraft-inpaint v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:38:08.3508218Z [1m[92m   Compiling[0m jpeg-decoder v0.3.2
+2026-12-28T12:38:08.7518191Z [1m[92m   Compiling[0m moxcms v0.9.1
+2026-12-28T12:38:09.3528310Z [1m[92m   Compiling[0m env_filter v0.1.4
+2026-12-28T12:38:09.4518069Z [1m[92m   Compiling[0m unicase v2.10.0
+2026-12-28T12:38:09.6509319Z [1m[92m   Compiling[0m pdfcraft-platform v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/platform)
+2026-12-28T12:38:09.8538241Z [1m[92m   Compiling[0m android_log-sys v0.3.2
+2026-12-28T12:38:09.8597958Z [1m[92m   Compiling[0m android_logger v0.15.1
+2026-12-28T12:38:09.8628810Z [1m[92m   Compiling[0m pdfcraft-automation v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/crates/automation)
+2026-12-28T12:38:10.6508646Z [1m[92m   Compiling[0m lightcraft-codecs v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:38:13.6507219Z [1m[92m   Compiling[0m lightcraft-pipeline v0.18.0 (https://github.com/storytold/lightcraft?rev=8a0b91a95c30618b690374dd2db9d0684ebc9b23#8a0b91a9)
+2026-12-28T12:38:17.4505713Z [1m[92m   Compiling[0m uniffi v0.32.2
+2026-12-28T12:38:17.4521257Z [1m[92m   Compiling[0m gridcraft-engine v0.16.0 (https://github.com/storytold/gridcraft?rev=6a8eb4ff42cfa88b5bdd3eec13c6db3874d95214#6a8eb4ff)
+2026-12-28T12:38:30.4507142Z [1m[92m   Compiling[0m wordcraft-engine v0.15.1 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/vendor/wordcraft-engine)
+2026-12-28T12:38:34.4506322Z [1m[92m   Compiling[0m deckcraft-pdf v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:38:37.6518765Z [1m[92m   Compiling[0m deckcraft-pptx v0.15.0 (https://github.com/storytold/deckcraft?rev=159ed07eb3f0522a5dc97d7cf1858242a6638659#159ed07e)
+2026-12-28T12:40:47.9506065Z [1m[92m   Compiling[0m artefact-mobile v0.14.0 (/home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact-engine/mobile)
+2026-12-28T12:41:07.8505887Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 10m 44s
+2026-12-28T12:41:07.9505722Z      Copying libraries to /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/build/generated/jniLibs/cargoBuildDebug
+2026-12-28T12:41:08.4509825Z 
+2026-12-28T12:41:08.4510685Z > Task :artefact:generateDebugRFile
+2026-12-28T12:41:38.4517846Z > Task :artefact:uniffiBindgenDebug
+2026-12-28T12:43:00.0527855Z > Task :artefact:javaPreCompileDebug FROM-CACHE
+2026-12-28T12:43:00.0570965Z > Task :artefact:writeDebugAarMetadata
+2026-12-28T12:43:00.0628040Z > Task :artefact:extractDeepLinksDebug FROM-CACHE
+2026-12-28T12:43:00.0672112Z > Task :artefact:mapDebugSourceSetPaths
+2026-12-28T12:43:00.2507282Z 
+2026-12-28T12:43:00.2517746Z > Task :artefact:processDebugManifest
+2026-12-28T12:43:00.2578629Z /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/AndroidManifest.xml:22:5-95 Warning:
+2026-12-28T12:43:00.2633791Z 	uses-permission#android.permission.READ_PHONE_STATE was tagged at AndroidManifest.xml:22 to remove other declarations but no other declaration present
+2026-12-28T12:43:00.2685106Z /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/AndroidManifest.xml:23:5-101 Warning:
+2026-12-28T12:43:00.2712913Z 	uses-permission#android.permission.WRITE_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:23 to remove other declarations but no other declaration present
+2026-12-28T12:43:00.2737941Z /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/AndroidManifest.xml:24:5-100 Warning:
+2026-12-28T12:43:00.2761444Z 	uses-permission#android.permission.READ_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:24 to remove other declarations but no other declaration present
+2026-12-28T12:43:00.3505525Z 
+2026-12-28T12:43:00.3527864Z > Task :app:checkDevDebugAarMetadata
+2026-12-28T12:43:00.5517979Z > Task :artefact:compileDebugLibraryResources
+2026-12-28T12:43:00.8518955Z /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/AndroidManifest.xml:108:13-64 Error:
+2026-12-28T12:43:00.8520266Z 
+2026-12-28T12:43:00.8530634Z > Task :app:processDevDebugMainManifest FAILED
+2026-12-28T12:43:00.8548712Z 
+2026-12-28T12:43:00.8549496Z See https://developer.android.com/r/studio-ui/build/manifest-merger for more information about the manifest merger.
+2026-12-28T12:43:00.8567942Z 	Attribute provider#androidx.core.content.FileProvider@authorities value=(com.kyronix.swadhyaa.dev.fileprovider) from AndroidManifest.xml:108:13-64
+2026-12-28T12:43:00.8577132Z 
+2026-12-28T12:43:00.8627744Z 	is also present at [:artefact] AndroidManifest.xml:328:13-57 value=(com.kyronix.swadhyaa.dev.files).
+2026-12-28T12:43:00.8667725Z 	Suggestion: add 'tools:replace="android:authorities"' to <provider> element at AndroidManifest.xml:106:9-114:20 to override.
+2026-12-28T12:43:00.8698159Z /home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/AndroidManifest.xml:113:17-51 Error:
+2026-12-28T12:43:00.8745034Z 	Attribute meta-data#android.support.FILE_PROVIDER_PATHS@resource value=(@xml/file_paths) from AndroidManifest.xml:113:17-51
+2026-12-28T12:43:00.8787614Z 	is also present at [:artefact] AndroidManifest.xml:333:17-60 value=(@xml/artefact_file_paths).
+2026-12-28T12:43:00.8815299Z 	Suggestion: add 'tools:replace="android:resource"' to <meta-data> element at AndroidManifest.xml:111:13-113:54 to override.
+2026-12-28T12:43:27.5505196Z 
+2026-12-28T12:43:27.5506193Z > Task :artefact:compileDebugKotlin
+2026-12-28T12:43:27.6507086Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/java/com/chethan616/clearpdf/ui/AppViewModel.kt:80:55 Unresolved reference 'app'.
+2026-12-28T12:43:27.6508099Z 
+2026-12-28T12:43:27.6508481Z > Task :artefact:compileDebugKotlin FAILED
+2026-12-28T12:43:27.6509929Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/java/com/chethan616/clearpdf/ui/AppViewModel.kt:268:42 Cannot access 'val application: Application': it is private in 'androidx.lifecycle.AndroidViewModel'.
+2026-12-28T12:43:27.6512163Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/java/com/chethan616/clearpdf/ui/AppViewModel.kt:283:33 Cannot access 'val application: Application': it is private in 'androidx.lifecycle.AndroidViewModel'.
+2026-12-28T12:43:27.6529639Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/artefact/src/main/java/com/chethan616/clearpdf/ui/AppViewModel.kt:290:25 Cannot access 'val application: Application': it is private in 'androidx.lifecycle.AndroidViewModel'.
+2026-12-28T12:43:27.7505616Z 
+2026-12-28T12:43:27.7528022Z FAILURE: Build completed with 2 failures.
+2026-12-28T12:43:27.7528416Z 
+2026-12-28T12:43:27.7547347Z 
+2026-12-28T12:43:27.7549437Z [Incubating] Problems report is available at: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/build/reports/problems/problems-report.html
+2026-12-28T12:43:27.7554240Z 
+2026-12-28T12:43:27.7556113Z 1: Task failed with an exception.
+2026-12-28T12:43:27.7561182Z -----------
+2026-12-28T12:43:27.7561727Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-28T12:43:27.7562724Z * What went wrong:
+2026-12-28T12:43:27.7563196Z 
+2026-12-28T12:43:27.7563761Z Execution failed for task ':app:processDevDebugMainManifest' (registered by plugin 'com.android.internal.application').
+2026-12-28T12:43:27.7565133Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-28T12:43:27.7566090Z > Manifest merger failed with multiple errors, see logs
+2026-12-28T12:43:27.7566599Z 
+2026-12-28T12:43:27.7566683Z 
+2026-12-28T12:43:27.7567696Z For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-28T12:43:27.7571236Z * Try:
+2026-12-28T12:43:27.7571938Z 45 actionable tasks: 42 executed, 3 from cache
+2026-12-28T12:43:27.7572561Z > Run with --info or --debug option to get more log output.
+2026-12-28T12:43:27.7573758Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-28T12:43:27.7574545Z > Get more help at https://help.gradle.org.
+2026-12-28T12:43:27.7575027Z 
+2026-12-28T12:43:27.7575353Z * Exception is:
+2026-12-28T12:43:27.7576440Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:processDevDebugMainManifest' (registered by plugin 'com.android.internal.application').
+2026-12-28T12:43:27.7578281Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
+2026-12-28T12:43:27.7579630Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-28T12:43:27.7580724Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
+2026-12-28T12:43:27.7582251Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeTrackingTaskIdentity(DefaultTaskNodeExecutor.java:332)
+2026-12-28T12:43:27.7583923Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeFinalizingProperties(DefaultTaskNodeExecutor.java:318)
+2026-12-28T12:43:27.7585589Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)
+2026-12-28T12:43:27.7587404Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)
+2026-12-28T12:43:27.7588976Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)
+2026-12-28T12:43:27.7590625Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithFallbackOperationId(DefaultTaskNodeExecutor.java:197)
+2026-12-28T12:43:27.7592262Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithLifecycle(DefaultTaskNodeExecutor.java:171)
+2026-12-28T12:43:27.7593707Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.access$000(DefaultTaskNodeExecutor.java:67)
+2026-12-28T12:43:27.7595108Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor$1.run(DefaultTaskNodeExecutor.java:136)
+2026-12-28T12:43:27.7596480Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T12:43:27.7597930Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T12:43:27.7599307Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7600689Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7602062Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7603448Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7604783Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T12:43:27.7607725Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.execute(DefaultTaskNodeExecutor.java:133)
+2026-12-28T12:43:27.7610889Z 	at org.gradle.execution.plan.LocalTaskNode.execute(LocalTaskNode.java:229)
+2026-12-28T12:43:27.7612073Z 	at org.gradle.execution.DefaultBuildWorkExecutor.lambda$executePlan$0(DefaultBuildWorkExecutor.java:153)
+2026-12-28T12:43:27.7613419Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.lambda$execute$0(DefaultPlanExecutor.java:476)
+2026-12-28T12:43:27.7614798Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+2026-12-28T12:43:27.7617156Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:475)
+2026-12-28T12:43:27.7618384Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
+2026-12-28T12:43:27.7619910Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+2026-12-28T12:43:27.7621484Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-28T12:43:27.7622605Z Caused by: java.lang.RuntimeException: Manifest merger failed with multiple errors, see logs
+2026-12-28T12:43:27.7623809Z 	at com.android.build.gradle.internal.tasks.manifest.ManifestHelperKt.mergeManifests(ManifestHelper.kt:132)
+2026-12-28T12:43:27.7625190Z 	at com.android.build.gradle.internal.tasks.manifest.ManifestHelperKt.mergeManifests$default(ManifestHelper.kt:44)
+2026-12-28T12:43:27.7626692Z 	at com.android.build.gradle.tasks.ProcessApplicationManifest.doTaskAction(ProcessApplicationManifest.kt:153)
+2026-12-28T12:43:27.7628297Z 	at com.android.build.gradle.internal.tasks.NonIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:72)
+2026-12-28T12:43:27.7629507Z 	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+2026-12-28T12:43:27.7630627Z 	at com.android.build.gradle.internal.tasks.NonIncrementalTask.taskAction(NonIncrementalTask.kt:71)
+2026-12-28T12:43:27.7631689Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+2026-12-28T12:43:27.7632789Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+2026-12-28T12:43:27.7634063Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+2026-12-28T12:43:27.7635273Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+2026-12-28T12:43:27.7636424Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:268)
+2026-12-28T12:43:27.7637772Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T12:43:27.7639273Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T12:43:27.7640608Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7641943Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7643291Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7644591Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7645901Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T12:43:27.7647256Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:253)
+2026-12-28T12:43:27.7648435Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:236)
+2026-12-28T12:43:27.7649746Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:219)
+2026-12-28T12:43:27.7651028Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:185)
+2026-12-28T12:43:27.7652124Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+2026-12-28T12:43:27.7653171Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-28T12:43:27.7654173Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+2026-12-28T12:43:27.7655126Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+2026-12-28T12:43:27.7656682Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-28T12:43:27.7658647Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-28T12:43:27.7659954Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7661612Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7667484Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7673701Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7675381Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-28T12:43:27.7677220Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+2026-12-28T12:43:27.7678852Z 	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+2026-12-28T12:43:27.7679920Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-28T12:43:27.7681147Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-28T12:43:27.7697884Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-28T12:43:27.7699169Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-28T12:43:27.7700526Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-28T12:43:27.7702027Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+2026-12-28T12:43:27.7703445Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+2026-12-28T12:43:27.7704768Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7705890Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+2026-12-28T12:43:27.7707337Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+2026-12-28T12:43:27.7708689Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-28T12:43:27.7710055Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-28T12:43:27.7711326Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-28T12:43:27.7712541Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-28T12:43:27.7713587Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7714647Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-28T12:43:27.7715834Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+2026-12-28T12:43:27.7717196Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
+2026-12-28T12:43:27.7718332Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
+2026-12-28T12:43:27.7719222Z 	at org.gradle.internal.Try$Success.map(Try.java:170)
+2026-12-28T12:43:27.7720076Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+2026-12-28T12:43:27.7721147Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+2026-12-28T12:43:27.7722001Z 	at org.gradle.internal.Either$Left.fold(Either.java:116)
+2026-12-28T12:43:27.7723228Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-28T12:43:27.7724143Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-28T12:43:27.7725274Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-28T12:43:27.7726357Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+2026-12-28T12:43:27.7727781Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+2026-12-28T12:43:27.7728857Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7729821Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-28T12:43:27.7730888Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-28T12:43:27.7731909Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-28T12:43:27.7732847Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-28T12:43:27.7734061Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-28T12:43:27.7735570Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-28T12:43:27.7737206Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+2026-12-28T12:43:27.7738626Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+2026-12-28T12:43:27.7739972Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+2026-12-28T12:43:27.7741315Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+2026-12-28T12:43:27.7742548Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-28T12:43:27.7743668Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-28T12:43:27.7744640Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7745555Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+2026-12-28T12:43:27.7746525Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+2026-12-28T12:43:27.7747560Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+2026-12-28T12:43:27.7748435Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+2026-12-28T12:43:27.7749727Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+2026-12-28T12:43:27.7751500Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+2026-12-28T12:43:27.7753107Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+2026-12-28T12:43:27.7755919Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+2026-12-28T12:43:27.7757567Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:85)
+2026-12-28T12:43:27.7759105Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+2026-12-28T12:43:27.7760216Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7762006Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-28T12:43:27.7763654Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+2026-12-28T12:43:27.7765440Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+2026-12-28T12:43:27.7766947Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7768112Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-28T12:43:27.7769493Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-28T12:43:27.7770692Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7771940Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+2026-12-28T12:43:27.7773281Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:314)
+2026-12-28T12:43:27.7774588Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+2026-12-28T12:43:27.7776054Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+2026-12-28T12:43:27.7777358Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7778373Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-28T12:43:27.7779451Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-28T12:43:27.7780813Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-28T12:43:27.7782391Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-28T12:43:27.7783971Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-28T12:43:27.7785264Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-28T12:43:27.7786321Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-28T12:43:27.7787455Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+2026-12-28T12:43:27.7788383Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+2026-12-28T12:43:27.7789460Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-28T12:43:27.7790681Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
+2026-12-28T12:43:27.7791593Z 	... 25 more
+2026-12-28T12:43:27.7791904Z 
+2026-12-28T12:43:27.7792212Z ==============================================================================
+2026-12-28T12:43:27.7792661Z 
+2026-12-28T12:43:27.7792933Z 2: Task failed with an exception.
+2026-12-28T12:43:27.7793432Z -----------
+2026-12-28T12:43:27.7793839Z * What went wrong:
+2026-12-28T12:43:27.7794611Z Execution failed for task ':artefact:compileDebugKotlin' (registered by plugin 'com.android.internal.library').
+2026-12-28T12:43:27.7795845Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+2026-12-28T12:43:27.7796889Z    > Compilation error. See log for more details
+2026-12-28T12:43:27.7797271Z 
+2026-12-28T12:43:27.7797486Z * Try:
+2026-12-28T12:43:27.7797916Z > Run with --info or --debug option to get more log output.
+2026-12-28T12:43:27.7798583Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-28T12:43:27.7799521Z > Get more help at https://help.gradle.org.
+2026-12-28T12:43:27.7799935Z 
+2026-12-28T12:43:27.7800197Z * Exception is:
+2026-12-28T12:43:27.7801282Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':artefact:compileDebugKotlin' (registered by plugin 'com.android.internal.library').
+2026-12-28T12:43:27.7803024Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
+2026-12-28T12:43:27.7804259Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-28T12:43:27.7805327Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
+2026-12-28T12:43:27.7806938Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeTrackingTaskIdentity(DefaultTaskNodeExecutor.java:332)
+2026-12-28T12:43:27.7808530Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeFinalizingProperties(DefaultTaskNodeExecutor.java:318)
+2026-12-28T12:43:27.7810113Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingWithNoActions(DefaultTaskNodeExecutor.java:289)
+2026-12-28T12:43:27.7811664Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeSkippingOnlyIf(DefaultTaskNodeExecutor.java:272)
+2026-12-28T12:43:27.7813235Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeCatchingFailures(DefaultTaskNodeExecutor.java:228)
+2026-12-28T12:43:27.7814833Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithFallbackOperationId(DefaultTaskNodeExecutor.java:197)
+2026-12-28T12:43:27.7816368Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.executeWithLifecycle(DefaultTaskNodeExecutor.java:171)
+2026-12-28T12:43:27.7817896Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.access$000(DefaultTaskNodeExecutor.java:67)
+2026-12-28T12:43:27.7819186Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor$1.run(DefaultTaskNodeExecutor.java:136)
+2026-12-28T12:43:27.7820470Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T12:43:27.7821768Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T12:43:27.7823052Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7824335Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7825622Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7827119Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7828607Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T12:43:27.7829840Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.execute(DefaultTaskNodeExecutor.java:133)
+2026-12-28T12:43:27.7830894Z 	at org.gradle.execution.plan.LocalTaskNode.execute(LocalTaskNode.java:229)
+2026-12-28T12:43:27.7831903Z 	at org.gradle.execution.DefaultBuildWorkExecutor.lambda$executePlan$0(DefaultBuildWorkExecutor.java:153)
+2026-12-28T12:43:27.7833123Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.lambda$execute$0(DefaultPlanExecutor.java:476)
+2026-12-28T12:43:27.7834506Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+2026-12-28T12:43:27.7835701Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:475)
+2026-12-28T12:43:27.7836935Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
+2026-12-28T12:43:27.7838098Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+2026-12-28T12:43:27.7839570Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-28T12:43:27.7840638Z 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+2026-12-28T12:43:27.7841814Z 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+2026-12-28T12:43:27.7842631Z 	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-28T12:43:27.7844006Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+2026-12-28T12:43:27.7854114Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:273)
+2026-12-28T12:43:27.7862400Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:132)
+2026-12-28T12:43:27.7863489Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-28T12:43:27.7864628Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocksBlocking$0(DefaultWorkerLeaseService.java:406)
+2026-12-28T12:43:27.7867149Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-28T12:43:27.7868347Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocksBlocking(DefaultWorkerLeaseService.java:401)
+2026-12-28T12:43:27.7869271Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:261)
+2026-12-28T12:43:27.7870117Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:243)
+2026-12-28T12:43:27.7871036Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$1(DefaultAsyncWorkTracker.java:128)
+2026-12-28T12:43:27.7871771Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-28T12:43:27.7872531Z 	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
+2026-12-28T12:43:27.7873609Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:266)
+2026-12-28T12:43:27.7874692Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:127)
+2026-12-28T12:43:27.7875641Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:93)
+2026-12-28T12:43:27.7876476Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:79)
+2026-12-28T12:43:27.7877404Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:67)
+2026-12-28T12:43:27.7878136Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:276)
+2026-12-28T12:43:27.7878888Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T12:43:27.7879744Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T12:43:27.7880570Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7881413Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7882254Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7883161Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7884002Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T12:43:27.7884774Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:253)
+2026-12-28T12:43:27.7885938Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:236)
+2026-12-28T12:43:27.7886890Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:219)
+2026-12-28T12:43:27.7887865Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:185)
+2026-12-28T12:43:27.7888539Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+2026-12-28T12:43:27.7889190Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-28T12:43:27.7889789Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+2026-12-28T12:43:27.7890359Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+2026-12-28T12:43:27.7891186Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-28T12:43:27.7892143Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-28T12:43:27.7892910Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7893590Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7894261Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7894918Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7895639Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-28T12:43:27.7896220Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+2026-12-28T12:43:27.7896716Z 	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+2026-12-28T12:43:27.7897640Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-28T12:43:27.7898234Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-28T12:43:27.7898779Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-28T12:43:27.7899372Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-28T12:43:27.7900057Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-28T12:43:27.7900758Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+2026-12-28T12:43:27.7901472Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+2026-12-28T12:43:27.7902056Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7902647Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+2026-12-28T12:43:27.7903348Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+2026-12-28T12:43:27.7904093Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-28T12:43:27.7904862Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-28T12:43:27.7905598Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-28T12:43:27.7906277Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-28T12:43:27.7907011Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7907870Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-28T12:43:27.7908504Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+2026-12-28T12:43:27.7909267Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
+2026-12-28T12:43:27.7909756Z 	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+2026-12-28T12:43:27.7910237Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
+2026-12-28T12:43:27.7910693Z 	at org.gradle.internal.Try$Success.map(Try.java:170)
+2026-12-28T12:43:27.7911130Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+2026-12-28T12:43:27.7911694Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+2026-12-28T12:43:27.7912121Z 	at org.gradle.internal.Either$Left.fold(Either.java:116)
+2026-12-28T12:43:27.7912528Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-28T12:43:27.7913021Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-28T12:43:27.7913520Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-28T12:43:27.7914107Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+2026-12-28T12:43:27.7914786Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+2026-12-28T12:43:27.7915364Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7915890Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-28T12:43:27.7916475Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-28T12:43:27.7917088Z 	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+2026-12-28T12:43:27.7917520Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-28T12:43:27.7918054Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-28T12:43:27.7918749Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-28T12:43:27.7919826Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-28T12:43:27.7920968Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+2026-12-28T12:43:27.7921920Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+2026-12-28T12:43:27.7922699Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+2026-12-28T12:43:27.7923451Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+2026-12-28T12:43:27.7924137Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-28T12:43:27.7924762Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-28T12:43:27.7925294Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7925814Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+2026-12-28T12:43:27.7926372Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+2026-12-28T12:43:27.7927057Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+2026-12-28T12:43:27.7927560Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+2026-12-28T12:43:27.7928486Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+2026-12-28T12:43:27.7929573Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+2026-12-28T12:43:27.7930432Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+2026-12-28T12:43:27.7931261Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+2026-12-28T12:43:27.7932008Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+2026-12-28T12:43:27.7932707Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+2026-12-28T12:43:27.7933287Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7933941Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-28T12:43:27.7934768Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+2026-12-28T12:43:27.7935550Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+2026-12-28T12:43:27.7936178Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7936835Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-28T12:43:27.7937509Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-28T12:43:27.7938073Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7938698Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+2026-12-28T12:43:27.7939362Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:314)
+2026-12-28T12:43:27.7940039Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+2026-12-28T12:43:27.7940767Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+2026-12-28T12:43:27.7941355Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T12:43:27.7941865Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-28T12:43:27.7942414Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-28T12:43:27.7943132Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-28T12:43:27.7943747Z 	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+2026-12-28T12:43:27.7944323Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-28T12:43:27.7945136Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-28T12:43:27.7945807Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-28T12:43:27.7946339Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-28T12:43:27.7946968Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+2026-12-28T12:43:27.7947492Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+2026-12-28T12:43:27.7948343Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-28T12:43:27.7949193Z 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
+2026-12-28T12:43:27.7949808Z 	... 28 more
+2026-12-28T12:43:27.7950223Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+2026-12-28T12:43:27.7950887Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+2026-12-28T12:43:27.7951596Z 	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:295)
+2026-12-28T12:43:27.7952247Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+2026-12-28T12:43:27.7952813Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+2026-12-28T12:43:27.7953659Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+2026-12-28T12:43:27.7954544Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+2026-12-28T12:43:27.7955502Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+2026-12-28T12:43:27.7956316Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+2026-12-28T12:43:27.7957124Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+2026-12-28T12:43:27.7958144Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-28T12:43:27.7959531Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-28T12:43:27.7960784Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T12:43:27.7961867Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7962855Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T12:43:27.7963881Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T12:43:27.7964729Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-28T12:43:27.7965384Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+2026-12-28T12:43:27.7965992Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+2026-12-28T12:43:27.7966599Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+2026-12-28T12:43:27.7967311Z 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+2026-12-28T12:43:27.7967923Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+2026-12-28T12:43:27.7968732Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+2026-12-28T12:43:27.7969521Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+2026-12-28T12:43:27.7970076Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-28T12:43:27.7970599Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:296)
+2026-12-28T12:43:27.7971220Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-28T12:43:27.7972066Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:294)
+2026-12-28T12:43:27.7973462Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:290)
+2026-12-28T12:43:27.7974516Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:282)
+2026-12-28T12:43:27.7975820Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+2026-12-28T12:43:27.7977082Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:138)
+2026-12-28T12:43:27.7978330Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+2026-12-28T12:43:27.7979649Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+2026-12-28T12:43:27.7980710Z 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+2026-12-28T12:43:27.7981420Z 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+2026-12-28T12:43:27.7981911Z 	... 5 more
+2026-12-28T12:43:27.7982049Z 
+2026-12-28T12:43:27.7982221Z ==============================================================================
+2026-12-28T12:43:27.7982484Z 
+2026-12-28T12:43:27.7982620Z BUILD FAILED in 35m 16s
+2026-12-28T12:43:28.3022131Z ##[error]Process completed with exit code 1.

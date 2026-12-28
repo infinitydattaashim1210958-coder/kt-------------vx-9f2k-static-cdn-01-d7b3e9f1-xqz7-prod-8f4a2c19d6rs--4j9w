@@ -1,0 +1,15 @@
+﻿2026-12-28T11:50:07.0435633Z ##[group]Run ./scripts/fetch_artefact.sh
+2026-12-28T11:50:07.0435906Z [36;1m./scripts/fetch_artefact.sh[0m
+2026-12-28T11:50:07.0469862Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:50:07.0470062Z env:
+2026-12-28T11:50:07.0470304Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:07.0470685Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T11:50:07.0471005Z   CARGO_HOME: /home/runner/.cargo
+2026-12-28T11:50:07.0471219Z   CARGO_INCREMENTAL: 0
+2026-12-28T11:50:07.0471404Z   CARGO_TERM_COLOR: always
+2026-12-28T11:50:07.0471589Z ##[endgroup]
+2026-12-28T11:50:07.0587309Z === Fetching ArtefactApp/Artefact @ 4e90790ed36a1e3fe5ab7158df00ceab3147d581 ===
+2026-12-28T11:50:09.5487468Z From https://github.com/ArtefactApp/Artefact
+2026-12-28T11:50:09.5488193Z  * branch            4e90790ed36a1e3fe5ab7158df00ceab3147d581 -> FETCH_HEAD
+2026-12-28T11:50:10.1210872Z === Applying Swadhyay integration overlay to artefact/ ===
+2026-12-28T11:50:10.4448317Z === Artefact 4e90790ed36a1e3fe5ab7158df00ceab3147d581 ready ===
