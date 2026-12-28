@@ -1,0 +1,102 @@
+name: Vendor Artefact Files (4-batch commit)
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_ci_on_final_commit:
+        description: "Add [skip ci] to batch 4 commit too"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Fetch pinned ArtefactApp/Artefact files & apply overlay
+        run: |
+          chmod +x scripts/fetch_artefact.sh
+          ./scripts/fetch_artefact.sh
+
+      - name: Remove fetched folders from .gitignore
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path(".gitignore")
+          if p.exists():
+              blocked = {"/artefact/", "/artefact-engine/", "/backdrop/"}
+              lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip() not in blocked]
+              p.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit & push all Artefact files in 4 batches
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+          SKIP_FINAL: ${{ inputs.skip_ci_on_final_commit }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          commit_and_push() {
+            local msg="$1"
+            shift
+            git add -- "$@"
+            if git diff --cached --quiet; then
+              echo "Nothing new to commit for: ${msg}"
+              return 0
+            fi
+            local count
+            count="$(git diff --cached --name-only | wc -l)"
+            echo "Committing ${count} files: ${msg}"
+            git commit -m "${msg}"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          }
+
+          # Batch 1: vendored Rust crates (~613 files, ~9.5 MB)
+          commit_and_push "chore(artefact): vendor batch 1/4 - engine vendor crates [skip ci]" \
+            artefact-engine/vendor
+
+          # Batch 2: core Rust PDF/Office/Photo engine crates (~409 files, ~11.1 MB)
+          commit_and_push "feat(artefact): vendor batch 2/4 - Rust engine crates & mobile bridge [skip ci]" \
+            artefact-engine/crates \
+            artefact-engine/mobile \
+            artefact-engine/Cargo.toml \
+            artefact-engine/Cargo.lock \
+            artefact-engine/clippy.toml \
+            artefact-engine/rustfmt.toml \
+            artefact-engine/rust-toolchain.toml
+
+          # Batch 3: engine assets (icons, fonts, OCR model) + backdrop module (~281 files, ~16.2 MB)
+          commit_and_push "feat(artefact): vendor batch 3/4 - engine assets & backdrop module [skip ci]" \
+            artefact-engine/assets \
+            backdrop
+
+          # Batch 4: Artefact Android library module + licenses + .gitignore (~300 files, ~6.7 MB)
+          FINAL_MSG="feat(artefact): vendor batch 4/4 - complete Artefact Android module & licenses"
+          if [[ "${SKIP_FINAL}" == "true" ]]; then
+            FINAL_MSG="${FINAL_MSG} [skip ci]"
+          fi
+          commit_and_push "${FINAL_MSG}" \
+            artefact \
+            third_party/artefact \
+            .gitignore
+
+          # Safety check: verify zero Artefact files were left untracked
+          LEFT="$(git status --porcelain artefact artefact-engine backdrop third_party/artefact || true)"
+          if [[ -n "${LEFT}" ]]; then
+            echo "ERROR: Some files remain uncommitted:" >&2
+            echo "${LEFT}" >&2
+            exit 1
+          fi
+          echo "ALL Artefact files successfully committed and pushed in 4 batches!"
