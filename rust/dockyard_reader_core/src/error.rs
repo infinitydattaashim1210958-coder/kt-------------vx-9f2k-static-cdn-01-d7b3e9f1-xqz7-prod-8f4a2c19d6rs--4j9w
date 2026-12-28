@@ -4,14 +4,14 @@ use thiserror::Error;
 /// Messages never include document text, passwords, form values, signatures, or private URIs.
 #[derive(Debug, Error, Clone, PartialEq, Eq, uniffi::Error)]
 pub enum ReaderError {
-    #[error("PDF rendering backend is unavailable: {message}")]
-    BackendUnavailable { message: String },
+    #[error("PDF rendering backend is unavailable: {detail}")]
+    BackendUnavailable { detail: String },
 
     #[error("Document handle is invalid or already closed")]
     InvalidHandle,
 
-    #[error("Document could not be opened: {message}")]
-    OpenFailed { message: String },
+    #[error("Document could not be opened: {detail}")]
+    OpenFailed { detail: String },
 
     #[error("Document requires a password")]
     PasswordRequired,
@@ -22,36 +22,36 @@ pub enum ReaderError {
     #[error("File is not a valid PDF document")]
     InvalidPdfFormat,
 
-    #[error("Document is damaged or truncated: {message}")]
-    MalformedDocument { message: String },
+    #[error("Document is damaged or truncated: {detail}")]
+    MalformedDocument { detail: String },
 
-    #[error("Document limit exceeded: {message}")]
-    LimitExceeded { message: String },
+    #[error("Document limit exceeded: {detail}")]
+    LimitExceeded { detail: String },
 
     #[error("Page index out of range: {page_index} (page count: {page_count})")]
     PageOutOfRange { page_index: u32, page_count: u32 },
 
-    #[error("Requested operation is not supported for this document: {message}")]
-    Unsupported { message: String },
+    #[error("Requested operation is not supported for this document: {detail}")]
+    Unsupported { detail: String },
 
-    #[error("Annotation error: {message}")]
-    AnnotationError { message: String },
+    #[error("Annotation error: {detail}")]
+    AnnotationError { detail: String },
 
-    #[error("Form error: {message}")]
-    FormError { message: String },
+    #[error("Form error: {detail}")]
+    FormError { detail: String },
 
-    #[error("Signature error: {message}")]
-    SignatureError { message: String },
+    #[error("Signature error: {detail}")]
+    SignatureError { detail: String },
 
-    #[error("Save failed while keeping original intact: {message}")]
-    SaveFailed { message: String },
+    #[error("Save failed while keeping original intact: {detail}")]
+    SaveFailed { detail: String },
 
     #[error("Operation was cancelled")]
     Cancelled,
 
-    #[error("I/O error: {message}")]
-    IoError { message: String },
+    #[error("I/O error: {detail}")]
+    IoError { detail: String },
 
-    #[error("Invalid input: {message}")]
-    InvalidInput { message: String },
+    #[error("Invalid input: {detail}")]
+    InvalidInput { detail: String },
 }

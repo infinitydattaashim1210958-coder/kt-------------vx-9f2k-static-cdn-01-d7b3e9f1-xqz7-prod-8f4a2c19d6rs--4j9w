@@ -1,0 +1,25 @@
+﻿2026-12-27T16:15:23.6312638Z ##[group]Run mkdir -p app/src/main/assets/databases
+2026-12-27T16:15:23.6312991Z [36;1mmkdir -p app/src/main/assets/databases[0m
+2026-12-27T16:15:23.6313371Z [36;1mgh release download v1 \[0m
+2026-12-27T16:15:23.6314001Z [36;1m  --repo "infinitydattaashim1210958-coder/-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w" \[0m
+2026-12-27T16:15:23.6314539Z [36;1m  --pattern "core.db.gz" --pattern "ramayana_core.db.gz" \[0m
+2026-12-27T16:15:23.6314865Z [36;1m  --clobber --dir app/src/main/assets/databases[0m
+2026-12-27T16:15:23.6315144Z [36;1mls -lh app/src/main/assets/databases/[0m
+2026-12-27T16:15:23.6346170Z shell: /usr/bin/bash -e {0}
+2026-12-27T16:15:23.6346392Z env:
+2026-12-27T16:15:23.6346652Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T16:15:23.6347045Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T16:15:23.6347555Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T16:15:23.6347855Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T16:15:23.6348099Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T16:15:23.6348447Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T16:15:23.6348854Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T16:15:23.6349124Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T16:15:23.6349349Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T16:15:23.6349567Z   CARGO_INCREMENTAL: 0
+2026-12-27T16:15:23.6349758Z   CARGO_TERM_COLOR: always
+2026-12-27T16:15:23.6352138Z   GH_TOKEN: ***
+2026-12-27T16:15:23.6352329Z ##[endgroup]
+2026-12-27T16:15:24.7232348Z total 11M
+2026-12-27T16:15:24.7232684Z -rw-r--r-- 1 runner runner 7.9M Dec 27 16:15 core.db.gz
+2026-12-27T16:15:24.7233045Z -rw-r--r-- 1 runner runner 2.6M Dec 27 16:15 ramayana_core.db.gz

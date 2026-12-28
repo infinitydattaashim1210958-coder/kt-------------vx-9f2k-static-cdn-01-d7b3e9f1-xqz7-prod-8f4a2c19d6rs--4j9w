@@ -4,12 +4,12 @@ use crate::models::ReaderLimits;
 pub fn validate_file_size(size_bytes: u64, limits: &ReaderLimits) -> Result<(), ReaderError> {
     if size_bytes == 0 {
         return Err(ReaderError::MalformedDocument {
-            message: "File is empty (0 bytes)".to_string(),
+            detail: "File is empty (0 bytes)".to_string(),
         });
     }
     if size_bytes > limits.max_file_bytes {
         return Err(ReaderError::LimitExceeded {
-            message: format!(
+            detail: format!(
                 "File size ({size_bytes} bytes) exceeds configured limit ({} bytes)",
                 limits.max_file_bytes
             ),
@@ -21,7 +21,7 @@ pub fn validate_file_size(size_bytes: u64, limits: &ReaderLimits) -> Result<(), 
 pub fn validate_page_count(page_count: u32, limits: &ReaderLimits) -> Result<(), ReaderError> {
     if page_count > limits.max_page_count {
         return Err(ReaderError::LimitExceeded {
-            message: format!(
+            detail: format!(
                 "Page count ({page_count}) exceeds configured limit ({})",
                 limits.max_page_count
             ),
@@ -37,12 +37,12 @@ pub fn validate_page_dimensions(
 ) -> Result<(), ReaderError> {
     if !width_pts.is_finite() || !height_pts.is_finite() || width_pts <= 0.0 || height_pts <= 0.0 {
         return Err(ReaderError::MalformedDocument {
-            message: "Invalid non-positive or non-finite page dimensions".to_string(),
+            detail: "Invalid non-positive or non-finite page dimensions".to_string(),
         });
     }
     if width_pts > limits.max_page_dimension_pts || height_pts > limits.max_page_dimension_pts {
         return Err(ReaderError::LimitExceeded {
-            message: format!(
+            detail: format!(
                 "Page dimensions ({width_pts}x{height_pts} pt) exceed limit ({} pt)",
                 limits.max_page_dimension_pts
             ),
@@ -58,13 +58,13 @@ pub fn validate_render_target(
 ) -> Result<(), ReaderError> {
     if width_px == 0 || height_px == 0 {
         return Err(ReaderError::InvalidInput {
-            message: "Render width and height must be positive".to_string(),
+            detail: "Render width and height must be positive".to_string(),
         });
     }
     let pixels = (width_px as u64).saturating_mul(height_px as u64);
     if pixels > limits.max_render_pixels {
         return Err(ReaderError::LimitExceeded {
-            message: format!(
+            detail: format!(
                 "Requested render ({width_px}x{height_px} = {pixels} px) exceeds limit ({} px)",
                 limits.max_render_pixels
             ),
@@ -78,7 +78,7 @@ pub fn validate_rotation(rotation_degrees: i32) -> Result<i32, ReaderError> {
     match normalized {
         0 | 90 | 180 | 270 => Ok(normalized),
         _ => Err(ReaderError::InvalidInput {
-            message: format!("Rotation must be a multiple of 90 degrees, got {rotation_degrees}"),
+            detail: format!("Rotation must be a multiple of 90 degrees, got {rotation_degrees}"),
         }),
     }
 }

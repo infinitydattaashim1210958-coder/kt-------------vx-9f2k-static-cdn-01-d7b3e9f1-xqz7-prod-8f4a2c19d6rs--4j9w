@@ -29,7 +29,7 @@ impl PdfiumBackend {
 
     fn unavailable() -> ReaderError {
         ReaderError::BackendUnavailable {
-            message: "PDFium native rendering backend (libpdfium.so + pinned pdfium-render crate) is not yet linked in this build. No Kotlin/PDFBox fallback is used.".to_string(),
+            detail: "PDFium native rendering backend (libpdfium.so + pinned pdfium-render crate) is not yet linked in this build. No Kotlin/PDFBox fallback is used.".to_string(),
         }
     }
 }

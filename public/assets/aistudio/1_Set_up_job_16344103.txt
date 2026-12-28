@@ -1,0 +1,37 @@
+﻿2026-12-27T16:14:54.7046543Z Current runner version: '2.338.2'
+2026-12-27T16:14:54.7075837Z ##[group]Runner Image Provisioner
+2026-12-27T16:14:54.7076944Z Hosted Compute Agent
+2026-12-27T16:14:54.7077799Z Version: 20261207.648
+2026-12-27T16:14:54.7078603Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T16:14:54.7079516Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T16:14:54.7080302Z Worker ID: {4724b8ce-d828-4271-ab6f-c9a2c2dba2b0}
+2026-12-27T16:14:54.7081254Z Region: eastus2
+2026-12-27T16:14:54.7081942Z Cloud: Azure
+2026-12-27T16:14:54.7082640Z ##[endgroup]
+2026-12-27T16:14:54.7084330Z ##[group]Operating System
+2026-12-27T16:14:54.7085243Z Ubuntu
+2026-12-27T16:14:54.7085935Z 26.04.1
+2026-12-27T16:14:54.7086554Z LTS
+2026-12-27T16:14:54.7087386Z ##[endgroup]
+2026-12-27T16:14:54.7088116Z ##[group]Runner Image
+2026-12-27T16:14:54.7088865Z Image: ubuntu-26.04
+2026-12-27T16:14:54.7089702Z Version: 20261214.36.1
+2026-12-27T16:14:54.7091035Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T16:14:54.7093285Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T16:14:54.7094592Z ##[endgroup]
+2026-12-27T16:14:54.7096052Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T16:14:54.7098633Z Contents: write
+2026-12-27T16:14:54.7099484Z Metadata: read
+2026-12-27T16:14:54.7100198Z ##[endgroup]
+2026-12-27T16:14:54.7102697Z Secret source: Actions
+2026-12-27T16:14:54.7103822Z Cache mode: write
+2026-12-27T16:14:54.7104789Z Prepare workflow directory
+2026-12-27T16:14:54.7486105Z Prepare all required actions
+2026-12-27T16:14:54.7569233Z Getting action download info
+2026-12-27T16:14:55.0466334Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-27T16:14:55.1391140Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-27T16:14:55.3802135Z Download action repository 'gradle/actions@v3' (SHA:d9c87d481d55275bb5441eef3fe0e46805f9ef70)
+2026-12-27T16:14:55.9307352Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-27T16:14:56.0132330Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-27T16:14:56.1100504Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-27T16:14:56.3524979Z Complete job name: build

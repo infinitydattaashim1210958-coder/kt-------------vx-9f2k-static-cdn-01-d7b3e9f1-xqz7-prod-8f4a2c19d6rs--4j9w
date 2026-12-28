@@ -27,7 +27,7 @@ pub fn validate_new_annotation(
         AnnotationKind::Highlight | AnnotationKind::Comment
     ) {
         return Err(ReaderError::AnnotationError {
-            message: "Only Highlight and Comment annotations can be created in the free reader"
+            detail: "Only Highlight and Comment annotations can be created in the free reader"
                 .to_string(),
         });
     }
@@ -40,7 +40,7 @@ pub fn validate_new_annotation(
     let color_hex = validate_color_hex(&record.color_hex)?;
     if record.text.chars().count() > limits.max_annotation_text_chars as usize {
         return Err(ReaderError::LimitExceeded {
-            message: format!(
+            detail: format!(
                 "Annotation text exceeds {} characters",
                 limits.max_annotation_text_chars
             ),
@@ -48,7 +48,7 @@ pub fn validate_new_annotation(
     }
     if record.kind == AnnotationKind::Comment && record.text.trim().is_empty() {
         return Err(ReaderError::AnnotationError {
-            message: "Comment text cannot be empty".to_string(),
+            detail: "Comment text cannot be empty".to_string(),
         });
     }
     Ok(AnnotationRecord {

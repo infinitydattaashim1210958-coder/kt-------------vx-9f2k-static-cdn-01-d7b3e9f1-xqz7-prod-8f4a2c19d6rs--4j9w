@@ -16,7 +16,7 @@ pub fn validate_signature_placement(
     }
     if placement.signature_id.trim().is_empty() {
         return Err(ReaderError::SignatureError {
-            message: "Signature id must not be empty".to_string(),
+            detail: "Signature id must not be empty".to_string(),
         });
     }
     if ![
@@ -29,7 +29,7 @@ pub fn validate_signature_placement(
     .all(|v| v.is_finite())
     {
         return Err(ReaderError::SignatureError {
-            message: "Signature coordinates must be finite".to_string(),
+            detail: "Signature coordinates must be finite".to_string(),
         });
     }
     if placement.width_ratio <= 0.02
@@ -40,7 +40,7 @@ pub fn validate_signature_placement(
         || placement.y_ratio + placement.height_ratio > 1.001
     {
         return Err(ReaderError::SignatureError {
-            message: "Signature placement must fit within page bounds".to_string(),
+            detail: "Signature placement must fit within page bounds".to_string(),
         });
     }
     // Never misrepresent a hand-drawn appearance as a cryptographic PAdES signature.

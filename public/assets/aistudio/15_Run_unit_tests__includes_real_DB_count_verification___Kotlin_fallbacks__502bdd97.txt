@@ -1,0 +1,424 @@
+﻿2026-12-27T16:17:34.1495882Z ##[group]Run ./gradlew :app:testDevDebugUnitTest --stacktrace
+2026-12-27T16:17:34.1496259Z [36;1m./gradlew :app:testDevDebugUnitTest --stacktrace[0m
+2026-12-27T16:17:34.1529089Z shell: /usr/bin/bash -e {0}
+2026-12-27T16:17:34.1529306Z env:
+2026-12-27T16:17:34.1529562Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T16:17:34.1529969Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-27T16:17:34.1530432Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-27T16:17:34.1530688Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-27T16:17:34.1530938Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-27T16:17:34.1531288Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-27T16:17:34.1531682Z   DEVELOCITY_AUTO_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-27T16:17:34.1531952Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-27T16:17:34.1532197Z   CARGO_HOME: /home/runner/.cargo
+2026-12-27T16:17:34.1532430Z   CARGO_INCREMENTAL: 0
+2026-12-27T16:17:34.1532617Z   CARGO_TERM_COLOR: always
+2026-12-27T16:17:34.1532811Z ##[endgroup]
+2026-12-27T16:17:34.7211354Z Downloading https://services.gradle.org/distributions/gradle-8.7-bin.zip
+2026-12-27T16:17:36.9646327Z ............10%.............20%.............30%.............40%............50%.............60%.............70%.............80%.............90%............100%
+2026-12-27T16:17:38.0068365Z 
+2026-12-27T16:17:38.0069958Z Welcome to Gradle 8.7!
+2026-12-27T16:17:38.0070239Z 
+2026-12-27T16:17:38.0070675Z Here are the highlights of this release:
+2026-12-27T16:17:38.0071604Z  - Compiling and testing with Java 22
+2026-12-27T16:17:38.0072550Z  - Cacheable Groovy script compilation
+2026-12-27T16:17:38.0073578Z  - New methods in lazy collection properties
+2026-12-27T16:17:38.0074035Z 
+2026-12-27T16:17:38.0075182Z For more details see https://docs.gradle.org/8.7/release-notes.html
+2026-12-27T16:17:38.0075670Z 
+2026-12-27T16:17:38.2078596Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-27T16:18:25.7142945Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-27T16:18:25.7167688Z > Task :app:preBuild UP-TO-DATE
+2026-12-27T16:18:25.7168103Z > Task :app:preDevDebugBuild UP-TO-DATE
+2026-12-27T16:18:25.9062666Z > Task :app:generateDevDebugBuildConfig
+2026-12-27T16:18:32.7124434Z > Task :app:generateDevDebugResValues
+2026-12-27T16:18:32.8069852Z > Task :app:checkDevDebugAarMetadata
+2026-12-27T16:18:32.8080701Z > Task :app:mapDevDebugSourceSetPaths
+2026-12-27T16:18:32.8081353Z > Task :app:generateDevDebugResources
+2026-12-27T16:18:33.9073798Z > Task :app:packageDevDebugResources
+2026-12-27T16:18:35.0078394Z > Task :app:createDevDebugCompatibleScreenManifests
+2026-12-27T16:18:35.0107846Z > Task :app:extractDeepLinksDevDebug
+2026-12-27T16:18:35.1078372Z > Task :app:parseDevDebugLocalResources
+2026-12-27T16:18:35.1104095Z > Task :app:mergeDevDebugResources
+2026-12-27T16:18:35.3063088Z > Task :app:processDevDebugMainManifest
+2026-12-27T16:18:35.4062712Z > Task :app:processDevDebugManifest
+2026-12-27T16:18:36.9062058Z > Task :app:processDevDebugManifestForPackage
+2026-12-27T16:18:36.9062448Z > Task :app:javaPreCompileDevDebug
+2026-12-27T16:18:38.9062927Z > Task :app:preDevDebugUnitTestBuild UP-TO-DATE
+2026-12-27T16:18:38.9063666Z > Task :app:javaPreCompileDevDebugUnitTest
+2026-12-27T16:18:39.6062285Z > Task :app:processDevDebugResources
+2026-12-27T16:18:52.9062888Z > Task :app:kspDevDebugKotlin
+2026-12-27T16:19:08.7072829Z 
+2026-12-27T16:19:08.7099470Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3189:13 Conflicting declarations:
+2026-12-27T16:19:08.7101227Z val message: String
+2026-12-27T16:19:08.7102978Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3189:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7106739Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3191:22 Conflicting declarations:
+2026-12-27T16:19:08.7108961Z val message: String
+2026-12-27T16:19:08.7110607Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3192:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7112312Z val message: String
+2026-12-27T16:19:08.7112616Z val message: String
+2026-12-27T16:19:08.7114142Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3203:13 Conflicting declarations:
+2026-12-27T16:19:08.7115650Z val message: String
+2026-12-27T16:19:08.7117413Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3203:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7120460Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3205:22 Conflicting declarations:
+2026-12-27T16:19:08.7122129Z val message: String
+2026-12-27T16:19:08.7123776Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3206:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7125484Z val message: String
+2026-12-27T16:19:08.7125780Z val message: String
+2026-12-27T16:19:08.7147691Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3229:13 Conflicting declarations:
+2026-12-27T16:19:08.7149456Z val message: String
+2026-12-27T16:19:08.7151295Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3229:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7154370Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3231:22 Conflicting declarations:
+2026-12-27T16:19:08.7156017Z val message: String
+2026-12-27T16:19:08.7157818Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3232:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7159848Z val message: String
+2026-12-27T16:19:08.7160136Z val message: String
+2026-12-27T16:19:08.7170065Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3237:13 Conflicting declarations:
+2026-12-27T16:19:08.7172039Z val message: String
+2026-12-27T16:19:08.7173851Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3237:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7176984Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3239:22 Conflicting declarations:
+2026-12-27T16:19:08.7209058Z val message: String
+2026-12-27T16:19:08.7210749Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3240:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7223497Z val message: String
+2026-12-27T16:19:08.7223844Z val message: String
+2026-12-27T16:19:08.7225446Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3255:13 Conflicting declarations:
+2026-12-27T16:19:08.7227294Z val message: String
+2026-12-27T16:19:08.7229071Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3255:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7232237Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3257:22 Conflicting declarations:
+2026-12-27T16:19:08.7233872Z val message: String
+2026-12-27T16:19:08.7235529Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3258:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7247736Z val message: String
+2026-12-27T16:19:08.7248077Z val message: String
+2026-12-27T16:19:08.7249690Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3263:13 Conflicting declarations:
+2026-12-27T16:19:08.7251419Z val message: String
+2026-12-27T16:19:08.7253255Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3263:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7256740Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3265:22 Conflicting declarations:
+2026-12-27T16:19:08.7258500Z val message: String
+2026-12-27T16:19:08.7260280Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3266:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7261321Z val message: String
+2026-12-27T16:19:08.7261514Z val message: String
+2026-12-27T16:19:08.7262431Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3271:13 Conflicting declarations:
+2026-12-27T16:19:08.7263354Z val message: String
+2026-12-27T16:19:08.7264358Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3271:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7266109Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3273:22 Conflicting declarations:
+2026-12-27T16:19:08.7267029Z val message: String
+2026-12-27T16:19:08.7268149Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3274:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7269113Z val message: String
+2026-12-27T16:19:08.7269294Z val message: String
+2026-12-27T16:19:08.7270168Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3279:13 Conflicting declarations:
+2026-12-27T16:19:08.7271055Z val message: String
+2026-12-27T16:19:08.7272041Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3279:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7273731Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3281:22 Conflicting declarations:
+2026-12-27T16:19:08.7274627Z val message: String
+2026-12-27T16:19:08.7275538Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3282:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7277041Z val message: String
+2026-12-27T16:19:08.7277431Z val message: String
+2026-12-27T16:19:08.7279158Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3287:13 Conflicting declarations:
+2026-12-27T16:19:08.7280725Z val message: String
+2026-12-27T16:19:08.7281805Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3287:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7283717Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3289:22 Conflicting declarations:
+2026-12-27T16:19:08.7284634Z val message: String
+2026-12-27T16:19:08.7285548Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3290:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7286517Z val message: String
+2026-12-27T16:19:08.7286714Z val message: String
+2026-12-27T16:19:08.7287978Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3301:13 Conflicting declarations:
+2026-12-27T16:19:08.7289565Z val message: String
+2026-12-27T16:19:08.7291280Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3301:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7294213Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3303:22 Conflicting declarations:
+2026-12-27T16:19:08.7295752Z val message: String
+2026-12-27T16:19:08.7297482Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3304:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7299072Z val message: String
+2026-12-27T16:19:08.7299326Z val message: String
+2026-12-27T16:19:08.7300749Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3309:13 Conflicting declarations:
+2026-12-27T16:19:08.7302274Z val message: String
+2026-12-27T16:19:08.7303929Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3309:13 'message' hides member of supertype 'Throwable' and needs an 'override' modifier.
+2026-12-27T16:19:08.7307018Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3311:22 Conflicting declarations:
+2026-12-27T16:19:08.7308860Z val message: String
+2026-12-27T16:19:08.7310391Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3312:33 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7312202Z val message: String
+2026-12-27T16:19:08.7312483Z val message: String
+2026-12-27T16:19:08.7314145Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3382:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7315885Z val message: String
+2026-12-27T16:19:08.7316164Z val message: String
+2026-12-27T16:19:08.7317926Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3391:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7319604Z val message: String
+2026-12-27T16:19:08.7319868Z val message: String
+2026-12-27T16:19:08.7321469Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3408:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7323156Z val message: String
+2026-12-27T16:19:08.7323428Z val message: String
+2026-12-27T16:19:08.7325045Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3413:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7326716Z val message: String
+2026-12-27T16:19:08.7326987Z val message: String
+2026-12-27T16:19:08.7328705Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3424:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7330418Z val message: String
+2026-12-27T16:19:08.7330680Z val message: String
+2026-12-27T16:19:08.7332272Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3429:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7333939Z val message: String
+2026-12-27T16:19:08.7334204Z val message: String
+2026-12-27T16:19:08.7335801Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3434:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7337625Z val message: String
+2026-12-27T16:19:08.7337901Z val message: String
+2026-12-27T16:19:08.7339485Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3439:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7341329Z val message: String
+2026-12-27T16:19:08.7341591Z val message: String
+2026-12-27T16:19:08.7343232Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3444:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7345133Z val message: String
+2026-12-27T16:19:08.7345412Z val message: String
+2026-12-27T16:19:08.7347007Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3453:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7348822Z val message: String
+2026-12-27T16:19:08.7349104Z val message: String
+2026-12-27T16:19:08.7350557Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3458:59 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7352287Z val message: String
+2026-12-27T16:19:08.7352574Z val message: String
+2026-12-27T16:19:08.7354182Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3467:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7355860Z val message: String
+2026-12-27T16:19:08.7356141Z val message: String
+2026-12-27T16:19:08.7357898Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3476:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7359596Z val message: String
+2026-12-27T16:19:08.7359876Z val message: String
+2026-12-27T16:19:08.7361495Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3493:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7363168Z val message: String
+2026-12-27T16:19:08.7363462Z val message: String
+2026-12-27T16:19:08.7365065Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3498:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7366751Z val message: String
+2026-12-27T16:19:08.7367030Z val message: String
+2026-12-27T16:19:08.7368996Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3509:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7370722Z val message: String
+2026-12-27T16:19:08.7371007Z val message: String
+2026-12-27T16:19:08.7372620Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3514:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7374569Z val message: String
+2026-12-27T16:19:08.7374856Z val message: String
+2026-12-27T16:19:08.7376506Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3519:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7378477Z val message: String
+2026-12-27T16:19:08.7378749Z val message: String
+2026-12-27T16:19:08.7380418Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3524:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7382160Z val message: String
+2026-12-27T16:19:08.7382448Z val message: String
+2026-12-27T16:19:08.7384125Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3529:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7385882Z val message: String
+2026-12-27T16:19:08.7386156Z val message: String
+2026-12-27T16:19:08.7387910Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3538:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7389666Z val message: String
+2026-12-27T16:19:08.7389945Z val message: String
+2026-12-27T16:19:08.7391642Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/build/generated/uniffi/main/kotlin/uniffi/dockyard_reader_core/dockyard_reader_core.kt:3543:48 Overload resolution ambiguity between candidates:
+2026-12-27T16:19:08.7393404Z val message: String
+2026-12-27T16:19:08.7393689Z val message: String
+2026-12-27T16:19:08.7395849Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/java/com/kyronix/swadhyaa/presentation/library/LibraryActivity.kt:461:31 Assignment type mismatch: actual type is 'kotlin.Any', but 'kotlin.collections.List<com.kyronix.swadhyaa.data.artefact.ArtefactOpenBook>' was expected.
+2026-12-27T16:19:08.7399431Z e: file:///home/runner/work/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/kt-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/app/src/main/java/com/kyronix/swadhyaa/presentation/library/LibraryActivity.kt:463:28 Not enough information to infer type argument for 'T'.
+2026-12-27T16:19:08.7401188Z > Task :app:compileDevDebugKotlin FAILED
+2026-12-27T16:19:08.8072359Z 
+2026-12-27T16:19:08.8073259Z FAILURE: Build failed with an exception.
+2026-12-27T16:19:08.8097464Z 
+2026-12-27T16:19:08.8121503Z * What went wrong:
+2026-12-27T16:19:08.8123886Z Execution failed for task ':app:compileDevDebugKotlin'.
+2026-12-27T16:19:08.8124978Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+2026-12-27T16:19:08.8126006Z    > Compilation error. See log for more details
+2026-12-27T16:19:08.8126467Z 
+2026-12-27T16:19:08.8126684Z * Try:
+2026-12-27T16:19:08.8127503Z > Run with --info or --debug option to get more log output.
+2026-12-27T16:19:08.8129088Z > Run with --scan to get full insights.
+2026-12-27T16:19:08.8130073Z > Get more help at https://help.gradle.org.
+2026-12-27T16:19:08.8130438Z 
+2026-12-27T16:19:08.8130633Z * Exception is:
+2026-12-27T16:19:08.8131314Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDevDebugKotlin'.
+2026-12-27T16:19:08.8132726Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
+2026-12-27T16:19:08.8134049Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
+2026-12-27T16:19:08.8135110Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
+2026-12-27T16:19:08.8136485Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+2026-12-27T16:19:08.8137991Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-27T16:19:08.8139440Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-27T16:19:08.8140846Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-27T16:19:08.8142141Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-27T16:19:08.8143411Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-27T16:19:08.8144666Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-27T16:19:08.8145821Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-27T16:19:08.8147010Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-27T16:19:08.8148492Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-27T16:19:08.8155259Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-27T16:19:08.8156752Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-27T16:19:08.8160208Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8161917Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-27T16:19:08.8163180Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8164519Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-27T16:19:08.8188012Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-27T16:19:08.8198295Z 18 actionable tasks: 18 executed
+2026-12-27T16:19:08.8218067Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-27T16:19:08.8246252Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+2026-12-27T16:19:08.8247827Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+2026-12-27T16:19:08.8249388Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+2026-12-27T16:19:08.8251016Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+2026-12-27T16:19:08.8252469Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+2026-12-27T16:19:08.8254150Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+2026-12-27T16:19:08.8255755Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+2026-12-27T16:19:08.8257255Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+2026-12-27T16:19:08.8258589Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+2026-12-27T16:19:08.8259728Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-27T16:19:08.8260854Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-27T16:19:08.8262789Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+2026-12-27T16:19:08.8264909Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:287)
+2026-12-27T16:19:08.8266282Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+2026-12-27T16:19:08.8267449Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+2026-12-27T16:19:08.8268398Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:336)
+2026-12-27T16:19:08.8269570Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:319)
+2026-12-27T16:19:08.8270754Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:324)
+2026-12-27T16:19:08.8272030Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+2026-12-27T16:19:08.8273411Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+2026-12-27T16:19:08.8274647Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+2026-12-27T16:19:08.8275813Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+2026-12-27T16:19:08.8276909Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:252)
+2026-12-27T16:19:08.8278152Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-27T16:19:08.8279412Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-27T16:19:08.8280653Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-27T16:19:08.8281891Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8283149Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-27T16:19:08.8284404Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8285640Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-27T16:19:08.8286857Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:68)
+2026-12-27T16:19:08.8288199Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:229)
+2026-12-27T16:19:08.8289330Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:212)
+2026-12-27T16:19:08.8290554Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:195)
+2026-12-27T16:19:08.8291988Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:162)
+2026-12-27T16:19:08.8293011Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+2026-12-27T16:19:08.8293981Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+2026-12-27T16:19:08.8294874Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+2026-12-27T16:19:08.8295884Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+2026-12-27T16:19:08.8297087Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-27T16:19:08.8298797Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-27T16:19:08.8300230Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-27T16:19:08.8301478Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8302729Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-27T16:19:08.8303998Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8305238Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-27T16:19:08.8306472Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-27T16:19:08.8307702Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+2026-12-27T16:19:08.8308616Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+2026-12-27T16:19:08.8309677Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
+2026-12-27T16:19:08.8310819Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
+2026-12-27T16:19:08.8311819Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-27T16:19:08.8312894Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+2026-12-27T16:19:08.8314225Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+2026-12-27T16:19:08.8315547Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+2026-12-27T16:19:08.8316802Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+2026-12-27T16:19:08.8319492Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+2026-12-27T16:19:08.8320984Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+2026-12-27T16:19:08.8322389Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:67)
+2026-12-27T16:19:08.8323754Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:45)
+2026-12-27T16:19:08.8324982Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+2026-12-27T16:19:08.8326070Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+2026-12-27T16:19:08.8327258Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-27T16:19:08.8328312Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+2026-12-27T16:19:08.8329382Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$4(BuildCacheStep.java:101)
+2026-12-27T16:19:08.8332660Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$5(BuildCacheStep.java:101)
+2026-12-27T16:19:08.8333418Z 	at org.gradle.internal.Try$Success.map(Try.java:164)
+2026-12-27T16:19:08.8334136Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:85)
+2026-12-27T16:19:08.8335118Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:74)
+2026-12-27T16:19:08.8336011Z 	at org.gradle.internal.Either$Left.fold(Either.java:115)
+2026-12-27T16:19:08.8336673Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-27T16:19:08.8355257Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+2026-12-27T16:19:08.8356206Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+2026-12-27T16:19:08.8357365Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-27T16:19:08.8358452Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-27T16:19:08.8359551Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:76)
+2026-12-27T16:19:08.8360608Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:54)
+2026-12-27T16:19:08.8361541Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:54)
+2026-12-27T16:19:08.8362426Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:36)
+2026-12-27T16:19:08.8368462Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-27T16:19:08.8369880Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-27T16:19:08.8371227Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-27T16:19:08.8372638Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-27T16:19:08.8373979Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-27T16:19:08.8375300Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-27T16:19:08.8376418Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+2026-12-27T16:19:08.8377667Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+2026-12-27T16:19:08.8378586Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:106)
+2026-12-27T16:19:08.8379394Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
+2026-12-27T16:19:08.8380573Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
+2026-12-27T16:19:08.8382105Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
+2026-12-27T16:19:08.8383606Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
+2026-12-27T16:19:08.8384911Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:61)
+2026-12-27T16:19:08.8386032Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-27T16:19:08.8387683Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-27T16:19:08.8389049Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-27T16:19:08.8390552Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-27T16:19:08.8391730Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+2026-12-27T16:19:08.8392795Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+2026-12-27T16:19:08.8394106Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-27T16:19:08.8395217Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
+2026-12-27T16:19:08.8396303Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-27T16:19:08.8398059Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-27T16:19:08.8399151Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-27T16:19:08.8400116Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-27T16:19:08.8401323Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-27T16:19:08.8402787Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-27T16:19:08.8404135Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-27T16:19:08.8405301Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-27T16:19:08.8406219Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-27T16:19:08.8407105Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
+2026-12-27T16:19:08.8408077Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
+2026-12-27T16:19:08.8408995Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
+2026-12-27T16:19:08.8410148Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
+2026-12-27T16:19:08.8411396Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+2026-12-27T16:19:08.8412664Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-27T16:19:08.8414024Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-27T16:19:08.8415346Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-27T16:19:08.8416561Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-27T16:19:08.8417962Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-27T16:19:08.8419135Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-27T16:19:08.8420248Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-27T16:19:08.8421319Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-27T16:19:08.8422574Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-27T16:19:08.8424010Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-27T16:19:08.8425569Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-27T16:19:08.8426707Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8428130Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-27T16:19:08.8429458Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8430564Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-27T16:19:08.8431668Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-27T16:19:08.8432805Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-27T16:19:08.8433834Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+2026-12-27T16:19:08.8434976Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+2026-12-27T16:19:08.8436325Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+2026-12-27T16:19:08.8437960Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+2026-12-27T16:19:08.8439296Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+2026-12-27T16:19:08.8440586Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+2026-12-27T16:19:08.8442063Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+2026-12-27T16:19:08.8443304Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+2026-12-27T16:19:08.8444297Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+2026-12-27T16:19:08.8445344Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-27T16:19:08.8446367Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-27T16:19:08.8447638Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+2026-12-27T16:19:08.8448789Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+2026-12-27T16:19:08.8449882Z 	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:119)
+2026-12-27T16:19:08.8451279Z 	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
+2026-12-27T16:19:08.8452546Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+2026-12-27T16:19:08.8453492Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+2026-12-27T16:19:08.8454522Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+2026-12-27T16:19:08.8455575Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+2026-12-27T16:19:08.8456653Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+2026-12-27T16:19:08.8457892Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+2026-12-27T16:19:08.8458632Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+2026-12-27T16:19:08.8459980Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:200)
+2026-12-27T16:19:08.8461438Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:195)
+2026-12-27T16:19:08.8462704Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-27T16:19:08.8463956Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8465095Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+2026-12-27T16:19:08.8466251Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-27T16:19:08.8467735Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-27T16:19:08.8468889Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
+2026-12-27T16:19:08.8470018Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+2026-12-27T16:19:08.8471057Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+2026-12-27T16:19:08.8472092Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+2026-12-27T16:19:08.8473306Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
+2026-12-27T16:19:08.8474705Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
+2026-12-27T16:19:08.8476038Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
+2026-12-27T16:19:08.8476974Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+2026-12-27T16:19:08.8477830Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+2026-12-27T16:19:08.8478833Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+2026-12-27T16:19:08.8479913Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
+2026-12-27T16:19:08.8481071Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
+2026-12-27T16:19:08.8482314Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
+2026-12-27T16:19:08.8483076Z 	... 2 more
+2026-12-27T16:19:08.8483227Z 
+2026-12-27T16:19:08.8483234Z 
+2026-12-27T16:19:08.8483351Z BUILD FAILED in 1m 34s
+2026-12-27T16:19:09.2535769Z ##[error]Process completed with exit code 1.

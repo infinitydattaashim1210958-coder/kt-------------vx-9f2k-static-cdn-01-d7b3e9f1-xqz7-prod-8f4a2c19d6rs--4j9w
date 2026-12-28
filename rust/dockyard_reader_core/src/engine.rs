@@ -128,7 +128,7 @@ impl ReaderEngineState {
         if info.page_count > self.limits.max_page_count {
             self.backend.close(backend_doc_id);
             return Err(ReaderError::LimitExceeded {
-                message: format!(
+                detail: format!(
                     "Page count ({}) exceeds limit ({})",
                     info.page_count, self.limits.max_page_count
                 ),
@@ -137,7 +137,7 @@ impl ReaderEngineState {
         let handle = self.next_handle.fetch_add(1, Ordering::Relaxed);
         info.handle = handle;
         let mut docs = self.documents.lock().map_err(|_| ReaderError::IoError {
-            message: "Document registry lock poisoned".to_string(),
+            detail: "Document registry lock poisoned".to_string(),
         })?;
         docs.insert(
             handle,
@@ -158,7 +158,7 @@ impl ReaderEngineState {
     pub fn close_document(&self, handle: u64) -> Result<(), ReaderError> {
         let removed = {
             let mut docs = self.documents.lock().map_err(|_| ReaderError::IoError {
-                message: "Document registry lock poisoned".to_string(),
+                detail: "Document registry lock poisoned".to_string(),
             })?;
             docs.remove(&handle)
         };
@@ -178,7 +178,7 @@ impl ReaderEngineState {
 
     fn lookup(&self, handle: u64) -> Result<(u64, DocumentInfo), ReaderError> {
         let docs = self.documents.lock().map_err(|_| ReaderError::IoError {
-            message: "Document registry lock poisoned".to_string(),
+            detail: "Document registry lock poisoned".to_string(),
         })?;
         let entry = docs.get(&handle).ok_or(ReaderError::InvalidHandle)?;
         Ok((entry.backend_doc_id, entry.info.clone()))
@@ -397,7 +397,7 @@ impl ReaderEngineState {
             .iter()
             .find(|f| f.field_name == field_name)
             .ok_or_else(|| ReaderError::FormError {
-                message: "Form field not found".to_string(),
+                detail: "Form field not found".to_string(),
             })?;
         let validated = validate_form_update(target, value, checked)?;
         self.backend.set_form_field_value(
@@ -418,7 +418,7 @@ impl ReaderEngineState {
         let validated = validate_signature_placement(placement, info.page_count)?;
         if png_bytes.len() < 8 || &png_bytes[0..8] != b"\x89PNG\r\n\x1a\n" {
             return Err(ReaderError::SignatureError {
-                message: "Signature appearance must be a valid PNG image".to_string(),
+                detail: "Signature appearance must be a valid PNG image".to_string(),
             });
         }
         self.backend

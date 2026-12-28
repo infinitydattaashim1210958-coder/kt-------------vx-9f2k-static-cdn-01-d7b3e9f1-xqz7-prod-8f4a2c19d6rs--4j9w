@@ -66,14 +66,14 @@ pub fn write_verified_copy(
     validate_pdf_header(pdf_bytes)?;
     if pdf_bytes.len() < 16 {
         return Err(ReaderError::SaveFailed {
-            message: "Refusing to write truncated PDF output".to_string(),
+            detail: "Refusing to write truncated PDF output".to_string(),
         });
     }
     let parent = dest_path.parent().ok_or_else(|| ReaderError::SaveFailed {
-        message: "Destination path has no parent directory".to_string(),
+        detail: "Destination path has no parent directory".to_string(),
     })?;
     fs::create_dir_all(parent).map_err(|e| ReaderError::SaveFailed {
-        message: format!("Could not prepare destination folder: {e}"),
+        detail: format!("Could not prepare destination folder: {e}"),
     })?;
 
     let tmp_name = format!(
@@ -95,14 +95,14 @@ pub fn write_verified_copy(
     if let Err(e) = write_res {
         let _ = fs::remove_file(&tmp_path);
         return Err(ReaderError::SaveFailed {
-            message: format!("Failed writing temporary output file: {e}"),
+            detail: format!("Failed writing temporary output file: {e}"),
         });
     }
 
     fs::rename(&tmp_path, dest_path).map_err(|e| {
         let _ = fs::remove_file(&tmp_path);
         ReaderError::SaveFailed {
-            message: format!("Failed moving verified output into place: {e}"),
+            detail: format!("Failed moving verified output into place: {e}"),
         }
     })?;
 

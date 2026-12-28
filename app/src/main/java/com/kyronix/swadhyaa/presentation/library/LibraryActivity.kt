@@ -458,9 +458,8 @@ class LibraryActivity : AppCompatActivity() {
         discoverLoading = true
         renderList()
         lifecycleScope.launch {
-            discoverResults = runCatching {
-                ArtefactOpenBooksClient.searchBooks("", "", "")
-            }.getOrDefault(emptyList())
+            discoverResults = ArtefactOpenBooksClient.searchBooks("", "", "")
+                .getOrDefault(emptyList())
             discoverLoading = false
             renderList()
         }

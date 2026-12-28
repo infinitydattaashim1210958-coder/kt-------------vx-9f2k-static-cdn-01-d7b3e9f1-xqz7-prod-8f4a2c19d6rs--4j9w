@@ -38,12 +38,12 @@ pub fn sanitize_external_uri(raw: &str) -> Option<String> {
 pub fn validate_unit_rect(left: f32, top: f32, right: f32, bottom: f32) -> Result<(), ReaderError> {
     if ![left, top, right, bottom].iter().all(|v| v.is_finite()) {
         return Err(ReaderError::InvalidInput {
-            message: "Rectangle coordinates must be finite".to_string(),
+            detail: "Rectangle coordinates must be finite".to_string(),
         });
     }
     if left < 0.0 || top < 0.0 || right > 1.0 || bottom > 1.0 || right <= left || bottom <= top {
         return Err(ReaderError::InvalidInput {
-            message: "Normalized rectangle must satisfy 0 <= left < right <= 1 and 0 <= top < bottom <= 1".to_string(),
+            detail: "Normalized rectangle must satisfy 0 <= left < right <= 1 and 0 <= top < bottom <= 1".to_string(),
         });
     }
     Ok(())
@@ -57,7 +57,7 @@ pub fn validate_color_hex(hex: &str) -> Result<String, ReaderError> {
         Ok(trimmed.to_ascii_uppercase())
     } else {
         Err(ReaderError::InvalidInput {
-            message: "Annotation color must be a valid #RRGGBB hex string".to_string(),
+            detail: "Annotation color must be a valid #RRGGBB hex string".to_string(),
         })
     }
 }

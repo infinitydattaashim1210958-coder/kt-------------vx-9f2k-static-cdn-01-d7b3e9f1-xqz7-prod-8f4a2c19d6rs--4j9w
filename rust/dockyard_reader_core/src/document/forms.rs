@@ -8,12 +8,12 @@ pub fn validate_form_update(
 ) -> Result<FormFieldRecord, ReaderError> {
     if field.read_only {
         return Err(ReaderError::FormError {
-            message: "This form field is read-only".to_string(),
+            detail: "This form field is read-only".to_string(),
         });
     }
     match field.kind {
         FormFieldKind::Unsupported => Err(ReaderError::Unsupported {
-            message: "This form field type (e.g. XFA/scripted field) is not supported".to_string(),
+            detail: "This form field type (e.g. XFA/scripted field) is not supported".to_string(),
         }),
         FormFieldKind::Checkbox | FormFieldKind::Radio => Ok(FormFieldRecord {
             checked: new_checked,
@@ -27,7 +27,7 @@ pub fn validate_form_update(
         FormFieldKind::ComboBox | FormFieldKind::ListBox => {
             if !field.options.is_empty() && !field.options.iter().any(|o| o == new_value) {
                 return Err(ReaderError::FormError {
-                    message: "Selected option is not valid for this field".to_string(),
+                    detail: "Selected option is not valid for this field".to_string(),
                 });
             }
             Ok(FormFieldRecord {
@@ -38,7 +38,7 @@ pub fn validate_form_update(
         FormFieldKind::Text | FormFieldKind::MultilineText => {
             if new_value.chars().count() > 8_000 {
                 return Err(ReaderError::LimitExceeded {
-                    message: "Form field value exceeds maximum allowed length".to_string(),
+                    detail: "Form field value exceeds maximum allowed length".to_string(),
                 });
             }
             Ok(FormFieldRecord {

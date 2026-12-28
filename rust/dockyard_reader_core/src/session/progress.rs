@@ -12,7 +12,7 @@ pub fn normalize_progress(
 ) -> Result<ReadingProgress, ReaderError> {
     if doc_id.trim().is_empty() {
         return Err(ReaderError::InvalidInput {
-            message: "Document id must not be empty".to_string(),
+            detail: "Document id must not be empty".to_string(),
         });
     }
     let clamped_page = if page_count == 0 {
@@ -52,7 +52,7 @@ pub fn parse_one_based_page_input(input: &str, page_count: u32) -> Result<u32, R
         .trim()
         .parse()
         .map_err(|_| ReaderError::InvalidInput {
-            message: "Enter a valid page number".to_string(),
+            detail: "Enter a valid page number".to_string(),
         })?;
     if parsed == 0 || parsed > page_count {
         return Err(ReaderError::PageOutOfRange {

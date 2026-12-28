@@ -19,7 +19,7 @@ pub fn compute_fit_dimensions(
     };
     if pw <= 0.0 || ph <= 0.0 || !pw.is_finite() || !ph.is_finite() {
         return Err(ReaderError::MalformedDocument {
-            message: "Cannot compute render target for invalid page dimensions".to_string(),
+            detail: "Cannot compute render target for invalid page dimensions".to_string(),
         });
     }
     let scale_w = target_width_px.max(1) as f32 / pw;

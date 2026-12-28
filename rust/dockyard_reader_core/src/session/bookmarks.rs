@@ -13,7 +13,7 @@ pub fn validate_bookmark(
 ) -> Result<BookmarkRecord, ReaderError> {
     if doc_id.trim().is_empty() {
         return Err(ReaderError::InvalidInput {
-            message: "Document id is required".to_string(),
+            detail: "Document id is required".to_string(),
         });
     }
     if page_count > 0 && page_index >= page_count {

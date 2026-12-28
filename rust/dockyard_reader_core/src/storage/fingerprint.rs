@@ -14,7 +14,7 @@ pub fn sha256_bytes(bytes: &[u8]) -> String {
 
 pub fn sha256_file(path: &Path) -> Result<String, ReaderError> {
     let mut file = File::open(path).map_err(|e| ReaderError::IoError {
-        message: format!("Unable to open file for hashing: {e}"),
+        detail: format!("Unable to open file for hashing: {e}"),
     })?;
     let mut hasher = Sha256::new();
     let mut buf = [0u8; 64 * 1024];
@@ -25,7 +25,7 @@ pub fn sha256_file(path: &Path) -> Result<String, ReaderError> {
             Err(ref e) if e.kind() == io::ErrorKind::Interrupted => continue,
             Err(e) => {
                 return Err(ReaderError::IoError {
-                    message: format!("Failed reading file for hashing: {e}"),
+                    detail: format!("Failed reading file for hashing: {e}"),
                 });
             }
         }
