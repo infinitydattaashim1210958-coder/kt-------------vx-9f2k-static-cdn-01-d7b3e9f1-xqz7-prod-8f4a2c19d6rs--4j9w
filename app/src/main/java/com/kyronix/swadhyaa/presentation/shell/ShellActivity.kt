@@ -35,8 +35,7 @@ import com.kyronix.swadhyaa.presentation.agent.AgentActivity
 import com.kyronix.swadhyaa.presentation.gita.GitaActivity
 import com.kyronix.swadhyaa.presentation.ramayana.RamayanaActivity
 import com.kyronix.swadhyaa.presentation.reader.ReaderActivity
-import com.kyronix.swadhyaa.presentation.artefact.ArtefactDeskActivity
-import com.kyronix.swadhyaa.presentation.library.LibraryActivity
+import com.chethan616.clearpdf.MainActivity as ArtefactMainActivity
 import com.kyronix.swadhyaa.ui.theme.AppColors
 import com.kyronix.swadhyaa.ui.theme.FontManager
 import com.kyronix.swadhyaa.ui.glass.ArtefactGlassSettings
@@ -188,7 +187,7 @@ class ShellActivity : AppCompatActivity() {
                 typeface = Typeface.DEFAULT_BOLD
             })
             setOnClickListener {
-                startActivity(Intent(this@ShellActivity, LibraryActivity::class.java))
+                startActivity(Intent(this@ShellActivity, ArtefactMainActivity::class.java))
             }
         }
         topHeader.addView(readerBtn)
@@ -486,10 +485,10 @@ class ShellActivity : AppCompatActivity() {
 
         addGroupLabel("DOCUMENTS & READER")
         addItem(IconKind.LIBRARY, Hue.Terracotta, "PDF Reader Library", highlight = true) {
-            startActivity(Intent(this, LibraryActivity::class.java))
+            startActivity(Intent(this, ArtefactMainActivity::class.java))
         }
         addItem(IconKind.DESK, Hue.Teal, "Study Desk") {
-            startActivity(Intent(this, ArtefactDeskActivity::class.java))
+            startActivity(Intent(this, ArtefactMainActivity::class.java))
         }
 
         addGroupLabel("NAVIGATION")
@@ -761,7 +760,7 @@ class ShellActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(dp(20), dp(20))
             })
             setOnClickListener {
-                startActivity(Intent(this@ShellActivity, LibraryActivity::class.java))
+                startActivity(Intent(this@ShellActivity, ArtefactMainActivity::class.java))
             }
         })
 

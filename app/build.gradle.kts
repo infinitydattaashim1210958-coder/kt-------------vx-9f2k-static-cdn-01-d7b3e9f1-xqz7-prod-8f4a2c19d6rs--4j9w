@@ -1,11 +1,11 @@
 import java.util.Properties
 import java.io.FileInputStream
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.devtools.ksp")
-    id("kotlin-parcelize")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
 val localProps = Properties().apply {
@@ -15,12 +15,13 @@ val localProps = Properties().apply {
 
 android {
     namespace = "com.kyronix.swadhyaa"
-    compileSdk = 34
+    compileSdk = 37
+    ndkVersion = "29.0.14206865"
 
     defaultConfig {
         applicationId = "com.kyronix.swadhyaa"
-        minSdk = 24
-        targetSdk = 34
+        minSdk = 29
+        targetSdk = 37
         versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1).coerceAtLeast(1)
         versionName = "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
         buildConfigField("String", "GITHUB_REPO",
@@ -91,9 +92,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     sourceSets {
         getByName("main") {
             kotlin.srcDir(layout.buildDirectory.dir("generated/uniffi/main/kotlin"))
@@ -101,8 +99,6 @@ android {
     }
     packaging {
         jniLibs {
-            // Extracts native .so libs on install so Android 15/16 16KB page-size
-            // devices never reject uncompressed 4KB-aligned native libraries.
             useLegacyPackaging = true
         }
         resources {
@@ -135,27 +131,35 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
-    val roomVersion = "2.6.1"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
-    implementation("androidx.sqlite:sqlite:2.4.0")
+    // Embedded real Artefact app module (exact UX, native libartefact.so Rust engine, all features).
+    implementation(project(":artefact"))
+
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.sqlite)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("androidx.activity:activity-ktx:1.9.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.3")
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     // MediaSession + MediaStyle notification support
     implementation("androidx.media:media:1.7.0")
 
     implementation("androidx.work:work-runtime-ktx:2.9.0")
-    // WebViewAssetLoader: serves assets/agent/* on an https origin (Puter.js sign-in needs a real origin)
+    // WebViewAssetLoader: serves assets/agent/* on an https origin
     implementation("androidx.webkit:webkit:1.11.0")
 
     // UniFFI Kotlin runtime (JNA AAR for Android, JAR on JVM unit-test classpath)
-    implementation("net.java.dev.jna:jna:5.14.0@aar")
-    testImplementation("net.java.dev.jna:jna:5.14.0")
+    implementation(libs.jna) { artifact { type = "aar" } }
+    testImplementation(libs.jna)
 
     // Google Sign-In (Credential Manager) + Google Drive appDataFolder authorization
     implementation("androidx.credentials:credentials:1.3.0")
@@ -164,10 +168,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.google.apis:google-api-services-drive:v3-rev20240914-2.0.0")
 
-    // Dockyard Reader Engine is Rust-first (rust/dockyard_reader_core via UniFFI/JNA).
-    // Legacy PDFBox/ML Kit/BouncyCastle/ZXing/Tesseract/LibreDWG authoring & OCR deps removed.
-
-    testImplementation("junit:junit:4.13.2")
+    testImplementation(libs.junit)
     testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")
     testImplementation("org.json:json:20240303")
 }

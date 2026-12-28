@@ -1,0 +1,5 @@
+# Fetched from https://github.com/ArtefactApp/Artefact by scripts/fetch_artefact.sh
+# (kept out of git so GitHub pushes stay fast and lightweight)
+/artefact/
+/artefact-engine/
+/backdrop/

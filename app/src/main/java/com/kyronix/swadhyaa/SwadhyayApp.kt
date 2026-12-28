@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
 import android.util.Log
+import com.chethan616.clearpdf.ArtefactHost
 import com.kyronix.swadhyaa.data.prefs.SettingsRepository
 import com.kyronix.swadhyaa.data.update.AppUpdateWorker
 import com.kyronix.swadhyaa.ui.theme.AppColors
@@ -16,15 +17,18 @@ import kotlinx.coroutines.runBlocking
  * Application entry point.
  *
  * core.db / ramayana_core.db remain bundled read-only APK assets.
- * PDFBoxResourceLoader and OCR tessdata initialization have been removed;
- * PDF reading is owned by the Rust Dockyard Reader Engine (`libdockyard_reader_core.so`).
+ * PDF, Office, and document reading is powered directly by the embedded
+ * Artefact app module (`:artefact`) and its native Rust engine (`libartefact.so`).
  */
 class SwadhyayApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
 
-        // Hind Siliguri / Noto Serif Devanagari everywhere — never the system font.
+        // Initialize Artefact's fonts, crash handler, and engine host.
+        ArtefactHost.init(this)
+
+        // Hind Siliguri / Noto Serif Devanagari everywhere on Swadhyay screens.
         FontEnforcer.install(this)
 
         // Notification channel for in-app update alerts (required API 26+)
@@ -53,6 +57,11 @@ class SwadhyayApp : Application() {
             AppColors.applyTheme("auto", AppColors.isSystemDark(this@SwadhyayApp))
             AppColors.applyAccent("gold")
         }
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        ArtefactHost.onTrimMemory(level)
     }
 
     companion object {

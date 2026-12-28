@@ -1,35 +1,45 @@
 name: Release (prod)
 
-# Deliberately workflow_dispatch-only — this must NEVER run automatically on
-# push/PR the way android.yml does, because it requires secrets
-# (PROD_KEYSTORE_BASE64/PROD_KEYSTORE_PASSWORD/PROD_KEY_ALIAS/PROD_KEY_PASSWORD)
-# that do not exist yet. Wire those up as GitHub Actions repo secrets before
-# the first real run — see app/build.gradle.kts signingConfigs["prod"] for
-# what each one is.
 on:
   workflow_dispatch: {}
 
 jobs:
   release:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+      - name: Install Gradle 9.8.2 (checksum verified)
+        run: |
+          props=gradle/wrapper/gradle-wrapper.properties
+          version="$(sed -n 's/^distributionUrl=.*gradle-\([0-9.]*\)-bin\.zip$/\1/p' "$props")"
+          sum="$(sed -n 's/^distributionSha256Sum=//p' "$props")"
+          zip="$RUNNER_TEMP/gradle-$version-bin.zip"
+          curl -fsSL --retry 4 -o "$zip" "https://github.com/gradle/gradle-distributions/releases/download/v$version/gradle-$version-bin.zip" \
+            || curl -fsSL --retry 4 -o "$zip" "https://services.gradle.org/distributions/gradle-$version-bin.zip"
+          echo "$sum  $zip" | sha256sum -c -
+          unzip -q "$zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-$version/bin" >>"$GITHUB_PATH"
+          "$RUNNER_TEMP/gradle-$version/bin/gradle" --version | sed -n 's/^Gradle //p'
 
-      - name: Install Rust toolchain & Android ARM targets
-        uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust 1.99.0 & Android ARM targets
+        uses: dtolnay/rust-toolchain@1.99.0
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi
           components: rustfmt,clippy
+
+      - name: Grant execute permission for scripts
+        run: chmod +x gradlew rust/build_android.sh scripts/fetch_artefact.sh
+
+      - name: Fetch pinned Artefact engine & Android modules
+        run: ./scripts/fetch_artefact.sh
 
       - name: Cache Rust & Cargo artifacts
         uses: actions/cache@v4
@@ -40,26 +50,21 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             rust/target
-          key: rust-android-prod-${{ runner.os }}-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'rust/dockyard_reader_core/Cargo.toml', 'rust/rust-toolchain.toml') }}
+            artefact-engine/target
+          key: rust-android-prod-${{ runner.os }}-1.99.0-${{ hashFiles('rust/Cargo.toml', 'rust/swadhyay_core/Cargo.toml', 'artefact-engine/Cargo.lock') }}
           restore-keys: |
-            rust-android-prod-${{ runner.os }}-
+            rust-android-prod-${{ runner.os }}-1.99.0-
 
-      - name: Ensure Android NDK and cargo-ndk are available
+      - name: Ensure Android NDK 29 and cargo-ndk 4.1.2 are available
         run: |
-          if [ -z "${ANDROID_NDK_HOME:-}" ] || [ ! -d "${ANDROID_NDK_HOME}" ]; then
-            NDK_DIR=$(ls -1d "${ANDROID_HOME}/ndk/"* 2>/dev/null | sort -V | tail -n 1 || true)
-            if [ -z "${NDK_DIR}" ]; then
-              yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null
-              NDK_DIR="${ANDROID_HOME}/ndk/27.2.12479018"
-            fi
-            echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          NDK_DIR="${ANDROID_HOME}/ndk/29.0.14206865"
+          if [ ! -d "${NDK_DIR}" ]; then
+            yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" >/dev/null
           fi
-          if ! command -v cargo-ndk >/dev/null 2>&1; then
-            cargo install cargo-ndk --version 3.5.4 --locked
+          echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          if ! command -v cargo-ndk >/dev/null 2>&1 || ! cargo-ndk --version | grep -q "4.1.2"; then
+            cargo install cargo-ndk --version 4.1.2 --locked --force
           fi
-
-      - name: Grant execute permission for scripts
-        run: chmod +x gradlew rust/build_android.sh
 
       - name: Download core databases from DB repo Release v1
         env:
@@ -79,7 +84,7 @@ jobs:
           rm -f core.db.gz ramayana_core.db.gz
           test -f core.db && test -f ramayana_core.db
 
-      - name: Build Rust core, generate UniFFI Kotlin bindings & ARM .so libs
+      - name: Build Swadhyay Rust core (swadhyay_core) & ARM .so libs
         env:
           SWADHYAY_ANDROID_ABIS: "arm64-v8a armeabi-v7a"
         run: ./rust/build_android.sh
@@ -89,7 +94,7 @@ jobs:
           PROD_KEYSTORE_BASE64: ${{ secrets.PROD_KEYSTORE_BASE64 }}
         run: |
           if [ -z "${PROD_KEYSTORE_BASE64:-}" ]; then
-            echo "::error::PROD_KEYSTORE_BASE64 secret is not set. See this workflow's header comment before running it." >&2
+            echo "::error::PROD_KEYSTORE_BASE64 secret is not set." >&2
             exit 1
           fi
           printf '%s' "$PROD_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "${RUNNER_TEMP}/prod-release.keystore"
@@ -100,7 +105,8 @@ jobs:
           PROD_KEYSTORE_PASSWORD: ${{ secrets.PROD_KEYSTORE_PASSWORD }}
           PROD_KEY_ALIAS: ${{ secrets.PROD_KEY_ALIAS }}
           PROD_KEY_PASSWORD: ${{ secrets.PROD_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleProdRelease --stacktrace
+          SWADHYAY_ANDROID_ABIS: "arm64-v8a armeabi-v7a"
+        run: gradle :app:assembleProdRelease -Partefact.abis=arm64-v8a,armeabi-v7a --stacktrace
 
       - name: Verify packaged ARM native .so libraries in release APK
         run: |
@@ -108,8 +114,8 @@ jobs:
           test -f "$APK"
           unzip -l "$APK" | grep "lib/arm64-v8a/libswadhyay_core.so"
           unzip -l "$APK" | grep "lib/armeabi-v7a/libswadhyay_core.so"
-          unzip -l "$APK" | grep "lib/arm64-v8a/libdockyard_reader_core.so"
-          unzip -l "$APK" | grep "lib/armeabi-v7a/libdockyard_reader_core.so"
+          unzip -l "$APK" | grep "lib/arm64-v8a/libartefact.so"
+          unzip -l "$APK" | grep "lib/armeabi-v7a/libartefact.so"
 
       - name: Verify release APK alignment, signature & manifest
         run: |
@@ -121,9 +127,9 @@ jobs:
           BADGING=$("$BUILD_TOOLS/aapt2" dump badging "$APK")
           printf '%s\n' "$BADGING" | head -n 30
 
-      - name: Upload signed APK
+      - name: Upload prod release APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: swadhyay-prod-release-apk
           path: app/build/outputs/apk/prod/release/*.apk
-          retention-days: 14
+          retention-days: 7
