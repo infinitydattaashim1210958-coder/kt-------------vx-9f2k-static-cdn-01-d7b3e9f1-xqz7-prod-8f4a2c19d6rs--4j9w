@@ -70,6 +70,7 @@ jobs:
             yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" >/dev/null
           fi
           echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=${NDK_DIR}" >> "$GITHUB_ENV"
           if ! command -v cargo-ndk >/dev/null 2>&1 || ! cargo-ndk --version | grep -q "4.1.2"; then
             cargo install cargo-ndk --version 4.1.2 --locked --force
           fi

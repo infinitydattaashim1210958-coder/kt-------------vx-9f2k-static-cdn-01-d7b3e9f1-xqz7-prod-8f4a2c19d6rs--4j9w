@@ -94,7 +94,7 @@ android {
     }
     sourceSets {
         getByName("main") {
-            kotlin.srcDir(layout.buildDirectory.dir("generated/uniffi/main/kotlin"))
+            kotlin.directories.add("build/generated/uniffi/main/kotlin")
         }
     }
     packaging {
